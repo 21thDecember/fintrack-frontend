@@ -151,188 +151,216 @@
         </div>
       </div>
 
-      <!-- Section 1: Weekly Summary -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">🌟</span>
-            <span class="sec-title">1. Weekly Summary (Tổng kết tuần)</span>
-          </div>
-          <span class="sec-hint">Nhìn lại tổng thể bức tranh toàn cảnh 7 ngày qua</span>
-        </div>
-
-        <div class="section-card-body">
-          <div class="field-item">
-            <label class="field-label">Tuần này của tôi diễn ra như thế nào?</label>
-            <el-input
-              v-model="formData.summaryOverview"
-              type="textarea"
-              :rows="3"
-              placeholder="Tóm tắt ngắn gọn nhịp sống, cảm nhận chung và diễn biến chính của tuần vừa qua..."
-            />
-          </div>
-
-          <div class="fields-grid-2">
-            <div class="field-item">
-              <label class="field-label">3 từ mô tả tuần này:</label>
-              <el-input
-                v-model="formData.threeWords"
-                placeholder="VD: Bận rộn, Năng suất, Bình yên..."
-              />
+      <!-- Row 1: Section 1 & Section 2 -->
+      <div class="sections-grid-row">
+        <!-- Section 1: Weekly Summary -->
+        <div class="section-card">
+          <div class="section-card-head">
+            <div class="sec-title-group">
+              <span class="sec-icon">🌟</span>
+              <span class="sec-title">1. Weekly Summary (Tổng kết tuần)</span>
             </div>
+            <span class="sec-hint">Bức tranh toàn cảnh 7 ngày qua</span>
+          </div>
+
+          <div class="section-card-body">
             <div class="field-item">
-              <label class="field-label">Sự kiện đáng nhớ nhất:</label>
+              <label class="field-label">Tuần này của tôi diễn ra như thế nào?</label>
               <el-input
-                v-model="formData.memorableEvent"
-                placeholder="Khoảnh khắc, cuộc gặp gỡ hoặc sự kiện nổi bật nhất trong tuần..."
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 2: Wins -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">🏆</span>
-            <span class="sec-title">2. Wins (Điểm sáng & Thành tựu)</span>
-          </div>
-          <span class="sec-hint">Ghi nhận những nỗ lực và kết quả tích cực đã đạt được</span>
-        </div>
-
-        <div class="section-card-body">
-          <div class="field-item">
-            <label class="field-label">Những điều tôi đã hoàn thành:</label>
-            <el-input
-              v-model="formData.completedThings"
-              type="textarea"
-              :rows="2"
-              placeholder="Những dự án, công việc lớn nhỏ hoặc mục tiêu bạn đã giải quyết dứt điểm..."
-            />
-          </div>
-
-          <div class="fields-grid-2">
-            <div class="field-item">
-              <label class="field-label">Điều khiến tôi tự hào:</label>
-              <el-input
-                v-model="formData.proudOf"
-                placeholder="Một quyết định đúng đắn, nỗ lực vượt qua khó khăn hoặc sự kiên trì..."
-              />
-            </div>
-            <div class="field-item">
-              <label class="field-label">Thói quen tôi đã duy trì:</label>
-              <el-input
-                v-model="formData.habitsMaintained"
-                placeholder="Thói quen tốt bạn đã giữ vững và thực hiện đều đặn trong tuần..."
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 3: Lessons Learned -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">💡</span>
-            <span class="sec-title">3. Lessons Learned (Bài học kinh nghiệm)</span>
-          </div>
-          <span class="sec-hint">Thành thật nhìn nhận thiếu sót để rút kinh nghiệm sâu sắc</span>
-        </div>
-
-        <div class="section-card-body">
-          <div class="fields-grid-2">
-            <div class="field-item">
-              <label class="field-label">Những điều tôi chưa làm tốt:</label>
-              <el-input
-                v-model="formData.notDoneWell"
+                v-model="formData.summaryOverview"
                 type="textarea"
-                :rows="2"
-                placeholder="Kế hoạch bị chậm trễ, sai sót hoặc điều bạn cảm thấy chưa hài lòng..."
+                :autosize="{ minRows: 3, maxRows: 12 }"
+                placeholder="Tóm tắt ngắn gọn nhịp sống, cảm nhận chung và diễn biến chính của tuần vừa qua..."
               />
             </div>
-            <div class="field-item">
-              <label class="field-label">Tôi đã trì hoãn điều gì?</label>
-              <el-input
-                v-model="formData.procrastinatedOn"
-                type="textarea"
-                :rows="2"
-                placeholder="Công việc nào bạn chần chừ, ngại bắt đầu hoặc bị hoãn lại nhiều lần..."
-              />
+
+            <div class="fields-grid-2">
+              <div class="field-item">
+                <label class="field-label">3 từ mô tả tuần này:</label>
+                <el-input
+                  v-model="formData.threeWords"
+                  type="textarea"
+                  :autosize="{ minRows: 1, maxRows: 4 }"
+                  placeholder="VD: Bận rộn, Năng suất, Bình yên..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label">Sự kiện đáng nhớ nhất:</label>
+                <el-input
+                  v-model="formData.memorableEvent"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Khoảnh khắc, cuộc gặp gỡ hoặc sự kiện nổi bật nhất trong tuần..."
+                />
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="fields-grid-2">
+        <!-- Section 2: Wins -->
+        <div class="section-card">
+          <div class="section-card-head">
+            <div class="sec-title-group">
+              <span class="sec-icon">🏆</span>
+              <span class="sec-title">2. Wins (Điểm sáng & Thành tựu)</span>
+            </div>
+            <span class="sec-hint">Những kết quả tích cực đã đạt được</span>
+          </div>
+
+          <div class="section-card-body">
             <div class="field-item">
-              <label class="field-label">Nguyên nhân:</label>
+              <label class="field-label">Những điều tôi đã hoàn thành:</label>
               <el-input
-                v-model="formData.rootCause"
-                placeholder="Do thiếu kế hoạch, phân tâm bởi mạng xã hội, mệt mỏi hay áp lực..."
+                v-model="formData.completedThings"
+                type="textarea"
+                :autosize="{ minRows: 3, maxRows: 12 }"
+                placeholder="Những dự án, công việc lớn nhỏ hoặc mục tiêu bạn đã giải quyết dứt điểm..."
               />
             </div>
-            <div class="field-item">
-              <label class="field-label">Bài học rút ra:</label>
-              <el-input
-                v-model="formData.lessonLearned"
-                placeholder="Kinh nghiệm quý báu để cải thiện và không lặp lại ở tuần tiếp theo..."
-              />
+
+            <div class="fields-grid-2">
+              <div class="field-item">
+                <label class="field-label">Điều khiến tôi tự hào:</label>
+                <el-input
+                  v-model="formData.proudOf"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Một quyết định đúng đắn, nỗ lực vượt qua khó khăn hoặc sự kiên trì..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label">Thói quen tôi đã duy trì:</label>
+                <el-input
+                  v-model="formData.habitsMaintained"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Thói quen tốt bạn đã giữ vững và thực hiện đều đặn trong tuần..."
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Section: Financial Review -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">💰</span>
-            <span class="sec-title">6. Financial Review (Đánh giá tài chính)</span>
+      <!-- Row 2: Section 3 & Section 6 -->
+      <div class="sections-grid-row">
+        <!-- Section 3: Lessons Learned -->
+        <div class="section-card">
+          <div class="section-card-head">
+            <div class="sec-title-group">
+              <span class="sec-icon">💡</span>
+              <span class="sec-title">3. Lessons Learned (Bài học kinh nghiệm)</span>
+            </div>
+            <span class="sec-hint">Thành thật nhìn nhận thiếu sót để rút kinh nghiệm sâu sắc</span>
           </div>
-          <span class="sec-hint">Kiểm soát dòng tiền, các khoản chi lớn và rút ra bài học tài chính</span>
+
+          <div class="section-card-body">
+            <div class="fields-grid-2">
+              <div class="field-item">
+                <label class="field-label">Những điều tôi chưa làm tốt:</label>
+                <el-input
+                  v-model="formData.notDoneWell"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 8 }"
+                  placeholder="Kế hoạch bị chậm trễ, sai sót hoặc điều bạn cảm thấy chưa hài lòng..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label">Tôi đã trì hoãn điều gì?</label>
+                <el-input
+                  v-model="formData.procrastinatedOn"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 8 }"
+                  placeholder="Công việc nào bạn chần chừ, ngại bắt đầu hoặc bị hoãn lại nhiều lần..."
+                />
+              </div>
+            </div>
+
+            <div class="fields-grid-2">
+              <div class="field-item">
+                <label class="field-label">Nguyên nhân:</label>
+                <el-input
+                  v-model="formData.rootCause"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Do thiếu kế hoạch, phân tâm bởi mạng xã hội, mệt mỏi hay áp lực..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label">Bài học rút ra:</label>
+                <el-input
+                  v-model="formData.lessonLearned"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Kinh nghiệm quý báu để cải thiện và không lặp lại ở tuần tiếp theo..."
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="section-card-body">
-          <div class="fields-grid-2">
-            <div class="field-item">
-              <label class="field-label">Total income (Tổng thu nhập):</label>
-              <el-input
-                v-model="formData.totalIncome"
-                placeholder="VD: 15.000.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
-              />
+        <!-- Section 6: Financial Review -->
+        <div class="section-card">
+          <div class="section-card-head">
+            <div class="sec-title-group">
+              <span class="sec-icon">💰</span>
+              <span class="sec-title">6. Financial Review (Đánh giá tài chính)</span>
             </div>
-            <div class="field-item">
-              <label class="field-label">Total expenses (Tổng chi tiêu):</label>
-              <el-input
-                v-model="formData.totalExpenses"
-                placeholder="VD: 3.500.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
-              />
-            </div>
+            <span class="sec-hint">Kiểm soát dòng tiền & bài học tài chính</span>
           </div>
 
-          <div class="fields-grid-2">
-            <div class="field-item">
-              <label class="field-label">Biggest expense (Khoản chi lớn nhất):</label>
-              <el-input
-                v-model="formData.biggestExpense"
-                placeholder="Khoản chi tiêu chiếm nhiều ngân sách nhất trong tuần..."
-              />
+          <div class="section-card-body">
+            <div class="fields-grid-2">
+              <div class="field-item">
+                <label class="field-label">Total income (Tổng thu nhập):</label>
+                <el-input
+                  v-model="formData.totalIncome"
+                  type="textarea"
+                  :autosize="{ minRows: 1, maxRows: 4 }"
+                  placeholder="VD: 15.000.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label">Total expenses (Tổng chi tiêu):</label>
+                <el-input
+                  v-model="formData.totalExpenses"
+                  type="textarea"
+                  :autosize="{ minRows: 1, maxRows: 4 }"
+                  placeholder="VD: 3.500.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
+                />
+              </div>
             </div>
-            <div class="field-item">
-              <label class="field-label">Unnecessary expenses (Khoản chi lãng phí):</label>
-              <el-input
-                v-model="formData.unnecessaryExpenses"
-                placeholder="Những khoản chi bốc đồng hoặc không thực sự cần thiết..."
-              />
-            </div>
-          </div>
 
-          <div class="field-item">
-            <label class="field-label">Financial lesson (Bài học tài chính):</label>
-            <el-input
-              v-model="formData.financialLesson"
-              placeholder="Bài học về quản lý ngân sách, mua sắm hoặc kỷ luật tài chính..."
-            />
+            <div class="fields-grid-2">
+              <div class="field-item">
+                <label class="field-label">Biggest expense (Khoản chi lớn nhất):</label>
+                <el-input
+                  v-model="formData.biggestExpense"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Khoản chi tiêu chiếm nhiều ngân sách nhất trong tuần..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label">Unnecessary expenses (Khoản chi lãng phí):</label>
+                <el-input
+                  v-model="formData.unnecessaryExpenses"
+                  type="textarea"
+                  :autosize="{ minRows: 2, maxRows: 6 }"
+                  placeholder="Những khoản chi bốc đồng hoặc không thực sự cần thiết..."
+                />
+              </div>
+            </div>
+
+            <div class="field-item">
+              <label class="field-label">Financial lesson (Bài học tài chính):</label>
+              <el-input
+                v-model="formData.financialLesson"
+                type="textarea"
+                :autosize="{ minRows: 2, maxRows: 6 }"
+                placeholder="Bài học về quản lý ngân sách, mua sắm hoặc kỷ luật tài chính..."
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -354,7 +382,7 @@
               <el-input
                 v-model="formData.keep"
                 type="textarea"
-                :rows="3"
+                :autosize="{ minRows: 3, maxRows: 10 }"
                 placeholder="Những hành vi, thói quen đang làm tốt và mang lại giá trị cao..."
               />
             </div>
@@ -363,7 +391,7 @@
               <el-input
                 v-model="formData.stop"
                 type="textarea"
-                :rows="3"
+                :autosize="{ minRows: 3, maxRows: 10 }"
                 placeholder="Thói quen xấu, điều lãng phí thời gian hoặc làm hao mòn năng lượng..."
               />
             </div>
@@ -372,7 +400,7 @@
               <el-input
                 v-model="formData.start"
                 type="textarea"
-                :rows="3"
+                :autosize="{ minRows: 3, maxRows: 10 }"
                 placeholder="Hành động mới hoặc thử nghiệm mới bạn sẽ bắt đầu ngay tuần tới..."
               />
             </div>
@@ -433,7 +461,7 @@
             <el-input
               v-model="formData.becomingWho"
               type="textarea"
-              :rows="2"
+              :autosize="{ minRows: 2, maxRows: 8 }"
               placeholder="Cảm nhận về sự tiến bộ, tính cách và phẩm chất bạn đang xây dựng từng ngày..."
             />
           </div>
@@ -443,7 +471,7 @@
             <el-input
               v-model="formData.livingTrueValues"
               type="textarea"
-              :rows="2"
+              :autosize="{ minRows: 2, maxRows: 8 }"
               placeholder="Những quyết định và hành vi trong tuần qua có phản ánh đúng nguyên tắc sống của bạn..."
             />
           </div>
@@ -452,6 +480,8 @@
             <label class="field-label">Điều gì tôi cần nhắc nhở bản thân trong tuần tới?</label>
             <el-input
               v-model="formData.reminderForNextWeek"
+              type="textarea"
+              :autosize="{ minRows: 2, maxRows: 6 }"
               placeholder="Một thông điệp, câu châm ngôn hoặc lời nhắc nhở quan trọng nhất gửi đến chính bạn..."
             />
           </div>
@@ -1146,6 +1176,19 @@ onMounted(() => {
   }
 }
 
+/* 2-Column Row for Sections */
+.sections-grid-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: stretch;
+
+  .section-card {
+    height: 100%;
+    margin-bottom: 0;
+  }
+}
+
 /* Individual Section Cards */
 .section-card {
   background: var(--app-card-bg, #ffffff);
@@ -1331,6 +1374,9 @@ onMounted(() => {
 
 /* Responsive */
 @media (max-width: 992px) {
+  .sections-grid-row {
+    grid-template-columns: 1fr;
+  }
   .stats-row {
     grid-template-columns: repeat(3, 1fr);
   }
