@@ -365,81 +365,84 @@
         </div>
       </div>
 
-      <!-- Section 6: Self-Improvement -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">🚀</span>
-            <span class="sec-title">7. Self-Improvement (Hoàn thiện bản thân)</span>
+      <!-- Row 3: Section 7 & Section 8 (3 phần : 1 phần) -->
+      <div class="sections-grid-row-3-1">
+        <!-- Section 6: Self-Improvement -->
+        <div class="section-card">
+          <div class="section-card-head">
+            <div class="sec-title-group">
+              <span class="sec-icon">🚀</span>
+              <span class="sec-title">7. Self-Improvement (Hoàn thiện bản thân)</span>
+            </div>
+            <span class="sec-hint">Mô hình Keep - Stop - Start để liên tục nâng cấp bản thân</span>
           </div>
-          <span class="sec-hint">Mô hình Keep - Stop - Start để liên tục nâng cấp bản thân</span>
+
+          <div class="section-card-body">
+            <div class="fields-grid-3">
+              <div class="field-item">
+                <label class="field-label text-keep">Keep (Tiếp tục duy trì):</label>
+                <el-input
+                  v-model="formData.keep"
+                  type="textarea"
+                  :autosize="{ minRows: 3, maxRows: 10 }"
+                  placeholder="Những hành vi, thói quen đang làm tốt và mang lại giá trị cao..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label text-stop">Stop (Dừng lại / Cần bỏ):</label>
+                <el-input
+                  v-model="formData.stop"
+                  type="textarea"
+                  :autosize="{ minRows: 3, maxRows: 10 }"
+                  placeholder="Thói quen xấu, điều lãng phí thời gian hoặc làm hao mòn năng lượng..."
+                />
+              </div>
+              <div class="field-item">
+                <label class="field-label text-start">Start (Bắt đầu làm):</label>
+                <el-input
+                  v-model="formData.start"
+                  type="textarea"
+                  :autosize="{ minRows: 3, maxRows: 10 }"
+                  placeholder="Hành động mới hoặc thử nghiệm mới bạn sẽ bắt đầu ngay tuần tới..."
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="section-card-body">
-          <div class="fields-grid-3">
-            <div class="field-item">
-              <label class="field-label text-keep">Keep (Tiếp tục duy trì):</label>
-              <el-input
-                v-model="formData.keep"
-                type="textarea"
-                :autosize="{ minRows: 3, maxRows: 10 }"
-                placeholder="Những hành vi, thói quen đang làm tốt và mang lại giá trị cao..."
-              />
+        <!-- Section 7: Next Week Priorities -->
+        <div class="section-card">
+          <div class="section-card-head">
+            <div class="sec-title-group">
+              <span class="sec-icon">🎯</span>
+              <span class="sec-title">8. Next Week (3 Ưu tiên)</span>
             </div>
-            <div class="field-item">
-              <label class="field-label text-stop">Stop (Dừng lại / Cần bỏ):</label>
-              <el-input
-                v-model="formData.stop"
-                type="textarea"
-                :autosize="{ minRows: 3, maxRows: 10 }"
-                placeholder="Thói quen xấu, điều lãng phí thời gian hoặc làm hao mòn năng lượng..."
-              />
-            </div>
-            <div class="field-item">
-              <label class="field-label text-start">Start (Bắt đầu làm):</label>
-              <el-input
-                v-model="formData.start"
-                type="textarea"
-                :autosize="{ minRows: 3, maxRows: 10 }"
-                placeholder="Hành động mới hoặc thử nghiệm mới bạn sẽ bắt đầu ngay tuần tới..."
-              />
-            </div>
+            <span class="sec-hint">Mục tiêu trọng tâm</span>
           </div>
-        </div>
-      </div>
 
-      <!-- Section 7: Next Week Priorities -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">🎯</span>
-            <span class="sec-title">8. Next Week - My 3 priorities (3 Ưu tiên hàng đầu tuần tới)</span>
-          </div>
-          <span class="sec-hint">Tập trung vào 3 mục tiêu mang lại tác động lớn nhất cho tuần tới</span>
-        </div>
-
-        <div class="section-card-body">
-          <div class="priority-list">
-            <div class="priority-item">
-              <span class="priority-badge p1">1</span>
-              <el-input
-                v-model="formData.priority1"
-                placeholder="Ưu tiên quan trọng số 1: Mục tiêu bắt buộc phải hoàn thành..."
-              />
-            </div>
-            <div class="priority-item">
-              <span class="priority-badge p2">2</span>
-              <el-input
-                v-model="formData.priority2"
-                placeholder="Ưu tiên quan trọng số 2: Mục tiêu chiến lược tiếp theo..."
-              />
-            </div>
-            <div class="priority-item">
-              <span class="priority-badge p3">3</span>
-              <el-input
-                v-model="formData.priority3"
-                placeholder="Ưu tiên quan trọng số 3: Mục tiêu hoàn tất tuần..."
-              />
+          <div class="section-card-body">
+            <div class="priority-list">
+              <div class="priority-item">
+                <span class="priority-badge p1">1</span>
+                <el-input
+                  v-model="formData.priority1"
+                  placeholder="Ưu tiên quan trọng số 1..."
+                />
+              </div>
+              <div class="priority-item">
+                <span class="priority-badge p2">2</span>
+                <el-input
+                  v-model="formData.priority2"
+                  placeholder="Ưu tiên quan trọng số 2..."
+                />
+              </div>
+              <div class="priority-item">
+                <span class="priority-badge p3">3</span>
+                <el-input
+                  v-model="formData.priority3"
+                  placeholder="Ưu tiên quan trọng số 3..."
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1189,6 +1192,19 @@ onMounted(() => {
   }
 }
 
+/* 3:1 Grid Row for Section 7 & 8 */
+.sections-grid-row-3-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+
+  .section-card {
+    height: 100%;
+    margin-bottom: 0;
+  }
+}
+
 /* Individual Section Cards */
 .section-card {
   background: var(--app-card-bg, #ffffff);
@@ -1374,7 +1390,8 @@ onMounted(() => {
 
 /* Responsive */
 @media (max-width: 992px) {
-  .sections-grid-row {
+  .sections-grid-row,
+  .sections-grid-row-3-1 {
     grid-template-columns: 1fr;
   }
   .stats-row {
