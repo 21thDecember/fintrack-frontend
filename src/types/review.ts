@@ -6,6 +6,7 @@ export interface WeeklyReview {
   weekStartDate: string
   weekEndDate: string
   summary?: string | null
+  content?: string | null
   wins?: string | null
   challenges?: string | null
   lessonsLearned?: string | null
@@ -21,6 +22,7 @@ export interface WeeklyReview {
 export interface WeeklyReviewRequest {
   weekStartDate: string
   summary?: string | null
+  content?: string | null
   wins?: string | null
   challenges?: string | null
   lessonsLearned?: string | null
@@ -40,4 +42,6 @@ export interface WeeklySummary {
   completedTasksCount: number
   totalTasksCount: number
   habitCheckinsCount: number
+  totalIncome?: number
+  totalExpense?: number
 }
