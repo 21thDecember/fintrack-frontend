@@ -158,7 +158,7 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🌟</span>
-              <span class="sec-title">1. Weekly Summary (Tổng kết tuần)</span>
+              <span class="sec-title">Weekly Summary (Tổng kết tuần)</span>
             </div>
             <span class="sec-hint">Bức tranh toàn cảnh 7 ngày qua</span>
           </div>
@@ -202,7 +202,7 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🏆</span>
-              <span class="sec-title">2. Wins (Điểm sáng & Thành tựu)</span>
+              <span class="sec-title">Wins (Điểm sáng & Thành tựu)</span>
             </div>
             <span class="sec-hint">Những kết quả tích cực đã đạt được</span>
           </div>
@@ -249,7 +249,7 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">💡</span>
-              <span class="sec-title">3. Lessons Learned (Bài học kinh nghiệm)</span>
+              <span class="sec-title">Lessons Learned (Bài học kinh nghiệm)</span>
             </div>
             <span class="sec-hint">Thành thật nhìn nhận thiếu sót để rút kinh nghiệm sâu sắc</span>
           </div>
@@ -304,7 +304,7 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">💰</span>
-              <span class="sec-title">6. Financial Review (Đánh giá tài chính)</span>
+              <span class="sec-title">Financial Review (Đánh giá tài chính)</span>
             </div>
             <span class="sec-hint">Kiểm soát dòng tiền & bài học tài chính</span>
           </div>
@@ -372,7 +372,7 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🚀</span>
-              <span class="sec-title">7. Self-Improvement (Hoàn thiện bản thân)</span>
+              <span class="sec-title">Self-Improvement (Hoàn thiện bản thân)</span>
             </div>
             <span class="sec-hint">Mô hình Keep - Stop - Start để liên tục nâng cấp bản thân</span>
           </div>
@@ -415,7 +415,7 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🎯</span>
-              <span class="sec-title">8. Next Week (3 Ưu tiên)</span>
+              <span class="sec-title">Next Week (3 Ưu tiên)</span>
             </div>
             <span class="sec-hint">Mục tiêu trọng tâm</span>
           </div>
@@ -453,7 +453,7 @@
         <div class="section-card-head">
           <div class="sec-title-group">
             <span class="sec-icon">🧘</span>
-            <span class="sec-title">9. Reflection (Phản tư & Định hướng)</span>
+            <span class="sec-title">Reflection (Phản tư & Định hướng)</span>
           </div>
           <span class="sec-hint">Kết nối sâu sắc với giá trị cốt lõi và con người bạn muốn trở thành</span>
         </div>
@@ -867,41 +867,41 @@ function generateMarkdownFromForm(): string {
 **Week:** Tuần ${weekNum}
 **Date:** ${dateStr}
 
-## 1. Weekly Summary
+## Weekly Summary
 - Tuần này của tôi diễn ra như thế nào? ${formData.summaryOverview || ''}
 - 3 từ mô tả tuần này: ${formData.threeWords || ''}
 - Sự kiện đáng nhớ nhất: ${formData.memorableEvent || ''}
 
-## 2. Wins
+## Wins
 - Những điều tôi đã hoàn thành: ${formData.completedThings || ''}
 - Điều khiến tôi tự hào: ${formData.proudOf || ''}
 - Thói quen tôi đã duy trì: ${formData.habitsMaintained || ''}
 
-## 3. Lessons Learned
+## Lessons Learned
 - Những điều tôi chưa làm tốt: ${formData.notDoneWell || ''}
 - Tôi đã trì hoãn điều gì? ${formData.procrastinatedOn || ''}
 - Nguyên nhân: ${formData.rootCause || ''}
 - Bài học rút ra: ${formData.lessonLearned || ''}
 
-## 6. Financial Review
+## Financial Review
 - Total income: ${formData.totalIncome || ''}
 - Total expenses: ${formData.totalExpenses || ''}
 - Biggest expense: ${formData.biggestExpense || ''}
 - Unnecessary expenses: ${formData.unnecessaryExpenses || ''}
 - Financial lesson: ${formData.financialLesson || ''}
 
-## 7. Self-Improvement
+## Self-Improvement
 - Keep: ${formData.keep || ''}
 - Stop: ${formData.stop || ''}
 - Start: ${formData.start || ''}
 
-## 8. Next Week
+## Next Week
 ### My 3 priorities
 1. ${formData.priority1 || ''}
 2. ${formData.priority2 || ''}
 3. ${formData.priority3 || ''}
 
-## 9. Reflection
+## Reflection
 - Tôi đang trở thành người như thế nào? ${formData.becomingWho || ''}
 - Tôi có đang sống đúng với những giá trị của mình? ${formData.livingTrueValues || ''}
 - Điều gì tôi cần nhắc nhở bản thân trong tuần tới? ${formData.reminderForNextWeek || ''}`
