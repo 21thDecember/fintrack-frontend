@@ -282,61 +282,7 @@
         </div>
       </div>
 
-      <!-- Section 4: Health & Wellbeing -->
-      <div class="section-card">
-        <div class="section-card-head">
-          <div class="sec-title-group">
-            <span class="sec-icon">🌿</span>
-            <span class="sec-title">4. Health & Wellbeing (Sức khỏe & Thể chất)</span>
-          </div>
-          <span class="sec-hint">Theo dõi năng lượng, giấc ngủ và chế độ sinh hoạt</span>
-        </div>
-
-        <div class="section-card-body">
-          <div class="fields-grid-3">
-            <div class="field-item">
-              <label class="field-label">Sleep (Giấc ngủ):</label>
-              <el-input
-                v-model="formData.sleep"
-                placeholder="VD: Trung bình 7h/đêm, dậy đúng giờ..."
-              />
-            </div>
-            <div class="field-item">
-              <label class="field-label">Exercise (Tập luyện):</label>
-              <el-input
-                v-model="formData.exercise"
-                placeholder="VD: 3 buổi gym, chạy bộ 10km..."
-              />
-            </div>
-            <div class="field-item">
-              <label class="field-label">Nutrition (Dinh dưỡng):</label>
-              <el-input
-                v-model="formData.nutrition"
-                placeholder="VD: Uống đủ 2L nước, ăn đúng bữa..."
-              />
-            </div>
-          </div>
-
-          <div class="fields-grid-2">
-            <div class="field-item">
-              <label class="field-label">Mental state (Tâm trạng / Năng lượng):</label>
-              <el-input
-                v-model="formData.mentalState"
-                placeholder="VD: Tâm trạng thoải mái, năng lượng 4/5..."
-              />
-            </div>
-            <div class="field-item">
-              <label class="field-label">Screen time (Thời gian nhìn màn hình):</label>
-              <el-input
-                v-model="formData.screenTime"
-                placeholder="VD: 5h/ngày, đã giảm lướt mạng xã hội..."
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section 5: Financial Review -->
+      <!-- Section: Financial Review -->
       <div class="section-card">
         <div class="section-card-head">
           <div class="sec-title-group">
@@ -629,31 +575,24 @@ const formData = reactive<WeeklyReviewFormData>({
   rootCause: '',
   lessonLearned: '',
 
-  // 4. Health & Wellbeing
-  sleep: '',
-  exercise: '',
-  nutrition: '',
-  mentalState: '',
-  screenTime: '',
-
-  // 6. Financial Review
+  // Financial Review
   totalIncome: '',
   totalExpenses: '',
   biggestExpense: '',
   unnecessaryExpenses: '',
   financialLesson: '',
 
-  // 7. Self-Improvement
+  // Self-Improvement
   keep: '',
   stop: '',
   start: '',
 
-  // 8. Next Week Priorities
+  // Next Week Priorities
   priority1: '',
   priority2: '',
   priority3: '',
 
-  // 9. Reflection
+  // Reflection
   becomingWho: '',
   livingTrueValues: '',
   reminderForNextWeek: ''
@@ -759,11 +698,6 @@ function resetFormFields() {
   formData.procrastinatedOn = ''
   formData.rootCause = ''
   formData.lessonLearned = ''
-  formData.sleep = ''
-  formData.exercise = ''
-  formData.nutrition = ''
-  formData.mentalState = ''
-  formData.screenTime = ''
   formData.totalIncome = ''
   formData.totalExpenses = ''
   formData.biggestExpense = ''
@@ -872,14 +806,6 @@ function autoPopulateStats() {
     formData.totalExpenses = formatCurrency(s.totalExpense)
   }
 
-  // Mental state
-  if (s.averageMood || s.averageEnergy) {
-    const parts: string[] = []
-    if (s.averageMood) parts.push(`Tâm trạng ${s.averageMood}/5`)
-    if (s.averageEnergy) parts.push(`Năng lượng ${s.averageEnergy}/5`)
-    formData.mentalState = parts.join(', ')
-  }
-
   // Tasks completed
   if (s.completedTasksCount !== undefined && s.completedTasksCount > 0) {
     const taskRatio = s.totalTasksCount ? `${s.completedTasksCount}/${s.totalTasksCount}` : `${s.completedTasksCount}`
@@ -923,13 +849,6 @@ function generateMarkdownFromForm(): string {
 - Tôi đã trì hoãn điều gì? ${formData.procrastinatedOn || ''}
 - Nguyên nhân: ${formData.rootCause || ''}
 - Bài học rút ra: ${formData.lessonLearned || ''}
-
-## 4. Health & Wellbeing
-- Sleep: ${formData.sleep || ''}
-- Exercise: ${formData.exercise || ''}
-- Nutrition: ${formData.nutrition || ''}
-- Mental state: ${formData.mentalState || ''}
-- Screen time: ${formData.screenTime || ''}
 
 ## 6. Financial Review
 - Total income: ${formData.totalIncome || ''}
