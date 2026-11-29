@@ -38,7 +38,7 @@
       </div>
     </div>
 
-    <!-- Weekly Summary KPI Metrics -->
+    <!-- Weekly Summary KPI Metrics Strip -->
     <div v-loading="loadingSummary" class="stats-row">
       <div class="stat-card">
         <div class="stat-header">
@@ -114,98 +114,401 @@
       </div>
     </div>
 
-    <!-- Structured Weekly Review Workspace -->
-    <div v-loading="loadingReview" class="review-workspace-card">
+    <!-- Main Structured Weekly Review Form -->
+    <div v-loading="loadingReview" class="review-sections-container">
       <!-- Toolbar Header -->
-      <div class="workspace-head">
-        <div class="head-left">
-          <div class="title-group">
-            <span class="section-icon">📋</span>
-            <span class="section-heading">Phiếu đánh giá tuần (Weekly Review)</span>
-          </div>
-          <span v-if="currentReview?.completedAt" class="completed-time-badge">
+      <div class="form-header-bar">
+        <div class="header-left">
+          <span class="header-badge">Tuần {{ currentWeekNumber }}</span>
+          <h2 class="form-heading">Phiếu phản tư tuần (Weekly Review)</h2>
+          <span v-if="currentReview?.completedAt" class="completed-time-str">
             <el-icon><Check /></el-icon>
             Hoàn thành lúc {{ formatCompletedTime(currentReview.completedAt) }}
           </span>
         </div>
 
-        <div class="head-actions">
-          <!-- View Mode Toggle -->
-          <el-radio-group v-model="viewMode" size="small" class="view-mode-toggle">
-            <el-radio-button label="edit">
-              <el-icon><EditPen /></el-icon>
-              Soạn thảo
-            </el-radio-button>
-            <el-radio-button label="preview">
-              <el-icon><Document /></el-icon>
-              Xem trước
-            </el-radio-button>
-          </el-radio-group>
-
-          <!-- Action buttons -->
-          <el-tooltip content="Nạp lại khung mẫu chuẩn theo câu hỏi phản tư" placement="top">
-            <el-button size="small" plain @click="handleResetTemplate">
-              <el-icon><RefreshRight /></el-icon>
-              Nạp mẫu chuẩn
-            </el-button>
-          </el-tooltip>
-
-          <el-tooltip content="Tự động điền số liệu tài chính, thói quen, tâm trạng tuần vào mẫu" placement="top">
+        <div class="header-actions">
+          <el-tooltip content="Tự động điền số liệu tài chính, thói quen, tâm trạng đã ghi nhận trong tuần" placement="top">
             <el-button size="small" type="primary" plain @click="autoPopulateStats">
               <el-icon><MagicStick /></el-icon>
               Tự động điền số liệu
             </el-button>
           </el-tooltip>
 
-          <el-tooltip content="Sao chép toàn bộ nội dung Markdown để xuất ra Notion, Obsidian..." placement="top">
+          <el-tooltip content="Xuất và sao chép toàn bộ nội dung thành file Markdown chuẩn" placement="top">
             <el-button size="small" plain @click="copyMarkdown">
               <el-icon><CopyDocument /></el-icon>
               Sao chép Markdown
             </el-button>
           </el-tooltip>
+
+          <el-tooltip content="Xóa trắng các ô nhập để viết lại từ đầu" placement="top">
+            <el-button size="small" plain @click="handleClearForm">
+              <el-icon><RefreshRight /></el-icon>
+              Làm mới ô nhập
+            </el-button>
+          </el-tooltip>
         </div>
       </div>
 
-      <!-- Markdown Quick Toolbar (in edit mode) -->
-      <div v-if="viewMode === 'edit'" class="markdown-quick-toolbar">
-        <div class="toolbar-tools">
-          <span class="toolbar-hint">Định dạng nhanh:</span>
-          <button type="button" class="tool-btn" title="Tiêu đề 1" @click="insertFormat('# ', '')">H1</button>
-          <button type="button" class="tool-btn" title="Tiêu đề 2" @click="insertFormat('## ', '')">H2</button>
-          <button type="button" class="tool-btn" title="Tiêu đề 3" @click="insertFormat('### ', '')">H3</button>
-          <span class="tool-divider"></span>
-          <button type="button" class="tool-btn bold-btn" title="In đậm" @click="insertFormat('**', '**')">B</button>
-          <button type="button" class="tool-btn" title="Danh sách gạch đầu dòng" @click="insertFormat('- ', '')">• List</button>
-          <button type="button" class="tool-btn" title="Danh sách số" @click="insertFormat('1. ', '')">1. List</button>
-          <button type="button" class="tool-btn" title="Đường kẻ ngang" @click="insertFormat('\n---\n', '')">— Phân cách</button>
+      <!-- Section 1: Weekly Summary -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">🌟</span>
+            <span class="sec-title">1. Weekly Summary (Tổng kết tuần)</span>
+          </div>
+          <span class="sec-hint">Nhìn lại tổng thể bức tranh toàn cảnh 7 ngày qua</span>
         </div>
-        <div class="text-counts">
-          <span>{{ wordCount }} từ</span>
-          <span>•</span>
-          <span>{{ charCount }} ký tự</span>
-        </div>
-      </div>
 
-      <!-- Editor / Preview Body -->
-      <div class="workspace-body">
-        <!-- Editor Mode -->
-        <div v-if="viewMode === 'edit'" class="editor-container">
-          <textarea
-            ref="editorTextareaRef"
-            v-model="reviewForm.content"
-            class="markdown-textarea"
-            placeholder="Viết đánh giá tuần của bạn ở đây theo định dạng Markdown..."
-            rows="24"
-            spellcheck="false"
-          ></textarea>
-          <div class="editor-footer-hint">
-            <span>💡 Mẹo: Bạn có thể nhập thêm các mục tự do hoặc dùng <strong>"Tự động điền số liệu"</strong> để lấy dữ liệu từ hệ thống.</span>
+        <div class="section-card-body">
+          <div class="field-item">
+            <label class="field-label">Tuần này của tôi diễn ra như thế nào?</label>
+            <el-input
+              v-model="formData.summaryOverview"
+              type="textarea"
+              :rows="3"
+              placeholder="Tóm tắt ngắn gọn nhịp sống, cảm nhận chung và diễn biến chính của tuần vừa qua..."
+            />
+          </div>
+
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">3 từ mô tả tuần này:</label>
+              <el-input
+                v-model="formData.threeWords"
+                placeholder="VD: Bận rộn, Năng suất, Bình yên..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Sự kiện đáng nhớ nhất:</label>
+              <el-input
+                v-model="formData.memorableEvent"
+                placeholder="Khoảnh khắc, cuộc gặp gỡ hoặc sự kiện nổi bật nhất trong tuần..."
+              />
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Preview Mode -->
-        <div v-else class="preview-container">
-          <div class="markdown-preview" v-html="renderedMarkdownHtml"></div>
+      <!-- Section 2: Wins -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">🏆</span>
+            <span class="sec-title">2. Wins (Điểm sáng & Thành tựu)</span>
+          </div>
+          <span class="sec-hint">Ghi nhận những nỗ lực và kết quả tích cực đã đạt được</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="field-item">
+            <label class="field-label">Những điều tôi đã hoàn thành:</label>
+            <el-input
+              v-model="formData.completedThings"
+              type="textarea"
+              :rows="2"
+              placeholder="Những dự án, công việc lớn nhỏ hoặc mục tiêu bạn đã giải quyết dứt điểm..."
+            />
+          </div>
+
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">Điều khiến tôi tự hào:</label>
+              <el-input
+                v-model="formData.proudOf"
+                placeholder="Một quyết định đúng đắn, nỗ lực vượt qua khó khăn hoặc sự kiên trì..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Thói quen tôi đã duy trì:</label>
+              <el-input
+                v-model="formData.habitsMaintained"
+                placeholder="Thói quen tốt bạn đã giữ vững và thực hiện đều đặn trong tuần..."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Lessons Learned -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">💡</span>
+            <span class="sec-title">3. Lessons Learned (Bài học kinh nghiệm)</span>
+          </div>
+          <span class="sec-hint">Thành thật nhìn nhận thiếu sót để rút kinh nghiệm sâu sắc</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">Những điều tôi chưa làm tốt:</label>
+              <el-input
+                v-model="formData.notDoneWell"
+                type="textarea"
+                :rows="2"
+                placeholder="Kế hoạch bị chậm trễ, sai sót hoặc điều bạn cảm thấy chưa hài lòng..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Tôi đã trì hoãn điều gì?</label>
+              <el-input
+                v-model="formData.procrastinatedOn"
+                type="textarea"
+                :rows="2"
+                placeholder="Công việc nào bạn chần chừ, ngại bắt đầu hoặc bị hoãn lại nhiều lần..."
+              />
+            </div>
+          </div>
+
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">Nguyên nhân:</label>
+              <el-input
+                v-model="formData.rootCause"
+                placeholder="Do thiếu kế hoạch, phân tâm bởi mạng xã hội, mệt mỏi hay áp lực..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Bài học rút ra:</label>
+              <el-input
+                v-model="formData.lessonLearned"
+                placeholder="Kinh nghiệm quý báu để cải thiện và không lặp lại ở tuần tiếp theo..."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Health & Wellbeing -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">🌿</span>
+            <span class="sec-title">4. Health & Wellbeing (Sức khỏe & Thể chất)</span>
+          </div>
+          <span class="sec-hint">Theo dõi năng lượng, giấc ngủ và chế độ sinh hoạt</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="fields-grid-3">
+            <div class="field-item">
+              <label class="field-label">Sleep (Giấc ngủ):</label>
+              <el-input
+                v-model="formData.sleep"
+                placeholder="VD: Trung bình 7h/đêm, dậy đúng giờ..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Exercise (Tập luyện):</label>
+              <el-input
+                v-model="formData.exercise"
+                placeholder="VD: 3 buổi gym, chạy bộ 10km..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Nutrition (Dinh dưỡng):</label>
+              <el-input
+                v-model="formData.nutrition"
+                placeholder="VD: Uống đủ 2L nước, ăn đúng bữa..."
+              />
+            </div>
+          </div>
+
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">Mental state (Tâm trạng / Năng lượng):</label>
+              <el-input
+                v-model="formData.mentalState"
+                placeholder="VD: Tâm trạng thoải mái, năng lượng 4/5..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Screen time (Thời gian nhìn màn hình):</label>
+              <el-input
+                v-model="formData.screenTime"
+                placeholder="VD: 5h/ngày, đã giảm lướt mạng xã hội..."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Financial Review -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">💰</span>
+            <span class="sec-title">6. Financial Review (Đánh giá tài chính)</span>
+          </div>
+          <span class="sec-hint">Kiểm soát dòng tiền, các khoản chi lớn và rút ra bài học tài chính</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">Total income (Tổng thu nhập):</label>
+              <el-input
+                v-model="formData.totalIncome"
+                placeholder="VD: 15.000.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Total expenses (Tổng chi tiêu):</label>
+              <el-input
+                v-model="formData.totalExpenses"
+                placeholder="VD: 3.500.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
+              />
+            </div>
+          </div>
+
+          <div class="fields-grid-2">
+            <div class="field-item">
+              <label class="field-label">Biggest expense (Khoản chi lớn nhất):</label>
+              <el-input
+                v-model="formData.biggestExpense"
+                placeholder="Khoản chi tiêu chiếm nhiều ngân sách nhất trong tuần..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label">Unnecessary expenses (Khoản chi lãng phí):</label>
+              <el-input
+                v-model="formData.unnecessaryExpenses"
+                placeholder="Những khoản chi bốc đồng hoặc không thực sự cần thiết..."
+              />
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label class="field-label">Financial lesson (Bài học tài chính):</label>
+            <el-input
+              v-model="formData.financialLesson"
+              placeholder="Bài học về quản lý ngân sách, mua sắm hoặc kỷ luật tài chính..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Self-Improvement -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">🚀</span>
+            <span class="sec-title">7. Self-Improvement (Hoàn thiện bản thân)</span>
+          </div>
+          <span class="sec-hint">Mô hình Keep - Stop - Start để liên tục nâng cấp bản thân</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="fields-grid-3">
+            <div class="field-item">
+              <label class="field-label text-keep">Keep (Tiếp tục duy trì):</label>
+              <el-input
+                v-model="formData.keep"
+                type="textarea"
+                :rows="3"
+                placeholder="Những hành vi, thói quen đang làm tốt và mang lại giá trị cao..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label text-stop">Stop (Dừng lại / Cần bỏ):</label>
+              <el-input
+                v-model="formData.stop"
+                type="textarea"
+                :rows="3"
+                placeholder="Thói quen xấu, điều lãng phí thời gian hoặc làm hao mòn năng lượng..."
+              />
+            </div>
+            <div class="field-item">
+              <label class="field-label text-start">Start (Bắt đầu làm):</label>
+              <el-input
+                v-model="formData.start"
+                type="textarea"
+                :rows="3"
+                placeholder="Hành động mới hoặc thử nghiệm mới bạn sẽ bắt đầu ngay tuần tới..."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Next Week Priorities -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">🎯</span>
+            <span class="sec-title">8. Next Week - My 3 priorities (3 Ưu tiên hàng đầu tuần tới)</span>
+          </div>
+          <span class="sec-hint">Tập trung vào 3 mục tiêu mang lại tác động lớn nhất cho tuần tới</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="priority-list">
+            <div class="priority-item">
+              <span class="priority-badge p1">1</span>
+              <el-input
+                v-model="formData.priority1"
+                placeholder="Ưu tiên quan trọng số 1: Mục tiêu bắt buộc phải hoàn thành..."
+              />
+            </div>
+            <div class="priority-item">
+              <span class="priority-badge p2">2</span>
+              <el-input
+                v-model="formData.priority2"
+                placeholder="Ưu tiên quan trọng số 2: Mục tiêu chiến lược tiếp theo..."
+              />
+            </div>
+            <div class="priority-item">
+              <span class="priority-badge p3">3</span>
+              <el-input
+                v-model="formData.priority3"
+                placeholder="Ưu tiên quan trọng số 3: Mục tiêu hoàn tất tuần..."
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8: Reflection -->
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="sec-title-group">
+            <span class="sec-icon">🧘</span>
+            <span class="sec-title">9. Reflection (Phản tư & Định hướng)</span>
+          </div>
+          <span class="sec-hint">Kết nối sâu sắc với giá trị cốt lõi và con người bạn muốn trở thành</span>
+        </div>
+
+        <div class="section-card-body">
+          <div class="field-item">
+            <label class="field-label">Tôi đang trở thành người như thế nào?</label>
+            <el-input
+              v-model="formData.becomingWho"
+              type="textarea"
+              :rows="2"
+              placeholder="Cảm nhận về sự tiến bộ, tính cách và phẩm chất bạn đang xây dựng từng ngày..."
+            />
+          </div>
+
+          <div class="field-item">
+            <label class="field-label">Tôi có đang sống đúng với những giá trị của mình?</label>
+            <el-input
+              v-model="formData.livingTrueValues"
+              type="textarea"
+              :rows="2"
+              placeholder="Những quyết định và hành vi trong tuần qua có phản ánh đúng nguyên tắc sống của bạn..."
+            />
+          </div>
+
+          <div class="field-item">
+            <label class="field-label">Điều gì tôi cần nhắc nhở bản thân trong tuần tới?</label>
+            <el-input
+              v-model="formData.reminderForNextWeek"
+              placeholder="Một thông điệp, câu châm ngôn hoặc lời nhắc nhở quan trọng nhất gửi đến chính bạn..."
+            />
+          </div>
         </div>
       </div>
 
@@ -287,14 +590,13 @@ import {
   Timer,
   Clock,
   Check,
-  Document,
-  RefreshRight,
   MagicStick,
-  CopyDocument
+  CopyDocument,
+  RefreshRight
 } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { reviewApi } from '@/api/reviewApi'
-import type { WeeklyReview, WeeklyReviewRequest, WeeklySummary } from '@/types/review'
+import type { WeeklyReview, WeeklyReviewFormData, WeeklySummary } from '@/types/review'
 
 // Current Week State (always points to Monday)
 const selectedMondayStr = ref(getCurrentMondayIso())
@@ -309,25 +611,58 @@ const loadingHistory = ref(false)
 const saving = ref(false)
 const historyDrawerVisible = ref(false)
 
-const viewMode = ref<'edit' | 'preview'>('edit')
-const editorTextareaRef = ref<HTMLTextAreaElement | null>(null)
+// Structured form state
+const formData = reactive<WeeklyReviewFormData>({
+  // 1. Weekly Summary
+  summaryOverview: '',
+  threeWords: '',
+  memorableEvent: '',
 
-const reviewForm = reactive<WeeklyReviewRequest>({
-  weekStartDate: selectedMondayStr.value,
-  summary: '',
-  content: '',
-  status: 'DRAFT'
+  // 2. Wins
+  completedThings: '',
+  proudOf: '',
+  habitsMaintained: '',
+
+  // 3. Lessons Learned
+  notDoneWell: '',
+  procrastinatedOn: '',
+  rootCause: '',
+  lessonLearned: '',
+
+  // 4. Health & Wellbeing
+  sleep: '',
+  exercise: '',
+  nutrition: '',
+  mentalState: '',
+  screenTime: '',
+
+  // 6. Financial Review
+  totalIncome: '',
+  totalExpenses: '',
+  biggestExpense: '',
+  unnecessaryExpenses: '',
+  financialLesson: '',
+
+  // 7. Self-Improvement
+  keep: '',
+  stop: '',
+  start: '',
+
+  // 8. Next Week Priorities
+  priority1: '',
+  priority2: '',
+  priority3: '',
+
+  // 9. Reflection
+  becomingWho: '',
+  livingTrueValues: '',
+  reminderForNextWeek: ''
 })
 
-// Counts
-const wordCount = computed(() => {
-  const text = reviewForm.content || ''
-  const words = text.trim().split(/\s+/)
-  return words.length === 1 && words[0] === '' ? 0 : words.length
-})
-
-const charCount = computed(() => {
-  return (reviewForm.content || '').length
+// Current Week Number
+const currentWeekNumber = computed(() => {
+  if (!selectedMondayStr.value) return 1
+  return getWeekNumber(new Date(selectedMondayStr.value))
 })
 
 // Formatted week range string
@@ -356,70 +691,10 @@ function getWeekNumber(d: Date): number {
   return Math.ceil((((date.getTime() - yearStart.getTime()) / 86400000) + 1) / 7)
 }
 
-function generateDefaultTemplate(mondayStr: string): string {
-  const m = new Date(mondayStr)
-  const s = new Date(mondayStr)
-  s.setDate(s.getDate() + 6)
-  const weekNum = getWeekNumber(m)
-  const dStart = `${String(m.getDate()).padStart(2, '0')}/${String(m.getMonth() + 1).padStart(2, '0')}/${m.getFullYear()}`
-  const dEnd = `${String(s.getDate()).padStart(2, '0')}/${String(s.getMonth() + 1).padStart(2, '0')}/${s.getFullYear()}`
-
-  return `# Weekly Review
-
-**Week:** Tuần ${weekNum}
-**Date:** ${dStart} - ${dEnd}
-
-## 1. Weekly Summary
-- Tuần này của tôi diễn ra như thế nào?
-- 3 từ mô tả tuần này:
-- Sự kiện đáng nhớ nhất:
-
-## 2. Wins
-- Những điều tôi đã hoàn thành:
-- Điều khiến tôi tự hào:
-- Thói quen tôi đã duy trì:
-
-## 3. Lessons Learned
-- Những điều tôi chưa làm tốt:
-- Tôi đã trì hoãn điều gì?
-- Nguyên nhân:
-- Bài học rút ra:
-
-## 4. Health & Wellbeing
-- Sleep:
-- Exercise:
-- Nutrition:
-- Mental state:
-- Screen time:
-
-## 6. Financial Review
-- Total income:
-- Total expenses:
-- Biggest expense:
-- Unnecessary expenses:
-- Financial lesson:
-
-## 7. Self-Improvement
-- Keep:
-- Stop:
-- Start:
-
-## 8. Next Week
-### My 3 priorities
-1.
-2.
-3.
-
-## 9. Reflection
-- Tôi đang trở thành người như thế nào?
-- Tôi có đang sống đúng với những giá trị của mình?
-- Điều gì tôi cần nhắc nhở bản thân trong tuần tới?`
-}
-
 function getCurrentMondayIso(): string {
   const d = new Date()
   const day = d.getDay()
-  const diff = d.getDate() - day + (day === 0 ? -6 : 1) // adjust when day is sunday
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1)
   const monday = new Date(d.setDate(diff))
   const y = monday.getFullYear()
   const m = String(monday.getMonth() + 1).padStart(2, '0')
@@ -459,26 +734,56 @@ function changeWeek(delta: number) {
   const m = String(d.getMonth() + 1).padStart(2, '0')
   const dt = String(d.getDate()).padStart(2, '0')
   selectedMondayStr.value = `${y}-${m}-${dt}`
-  reviewForm.weekStartDate = selectedMondayStr.value
   loadWeekData()
 }
 
 function goToCurrentWeek() {
   selectedMondayStr.value = getCurrentMondayIso()
-  reviewForm.weekStartDate = selectedMondayStr.value
   loadWeekData()
 }
 
 function selectHistoryWeek(mondayStr: string) {
   selectedMondayStr.value = mondayStr
-  reviewForm.weekStartDate = mondayStr
   historyDrawerVisible.value = false
   loadWeekData()
+}
+
+function resetFormFields() {
+  formData.summaryOverview = ''
+  formData.threeWords = ''
+  formData.memorableEvent = ''
+  formData.completedThings = ''
+  formData.proudOf = ''
+  formData.habitsMaintained = ''
+  formData.notDoneWell = ''
+  formData.procrastinatedOn = ''
+  formData.rootCause = ''
+  formData.lessonLearned = ''
+  formData.sleep = ''
+  formData.exercise = ''
+  formData.nutrition = ''
+  formData.mentalState = ''
+  formData.screenTime = ''
+  formData.totalIncome = ''
+  formData.totalExpenses = ''
+  formData.biggestExpense = ''
+  formData.unnecessaryExpenses = ''
+  formData.financialLesson = ''
+  formData.keep = ''
+  formData.stop = ''
+  formData.start = ''
+  formData.priority1 = ''
+  formData.priority2 = ''
+  formData.priority3 = ''
+  formData.becomingWho = ''
+  formData.livingTrueValues = ''
+  formData.reminderForNextWeek = ''
 }
 
 async function loadWeekData() {
   loadingReview.value = true
   loadingSummary.value = true
+  resetFormFields()
 
   try {
     const [revRes, sumRes] = await Promise.all([
@@ -489,20 +794,28 @@ async function loadWeekData() {
     currentReview.value = revRes
     weeklySummary.value = sumRes
 
-    if (revRes && revRes.content && revRes.content.trim().length > 0) {
-      reviewForm.content = revRes.content
-      reviewForm.summary = revRes.summary || ''
-      reviewForm.status = revRes.status || 'DRAFT'
-    } else if (revRes && revRes.summary && revRes.summary.trim().length > 0) {
-      // Migrate previous summary format if existing
-      reviewForm.content = `${generateDefaultTemplate(selectedMondayStr.value)}\n\n### Ghi chú cũ:\n${revRes.summary}`
-      reviewForm.summary = revRes.summary
-      reviewForm.status = revRes.status || 'DRAFT'
-    } else {
-      // Default template for the week
-      reviewForm.content = generateDefaultTemplate(selectedMondayStr.value)
-      reviewForm.summary = ''
-      reviewForm.status = 'DRAFT'
+    if (revRes) {
+      // If content is JSON, populate directly
+      if (revRes.content) {
+        try {
+          const parsed = JSON.parse(revRes.content)
+          Object.assign(formData, parsed)
+        } catch {
+          // If content was raw markdown, populate summary
+          formData.summaryOverview = revRes.summary || revRes.content
+        }
+      } else {
+        // Fallback to legacy fields
+        formData.summaryOverview = revRes.summary || ''
+        formData.completedThings = revRes.wins || ''
+        formData.lessonLearned = revRes.lessonsLearned || ''
+        if (revRes.nextWeekPriorities) {
+          const lines = revRes.nextWeekPriorities.split('\n')
+          formData.priority1 = lines[0]?.replace(/^\d+\.\s*/, '') || ''
+          formData.priority2 = lines[1]?.replace(/^\d+\.\s*/, '') || ''
+          formData.priority3 = lines[2]?.replace(/^\d+\.\s*/, '') || ''
+        }
+      }
     }
   } catch (err) {
     console.error('Failed to load review data', err)
@@ -524,160 +837,162 @@ async function loadHistory() {
   }
 }
 
-// Reset / Load default template
-async function handleResetTemplate() {
-  if (reviewForm.content && reviewForm.content.trim().length > 0) {
-    try {
-      await ElMessageBox.confirm(
-        'Bạn có chắc muốn nạp lại khung mẫu chuẩn? Nội dung hiện tại sẽ được thay thế bằng mẫu mặc định.',
-        'Xác nhận nạp mẫu',
-        {
-          confirmButtonText: 'Đồng ý nạp lại',
-          cancelButtonText: 'Hủy',
-          type: 'warning'
-        }
-      )
-    } catch {
-      return
-    }
+// Clear form confirm
+async function handleClearForm() {
+  try {
+    await ElMessageBox.confirm(
+      'Bạn có chắc muốn xóa trắng nội dung các ô nhập trong tuần này?',
+      'Xác nhận làm mới',
+      {
+        confirmButtonText: 'Đồng ý',
+        cancelButtonText: 'Hủy',
+        type: 'warning'
+      }
+    )
+    resetFormFields()
+    ElMessage.success('Đã làm mới các ô nhập!')
+  } catch {
+    // cancelled
   }
-
-  reviewForm.content = generateDefaultTemplate(selectedMondayStr.value)
-  ElMessage.success('Đã nạp khung mẫu đánh giá tuần thành công!')
 }
 
-// Smart Auto-populate Stats
+// Auto-populate stats from system
 function autoPopulateStats() {
-  if (!reviewForm.content || !reviewForm.content.includes('# Weekly Review')) {
-    reviewForm.content = generateDefaultTemplate(selectedMondayStr.value)
+  const s = weeklySummary.value
+  if (!s) {
+    ElMessage.info('Không có dữ liệu tổng hợp cho tuần này.')
+    return
   }
 
-  let text = reviewForm.content
-  const s = weeklySummary.value
-
-  const incomeFormatted = formatCurrency(s?.totalIncome ?? 0)
-  const expenseFormatted = formatCurrency(s?.totalExpense ?? 0)
-
-  // Replace Total income:
-  text = text.replace(
-    /(- Total income:).*$/m,
-    `$1 ${incomeFormatted}`
-  )
-
-  // Replace Total expenses:
-  text = text.replace(
-    /(- Total expenses:).*$/m,
-    `$1 ${expenseFormatted}`
-  )
+  // Financial fields
+  if (s.totalIncome !== undefined) {
+    formData.totalIncome = formatCurrency(s.totalIncome)
+  }
+  if (s.totalExpense !== undefined) {
+    formData.totalExpenses = formatCurrency(s.totalExpense)
+  }
 
   // Mental state
-  if (s?.averageMood || s?.averageEnergy) {
-    const mentalParts: string[] = []
-    if (s.averageMood) mentalParts.push(`Tâm trạng ${s.averageMood}/5`)
-    if (s.averageEnergy) mentalParts.push(`Năng lượng ${s.averageEnergy}/5`)
-    text = text.replace(
-      /(- Mental state:).*$/m,
-      `$1 ${mentalParts.join(', ')}`
-    )
+  if (s.averageMood || s.averageEnergy) {
+    const parts: string[] = []
+    if (s.averageMood) parts.push(`Tâm trạng ${s.averageMood}/5`)
+    if (s.averageEnergy) parts.push(`Năng lượng ${s.averageEnergy}/5`)
+    formData.mentalState = parts.join(', ')
   }
 
-  // Thói quen
-  if (s?.habitCheckinsCount && s.habitCheckinsCount > 0) {
-    if (text.includes('- Thói quen tôi đã duy trì:')) {
-      text = text.replace(
-        /(- Thói quen tôi đã duy trì:)\s*$/m,
-        `$1 Duy trì ${s.habitCheckinsCount} lượt check-in thói quen`
-      )
+  // Tasks completed
+  if (s.completedTasksCount !== undefined && s.completedTasksCount > 0) {
+    const taskRatio = s.totalTasksCount ? `${s.completedTasksCount}/${s.totalTasksCount}` : `${s.completedTasksCount}`
+    if (!formData.completedThings) {
+      formData.completedThings = `Hoàn thành ${taskRatio} công việc mục tiêu trong tuần`
     }
   }
 
-  // Tasks
-  if (s?.completedTasksCount !== undefined && s.completedTasksCount > 0) {
-    if (text.includes('- Những điều tôi đã hoàn thành:')) {
-      const taskRatio = s.totalTasksCount ? `${s.completedTasksCount}/${s.totalTasksCount}` : `${s.completedTasksCount}`
-      text = text.replace(
-        /(- Những điều tôi đã hoàn thành:)\s*$/m,
-        `$1 Hoàn thành ${taskRatio} công việc mục tiêu`
-      )
+  // Habits maintained
+  if (s.habitCheckinsCount !== undefined && s.habitCheckinsCount > 0) {
+    if (!formData.habitsMaintained) {
+      formData.habitsMaintained = `Duy trì ${s.habitCheckinsCount} lượt check-in thói quen`
     }
   }
 
-  reviewForm.content = text
-  ElMessage.success('Đã tự động điền các số liệu ghi nhận trong tuần vào phiếu!')
+  ElMessage.success('Đã tự động điền các số liệu ghi nhận trong tuần vào ô tương ứng!')
+}
+
+// Generate Markdown from form fields
+function generateMarkdownFromForm(): string {
+  const weekNum = currentWeekNumber.value
+  const dateStr = weekRangeFormatted.value
+
+  return `# Weekly Review
+
+**Week:** Tuần ${weekNum}
+**Date:** ${dateStr}
+
+## 1. Weekly Summary
+- Tuần này của tôi diễn ra như thế nào? ${formData.summaryOverview || ''}
+- 3 từ mô tả tuần này: ${formData.threeWords || ''}
+- Sự kiện đáng nhớ nhất: ${formData.memorableEvent || ''}
+
+## 2. Wins
+- Những điều tôi đã hoàn thành: ${formData.completedThings || ''}
+- Điều khiến tôi tự hào: ${formData.proudOf || ''}
+- Thói quen tôi đã duy trì: ${formData.habitsMaintained || ''}
+
+## 3. Lessons Learned
+- Những điều tôi chưa làm tốt: ${formData.notDoneWell || ''}
+- Tôi đã trì hoãn điều gì? ${formData.procrastinatedOn || ''}
+- Nguyên nhân: ${formData.rootCause || ''}
+- Bài học rút ra: ${formData.lessonLearned || ''}
+
+## 4. Health & Wellbeing
+- Sleep: ${formData.sleep || ''}
+- Exercise: ${formData.exercise || ''}
+- Nutrition: ${formData.nutrition || ''}
+- Mental state: ${formData.mentalState || ''}
+- Screen time: ${formData.screenTime || ''}
+
+## 6. Financial Review
+- Total income: ${formData.totalIncome || ''}
+- Total expenses: ${formData.totalExpenses || ''}
+- Biggest expense: ${formData.biggestExpense || ''}
+- Unnecessary expenses: ${formData.unnecessaryExpenses || ''}
+- Financial lesson: ${formData.financialLesson || ''}
+
+## 7. Self-Improvement
+- Keep: ${formData.keep || ''}
+- Stop: ${formData.stop || ''}
+- Start: ${formData.start || ''}
+
+## 8. Next Week
+### My 3 priorities
+1. ${formData.priority1 || ''}
+2. ${formData.priority2 || ''}
+3. ${formData.priority3 || ''}
+
+## 9. Reflection
+- Tôi đang trở thành người như thế nào? ${formData.becomingWho || ''}
+- Tôi có đang sống đúng với những giá trị của mình? ${formData.livingTrueValues || ''}
+- Điều gì tôi cần nhắc nhở bản thân trong tuần tới? ${formData.reminderForNextWeek || ''}`
 }
 
 // Copy Markdown
 async function copyMarkdown() {
-  if (!reviewForm.content) {
-    ElMessage.warning('Chưa có nội dung để sao chép')
-    return
-  }
+  const mdContent = generateMarkdownFromForm()
   try {
     if (navigator?.clipboard?.writeText) {
-      await navigator.clipboard.writeText(reviewForm.content)
+      await navigator.clipboard.writeText(mdContent)
     } else {
       const ta = document.createElement('textarea')
-      ta.value = reviewForm.content
+      ta.value = mdContent
       document.body.appendChild(ta)
       ta.select()
       document.execCommand('copy')
       document.body.removeChild(ta)
     }
-    ElMessage.success('Đã sao chép nội dung Markdown vào clipboard!')
-  } catch (err) {
+    ElMessage.success('Đã sao chép nội dung Markdown hoàn chỉnh vào clipboard!')
+  } catch {
     ElMessage.error('Không thể sao chép vào clipboard')
   }
-}
-
-// Insert formatting helper
-function insertFormat(prefix: string, suffix = '') {
-  const textarea = editorTextareaRef.value
-  if (!textarea) return
-
-  const start = textarea.selectionStart
-  const end = textarea.selectionEnd
-  const original = reviewForm.content || ''
-  const selected = original.substring(start, end)
-
-  const replacement = prefix + (selected || '') + suffix
-  reviewForm.content = original.substring(0, start) + replacement + original.substring(end)
-
-  setTimeout(() => {
-    textarea.focus()
-    const newCursor = start + prefix.length + (selected ? selected.length : 0)
-    textarea.setSelectionRange(newCursor, newCursor)
-  }, 0)
 }
 
 // Save Review
 async function saveReview(targetStatus: 'DRAFT' | 'COMPLETED') {
   saving.value = true
   try {
-    reviewForm.status = targetStatus
-
-    // Extract a representative short summary for list display
-    let summaryText = ''
-    if (reviewForm.content) {
-      const lines = reviewForm.content.split('\n')
-      for (const line of lines) {
-        const trimmed = line.trim()
-        if (
-          trimmed.length > 0 &&
-          !trimmed.startsWith('#') &&
-          !trimmed.startsWith('**Week') &&
-          !trimmed.startsWith('**Date') &&
-          !trimmed.startsWith('- Tuần')
-        ) {
-          summaryText = trimmed.startsWith('- ') ? trimmed.substring(2) : trimmed
-          break
-        }
-      }
-    }
+    const contentJson = JSON.stringify(formData)
+    const summaryText = formData.summaryOverview || formData.threeWords || 'Tổng kết tuần'
+    const prioritiesText = [formData.priority1, formData.priority2, formData.priority3]
+      .filter(Boolean)
+      .map((p, idx) => `${idx + 1}. ${p}`)
+      .join('\n')
 
     const res = await reviewApi.saveReview({
       weekStartDate: selectedMondayStr.value,
       summary: summaryText,
-      content: reviewForm.content,
+      content: contentJson,
+      wins: formData.completedThings || formData.proudOf,
+      lessonsLearned: formData.lessonLearned,
+      nextWeekPriorities: prioritiesText,
       status: targetStatus
     })
 
@@ -697,9 +1012,7 @@ async function deleteReview() {
   try {
     await reviewApi.deleteReview(currentReview.value.id)
     currentReview.value = null
-    reviewForm.content = generateDefaultTemplate(selectedMondayStr.value)
-    reviewForm.summary = ''
-    reviewForm.status = 'DRAFT'
+    resetFormFields()
     ElMessage.success('Đã xóa review tuần thành công')
     loadHistory()
   } catch (err: any) {
@@ -707,124 +1020,6 @@ async function deleteReview() {
   } finally {
     saving.value = false
   }
-}
-
-// Markdown Renderer
-const renderedMarkdownHtml = computed(() => {
-  return renderMarkdown(reviewForm.content || '')
-})
-
-function renderMarkdown(md: string): string {
-  if (!md || md.trim().length === 0) {
-    return '<div class="empty-preview">Chưa có nội dung đánh giá tuần. Hãy bắt đầu viết hoặc bấm "Nạp mẫu chuẩn".</div>'
-  }
-
-  // Escape HTML entities to prevent XSS
-  const escaped = md
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-
-  const lines = escaped.split('\n')
-  const htmlLines: string[] = []
-  let inUl = false
-  let inOl = false
-
-  for (let i = 0; i < lines.length; i++) {
-    const rawLine = lines[i]
-
-    // Bullet point: - Item
-    const ulMatch = rawLine.match(/^(\s*)-\s+(.*)$/)
-    if (ulMatch) {
-      if (inOl) {
-        htmlLines.push('</ol>')
-        inOl = false
-      }
-      if (!inUl) {
-        htmlLines.push('<ul class="md-ul">')
-        inUl = true
-      }
-      const itemContent = formatInline(ulMatch[2])
-      htmlLines.push(`<li class="md-li">${itemContent}</li>`)
-      continue
-    }
-
-    // Numbered item: 1. Item
-    const olMatch = rawLine.match(/^(\s*)\d+\.\s*(.*)$/)
-    if (olMatch) {
-      if (inUl) {
-        htmlLines.push('</ul>')
-        inUl = false
-      }
-      if (!inOl) {
-        htmlLines.push('<ol class="md-ol">')
-        inOl = true
-      }
-      const itemContent = formatInline(olMatch[2])
-      htmlLines.push(`<li class="md-li">${itemContent}</li>`)
-      continue
-    }
-
-    // Close any open lists
-    if (inUl) {
-      htmlLines.push('</ul>')
-      inUl = false
-    }
-    if (inOl) {
-      htmlLines.push('</ol>')
-      inOl = false
-    }
-
-    const trimmed = rawLine.trim()
-
-    // H1: # Title
-    if (trimmed.startsWith('# ')) {
-      htmlLines.push(`<h1 class="md-h1">${formatInline(trimmed.substring(2))}</h1>`)
-      continue
-    }
-
-    // H2: ## Title
-    if (trimmed.startsWith('## ')) {
-      htmlLines.push(`<h2 class="md-h2">${formatInline(trimmed.substring(3))}</h2>`)
-      continue
-    }
-
-    // H3: ### Title
-    if (trimmed.startsWith('### ')) {
-      htmlLines.push(`<h3 class="md-h3">${formatInline(trimmed.substring(4))}</h3>`)
-      continue
-    }
-
-    // Horizontal Rule: ---
-    if (trimmed === '---' || trimmed === '***') {
-      htmlLines.push('<hr class="md-hr" />')
-      continue
-    }
-
-    // Empty lines
-    if (trimmed === '') {
-      htmlLines.push('<div class="md-spacer"></div>')
-      continue
-    }
-
-    // Regular paragraph
-    htmlLines.push(`<p class="md-p">${formatInline(rawLine)}</p>`)
-  }
-
-  if (inUl) htmlLines.push('</ul>')
-  if (inOl) htmlLines.push('</ol>')
-
-  return htmlLines.join('\n')
-}
-
-function formatInline(str: string): string {
-  // Bold: **text**
-  str = str.replace(/\*\*(.*?)\*\*/g, '<strong class="md-strong">$1</strong>')
-  // Italic: *text*
-  str = str.replace(/\*(.*?)\*/g, '<em class="md-em">$1</em>')
-  // Inline code: `text`
-  str = str.replace(/`(.*?)`/g, '<code class="md-code">$1</code>')
-  return str
 }
 
 onMounted(() => {
@@ -906,8 +1101,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     transform: translateY(-2px);
@@ -972,201 +1166,196 @@ onMounted(() => {
   }
 }
 
-/* Review Workspace Card */
-.review-workspace-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+/* Review Sections Container */
+.review-sections-container {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
 
-  .workspace-head {
+.form-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--app-card-bg, #ffffff);
+  border: 1px solid var(--app-card-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 14px 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .header-left {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--app-card-border, #e2e8f0);
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 12px;
 
-    .head-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-
-      .title-group {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-
-        .section-icon { font-size: 22px; }
-        .section-heading {
-          font-size: 17px;
-          font-weight: 700;
-          color: var(--app-text, #1e293b);
-        }
-      }
-
-      .completed-time-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 12px;
-        color: #10b981;
-        font-weight: 600;
-        background: rgba(16, 185, 129, 0.1);
-        padding: 3px 10px;
-        border-radius: 20px;
-      }
+    .header-badge {
+      background: #3b82f6;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 14px;
     }
 
-    .head-actions {
-      display: flex;
+    .form-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--app-text, #1e293b);
+      margin: 0;
+    }
+
+    .completed-time-str {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 12px;
+      color: #10b981;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 3px 10px;
+      border-radius: 14px;
     }
   }
 
-  /* Quick Formatting Toolbar */
-  .markdown-quick-toolbar {
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Individual Section Cards */
+.section-card {
+  background: var(--app-card-bg, #ffffff);
+  border: 1px solid var(--app-card-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  }
+
+  .section-card-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
-    background: var(--app-bg, #f8fafc);
-    border: 1px solid var(--app-card-border, #e2e8f0);
-    border-radius: 10px;
+    border-bottom: 1px solid var(--app-card-border, #e2e8f0);
+    padding-bottom: 10px;
     flex-wrap: wrap;
     gap: 8px;
 
-    .toolbar-tools {
+    .sec-title-group {
       display: flex;
       align-items: center;
-      gap: 6px;
-
-      .toolbar-hint {
-        font-size: 12px;
-        color: var(--app-text-muted, #64748b);
-        margin-right: 4px;
-      }
-
-      .tool-btn {
-        background: var(--app-card-bg, #ffffff);
-        border: 1px solid var(--app-card-border, #cbd5e1);
-        border-radius: 6px;
-        padding: 4px 8px;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--app-text, #334155);
-        cursor: pointer;
-        transition: all 0.15s ease;
-
-        &:hover {
-          background: #3b82f6;
-          color: #ffffff;
-          border-color: #3b82f6;
-        }
-
-        &.bold-btn {
-          font-weight: 800;
-        }
-      }
-
-      .tool-divider {
-        width: 1px;
-        height: 16px;
-        background: var(--app-card-border, #cbd5e1);
-        margin: 0 4px;
-      }
-    }
-
-    .text-counts {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--app-text-muted, #94a3b8);
-    }
-  }
-
-  /* Workspace Body */
-  .workspace-body {
-    width: 100%;
-    min-height: 480px;
-
-    .editor-container {
-      display: flex;
-      flex-direction: column;
       gap: 8px;
 
-      .markdown-textarea {
-        width: 100%;
-        min-height: 520px;
-        padding: 16px 18px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        font-size: 14px;
-        line-height: 1.65;
-        color: var(--app-text, #1e293b);
-        background: var(--app-bg, #fbfcfe);
-        border: 1px solid var(--app-card-border, #cbd5e1);
-        border-radius: 12px;
-        box-sizing: border-box;
-        resize: vertical;
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
-
-        &:focus {
-          border-color: #3b82f6;
-          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-        }
+      .sec-icon {
+        font-size: 18px;
       }
 
-      .editor-footer-hint {
-        font-size: 12px;
-        color: var(--app-text-muted, #64748b);
-        display: flex;
-        align-items: center;
-        gap: 6px;
+      .sec-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--app-text, #1e293b);
       }
     }
 
-    .preview-container {
-      background: var(--app-bg, #fbfcfe);
-      border: 1px solid var(--app-card-border, #e2e8f0);
-      border-radius: 12px;
-      padding: 24px 28px;
-      min-height: 520px;
-      box-sizing: border-box;
-      overflow-y: auto;
-
-      .empty-preview {
-        color: var(--app-text-muted, #94a3b8);
-        font-style: italic;
-        text-align: center;
-        padding: 60px 20px;
-      }
+    .sec-hint {
+      font-size: 12px;
+      color: var(--app-text-muted, #64748b);
+      font-style: italic;
     }
   }
 
-  /* Action Footer */
-  .form-actions-footer {
+  .section-card-body {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 14px;
-    border-top: 1px solid var(--app-card-border, #e2e8f0);
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
 
-    .footer-right {
+/* Form Fields & Grids */
+.field-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--app-text, #334155);
+
+    &.text-keep { color: #10b981; }
+    &.text-stop { color: #ef4444; }
+    &.text-start { color: #3b82f6; }
+  }
+}
+
+.fields-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.fields-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* Priority List for Section 8 */
+.priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .priority-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .priority-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       display: flex;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+
+      &.p1 { background: rgba(239, 68, 68, 0.12); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+      &.p2 { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+      &.p3 { background: rgba(59, 130, 246, 0.12); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
     }
+  }
+}
+
+/* Form Actions Footer */
+.form-actions-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--app-card-bg, #ffffff);
+  border: 1px solid var(--app-card-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .footer-right {
+    display: flex;
+    gap: 10px;
   }
 }
 
@@ -1221,18 +1410,29 @@ onMounted(() => {
   }
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 900px) {
+/* Responsive */
+@media (max-width: 992px) {
   .stats-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .fields-grid-3 {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fields-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
   .stats-row {
     grid-template-columns: 1fr;
   }
-
   .page-top-bar {
     flex-direction: column;
     align-items: stretch;
@@ -1245,127 +1445,17 @@ onMounted(() => {
       }
     }
   }
-
-  .review-workspace-card {
-    padding: 14px;
-
-    .workspace-head {
-      flex-direction: column;
-      align-items: stretch;
-      .head-actions {
-        justify-content: flex-start;
-      }
-    }
-
-    .form-actions-footer {
-      flex-direction: column-reverse;
+  .form-actions-footer {
+    flex-direction: column-reverse;
+    width: 100%;
+    .footer-left,
+    .footer-right {
       width: 100%;
-      .footer-left,
-      .footer-right {
-        width: 100%;
-        display: flex;
-        button {
-          flex: 1;
-        }
+      display: flex;
+      button {
+        flex: 1;
       }
     }
-  }
-}
-</style>
-
-<!-- Non-scoped styles for rendered markdown inside .markdown-preview -->
-<style lang="scss">
-.markdown-preview {
-  font-family: inherit;
-  color: var(--app-text, #1e293b);
-  line-height: 1.68;
-
-  .md-h1 {
-    font-size: 24px;
-    font-weight: 800;
-    margin: 0 0 16px 0;
-    color: var(--app-text, #0f172a);
-    border-bottom: 2px solid var(--app-card-border, #e2e8f0);
-    padding-bottom: 10px;
-  }
-
-  .md-h2 {
-    font-size: 18px;
-    font-weight: 700;
-    margin: 24px 0 10px 0;
-    color: #2563eb;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    &::before {
-      content: '';
-      display: inline-block;
-      width: 4px;
-      height: 18px;
-      background: #3b82f6;
-      border-radius: 2px;
-    }
-  }
-
-  .md-h3 {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 16px 0 8px 0;
-    color: var(--app-text, #334155);
-  }
-
-  .md-p {
-    margin: 4px 0;
-    font-size: 14px;
-  }
-
-  .md-ul, .md-ol {
-    margin: 6px 0 14px 20px;
-    padding-left: 8px;
-
-    .md-li {
-      margin: 4px 0;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-  }
-
-  .md-ul {
-    list-style-type: disc;
-  }
-
-  .md-ol {
-    list-style-type: decimal;
-  }
-
-  .md-strong {
-    font-weight: 700;
-    color: var(--app-text, #0f172a);
-  }
-
-  .md-em {
-    font-style: italic;
-    color: var(--app-text-muted, #64748b);
-  }
-
-  .md-code {
-    background: rgba(59, 130, 246, 0.08);
-    color: #2563eb;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-family: monospace;
-  }
-
-  .md-hr {
-    border: none;
-    border-top: 1px dashed var(--app-card-border, #cbd5e1);
-    margin: 20px 0;
-  }
-
-  .md-spacer {
-    height: 10px;
   }
 }
 </style>

@@ -45,3 +45,51 @@ export interface WeeklySummary {
   totalIncome?: number
   totalExpense?: number
 }
+
+export interface WeeklyReviewFormData {
+  // 1. Weekly Summary
+  summaryOverview?: string
+  threeWords?: string
+  memorableEvent?: string
+
+  // 2. Wins
+  completedThings?: string
+  proudOf?: string
+  habitsMaintained?: string
+
+  // 3. Lessons Learned
+  notDoneWell?: string
+  procrastinatedOn?: string
+  rootCause?: string
+  lessonLearned?: string
+
+  // 4. Health & Wellbeing
+  sleep?: string
+  exercise?: string
+  nutrition?: string
+  mentalState?: string
+  screenTime?: string
+
+  // 6. Financial Review
+  totalIncome?: string
+  totalExpenses?: string
+  biggestExpense?: string
+  unnecessaryExpenses?: string
+  financialLesson?: string
+
+  // 7. Self-Improvement
+  keep?: string
+  stop?: string
+  start?: string
+
+  // 8. Next Week Priorities
+  priority1?: string
+  priority2?: string
+  priority3?: string
+
+  // 9. Reflection
+  becomingWho?: string
+  livingTrueValues?: string
+  reminderForNextWeek?: string
+}
+
