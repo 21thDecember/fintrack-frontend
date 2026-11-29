@@ -119,93 +119,22 @@
           <el-input
             v-model="reviewForm.summary"
             type="textarea"
-            :autosize="{ minRows: 3, maxRows: 8 }"
+            :autosize="{ minRows: 4, maxRows: 10 }"
             placeholder="Tóm tắt ngắn gọn các sự kiện chính và cảm nhận chung về tuần vừa qua..."
           />
         </div>
 
-        <!-- 2. Wins & Challenges 2 cols -->
-        <div class="form-row-2">
-          <div class="form-item">
-            <label class="form-label">
-              <strong>⭐ Điểm sáng & Chiến thắng (Wins)</strong>
-              <span class="hint">Những điều bạn đã hoàn thành tốt hoặc tự hào nhất?</span>
-            </label>
-            <el-input
-              v-model="reviewForm.wins"
-              type="textarea"
-              :autosize="{ minRows: 3, maxRows: 8 }"
-              placeholder="VD: Đã hoàn thành dự án trước hạn, chạy bộ được 3 buổi..."
-            />
-          </div>
-
-          <div class="form-item">
-            <label class="form-label">
-              <strong>🧗 Thách thức & Khó khăn (Challenges)</strong>
-              <span class="hint">Điều gì làm bạn mất tập trung hoặc chưa hài lòng?</span>
-            </label>
-            <el-input
-              v-model="reviewForm.challenges"
-              type="textarea"
-              :autosize="{ minRows: 3, maxRows: 8 }"
-              placeholder="VD: Chưa ngủ sớm như dự kiến, bị phân tâm bởi điện thoại..."
-            />
-          </div>
-        </div>
-
-        <!-- 3. Lessons & Improvements 2 cols -->
-        <div class="form-row-2">
-          <div class="form-item">
-            <label class="form-label">
-              <strong>💡 Bài học kinh nghiệm (Lessons Learned)</strong>
-              <span class="hint">Bạn học được điều gì mới về bản thân hoặc công việc?</span>
-            </label>
-            <el-input
-              v-model="reviewForm.lessonsLearned"
-              type="textarea"
-              :autosize="{ minRows: 3, maxRows: 8 }"
-              placeholder="Bài học hoặc nhận thức sâu sắc rút ra từ những trải nghiệm trong tuần..."
-            />
-          </div>
-
-          <div class="form-item">
-            <label class="form-label">
-              <strong>🎯 Điểm cần cải thiện (Improvements)</strong>
-              <span class="hint">Nên bắt đầu điều gì? Nên dừng lại điều gì? Nên tiếp tục điều gì?</span>
-            </label>
-            <el-input
-              v-model="reviewForm.improvements"
-              type="textarea"
-              :autosize="{ minRows: 3, maxRows: 8 }"
-              placeholder="Những thay đổi cụ thể để tuần tới tốt hơn..."
-            />
-          </div>
-        </div>
-
-        <!-- 4. Next Week Priorities -->
+        <!-- 2. Next Week Priorities -->
         <div class="form-item">
           <label class="form-label">
-            <strong>🚀 3 Ưu tiên hàng đầu cho tuần tới (Next Week Priorities)</strong>
+            <strong>2. 🚀 3 Ưu tiên hàng đầu cho tuần tới (Next Week Priorities)</strong>
             <span class="hint">Điều gì quan trọng nhất cần phải hoàn thành trong 7 ngày tới?</span>
           </label>
           <el-input
             v-model="reviewForm.nextWeekPriorities"
             type="textarea"
-            :autosize="{ minRows: 3, maxRows: 8 }"
+            :autosize="{ minRows: 4, maxRows: 10 }"
             placeholder="1. Mục tiêu trọng tâm 1&#10;2. Mục tiêu trọng tâm 2&#10;3. Mục tiêu trọng tâm 3"
-          />
-        </div>
-
-        <!-- 5. Additional Notes -->
-        <div class="form-item">
-          <label class="form-label">
-            <strong>Ghi chú thêm (Additional Notes)</strong>
-          </label>
-          <el-input
-            v-model="reviewForm.additionalNotes"
-            type="textarea"
-            :autosize="{ minRows: 2, maxRows: 6 }"
-            placeholder="Lời nhắn nhủ cho bản thân, lời nhắc nhở..."
           />
         </div>
       </div>
@@ -683,12 +612,6 @@ onMounted(() => {
         }
       }
     }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
   }
 
   .form-actions-footer {
@@ -780,10 +703,6 @@ onMounted(() => {
 
   .review-form-card {
     padding: 14px;
-    .form-body .form-row-2 {
-      grid-template-columns: 1fr;
-    }
-
     .form-actions-footer {
       flex-direction: column-reverse;
       width: 100%;
