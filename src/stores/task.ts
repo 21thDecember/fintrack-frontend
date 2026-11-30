@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { taskApi } from '@/api/taskApi'
-import type { Task, TaskRequest, TaskStatistics, TaskStatus, TaskPriority } from '@/types/task'
+import type { Task, TaskRequest, TaskStatistics, TaskStatus, TaskPriority, TaskType } from '@/types/task'
 import { ElMessage } from 'element-plus'
 
 export const useTaskStore = defineStore('task', () => {
@@ -20,6 +20,7 @@ export const useTaskStore = defineStore('task', () => {
     keyword?: string
     status?: TaskStatus
     priority?: TaskPriority
+    taskType?: TaskType
     goalId?: string
     dueDateFrom?: string
     dueDateTo?: string
@@ -35,6 +36,7 @@ export const useTaskStore = defineStore('task', () => {
         keyword: filters.value.keyword || undefined,
         status: filters.value.status || undefined,
         priority: filters.value.priority || undefined,
+        taskType: filters.value.taskType || undefined,
         goalId: filters.value.goalId || undefined,
         dueDateFrom: filters.value.dueDateFrom || undefined,
         dueDateTo: filters.value.dueDateTo || undefined,

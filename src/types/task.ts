@@ -2,6 +2,8 @@ export type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH'
 
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
 
+export type TaskType = 'TASK' | 'QUICK_NOTE'
+
 export interface Task {
   id: string
   userId: string
@@ -12,6 +14,7 @@ export interface Task {
   description?: string | null
   priority: TaskPriority
   status: TaskStatus
+  taskType?: TaskType
   startDate?: string | null
   dueDate?: string | null
   estimatedMinutes?: number | null
@@ -29,6 +32,7 @@ export interface TaskRequest {
   description?: string | null
   priority?: TaskPriority
   status?: TaskStatus
+  taskType?: TaskType
   startDate?: string | null
   dueDate?: string | null
   goalId?: string | null
@@ -56,6 +60,7 @@ export interface TaskFilterParams {
   keyword?: string
   status?: TaskStatus
   priority?: TaskPriority
+  taskType?: TaskType
   dueDateFrom?: string
   dueDateTo?: string
   goalId?: string

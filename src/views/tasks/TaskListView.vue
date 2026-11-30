@@ -75,6 +75,51 @@
       </div>
     </div>
 
+    <!-- Quick Note / Việc vặt nhanh -->
+    <div class="quick-note-card">
+      <div class="quick-note-header">
+        <div class="quick-note-title">
+          <el-icon class="quick-bolt-icon"><Lightning /></el-icon>
+          <span>Ghi chú việc vặt nhanh</span>
+          <span class="quick-hint">Việc nhỏ cần làm trong ngày hoặc 1-2 ngày tới (VD: Nay giặt dép, mua bóng đèn, gọi thợ...)</span>
+        </div>
+      </div>
+      <div class="quick-note-body">
+        <div class="quick-note-input-row">
+          <el-input
+            v-model="quickNoteTitle"
+            placeholder="Nhập việc vặt nhanh... (Nhấn Enter hoặc nút Thêm)"
+            :prefix-icon="EditPen"
+            clearable
+            class="quick-note-input"
+            @keyup.enter="handleCreateQuickNote"
+          />
+          <div class="quick-due-chips">
+            <button
+              v-for="chip in quickDueChips"
+              :key="chip.value"
+              type="button"
+              class="quick-chip"
+              :class="{ active: quickDueChoice === chip.value }"
+              @click="quickDueChoice = chip.value"
+            >
+              {{ chip.label }}
+            </button>
+          </div>
+          <el-button
+            type="primary"
+            :icon="Plus"
+            :loading="quickNoteLoading"
+            :disabled="!quickNoteTitle.trim()"
+            class="quick-submit-btn"
+            @click="handleCreateQuickNote"
+          >
+            Thêm nhanh
+          </el-button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toolbar: View Tabs & Filters -->
     <div class="toolbar-card">
       <!-- Preset View Tabs -->
@@ -103,6 +148,18 @@
           class="filter-search"
           @input="debouncedSearch"
         />
+
+        <el-select
+          v-model="taskStore.filters.taskType"
+          placeholder="Loại việc"
+          clearable
+          class="filter-select"
+          @change="taskStore.fetchTasks(1)"
+        >
+          <el-option label="Tất cả loại việc" value="" />
+          <el-option label="💼 Công việc chính" value="TASK" />
+          <el-option label="⚡ Việc vặt / Note nhanh" value="QUICK_NOTE" />
+        </el-select>
 
         <el-select
           v-model="taskStore.filters.priority"
@@ -182,6 +239,11 @@
               <div class="task-header-line">
                 <span class="task-title" :class="{ strike: task.status === 'COMPLETED' }">
                   {{ task.title }}
+                </span>
+
+                <!-- Quick Note Badge -->
+                <span v-if="task.taskType === 'QUICK_NOTE'" class="tag-badge quick-note">
+                  ⚡ Việc vặt
                 </span>
 
                 <!-- Priority Badge -->
@@ -335,6 +397,13 @@
       destroy-on-close
     >
       <el-form ref="formRef" :model="formData" :rules="formRules" label-position="top">
+        <el-form-item label="Loại công việc" prop="taskType">
+          <el-radio-group v-model="formData.taskType">
+            <el-radio-button label="TASK">💼 Công việc chính</el-radio-button>
+            <el-radio-button label="QUICK_NOTE">⚡ Việc vặt / Note nhanh</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+
         <el-form-item label="Tiêu đề công việc" prop="title">
           <el-input v-model="formData.title" placeholder="Nhập tên việc cần làm..." maxlength="255" show-word-limit />
         </el-form-item>
@@ -434,11 +503,13 @@ import {
   Delete,
   Check,
   Close,
-  Collection
+  Collection,
+  Lightning,
+  EditPen
 } from '@element-plus/icons-vue'
 import { useTaskStore } from '@/stores/task'
 import type { Task, TaskRequest, TaskPriority, TaskStatus } from '@/types/task'
-import { formatDateTime } from '@/utils/date'
+import dayjs, { formatDateTime } from '@/utils/date'
 import type { FormInstance, FormRules } from 'element-plus'
 
 const taskStore = useTaskStore()
@@ -450,6 +521,48 @@ const viewTabs = [
   { id: 'completed', label: 'Đã xong', icon: CircleCheckFilled, iconClass: 'icon-completed' },
   { id: 'all', label: 'Tất cả', icon: Collection, iconClass: 'icon-all' }
 ]
+
+// Quick Note / Việc vặt state
+const quickNoteTitle = ref('')
+const quickDueChoice = ref<'today' | 'tomorrow' | 'in_2_days' | 'none'>('today')
+const quickNoteLoading = ref(false)
+
+const quickDueChips = [
+  { value: 'today', label: 'Hôm nay' },
+  { value: 'tomorrow', label: 'Ngày mai' },
+  { value: 'in_2_days', label: '2 ngày tới' },
+  { value: 'none', label: 'Không hạn' }
+] as const
+
+async function handleCreateQuickNote() {
+  const title = quickNoteTitle.value.trim()
+  if (!title) return
+
+  quickNoteLoading.value = true
+  try {
+    let dueDate: string | null = null
+    const now = dayjs()
+    if (quickDueChoice.value === 'today') {
+      dueDate = now.endOf('day').toISOString()
+    } else if (quickDueChoice.value === 'tomorrow') {
+      dueDate = now.add(1, 'day').endOf('day').toISOString()
+    } else if (quickDueChoice.value === 'in_2_days') {
+      dueDate = now.add(2, 'day').endOf('day').toISOString()
+    }
+
+    await taskStore.createTask({
+      title,
+      taskType: 'QUICK_NOTE',
+      priority: 'LOW',
+      status: 'TODO',
+      dueDate: dueDate || undefined
+    })
+
+    quickNoteTitle.value = ''
+  } finally {
+    quickNoteLoading.value = false
+  }
+}
 
 const expandedSubtasks = ref<string[]>([])
 const quickSubtaskTitles = reactive<Record<string, string>>({})
@@ -466,6 +579,7 @@ const formData = reactive<TaskRequest>({
   description: '',
   priority: 'MEDIUM',
   status: 'TODO',
+  taskType: 'TASK',
   startDate: undefined,
   dueDate: undefined,
   estimatedMinutes: undefined,
@@ -494,6 +608,7 @@ function resetFilters() {
   taskStore.filters.keyword = ''
   taskStore.filters.priority = undefined
   taskStore.filters.status = undefined
+  taskStore.filters.taskType = undefined
   taskStore.fetchTasks(1)
 }
 
@@ -527,6 +642,7 @@ function openCreateModal() {
     description: '',
     priority: 'MEDIUM',
     status: 'TODO',
+    taskType: 'TASK',
     startDate: undefined,
     dueDate: undefined,
     estimatedMinutes: undefined,
@@ -544,6 +660,7 @@ function openEditModal(task: Task) {
     description: task.description || '',
     priority: task.priority,
     status: task.status,
+    taskType: task.taskType || 'TASK',
     startDate: task.startDate,
     dueDate: task.dueDate,
     estimatedMinutes: task.estimatedMinutes,
@@ -786,6 +903,126 @@ onMounted(() => {
     }
   }
 
+  // Quick Note Card
+  .quick-note-card {
+    background: var(--app-card-bg);
+    border: 1px dashed var(--app-card-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &:focus-within {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.02);
+    }
+
+    .quick-note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .quick-note-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--app-text);
+
+        .quick-bolt-icon {
+          color: #F59E0B;
+          font-size: 1.05rem;
+        }
+
+        .quick-hint {
+          font-size: 0.75rem;
+          font-weight: 400;
+          color: var(--app-text-muted);
+          margin-left: 6px;
+        }
+      }
+    }
+
+    .quick-note-body {
+      .quick-note-input-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+
+        .quick-note-input {
+          flex: 1;
+          min-width: 240px;
+        }
+
+        .quick-due-chips {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(0, 0, 0, 0.04);
+          padding: 3px;
+          border-radius: 8px;
+
+          .quick-chip {
+            border: none;
+            background: transparent;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--app-text-muted);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+
+            &:hover {
+              color: var(--app-text);
+            }
+
+            &.active {
+              background: var(--app-card-bg, #ffffff);
+              color: #10B981;
+              font-weight: 700;
+              box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+          }
+        }
+
+        .quick-submit-btn {
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quick-note-header .quick-hint {
+        display: none;
+      }
+
+      .quick-note-body .quick-note-input-row {
+        flex-direction: column;
+        align-items: stretch;
+
+        .quick-note-input,
+        .quick-due-chips,
+        .quick-submit-btn {
+          width: 100%;
+        }
+
+        .quick-due-chips {
+          justify-content: space-between;
+          .quick-chip {
+            flex: 1;
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+
   // Toolbar
   .toolbar-card {
     background: var(--app-card-bg);
@@ -882,8 +1119,12 @@ onMounted(() => {
 
     .filter-controls {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
+      grid-template-columns: 2fr 1.1fr 1.1fr 1.1fr auto;
       gap: 12px;
+
+      @media (max-width: 1024px) {
+        grid-template-columns: 1fr 1fr;
+      }
 
       @media (max-width: 768px) {
         grid-template-columns: 1fr;
@@ -993,6 +1234,11 @@ onMounted(() => {
                 border-radius: 4px;
                 font-weight: 600;
 
+                &.quick-note {
+                  background: rgba(139, 92, 246, 0.12);
+                  color: #8B5CF6;
+                  border: 1px solid rgba(139, 92, 246, 0.25);
+                }
                 &.high { background: rgba(239, 68, 68, 0.12); color: #EF4444; }
                 &.medium { background: rgba(245, 158, 11, 0.12); color: #F59E0B; }
                 &.low { background: rgba(100, 116, 139, 0.12); color: #64748B; }
