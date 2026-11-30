@@ -7,14 +7,20 @@
         <p class="welcome-desc">Đây là tổng quan sức khỏe tài chính và dòng tiền của bạn.</p>
       </div>
 
-      <!-- Time Filter Tabs -->
-      <div class="time-filter">
-        <el-radio-group v-model="selectedTimeRange" size="default" @change="handleTimeRangeChange">
-          <el-radio-button label="today">Hôm nay</el-radio-button>
-          <el-radio-button label="thisWeek">Tuần này</el-radio-button>
-          <el-radio-button label="thisMonth">Tháng này</el-radio-button>
-          <el-radio-button label="lastMonth">Tháng trước</el-radio-button>
-        </el-radio-group>
+      <!-- Header Right Group: Weather & Time Filter -->
+      <div class="header-right-tools">
+        <!-- Weather Widget Đà Nẵng -->
+        <WeatherWidget />
+
+        <!-- Time Filter Tabs -->
+        <div class="time-filter">
+          <el-radio-group v-model="selectedTimeRange" size="default" @change="handleTimeRangeChange">
+            <el-radio-button label="today">Hôm nay</el-radio-button>
+            <el-radio-button label="thisWeek">Tuần này</el-radio-button>
+            <el-radio-button label="thisMonth">Tháng này</el-radio-button>
+            <el-radio-button label="lastMonth">Tháng trước</el-radio-button>
+          </el-radio-group>
+        </div>
       </div>
     </div>
 
@@ -644,6 +650,7 @@ import IncomeExpenseChart from '@/components/charts/IncomeExpenseChart.vue'
 import CategoryPieChart from '@/components/charts/CategoryPieChart.vue'
 import TransactionCard from '@/components/transactions/TransactionCard.vue'
 import DebtPaymentDialog from '@/components/debts/DebtPaymentDialog.vue'
+import WeatherWidget from '@/components/dashboard/WeatherWidget.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -825,6 +832,18 @@ onMounted(() => {
       font-size: 0.8125rem;
       color: var(--app-text-muted);
       margin-top: 2px;
+    }
+
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      @media (max-width: 768px) {
+        width: 100%;
+        justify-content: space-between;
+      }
     }
 
     .time-filter {

@@ -62,6 +62,7 @@ declare module 'vue' {
     StatCard: typeof import('./components/common/StatCard.vue')['default']
     TransactionCard: typeof import('./components/transactions/TransactionCard.vue')['default']
     TrendBadge: typeof import('./components/common/TrendBadge.vue')['default']
+    WeatherWidget: typeof import('./components/dashboard/WeatherWidget.vue')['default']
   }
   export interface ComponentCustomProperties {
     vLoading: typeof import('element-plus/es')['ElLoadingDirective']
