@@ -252,13 +252,6 @@
             </el-badge>
           </router-link>
 
-          <!-- Quick Action Button (Desktop & Tablet only, mobile uses bottom FAB) -->
-          <router-link v-if="!isMobile && route.path !== '/transactions/create'" to="/transactions/create">
-            <el-button type="primary" :icon="Plus" round>
-              Thêm giao dịch
-            </el-button>
-          </router-link>
-
           <!-- Mobile Theme Toggle -->
           <el-button
             v-if="isMobile"
