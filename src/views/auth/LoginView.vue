@@ -60,13 +60,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
-import type { FormInstance, FormRules } from 'element-plus'
+import { ref, reactive, onMounted } from 'vue'
+import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { User, Lock } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
 const loginFormRef = ref<FormInstance>()
+
+onMounted(() => {
+  const expiredMsg = sessionStorage.getItem('auth_expired_reason')
+  if (expiredMsg) {
+    sessionStorage.removeItem('auth_expired_reason')
+    ElMessage.warning(expiredMsg)
+  }
+})
 
 const form = reactive({
   username: '',

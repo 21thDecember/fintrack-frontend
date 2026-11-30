@@ -4,6 +4,7 @@ import { authApi } from '@/api/authApi'
 import type { User, LoginCredentials } from '@/types/auth'
 import router from '@/router'
 import { ElMessage } from 'element-plus'
+import { isTokenExpired, clearAuthSession } from '@/utils/auth'
 
 function getStoredUser(): User | null {
   try {
@@ -26,7 +27,7 @@ export const useAuthStore = defineStore('auth', () => {
   const user = ref<User | null>(getStoredUser())
   const loading = ref(false)
 
-  const isAuthenticated = computed(() => !!token.value)
+  const isAuthenticated = computed(() => !!token.value && !isTokenExpired(token.value))
 
   async function login(credentials: LoginCredentials) {
     loading.value = true
@@ -57,6 +58,12 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  function clearSession(message?: string) {
+    token.value = null
+    user.value = null
+    clearAuthSession(message)
+  }
+
   async function logout() {
     try {
       await authApi.logout()
@@ -65,8 +72,7 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       token.value = null
       user.value = null
-      localStorage.removeItem('token')
-      localStorage.removeItem('user')
+      clearAuthSession()
       ElMessage.info('Đã đăng xuất thành công.')
       router.push('/login')
     }
@@ -78,6 +84,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading,
     isAuthenticated,
     login,
-    logout
+    logout,
+    clearSession
   }
 })

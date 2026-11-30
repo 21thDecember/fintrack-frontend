@@ -1,5 +1,6 @@
 import axios, { type AxiosRequestConfig, type AxiosResponse } from 'axios'
 import { ElMessage } from 'element-plus'
+import { isTokenExpired, clearAuthSession } from '@/utils/auth'
 import {
   initialAccounts,
   initialCategories,
@@ -28,11 +29,19 @@ const apiClient = axios.create({
   }
 })
 
-// Request Interceptor: Attach JWT Token
+// Request Interceptor: Attach JWT Token & Check Expiry Pre-flight
 apiClient.interceptors.request.use(
   (config) => {
+    const isLoginRequest = config.url?.includes('/auth/login')
     const token = localStorage.getItem('token')
     if (token) {
+      if (isTokenExpired(token) && !isLoginRequest) {
+        clearAuthSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.')
+        if (window.location.pathname !== '/login') {
+          window.location.href = '/login'
+        }
+        return Promise.reject(new axios.Cancel('JWT token expired'))
+      }
       config.headers.Authorization = `Bearer ${token}`
     }
     return config
@@ -235,12 +244,18 @@ apiClient.interceptors.response.use(
     return response
   },
   async (error) => {
+    // If request was cancelled (e.g. pre-flight token expiry), do not treat as network error
+    if (axios.isCancel(error)) {
+      return Promise.reject(error)
+    }
+
     const status = error?.response?.status
+    const url = error.config?.url || ''
+    const isLoginRequest = url.includes('/auth/login')
     
-    // Unauthorized: clear token and redirect
-    if (status === 401) {
-      localStorage.removeItem('token')
-      localStorage.removeItem('user')
+    // Unauthorized or Forbidden: session expired or invalid credentials on protected routes
+    if ((status === 401 || status === 403) && !isLoginRequest) {
+      clearAuthSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.')
       if (window.location.pathname !== '/login') {
         window.location.href = '/login'
       }
@@ -277,7 +292,6 @@ apiClient.interceptors.response.use(
     }
 
     // Ignore errors for optional endpoints or silent requests
-    const url = error.config?.url || ''
     if (url.includes('/settings/classification-rules') || error.config?.headers?.['X-Silent-Error']) {
       return Promise.reject(error)
     }

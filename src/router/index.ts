@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import MainLayout from '@/layouts/MainLayout.vue'
+import { isTokenExpired, clearAuthSession } from '@/utils/auth'
 
 const routes: RouteRecordRaw[] = [
   {
@@ -199,12 +200,30 @@ router.beforeEach((to, _from, next) => {
   const title = (to.meta?.title as string) || 'Quản Lý Tài Chính Cá Nhân'
   document.title = `${title} | FinTrack VN`
 
+  const hasValidToken = !!token && !isTokenExpired(token)
+
   if (to.meta?.allowAnonymous) {
     next()
-  } else if (to.meta?.requiresAuth && !token) {
-    next('/login')
-  } else if (to.meta?.guestOnly && token) {
-    next('/dashboard')
+  } else if (to.meta?.requiresAuth) {
+    if (!hasValidToken) {
+      if (token) {
+        // Token tồn tại nhưng đã hết hạn hoặc không hợp lệ
+        clearAuthSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.')
+      }
+      next('/login')
+    } else {
+      next()
+    }
+  } else if (to.meta?.guestOnly) {
+    if (hasValidToken) {
+      next('/dashboard')
+    } else {
+      // Nếu có token cũ nhưng đã hết hạn trên trang guestOnly (/login), dọn dẹp sạch
+      if (token) {
+        clearAuthSession()
+      }
+      next()
+    }
   } else {
     next()
   }
