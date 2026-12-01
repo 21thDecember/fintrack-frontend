@@ -7,9 +7,6 @@
           Theo dõi Thói quen
           <span class="lifeos-pill">LifeOS</span>
         </h1>
-        <p class="page-subtitle">
-          Xây dựng thói quen tốt, duy trì chuỗi streak và theo dõi sự nhất quán mỗi ngày
-        </p>
       </div>
 
       <div class="action-group">

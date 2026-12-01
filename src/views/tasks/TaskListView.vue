@@ -7,9 +7,6 @@
           Quản lý Công việc
           <span class="lifeos-pill">LifeOS</span>
         </h1>
-        <p class="page-subtitle">
-          Lập kế hoạch, theo dõi hạn chót và quản lý tiến độ từng nhiệm vụ
-        </p>
       </div>
 
       <div class="action-group">

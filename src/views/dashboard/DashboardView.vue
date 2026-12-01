@@ -4,7 +4,6 @@
     <div class="dashboard-header">
       <div class="welcome-box">
         <h1 class="welcome-title">Xin chào, {{ authStore.user?.fullName || 'bạn' }} 👋</h1>
-        <p class="welcome-desc">Đây là tổng quan sức khỏe tài chính và dòng tiền của bạn.</p>
       </div>
 
       <!-- Header Right Group: Weather & Time Filter -->

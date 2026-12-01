@@ -7,9 +7,6 @@
           Quản lý Mục tiêu
           <span class="lifeos-pill">LifeOS</span>
         </h1>
-        <p class="page-subtitle">
-          Thiết lập mục tiêu dài hạn, chia nhỏ thành các cột mốc và theo dõi tiến độ
-        </p>
       </div>
 
       <div class="action-group">
