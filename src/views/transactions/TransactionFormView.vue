@@ -184,21 +184,35 @@
                 <el-option
                   v-for="d in availableDebts"
                   :key="d.id"
-                  :label="`${d.personName} - Còn: ${formatCurrency(d.remainingAmount)} (${d.description})`"
+                  :label="`${d.personName} (${d.type === 'RECEIVABLE' ? 'Họ nợ mình' : 'Mình nợ họ'}) - Còn: ${formatCurrency(d.remainingAmount)}`"
                   :value="d.id"
                 >
-                  <div class="flex justify-between items-center w-full">
-                    <span>
+                  <div class="flex justify-between items-center w-full gap-2">
+                    <span class="truncate">
+                      <span
+                        class="text-[11px] font-semibold px-1.5 py-0.5 rounded mr-1.5"
+                        :class="d.type === 'RECEIVABLE' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'"
+                      >
+                        {{ d.type === 'RECEIVABLE' ? 'Họ nợ mình' : 'Mình nợ họ' }}
+                      </span>
                       <strong class="text-gray-900">{{ d.personName }}</strong>: {{ d.description }}
                     </span>
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 shrink-0">
                       Còn: {{ formatCurrency(d.remainingAmount) }}
                     </span>
                   </div>
                 </el-option>
               </el-select>
-              <div v-if="selectedDebtsTotalRemaining > 0" class="mt-2 text-xs flex flex-wrap gap-2 items-center justify-between p-2.5 bg-blue-50/70 border border-blue-100 rounded-lg text-blue-900">
-                <span>Tổng nợ còn lại của các khoản đã chọn: <strong>{{ formatCurrency(selectedDebtsTotalRemaining) }}</strong></span>
+              <div v-if="form.debtIds && form.debtIds.length > 0" class="mt-2 text-xs flex flex-wrap gap-2 items-center justify-between p-2.5 bg-blue-50/70 border border-blue-100 rounded-lg text-blue-900">
+                <div>
+                  <span>
+                    {{ selectedDebtsSummary.hasBoth ? 'Tổng cần thanh toán sau bù trừ:' : 'Tổng nợ còn lại của các khoản đã chọn:' }}
+                    <strong>{{ formatCurrency(selectedDebtsTotalRemaining) }}</strong>
+                  </span>
+                  <div v-if="selectedDebtsSummary.hasBoth" class="text-[11px] text-blue-700 mt-0.5">
+                    (Họ nợ mình: {{ formatCurrency(selectedDebtsSummary.receivable) }} · Mình nợ họ: {{ formatCurrency(selectedDebtsSummary.payable) }})
+                  </div>
+                </div>
                 <span v-if="form.amount < selectedDebtsTotalRemaining" class="text-amber-700 font-medium">
                   (Giao dịch sẽ thanh toán tuần tự một phần)
                 </span>
@@ -538,20 +552,49 @@ const isLoanOrBorrowType = computed(() => {
 
 
 const availableDebts = computed(() => {
+  const activeDebts = debtStore.debts.filter(d => d.status !== 'PAID' && d.status !== 'CANCELLED')
+  // Ưu tiên hiển thị các khoản cùng chiều lên trước, sau đó đến các khoản ngược chiều để cấn trừ
   if (form.type === 'DEBT_COLLECTION') {
-    return debtStore.receivables.filter(d => d.status !== 'PAID' && d.status !== 'CANCELLED')
+    return [...activeDebts].sort((a, b) => {
+      if (a.type === b.type) return 0
+      return a.type === 'RECEIVABLE' ? -1 : 1
+    })
   }
   if (form.type === 'DEBT_REPAYMENT') {
-    return debtStore.payables.filter(d => d.status !== 'PAID' && d.status !== 'CANCELLED')
+    return [...activeDebts].sort((a, b) => {
+      if (a.type === b.type) return 0
+      return a.type === 'PAYABLE' ? -1 : 1
+    })
   }
-  return debtStore.debts
+  return activeDebts
+})
+
+const selectedDebtsSummary = computed(() => {
+  if (!form.debtIds || form.debtIds.length === 0) {
+    return { receivable: 0, payable: 0, net: 0, hasBoth: false }
+  }
+  const selected = debtStore.debts.filter(d => form.debtIds?.includes(d.id))
+  const receivable = selected
+    .filter(d => d.type === 'RECEIVABLE')
+    .reduce((sum, d) => sum + (d.remainingAmount || 0), 0)
+  const payable = selected
+    .filter(d => d.type === 'PAYABLE')
+    .reduce((sum, d) => sum + (d.remainingAmount || 0), 0)
+
+  const net = form.type === 'DEBT_COLLECTION'
+    ? receivable - payable
+    : payable - receivable
+
+  return {
+    receivable,
+    payable,
+    net,
+    hasBoth: receivable > 0 && payable > 0
+  }
 })
 
 const selectedDebtsTotalRemaining = computed(() => {
-  if (!form.debtIds || form.debtIds.length === 0) return 0
-  return debtStore.debts
-    .filter(d => form.debtIds?.includes(d.id))
-    .reduce((sum, d) => sum + (d.remainingAmount || 0), 0)
+  return Math.max(0, selectedDebtsSummary.value.net)
 })
 
 function handleTypeChange(val: any) {
