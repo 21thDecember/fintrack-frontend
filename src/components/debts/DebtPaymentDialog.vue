@@ -116,6 +116,9 @@ watch(() => props.modelValue, (val) => {
   if (val && props.debt) {
     form.amount = props.debt.remainingAmount
     form.paymentDate = new Date().toISOString()
+    if (!form.accountId && accountStore.activeAccounts.length > 0) {
+      form.accountId = accountStore.activeAccounts[0].id
+    }
   }
 })
 watch(visible, (val) => emit('update:modelValue', val))
@@ -143,6 +146,7 @@ const rules: FormRules = {
       trigger: 'blur'
     }
   ],
+  accountId: [{ required: true, message: 'Vui lòng chọn tài khoản giao dịch', trigger: 'change' }],
   paymentDate: [{ required: true, message: 'Vui lòng chọn ngày thanh toán', trigger: 'change' }]
 }
 
