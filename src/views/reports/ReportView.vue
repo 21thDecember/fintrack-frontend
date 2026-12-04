@@ -312,6 +312,60 @@
             </div>
           </el-card>
 
+          <!-- Reasonableness Breakdown -->
+          <el-card class="section-card" shadow="never">
+            <template #header>
+              <span class="font-bold">Đánh giá mức độ hợp lí chi tiêu</span>
+            </template>
+
+            <div v-if="!monthlyData.reasonablenessBreakdown || monthlyData.reasonablenessBreakdown.length === 0" class="empty-state">
+              <el-empty description="Chưa có dữ liệu chi tiêu trong tháng này" :image-size="80" />
+            </div>
+            <div v-else class="top-categories-list">
+              <div
+                v-for="item in monthlyData.reasonablenessBreakdown"
+                :key="item.reasonableness"
+                class="top-cat-item"
+              >
+                <div class="cat-main" style="width: 100%;">
+                  <div class="cat-name-line">
+                    <span class="cat-title" style="display: inline-flex; align-items: center; gap: 8px;">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full inline-block"
+                        :style="{
+                          backgroundColor:
+                            item.reasonableness === 'REASONABLE'
+                              ? '#10B981'
+                              : item.reasonableness === 'NORMAL'
+                                ? '#64748B'
+                                : item.reasonableness === 'UNREASONABLE'
+                                  ? '#EF4444'
+                                  : '#CBD5E1'
+                        }"
+                      ></span>
+                      {{ item.label }}
+                      <span class="text-xs text-gray-400 font-normal">({{ item.transactionCount }} giao dịch)</span>
+                    </span>
+                    <strong class="cat-amt">{{ formatCurrency(item.totalAmount) }}</strong>
+                  </div>
+                  <el-progress
+                    :percentage="item.percentage"
+                    :color="
+                      item.reasonableness === 'REASONABLE'
+                        ? '#10B981'
+                        : item.reasonableness === 'NORMAL'
+                          ? '#64748B'
+                          : item.reasonableness === 'UNREASONABLE'
+                            ? '#EF4444'
+                            : '#CBD5E1'
+                    "
+                    :stroke-width="8"
+                  />
+                </div>
+              </div>
+            </div>
+          </el-card>
+
           <!-- Savings Gauge & Net Worth Trend -->
           <div class="gauge-and-trend-column">
             <!-- Gauge Card -->

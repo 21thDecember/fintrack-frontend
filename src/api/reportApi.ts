@@ -90,6 +90,7 @@ export const reportApi = {
         previousMonthSavingsRate: 0
       },
       topExpenseCategories: categories,
+      reasonablenessBreakdown: d.reasonablenessBreakdown || [],
       savingsRate,
       netWorthTrend: [
         { period: `T${m - 2 <= 0 ? m - 2 + 12 : m - 2}`, income: 0, expense: 0, netWorth: 0 },

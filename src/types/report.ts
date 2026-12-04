@@ -45,6 +45,14 @@ export interface MonthlyTrendPoint {
   netWorth: number
 }
 
+export interface ReasonablenessBreakdownItem {
+  reasonableness: 'REASONABLE' | 'NORMAL' | 'UNREASONABLE' | 'UNRATED'
+  label: string
+  totalAmount: number
+  transactionCount: number
+  percentage: number
+}
+
 export interface MonthlyReportData {
   month: number
   year: number
@@ -54,6 +62,7 @@ export interface MonthlyReportData {
   previousMonthExpense: number
   comparison: MonthlyComparison
   topExpenseCategories: CategoryBreakdownItem[]
+  reasonablenessBreakdown?: ReasonablenessBreakdownItem[]
   savingsRate: number
   netWorthTrend: MonthlyTrendPoint[]
 }
