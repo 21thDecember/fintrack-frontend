@@ -238,19 +238,46 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Đánh giá" width="150" align="center">
+          <el-table-column label="Đánh giá" width="135" align="center">
             <template #default="{ row }">
-              <el-select
-                :model-value="row.reasonableness || undefined"
-                placeholder="Đánh giá..."
-                size="small"
-                clearable
-                @change="(val: any) => transactionStore.quickUpdateReasonableness(row.id, val)"
+              <el-dropdown
+                trigger="click"
+                @command="(val: any) => transactionStore.quickUpdateReasonableness(row.id, val === 'CLEAR' ? null : val)"
               >
-                <el-option label="✅ Hợp lí" value="REASONABLE" />
-                <el-option label="➖ Bình thường" value="NORMAL" />
-                <el-option label="⚠️ Không hợp lí" value="UNREASONABLE" />
-              </el-select>
+                <span
+                  class="reasonableness-pill"
+                  :class="(row.reasonableness || 'NONE').toLowerCase()"
+                >
+                  <span class="r-dot"></span>
+                  <span class="r-text">
+                    {{
+                      row.reasonableness === 'REASONABLE'
+                        ? 'Hợp lí'
+                        : row.reasonableness === 'NORMAL'
+                          ? 'Bình thường'
+                          : row.reasonableness === 'UNREASONABLE'
+                            ? 'Không hợp lí'
+                            : 'Đánh giá'
+                    }}
+                  </span>
+                </span>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item command="REASONABLE">
+                      <span class="r-menu-item reasonable"><span class="r-dot"></span>Hợp lí</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item command="NORMAL">
+                      <span class="r-menu-item normal"><span class="r-dot"></span>Bình thường</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item command="UNREASONABLE">
+                      <span class="r-menu-item unreasonable"><span class="r-dot"></span>Không hợp lí</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item v-if="row.reasonableness" divided command="CLEAR">
+                      <span class="text-xs text-gray-400">Bỏ đánh giá</span>
+                    </el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
             </template>
           </el-table-column>
 
@@ -824,6 +851,110 @@ onMounted(() => {
       justify-content: flex-end;
       margin-top: 20px;
     }
+  }
+}
+
+.reasonableness-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+
+  .r-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &.none {
+    background: transparent;
+    color: var(--app-text-muted);
+    border: 1px dashed var(--app-card-border);
+    opacity: 0.75;
+
+    .r-dot {
+      background: var(--app-text-muted);
+      opacity: 0.5;
+    }
+
+    &:hover {
+      opacity: 1;
+      border-color: #94A3B8;
+      background: rgba(0, 0, 0, 0.03);
+    }
+  }
+
+  &.reasonable {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+
+    .r-dot {
+      background: #10B981;
+    }
+
+    &:hover {
+      background: rgba(16, 185, 129, 0.2);
+    }
+  }
+
+  &.normal {
+    background: rgba(100, 116, 139, 0.12);
+    color: #475569;
+
+    .r-dot {
+      background: #64748B;
+    }
+
+    &:hover {
+      background: rgba(100, 116, 139, 0.2);
+    }
+  }
+
+  &.unreasonable {
+    background: rgba(239, 68, 68, 0.12);
+    color: #DC2626;
+
+    .r-dot {
+      background: #EF4444;
+    }
+
+    &:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+  }
+}
+
+.r-menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+
+  .r-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  &.reasonable {
+    color: #059669;
+    .r-dot { background: #10B981; }
+  }
+  &.normal {
+    color: #475569;
+    .r-dot { background: #64748B; }
+  }
+  &.unreasonable {
+    color: #DC2626;
+    .r-dot { background: #EF4444; }
   }
 }
 </style>
