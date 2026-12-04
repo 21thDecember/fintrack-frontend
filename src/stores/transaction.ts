@@ -152,6 +152,25 @@ export const useTransactionStore = defineStore('transaction', () => {
     }
   }
 
+  async function quickUpdateReasonableness(id: string, reasonableness: any) {
+    try {
+      const updated = await transactionApi.updateReasonableness(id, reasonableness || null)
+      const idx = transactions.value.findIndex(t => t.id === id)
+      if (idx !== -1) {
+        transactions.value[idx] = {
+          ...transactions.value[idx],
+          reasonableness: updated.reasonableness
+        }
+      }
+      ElMessage.success('Đã cập nhật đánh giá!')
+      return updated
+    } catch (err) {
+      console.error('Failed to update reasonableness', err)
+      ElMessage.error('Không thể cập nhật đánh giá')
+      throw err
+    }
+  }
+
   async function deleteTransaction(id: string) {
     loading.value = true
     try {
@@ -185,6 +204,7 @@ export const useTransactionStore = defineStore('transaction', () => {
     updateTransaction,
     quickClassify,
     quickUpdateNote,
+    quickUpdateReasonableness,
     deleteTransaction
   }
 })

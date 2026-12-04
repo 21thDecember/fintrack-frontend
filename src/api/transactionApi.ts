@@ -46,6 +46,13 @@ export const transactionApi = {
     return res.data.data
   },
 
+  updateReasonableness: async (id: string, reasonableness: string | null): Promise<Transaction> => {
+    const res = await apiClient.patch<ApiResponse<Transaction>>(`/transactions/${id}/reasonableness`, {
+      reasonableness
+    })
+    return res.data.data
+  },
+
   deleteTransaction: async (id: string): Promise<void> => {
     await apiClient.delete(`/transactions/${id}`)
   }

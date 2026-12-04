@@ -238,36 +238,19 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Đánh giá" width="140" align="center">
+          <el-table-column label="Đánh giá" width="150" align="center">
             <template #default="{ row }">
-              <el-tag
-                v-if="row.reasonableness === 'REASONABLE'"
-                type="success"
+              <el-select
+                :model-value="row.reasonableness || undefined"
+                placeholder="Đánh giá..."
                 size="small"
-                effect="light"
-                round
+                clearable
+                @change="(val: any) => transactionStore.quickUpdateReasonableness(row.id, val)"
               >
-                ✅ Hợp lí
-              </el-tag>
-              <el-tag
-                v-else-if="row.reasonableness === 'NORMAL'"
-                type="info"
-                size="small"
-                effect="light"
-                round
-              >
-                ➖ Bình thường
-              </el-tag>
-              <el-tag
-                v-else-if="row.reasonableness === 'UNREASONABLE'"
-                type="danger"
-                size="small"
-                effect="light"
-                round
-              >
-                ⚠️ Không hợp lí
-              </el-tag>
-              <span v-else class="text-xs text-gray-400">-</span>
+                <el-option label="✅ Hợp lí" value="REASONABLE" />
+                <el-option label="➖ Bình thường" value="NORMAL" />
+                <el-option label="⚠️ Không hợp lí" value="UNREASONABLE" />
+              </el-select>
             </template>
           </el-table-column>
 
