@@ -166,6 +166,19 @@
               </el-select>
             </el-form-item>
 
+            <!-- Reasonableness Evaluation (Hợp lí / Bình thường / Không hợp lí) -->
+            <el-form-item
+              v-if="form.type === 'EXPENSE' || form.type === 'INCOME'"
+              label="Đánh giá mức độ hợp lí"
+              prop="reasonableness"
+            >
+              <el-radio-group v-model="form.reasonableness" size="default" class="w-full flex">
+                <el-radio-button label="REASONABLE" class="flex-1">✅ Hợp lí</el-radio-button>
+                <el-radio-button label="NORMAL" class="flex-1">➖ Bình thường</el-radio-button>
+                <el-radio-button label="UNREASONABLE" class="flex-1">⚠️ Không hợp lí</el-radio-button>
+              </el-radio-group>
+            </el-form-item>
+
             <!-- Related Debt Selector (For debt repayment / collection) -->
             <el-form-item
               v-else-if="isDebtSettlementType"
@@ -490,6 +503,7 @@ const form = reactive<FormState>({
   description: '',
   originalDescription: '',
   note: '',
+  reasonableness: undefined,
   allocations: [] as DebtAllocation[]
 })
 
@@ -635,6 +649,7 @@ async function loadTransaction() {
       form.accountId = tx.accountId
       form.toAccountId = tx.toAccountId || ''
       form.categoryId = tx.categoryId || ''
+      form.reasonableness = tx.reasonableness || undefined
       form.debtIds = (tx as any).debtIds || ((tx as any).debtId ? [(tx as any).debtId] : [])
       form.debtId = form.debtIds && form.debtIds.length > 0 ? form.debtIds[0] : ''
       form.personId = (tx as any).personId || ''

@@ -101,6 +101,19 @@
               <el-option label="Đã phân loại" value="CLASSIFIED" />
             </el-select>
           </div>
+
+          <div class="filter-item select-item">
+            <el-select
+              v-model="selectedReasonableness"
+              placeholder="Đánh giá chi tiêu"
+              clearable
+              @change="handleFilterChange"
+            >
+              <el-option label="✅ Hợp lí" value="REASONABLE" />
+              <el-option label="➖ Bình thường" value="NORMAL" />
+              <el-option label="⚠️ Không hợp lí" value="UNREASONABLE" />
+            </el-select>
+          </div>
         </div>
       </div>
     </el-card>
@@ -225,6 +238,39 @@
             </template>
           </el-table-column>
 
+          <el-table-column label="Đánh giá" width="140" align="center">
+            <template #default="{ row }">
+              <el-tag
+                v-if="row.reasonableness === 'REASONABLE'"
+                type="success"
+                size="small"
+                effect="light"
+                round
+              >
+                ✅ Hợp lí
+              </el-tag>
+              <el-tag
+                v-else-if="row.reasonableness === 'NORMAL'"
+                type="info"
+                size="small"
+                effect="light"
+                round
+              >
+                ➖ Bình thường
+              </el-tag>
+              <el-tag
+                v-else-if="row.reasonableness === 'UNREASONABLE'"
+                type="danger"
+                size="small"
+                effect="light"
+                round
+              >
+                ⚠️ Không hợp lí
+              </el-tag>
+              <span v-else class="text-xs text-gray-400">-</span>
+            </template>
+          </el-table-column>
+
           <el-table-column label="Tài khoản" width="150">
             <template #default="{ row }">
               <span class="text-sm">{{ row.account?.name || row.accountName || 'Tài khoản' }}</span>
@@ -345,6 +391,7 @@ const selectedSource = ref<TransactionSource | undefined>()
 const selectedStatus = ref<ClassificationStatus | undefined>(
   (route.query.status as ClassificationStatus) || undefined
 )
+const selectedReasonableness = ref<any>(undefined)
 
 const activeFilterCount = computed(() => {
   let count = 0
@@ -354,6 +401,7 @@ const activeFilterCount = computed(() => {
   if (selectedCategory.value) count++
   if (selectedSource.value) count++
   if (selectedStatus.value) count++
+  if (selectedReasonableness.value) count++
   return count
 })
 
@@ -414,7 +462,8 @@ function handleFilterChange() {
     accountId: selectedAccount.value,
     categoryId: selectedCategory.value,
     source: selectedSource.value,
-    classificationStatus: selectedStatus.value
+    classificationStatus: selectedStatus.value,
+    reasonableness: selectedReasonableness.value
   })
 }
 
@@ -437,6 +486,7 @@ function handleResetFilters() {
   selectedCategory.value = undefined
   selectedSource.value = undefined
   selectedStatus.value = undefined
+  selectedReasonableness.value = undefined
   if (route.query.status) {
     router.replace({ query: {} })
   }

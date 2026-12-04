@@ -15,6 +15,7 @@ export type TransactionType =
 export type TransactionDirection = 'IN' | 'OUT' | 'NONE'
 export type TransactionSource = 'BANK' | 'MANUAL' | 'SYSTEM'
 export type ClassificationStatus = 'UNCLASSIFIED' | 'CLASSIFIED'
+export type TransactionReasonableness = 'REASONABLE' | 'NORMAL' | 'UNREASONABLE'
 export type TransactionStatus = 'POSTED' | 'VOIDED'
 
 export interface Transaction {
@@ -36,6 +37,7 @@ export interface Transaction {
   note?: string
   transactionDate: string
   classificationStatus: ClassificationStatus
+  reasonableness?: TransactionReasonableness | null
   transferGroupId?: string
   toAccountId?: string
   status: TransactionStatus
@@ -64,6 +66,7 @@ export interface CreateTransactionDto {
   note?: string
   transactionDate: string
   classificationStatus?: ClassificationStatus
+  reasonableness?: TransactionReasonableness
   allocations?: DebtAllocation[]
   debtAllocations?: DebtAllocation[]
   debtId?: string // For debt repayment / collection
@@ -82,6 +85,7 @@ export interface TransactionFilterParams {
   type?: TransactionType
   source?: TransactionSource
   classificationStatus?: ClassificationStatus
+  reasonableness?: TransactionReasonableness
   search?: string
   page?: number
   pageSize?: number
