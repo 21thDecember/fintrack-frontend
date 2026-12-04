@@ -109,9 +109,15 @@
               clearable
               @change="handleFilterChange"
             >
-              <el-option label="✅ Hợp lí" value="REASONABLE" />
-              <el-option label="➖ Bình thường" value="NORMAL" />
-              <el-option label="⚠️ Không hợp lí" value="UNREASONABLE" />
+              <el-option label="Hợp lí" value="REASONABLE">
+                <span class="r-menu-item reasonable"><span class="r-dot"></span>Hợp lí</span>
+              </el-option>
+              <el-option label="Bình thường" value="NORMAL">
+                <span class="r-menu-item normal"><span class="r-dot"></span>Bình thường</span>
+              </el-option>
+              <el-option label="Không hợp lí" value="UNREASONABLE">
+                <span class="r-menu-item unreasonable"><span class="r-dot"></span>Không hợp lí</span>
+              </el-option>
             </el-select>
           </div>
         </div>
