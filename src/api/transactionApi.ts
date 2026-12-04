@@ -10,8 +10,14 @@ import type { ApiResponse, PageResponse } from '@/types/api'
 
 export const transactionApi = {
   getTransactions: async (params?: TransactionFilterParams): Promise<PageResponse<Transaction>> => {
+    const queryParams = params
+      ? {
+          ...params,
+          keyword: params.search || undefined
+        }
+      : undefined
     const res = await apiClient.get<ApiResponse<PageResponse<Transaction>>>('/transactions', {
-      params
+      params: queryParams
     })
     return res.data.data
   },
