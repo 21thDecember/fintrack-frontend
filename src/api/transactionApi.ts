@@ -1,4 +1,5 @@
 import apiClient from './client'
+import dayjs from '@/utils/date'
 import type {
   Transaction,
   CreateTransactionDto,
@@ -13,7 +14,17 @@ export const transactionApi = {
     const queryParams = params
       ? {
           ...params,
-          keyword: params.search || undefined
+          keyword: params.search || undefined,
+          startDate: params.startDate
+            ? params.startDate.length === 10
+              ? dayjs(params.startDate).startOf('day').toISOString()
+              : params.startDate
+            : undefined,
+          endDate: params.endDate
+            ? params.endDate.length === 10
+              ? dayjs(params.endDate).endOf('day').toISOString()
+              : params.endDate
+            : undefined
         }
       : undefined
     const res = await apiClient.get<ApiResponse<PageResponse<Transaction>>>('/transactions', {
