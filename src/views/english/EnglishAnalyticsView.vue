@@ -4,15 +4,7 @@
       <div class="title-group">
         <h1 class="page-title">Weekly Review & Analytics <span class="lifeos-pill">LifeOS</span></h1>
       </div>
-      <div class="nav-pills">
-        <router-link to="/english" class="nav-pill">Tổng quan</router-link>
-        <router-link to="/english/listening" class="nav-pill">Listening</router-link>
-        <router-link to="/english/speaking" class="nav-pill">Speaking</router-link>
-        <router-link to="/english/reading" class="nav-pill">Reading</router-link>
-        <router-link to="/english/writing" class="nav-pill">Writing</router-link>
-        <router-link to="/english/vocabulary" class="nav-pill">Từ vựng</router-link>
-        <router-link to="/english/analytics" class="nav-pill active">Weekly Review</router-link>
-      </div>
+      <EnglishSubNav />
     </div>
 
     <el-card shadow="never">
@@ -45,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import EnglishSubNav from '@/components/english/EnglishSubNav.vue'
 import { ref, computed, onMounted } from 'vue'
 import { englishApi } from '@/api/englishApi'
 import { ElMessage } from 'element-plus'

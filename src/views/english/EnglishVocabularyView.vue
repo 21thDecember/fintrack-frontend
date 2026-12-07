@@ -4,12 +4,7 @@
       <div class="title-group">
         <h1 class="page-title">Từ vựng & Ôn tập <span class="lifeos-pill">LifeOS</span></h1>
       </div>
-      <div class="nav-pills">
-        <router-link to="/english" class="nav-pill">Tổng quan</router-link>
-        <router-link to="/english/sessions" class="nav-pill">Phiên học</router-link>
-        <router-link to="/english/vocabulary" class="nav-pill active">Từ vựng & Ôn tập</router-link>
-        <router-link to="/english/resources" class="nav-pill">Tài liệu</router-link>
-      </div>
+      <EnglishSubNav />
     </div>
 
     <el-tabs v-model="activeTab">
@@ -103,6 +98,7 @@
 </template>
 
 <script setup lang="ts">
+import EnglishSubNav from '@/components/english/EnglishSubNav.vue'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { englishApi } from '@/api/englishApi'
 import type { EnglishVocabularyItem } from '@/types/english'

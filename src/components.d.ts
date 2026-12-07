@@ -55,6 +55,7 @@ declare module 'vue' {
     ElTimeline: typeof import('element-plus/es')['ElTimeline']
     ElTimelineItem: typeof import('element-plus/es')['ElTimelineItem']
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
+    EnglishSubNav: typeof import('./components/english/EnglishSubNav.vue')['default']
     IncomeExpenseChart: typeof import('./components/charts/IncomeExpenseChart.vue')['default']
     LearningSubNav: typeof import('./components/learning/LearningSubNav.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']

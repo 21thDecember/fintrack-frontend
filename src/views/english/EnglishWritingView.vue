@@ -4,14 +4,7 @@
       <div class="title-group">
         <h1 class="page-title">Writing & Error Bank <span class="lifeos-pill">LifeOS</span></h1>
       </div>
-      <div class="nav-pills">
-        <router-link to="/english" class="nav-pill">Tổng quan</router-link>
-        <router-link to="/english/sessions" class="nav-pill">Phiên học</router-link>
-        <router-link to="/english/reading" class="nav-pill">Reading</router-link>
-        <router-link to="/english/writing" class="nav-pill active">Writing</router-link>
-        <router-link to="/english/vocabulary" class="nav-pill">Từ vựng</router-link>
-        <router-link to="/english/resources" class="nav-pill">Tài liệu</router-link>
-      </div>
+      <EnglishSubNav />
     </div>
 
     <el-tabs v-model="activeTab">
@@ -108,6 +101,7 @@
 </template>
 
 <script setup lang="ts">
+import EnglishSubNav from '@/components/english/EnglishSubNav.vue'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { englishApi } from '@/api/englishApi'
 import { ElMessage } from 'element-plus'
