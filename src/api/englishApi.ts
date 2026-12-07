@@ -76,7 +76,7 @@ export const englishApi = {
     return res.data.data
   },
   analyzeReading: async (data: { title: string; sourceText: string; readingPurpose: string; runAi: boolean }): Promise<any> => {
-    const res = await apiClient.post<ApiResponse<any>>('/english/reading/analyze', data)
+    const res = await apiClient.post<ApiResponse<any>>('/english/reading/analyze', data, { timeout: 60000 })
     return res.data.data
   },
 
@@ -86,7 +86,7 @@ export const englishApi = {
     return res.data.data
   },
   reviewWriting: async (data: { writingType: string; prompt?: string; originalDraft: string; runAi: boolean }): Promise<any> => {
-    const res = await apiClient.post<ApiResponse<any>>('/english/writing/review', data)
+    const res = await apiClient.post<ApiResponse<any>>('/english/writing/review', data, { timeout: 60000 })
     return res.data.data
   },
   getGrammarErrors: async (): Promise<any[]> => {
