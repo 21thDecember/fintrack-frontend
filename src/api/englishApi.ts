@@ -1,0 +1,72 @@
+import apiClient from './client'
+import type { ApiResponse, PageResponse } from '@/types/api'
+import type {
+  EnglishDashboard,
+  EnglishGoal,
+  EnglishResource,
+  EnglishSession,
+  EnglishVocabularyItem
+} from '@/types/english'
+
+export const englishApi = {
+  getDashboard: async (): Promise<EnglishDashboard> => {
+    const res = await apiClient.get<ApiResponse<EnglishDashboard>>('/english/dashboard')
+    return res.data.data
+  },
+
+  getGoals: async (): Promise<EnglishGoal[]> => {
+    const res = await apiClient.get<ApiResponse<EnglishGoal[]>>('/english/goals')
+    return res.data.data
+  },
+  createGoal: async (data: Partial<EnglishGoal>): Promise<EnglishGoal> => {
+    const res = await apiClient.post<ApiResponse<EnglishGoal>>('/english/goals', data)
+    return res.data.data
+  },
+
+  getResources: async (params?: { page?: number; size?: number; resourceType?: string; keyword?: string }): Promise<PageResponse<EnglishResource>> => {
+    const res = await apiClient.get<ApiResponse<PageResponse<EnglishResource>>>('/english/resources', { params })
+    return res.data.data
+  },
+  createResource: async (data: Partial<EnglishResource>): Promise<EnglishResource> => {
+    const res = await apiClient.post<ApiResponse<EnglishResource>>('/english/resources', data)
+    return res.data.data
+  },
+  deleteResource: async (id: string): Promise<void> => {
+    await apiClient.delete(`/english/resources/${id}`)
+  },
+
+  getSessions: async (params?: { page?: number; size?: number; skill?: string; status?: string }): Promise<PageResponse<EnglishSession>> => {
+    const res = await apiClient.get<ApiResponse<PageResponse<EnglishSession>>>('/english/sessions', { params })
+    return res.data.data
+  },
+  createSession: async (data: Partial<EnglishSession>): Promise<EnglishSession> => {
+    const res = await apiClient.post<ApiResponse<EnglishSession>>('/english/sessions', data)
+    return res.data.data
+  },
+  completeSession: async (id: string, data: { durationSeconds?: number; selfRating?: number; difficulty?: string; outcomeNotes?: string }): Promise<EnglishSession> => {
+    const res = await apiClient.patch<ApiResponse<EnglishSession>>(`/english/sessions/${id}/complete`, data)
+    return res.data.data
+  },
+
+  getVocabulary: async (params?: { page?: number; size?: number; status?: string; keyword?: string }): Promise<PageResponse<EnglishVocabularyItem>> => {
+    const res = await apiClient.get<ApiResponse<PageResponse<EnglishVocabularyItem>>>('/english/vocabulary', { params })
+    return res.data.data
+  },
+  createVocabulary: async (data: Partial<EnglishVocabularyItem>): Promise<EnglishVocabularyItem> => {
+    const res = await apiClient.post<ApiResponse<EnglishVocabularyItem>>('/english/vocabulary', data)
+    return res.data.data
+  },
+  archiveVocabulary: async (id: string): Promise<EnglishVocabularyItem> => {
+    const res = await apiClient.patch<ApiResponse<EnglishVocabularyItem>>(`/english/vocabulary/${id}/archive`)
+    return res.data.data
+  },
+
+  getReviewQueue: async (limit = 20): Promise<EnglishVocabularyItem[]> => {
+    const res = await apiClient.get<ApiResponse<EnglishVocabularyItem[]>>('/english/review/queue', { params: { limit } })
+    return res.data.data
+  },
+  submitReviewAnswer: async (vocabularyId: string, result: 'AGAIN' | 'HARD' | 'GOOD' | 'EASY', reviewMode = 'EN_TO_MEANING'): Promise<EnglishVocabularyItem> => {
+    const res = await apiClient.post<ApiResponse<EnglishVocabularyItem>>(`/english/review/${vocabularyId}/answer`, { result, reviewMode })
+    return res.data.data
+  }
+}

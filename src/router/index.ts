@@ -125,6 +125,30 @@ const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: 'english',
+        name: 'EnglishOverview',
+        component: () => import('@/views/english/EnglishOverviewView.vue'),
+        meta: { title: 'English OS' }
+      },
+      {
+        path: 'english/sessions',
+        name: 'EnglishSessions',
+        component: () => import('@/views/english/EnglishSessionsView.vue'),
+        meta: { title: 'Phiên học English' }
+      },
+      {
+        path: 'english/vocabulary',
+        name: 'EnglishVocabulary',
+        component: () => import('@/views/english/EnglishVocabularyView.vue'),
+        meta: { title: 'Từ vựng & Ôn tập' }
+      },
+      {
+        path: 'english/resources',
+        name: 'EnglishResources',
+        component: () => import('@/views/english/EnglishResourcesView.vue'),
+        meta: { title: 'Kho Tài liệu English' }
+      },
+      {
         path: 'transactions',
         name: 'Transactions',
         component: () => import('@/views/transactions/TransactionListView.vue'),

@@ -475,7 +475,8 @@ const lifeosItems = [
   { path: '/habits', label: 'Thói quen', icon: Timer },
   { path: '/goals', label: 'Mục tiêu', icon: Trophy },
   { path: '/journals', label: 'Nhật ký & Review', icon: EditPen },
-  { path: '/learning', label: 'Học tập & Kỹ năng', icon: Reading }
+  { path: '/learning', label: 'Học tập & Kỹ năng', icon: Reading },
+  { path: '/english', label: 'English OS', icon: Reading }
 ]
 
 // Submenu Items for Finance Module
