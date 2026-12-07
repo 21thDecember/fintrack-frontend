@@ -53,11 +53,20 @@
               <div v-if="parsedFeedback?.issues?.length" class="mb-4">
                 <div class="text-xs font-bold text-amber-600 uppercase mb-2">Chi tiết lỗi ({{ parsedFeedback.issues.length }})</div>
                 <div v-for="(issue, idx) in parsedFeedback.issues" :key="idx" class="issue-item">
-                  <div class="text-xs">
-                    <span class="line-through text-red-500">{{ issue.original }}</span>
-                    → <strong class="text-emerald-600">{{ issue.suggestion }}</strong>
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <el-tag size="small" :type="categoryTagType(issue.category)">{{ categoryLabel(issue.category) }}</el-tag>
+                    <div class="text-xs">
+                      <span class="line-through text-red-500">{{ issue.original }}</span>
+                      → <strong class="text-emerald-600">{{ issue.suggestion }}</strong>
+                    </div>
                   </div>
                   <div class="text-xs text-gray-500 mt-1">{{ issue.explanation }}</div>
+                  <div v-if="issue.practiceExamples?.length" class="mt-2 p-2 rounded bg-slate-50 text-xs text-slate-700">
+                    <div class="font-semibold text-slate-600 mb-1">💡 Ví dụ áp dụng cấu trúc đúng:</div>
+                    <ul class="list-disc pl-4 space-y-0.5">
+                      <li v-for="(ex, eIdx) in issue.practiceExamples" :key="eIdx">{{ ex }}</li>
+                    </ul>
+                  </div>
                   <el-button size="small" text type="primary" class="mt-1" @click="saveToErrorBank(issue)">
                     + Lưu vào Error Bank
                   </el-button>
@@ -110,6 +119,26 @@ const activeTab = ref('editor')
 const saving = ref(false)
 const selectedRecord = ref<any | null>(null)
 const errors = ref<any[]>([])
+
+function categoryLabel(cat?: string) {
+  const map: Record<string, string> = {
+    GRAMMAR: 'Grammar (Ngữ pháp)',
+    VOCABULARY: 'Vocabulary (Từ vựng)',
+    SPELLING: 'Spelling (Chính tả)',
+    COLLOCATION: 'Collocation (Kết hợp từ)',
+    COHERENCE: 'Coherence (Mạch lạc)',
+    NATURALNESS: 'Naturalness (Tự nhiên)',
+  }
+  return map[(cat || '').toUpperCase()] || cat || 'Grammar'
+}
+
+function categoryTagType(cat?: string): '' | 'success' | 'warning' | 'danger' | 'info' {
+  const c = (cat || '').toUpperCase()
+  if (c === 'GRAMMAR' || c === 'SPELLING') return 'danger'
+  if (c === 'VOCABULARY' || c === 'COLLOCATION') return 'warning'
+  if (c === 'COHERENCE' || c === 'NATURALNESS') return 'info'
+  return ''
+}
 
 const form = reactive({
   writingType: 'TECHNICAL_EXPLANATION',
