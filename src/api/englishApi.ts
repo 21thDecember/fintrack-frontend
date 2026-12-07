@@ -100,5 +100,39 @@ export const englishApi = {
   updateErrorStatus: async (id: string, status: string): Promise<any> => {
     const res = await apiClient.patch<ApiResponse<any>>(`/english/grammar/errors/${id}/status`, { status })
     return res.data.data
+  },
+
+  // Listening (Milestone 5)
+  getListeningRecords: async (): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>('/english/listening')
+    return res.data.data
+  },
+  analyzeListening: async (data: { title: string; audioUrl?: string; transcript: string; mode: string; runAi: boolean }): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/listening/analyze', data, { timeout: 60000 })
+    return res.data.data
+  },
+
+  // Speaking (Milestone 6)
+  getSpeakingRecords: async (): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>('/english/speaking')
+    return res.data.data
+  },
+  feedbackSpeaking: async (data: { topic: string; mode: string; transcript: string; durationSeconds?: number; selfRating?: number; runAi: boolean }): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/speaking/feedback', data, { timeout: 60000 })
+    return res.data.data
+  },
+
+  // Weekly Review (Milestone 7)
+  getWeeklyReviews: async (): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>('/english/weekly-reviews')
+    return res.data.data
+  },
+  generateWeeklyReview: async (runAi = true): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/weekly-reviews/generate', { runAi }, { timeout: 60000 })
+    return res.data.data
+  },
+  updateWeeklyReview: async (id: string, data: { userEditedContent?: string; status?: string }): Promise<any> => {
+    const res = await apiClient.put<ApiResponse<any>>(`/english/weekly-reviews/${id}`, data)
+    return res.data.data
   }
 }

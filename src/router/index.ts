@@ -137,6 +137,24 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'Phiên học English' }
       },
       {
+        path: 'english/listening',
+        name: 'EnglishListening',
+        component: () => import('@/views/english/EnglishListeningView.vue'),
+        meta: { title: 'Luyện nghe English' }
+      },
+      {
+        path: 'english/speaking',
+        name: 'EnglishSpeaking',
+        component: () => import('@/views/english/EnglishSpeakingView.vue'),
+        meta: { title: 'Luyện nói English' }
+      },
+      {
+        path: 'english/analytics',
+        name: 'EnglishAnalytics',
+        component: () => import('@/views/english/EnglishAnalyticsView.vue'),
+        meta: { title: 'Tổng kết tuần English' }
+      },
+      {
         path: 'english/reading',
         name: 'EnglishReading',
         component: () => import('@/views/english/EnglishReadingView.vue'),

@@ -12,8 +12,11 @@
         <router-link to="/english/sessions" class="nav-pill">Phiên học</router-link>
         <router-link to="/english/reading" class="nav-pill">Reading</router-link>
         <router-link to="/english/writing" class="nav-pill">Writing</router-link>
+        <router-link to="/english/listening" class="nav-pill">Listening</router-link>
+        <router-link to="/english/speaking" class="nav-pill">Speaking</router-link>
         <router-link to="/english/vocabulary" class="nav-pill">Từ vựng & Ôn tập</router-link>
         <router-link to="/english/resources" class="nav-pill">Tài liệu</router-link>
+        <router-link to="/english/analytics" class="nav-pill">Weekly Review</router-link>
       </div>
     </div>
 
