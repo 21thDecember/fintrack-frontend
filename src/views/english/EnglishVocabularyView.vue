@@ -133,51 +133,58 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="860px" style="max-width: 95vw">
-      <el-form :model="vocabForm" label-position="top">
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px">
-          <el-form-item label="Từ / Cụm từ">
-            <div style="display: flex; gap: 8px; width: 100%">
+    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="960px" top="5vh" style="max-width: 95vw">
+      <el-form :model="vocabForm" label-position="top" size="default">
+        <div class="modal-grid-3">
+          <el-form-item label="Từ / Cụm từ" style="grid-column: span 1">
+            <div style="display: flex; gap: 6px; width: 100%">
               <el-input v-model="vocabForm.term" placeholder="VD: Analytics, idempotent..." @keyup.enter="lookupWithAI" />
               <el-button type="primary" plain :loading="aiLookupLoading" :disabled="!vocabForm.term.trim()" @click="lookupWithAI">
-                AI Tra từ
+                ✨ AI Tra từ
               </el-button>
             </div>
           </el-form-item>
           <el-form-item label="Loại từ (Part of Speech)">
             <el-input v-model="vocabForm.partOfSpeech" placeholder="Noun, Verb, Adj..." />
           </el-form-item>
+          <el-form-item label="3. Pronunciation (Phiên âm & Nghe)">
+            <div style="display: flex; gap: 6px; width: 100%; align-items: center">
+              <el-input v-model="vocabForm.pronunciationText" placeholder="/ˌæn.əˈlɪt.ɪks/" />
+              <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-GB')">🔊 UK</el-button>
+              <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-US')">🔊 US</el-button>
+            </div>
+          </el-form-item>
         </div>
-        <el-form-item label="3. Pronunciation (Phiên âm & Nghe UK / US)">
-          <div style="display: flex; gap: 8px; width: 100%; align-items: center">
-            <el-input v-model="vocabForm.pronunciationText" placeholder="/ˌæn.əˈlɪt.ɪks/" />
-            <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-GB')">🔊 UK</el-button>
-            <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-US')">🔊 US</el-button>
-          </div>
-        </el-form-item>
-        <el-form-item label="1. Meaning (Nghĩa tiếng Việt)">
-          <el-input v-model="vocabForm.meaningVietnamese" placeholder="Phân tích dữ liệu" />
-        </el-form-item>
-        <el-form-item label="2. English definition">
-          <el-input v-model="vocabForm.definitionEnglish" type="textarea" :rows="2" />
-        </el-form-item>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
-          <el-form-item label="4. Collocations – Cụm từ thường đi cùng">
+
+        <div class="modal-grid-2">
+          <el-form-item label="1. Meaning (Nghĩa tiếng Việt)">
+            <el-input v-model="vocabForm.meaningVietnamese" placeholder="Phân tích dữ liệu" />
+          </el-form-item>
+          <el-form-item label="2. English definition">
+            <el-input v-model="vocabForm.definitionEnglish" placeholder="The discovery, interpretation, and communication..." />
+          </el-form-item>
+        </div>
+
+        <div class="modal-grid-3">
+          <el-form-item label="4. Collocations – Cụm từ đi cùng">
             <el-input v-model="vocabForm.collocations" type="textarea" :rows="3" placeholder="- Data analytics&#10;- Business analytics" />
           </el-form-item>
           <el-form-item label="5. Word family – Họ từ">
             <el-input v-model="vocabForm.wordFamily" type="textarea" :rows="3" placeholder="- Analyze (v): Phân tích&#10;- Analysis (n): Sự phân tích" />
           </el-form-item>
+          <el-form-item label="8. Synonyms / Related words">
+            <el-input v-model="vocabForm.synonyms" type="textarea" :rows="3" placeholder="- Analysis&#10;- Data interpretation" />
+          </el-form-item>
         </div>
-        <el-form-item label="6. Example – Ví dụ">
-          <el-input v-model="vocabForm.exampleSentence" type="textarea" :rows="2" />
-        </el-form-item>
-        <el-form-item label="7. My own example – Ví dụ của bản thân">
-          <el-input v-model="vocabForm.learnerExample" type="textarea" :rows="2" placeholder="I use data analytics to improve..." />
-        </el-form-item>
-        <el-form-item label="8. Synonyms / Related words">
-          <el-input v-model="vocabForm.synonyms" type="textarea" :rows="2" placeholder="- Analysis&#10;- Data interpretation" />
-        </el-form-item>
+
+        <div class="modal-grid-2">
+          <el-form-item label="6. Example – Ví dụ">
+            <el-input v-model="vocabForm.exampleSentence" type="textarea" :rows="2" />
+          </el-form-item>
+          <el-form-item label="7. My own example – Ví dụ của bản thân">
+            <el-input v-model="vocabForm.learnerExample" type="textarea" :rows="2" placeholder="I use data analytics to improve..." />
+          </el-form-item>
+        </div>
       </el-form>
       <template #footer>
         <el-button @click="vocabModalOpen = false">Hủy</el-button>
@@ -361,13 +368,13 @@ onMounted(() => {
 }
 .flashcard-scene {
   perspective: 1200px;
-  max-width: 760px;
-  margin: 0 auto;
+  max-width: 680px;
+  margin: 8px auto 16px;
 }
 .flashcard-3d {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 290px;
   transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
   transform-style: preserve-3d;
   cursor: pointer;
@@ -380,27 +387,38 @@ onMounted(() => {
   width: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 16px;
-  padding: 28px 24px;
+  border-radius: 18px;
+  padding: 28px 28px;
   border: 1px solid var(--el-border-color-light, #e4e7ed);
   background: var(--el-bg-color, #ffffff);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
 .flashcard-front {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 360px;
+  gap: 12px;
+  min-height: 290px;
   text-align: center;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.04), rgba(16, 185, 129, 0.04));
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.05), rgba(16, 185, 129, 0.05));
 }
 .flashcard-back {
   position: absolute;
   top: 0;
   left: 0;
   transform: rotateY(180deg);
-  min-height: 360px;
+  min-height: 290px;
+}
+.modal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.modal-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 .pos-badge {
   font-size: 0.75rem;
