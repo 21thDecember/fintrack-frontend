@@ -9,88 +9,174 @@
 
     <el-tabs v-model="activeTab">
       <el-tab-pane :label="`Ôn tập hôm nay (${queue.length})`" name="review">
-        <el-card shadow="never" class="review-card">
-          <div v-if="queue.length === 0" class="text-center py-10">
-            <div class="text-3xl mb-2">🎉</div>
-            <div class="font-bold text-base">Bạn đã hoàn thành hết thẻ đến hạn hôm nay!</div>
-            <el-button class="mt-4" type="primary" plain @click="activeTab = 'bank'">Xem ngân hàng từ vựng</el-button>
+        <div class="review-stage">
+          <div v-if="queue.length === 0" class="empty-review-card">
+            <div class="text-4xl mb-3">🎉</div>
+            <div class="font-bold text-lg text-slate-800">Bạn đã hoàn thành hết thẻ đến hạn hôm nay!</div>
+            <p class="text-sm text-slate-500 mt-1">Quay lại ngân hàng từ vựng để thêm từ mới hoặc xem lại danh sách.</p>
+            <el-button class="mt-5" type="primary" round @click="activeTab = 'bank'">Xem ngân hàng từ vựng</el-button>
           </div>
-          <div v-else class="flashcard-scene">
-            <div class="text-xs text-gray-400 mb-3 text-center">Còn {{ queue.length }} thẻ cần ôn</div>
-            <div class="flashcard-3d" :class="{ 'is-flipped': showAnswer }" @click="!showAnswer && (showAnswer = true)">
-              <!-- Front Face -->
-              <div class="flashcard-face flashcard-front">
-                <div v-if="currentCard.partOfSpeech" class="pos-badge">{{ currentCard.partOfSpeech }}</div>
-                <div class="term-text">{{ currentCard.term }}</div>
-                <div class="flex items-center justify-center gap-2 mt-3" @click.stop>
-                  <span v-if="currentCard.pronunciationText" class="text-sm text-gray-500">{{ currentCard.pronunciationText }}</span>
-                  <el-button size="small" plain round @click="speak(currentCard.term, 'en-GB')">🔊 UK</el-button>
-                  <el-button size="small" plain round @click="speak(currentCard.term, 'en-US')">🔊 US</el-button>
+
+          <div v-else class="flashcard-wrapper">
+            <!-- Header -->
+            <div class="review-header">
+              <div class="review-header-top">
+                <span class="remaining-badge">Còn {{ queue.length }} thẻ cần ôn</span>
+                <div class="flex items-center gap-3">
+                  <span class="progress-counter">{{ reviewedInSession + 1 }} / {{ Math.max(totalQueueCount, queue.length + reviewedInSession) }}</span>
+                  <el-popover placement="bottom-end" :width="220" trigger="click">
+                    <template #reference>
+                      <button type="button" class="settings-btn" title="Cài đặt ôn tập" aria-label="Cài đặt ôn tập">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                      </button>
+                    </template>
+                    <div class="space-y-3 text-sm">
+                      <div class="font-semibold text-slate-700">Cài đặt Flashcard</div>
+                      <div class="flex items-center justify-between">
+                        <span class="text-slate-600">Hiện phiên âm IPA</span>
+                        <el-switch v-model="showIpaOnFront" size="small" />
+                      </div>
+                    </div>
+                  </el-popover>
                 </div>
-                <div class="active-recall-hint mt-8">
-                  🧠 <strong>Active Recall:</strong> Tự nhớ lại <em>nghĩa, cách phát âm, cách sử dụng</em>
-                </div>
-                <el-button class="mt-4" type="primary" size="large" round @click.stop="showAnswer = true">
-                  🔄 Lật thẻ xem đáp án
-                </el-button>
               </div>
+              <div class="progress-track">
+                <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
+              </div>
+            </div>
 
-              <!-- Back Face -->
-              <div class="flashcard-face flashcard-back">
-                <div class="flex items-center justify-between border-b pb-3 mb-4">
-                  <div>
-                    <span class="text-xl font-bold">{{ currentCard.term }}</span>
-                    <span v-if="currentCard.partOfSpeech" class="ml-2 text-xs font-semibold text-indigo-500 uppercase">{{ currentCard.partOfSpeech }}</span>
-                    <span v-if="currentCard.pronunciationText" class="ml-2 text-sm text-gray-400">{{ currentCard.pronunciationText }}</span>
+            <!-- 3D Flip Card -->
+            <div class="flashcard-scene">
+              <div
+                class="flashcard-3d"
+                :class="{ 'is-flipped': showAnswer }"
+                tabindex="0"
+                role="button"
+                :aria-label="showAnswer ? 'Mặt sau flashcard' : 'Lật thẻ xem đáp án'"
+                @click="!showAnswer && (showAnswer = true)"
+                @keydown.enter.prevent="!showAnswer && (showAnswer = true)"
+                @keydown.space.prevent="showAnswer = !showAnswer"
+              >
+                <!-- Front Face -->
+                <div class="flashcard-face flashcard-front">
+                  <div v-if="currentCard.partOfSpeech" class="pos-badge" :class="posClass(currentCard.partOfSpeech)">
+                    {{ currentCard.partOfSpeech }}
                   </div>
-                  <div class="flex items-center gap-2">
-                    <el-button size="small" plain round @click.stop="speak(currentCard.term, 'en-GB')">🔊 UK</el-button>
-                    <el-button size="small" plain round @click.stop="speak(currentCard.term, 'en-US')">🔊 US</el-button>
-                    <el-button size="small" plain round @click.stop="showAnswer = false">↩️ Úp thẻ</el-button>
+                  <h2 class="term-text">{{ currentCard.term }}</h2>
+
+                  <div class="pronunciation-row" @click.stop>
+                    <span v-if="showIpaOnFront && currentCard.pronunciationText" class="ipa-text">
+                      {{ currentCard.pronunciationText }}
+                    </span>
+                    <button
+                      type="button"
+                      class="audio-btn"
+                      :class="{ 'is-speaking': speakingLang === 'en-GB' }"
+                      @click="speak(currentCard.term, 'en-GB')"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                      <span>UK</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="audio-btn"
+                      :class="{ 'is-speaking': speakingLang === 'en-US' }"
+                      @click="speak(currentCard.term, 'en-US')"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                      <span>US</span>
+                    </button>
                   </div>
+
+                  <div class="active-recall-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-blue-600"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+                    <span>Tự nhớ lại nghĩa, cách phát âm, cách sử dụng</span>
+                  </div>
+
+                  <button type="button" class="flip-primary-btn" @click.stop="showAnswer = true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Lật thẻ xem đáp án</span>
+                  </button>
                 </div>
 
-                <div class="back-grid text-left">
-                  <div v-if="currentCard.meaningVietnamese" class="back-item">
-                    <div class="back-label">1. Meaning</div>
-                    <div class="text-base font-bold text-emerald-600">{{ currentCard.meaningVietnamese }}</div>
+                <!-- Back Face -->
+                <div class="flashcard-face flashcard-back" @click.stop>
+                  <div class="back-header">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xl font-bold text-slate-900">{{ currentCard.term }}</span>
+                      <span v-if="currentCard.partOfSpeech" class="pos-badge" :class="posClass(currentCard.partOfSpeech)">{{ currentCard.partOfSpeech }}</span>
+                      <span v-if="currentCard.pronunciationText" class="text-sm text-slate-400">{{ currentCard.pronunciationText }}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" class="audio-btn" :class="{ 'is-speaking': speakingLang === 'en-GB' }" @click="speak(currentCard.term, 'en-GB')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <span>UK</span>
+                      </button>
+                      <button type="button" class="audio-btn" :class="{ 'is-speaking': speakingLang === 'en-US' }" @click="speak(currentCard.term, 'en-US')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <span>US</span>
+                      </button>
+                      <button type="button" class="audio-btn" @click="showAnswer = false">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Úp thẻ</span>
+                      </button>
+                    </div>
                   </div>
-                  <div v-if="currentCard.definitionEnglish" class="back-item">
-                    <div class="back-label">2. English definition</div>
-                    <div class="text-sm text-gray-700">{{ currentCard.definitionEnglish }}</div>
-                  </div>
-                  <div v-if="currentCard.collocations" class="back-item">
-                    <div class="back-label">4. Collocations</div>
-                    <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.collocations }}</div>
-                  </div>
-                  <div v-if="currentCard.wordFamily" class="back-item">
-                    <div class="back-label">5. Word family</div>
-                    <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.wordFamily }}</div>
-                  </div>
-                  <div v-if="currentCard.exampleSentence" class="back-item">
-                    <div class="back-label">6. Example</div>
-                    <div class="text-sm italic text-gray-600 p-2 bg-gray-50 rounded">"{{ currentCard.exampleSentence }}"</div>
-                  </div>
-                  <div v-if="currentCard.learnerExample" class="back-item">
-                    <div class="back-label">7. My own example</div>
-                    <div class="text-sm italic text-indigo-700 p-2 bg-indigo-50 rounded">"{{ currentCard.learnerExample }}"</div>
-                  </div>
-                  <div v-if="currentCard.synonyms" class="back-item" style="grid-column: 1 / -1">
-                    <div class="back-label">8. Synonyms / Related words</div>
-                    <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.synonyms }}</div>
-                  </div>
-                </div>
 
-                <div class="rating-buttons mt-6 pt-4 border-t justify-center" @click.stop>
-                  <el-button type="danger" plain @click="answerCard('AGAIN')">Again (1 ngày)</el-button>
-                  <el-button type="warning" plain @click="answerCard('HARD')">Hard (Giữ mức)</el-button>
-                  <el-button type="primary" @click="answerCard('GOOD')">Good (Mức tiếp)</el-button>
-                  <el-button type="success" @click="answerCard('EASY')">Easy (+2 mức)</el-button>
+                  <div class="back-sections">
+                    <div v-if="currentCard.meaningVietnamese" class="back-block">
+                      <div class="back-label">Meaning</div>
+                      <div class="text-lg font-bold text-slate-900">{{ currentCard.meaningVietnamese }}</div>
+                    </div>
+                    <div v-if="currentCard.definitionEnglish" class="back-block">
+                      <div class="back-label">Definition</div>
+                      <div class="text-sm text-slate-600 leading-relaxed">{{ currentCard.definitionEnglish }}</div>
+                    </div>
+                    <div v-if="currentCard.exampleSentence" class="back-block">
+                      <div class="back-label">Example</div>
+                      <div class="text-sm italic text-slate-700">"{{ currentCard.exampleSentence }}"</div>
+                    </div>
+                    <div v-if="currentCard.learnerExample" class="back-block">
+                      <div class="back-label">Personal note / My example</div>
+                      <div class="text-sm text-indigo-700 bg-indigo-50/70 px-3 py-2 rounded-lg">"{{ currentCard.learnerExample }}"</div>
+                    </div>
+                    <div v-if="currentCard.collocations" class="back-block">
+                      <div class="back-label">Collocations</div>
+                      <div class="text-sm text-slate-600 whitespace-pre-line">{{ currentCard.collocations }}</div>
+                    </div>
+                    <div v-if="currentCard.wordFamily" class="back-block">
+                      <div class="back-label">Word family</div>
+                      <div class="text-sm text-slate-600 whitespace-pre-line">{{ currentCard.wordFamily }}</div>
+                    </div>
+                    <div v-if="currentCard.synonyms" class="back-block" style="grid-column: 1 / -1">
+                      <div class="back-label">Synonyms</div>
+                      <div class="text-sm text-slate-600 whitespace-pre-line">{{ currentCard.synonyms }}</div>
+                    </div>
+                  </div>
+
+                  <div class="rating-grid">
+                    <button type="button" class="rate-btn rate-again" @click="answerCard('AGAIN')">
+                      <span class="rate-title">Again</span>
+                      <span class="rate-desc">Chưa nhớ</span>
+                    </button>
+                    <button type="button" class="rate-btn rate-hard" @click="answerCard('HARD')">
+                      <span class="rate-title">Hard</span>
+                      <span class="rate-desc">Khó nhớ</span>
+                    </button>
+                    <button type="button" class="rate-btn rate-good" @click="answerCard('GOOD')">
+                      <span class="rate-title">Good</span>
+                      <span class="rate-desc">Nhớ được</span>
+                    </button>
+                    <button type="button" class="rate-btn rate-easy" @click="answerCard('EASY')">
+                      <span class="rate-title">Easy</span>
+                      <span class="rate-desc">Nhớ rất tốt</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </el-card>
+        </div>
       </el-tab-pane>
 
       <el-tab-pane label="Ngân hàng từ vựng" name="bank">
@@ -273,9 +359,30 @@ const vocabForm = reactive({
 })
 
 const currentCard = computed(() => queue.value[0])
+const totalQueueCount = ref(0)
+const reviewedInSession = ref(0)
+const showIpaOnFront = ref(true)
+const speakingLang = ref<'en-GB' | 'en-US' | null>(null)
+
+const progressPercent = computed(() => {
+  const total = Math.max(totalQueueCount.value, queue.value.length + reviewedInSession.value)
+  if (total === 0) return 0
+  return Math.min(100, Math.round(((reviewedInSession.value + 1) / total) * 100))
+})
+
+function posClass(pos?: string) {
+  const p = (pos || '').toLowerCase()
+  if (p.includes('noun')) return 'pos-noun'
+  if (p.includes('verb')) return 'pos-verb'
+  if (p.includes('adj')) return 'pos-adj'
+  if (p.includes('adv')) return 'pos-adv'
+  return 'pos-default'
+}
 
 async function loadQueue() {
   queue.value = await englishApi.getReviewQueue(20)
+  totalQueueCount.value = queue.value.length
+  reviewedInSession.value = 0
   showAnswer.value = false
 }
 
@@ -293,6 +400,7 @@ async function answerCard(result: 'AGAIN' | 'HARD' | 'GOOD' | 'EASY') {
   if (!currentCard.value) return
   await englishApi.submitReviewAnswer(currentCard.value.id, result)
   queue.value.shift()
+  reviewedInSession.value += 1
   showAnswer.value = false
   loadVocab()
 }
@@ -304,6 +412,9 @@ function speak(text: string, lang: 'en-GB' | 'en-US') {
   window.speechSynthesis.cancel()
   const utter = new SpeechSynthesisUtterance(text)
   utter.lang = lang
+  speakingLang.value = lang
+  utter.onend = () => { speakingLang.value = null }
+  utter.onerror = () => { speakingLang.value = null }
   window.speechSynthesis.speak(utter)
 }
 
@@ -366,18 +477,94 @@ onMounted(() => {
     &.active { background: rgba(59, 130, 246, 0.12); color: #3B82F6; border-color: rgba(59, 130, 246, 0.3); }
   }
 }
-.flashcard-scene {
-  perspective: 1200px;
+.review-stage {
+  background: #F7F8FC;
+  border-radius: 24px;
+  padding: 28px 20px 40px;
+  display: flex;
+  justify-content: center;
+}
+.empty-review-card {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #E5E7EB;
+  padding: 48px 24px;
+  text-align: center;
+  width: 88%;
   max-width: 680px;
-  margin: 8px auto 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+.flashcard-wrapper {
+  width: 88%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.review-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.remaining-badge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+.progress-counter {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #3478F6;
+}
+.settings-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #ffffff;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  &:hover {
+    color: #3478F6;
+    border-color: #BFDBFE;
+    background: #EFF6FF;
+  }
+}
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3478F6, #8875ED);
+  border-radius: 9999px;
+  transition: width 0.35s ease;
+}
+.flashcard-scene {
+  perspective: 1400px;
+  width: 100%;
 }
 .flashcard-3d {
   position: relative;
   width: 100%;
-  min-height: 290px;
-  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  min-height: 400px;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   transform-style: preserve-3d;
   cursor: pointer;
+  outline: none;
 }
 .flashcard-3d.is-flipped {
   transform: rotateY(180deg);
@@ -387,29 +574,172 @@ onMounted(() => {
   width: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 18px;
-  padding: 28px 28px;
-  border: 1px solid var(--el-border-color-light, #e4e7ed);
-  background: var(--el-bg-color, #ffffff);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  border-radius: 24px;
+  padding: 40px 36px;
+  border: 1px solid #E5E7EB;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
 }
 .flashcard-front {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 290px;
+  gap: 18px;
+  min-height: 400px;
   text-align: center;
-  background: linear-gradient(145deg, rgba(59, 130, 246, 0.05), rgba(16, 185, 129, 0.05));
 }
 .flashcard-back {
   position: absolute;
   top: 0;
   left: 0;
   transform: rotateY(180deg);
-  min-height: 290px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
+.pos-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  &.pos-noun { background: #EFF6FF; color: #3478F6; }
+  &.pos-verb { background: #ECFDF5; color: #059669; }
+  &.pos-adj { background: #F5F3FF; color: #8875ED; }
+  &.pos-adv { background: #FFFBEB; color: #D97706; }
+  &.pos-default { background: #F1F5F9; color: #475569; }
+}
+.term-text {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+  word-break: break-word;
+}
+.pronunciation-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ipa-text {
+  font-size: 1.05rem;
+  color: #64748B;
+  margin-right: 4px;
+}
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: #93C5FD;
+    background: #EFF6FF;
+    color: #3478F6;
+  }
+  &.is-speaking {
+    border-color: #3478F6;
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+}
+.active-recall-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #EFF6FF;
+  color: #1E40AF;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.flip-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 14px;
+  border: none;
+  background: #3478F6;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(52, 120, 246, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    background: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(52, 120, 246, 0.32);
+  }
+}
+.back-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F5F9;
+}
+.back-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.back-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.back-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94A3B8;
+}
+.rating-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+}
+.rate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  .rate-title { font-size: 0.92rem; font-weight: 700; }
+  .rate-desc { font-size: 0.75rem; opacity: 0.85; }
+  &:hover { transform: translateY(-1px); }
+}
+.rate-again { background: #FEF2F2; color: #DC2626; border-color: #FECACA; &:hover { background: #FEE2E2; } }
+.rate-hard { background: #FFFBEB; color: #D97706; border-color: #FDE68A; &:hover { background: #FEF3C7; } }
+.rate-good { background: #EFF6FF; color: #3478F6; border-color: #BFDBFE; &:hover { background: #DBEAFE; } }
+.rate-easy { background: #ECFDF5; color: #059669; border-color: #A7F3D0; &:hover { background: #D1FAE5; } }
+
 .modal-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -420,39 +750,6 @@ onMounted(() => {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-.pos-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 3px 10px;
-  border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.12);
-  color: #6366f1;
-  margin-bottom: 10px;
-}
-.term-text {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--app-text);
-}
-.active-recall-hint {
-  font-size: 0.875rem;
-  color: var(--el-text-color-secondary, #909399);
-}
-.back-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
-}
-.back-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--el-text-color-secondary, #909399);
-  margin-bottom: 4px;
-}
-.rating-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .toolbar-row {
   display: flex;
   justify-content: space-between;
@@ -460,5 +757,13 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .review-stage { padding: 14px 10px 24px; }
+  .flashcard-wrapper { width: 100%; }
+  .flashcard-face { padding: 24px 18px; }
+  .rating-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modal-grid-2, .modal-grid-3 { grid-template-columns: 1fr; }
 }
 </style>
