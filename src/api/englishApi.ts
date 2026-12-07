@@ -68,5 +68,37 @@ export const englishApi = {
   submitReviewAnswer: async (vocabularyId: string, result: 'AGAIN' | 'HARD' | 'GOOD' | 'EASY', reviewMode = 'EN_TO_MEANING'): Promise<EnglishVocabularyItem> => {
     const res = await apiClient.post<ApiResponse<EnglishVocabularyItem>>(`/english/review/${vocabularyId}/answer`, { result, reviewMode })
     return res.data.data
+  },
+
+  // Reading (Milestone 3)
+  getReadingRecords: async (): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>('/english/reading')
+    return res.data.data
+  },
+  analyzeReading: async (data: { title: string; sourceText: string; readingPurpose: string; runAi: boolean }): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/reading/analyze', data)
+    return res.data.data
+  },
+
+  // Writing & Error Bank (Milestone 4)
+  getWritingRecords: async (): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>('/english/writing')
+    return res.data.data
+  },
+  reviewWriting: async (data: { writingType: string; prompt?: string; originalDraft: string; runAi: boolean }): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/writing/review', data)
+    return res.data.data
+  },
+  getGrammarErrors: async (): Promise<any[]> => {
+    const res = await apiClient.get<ApiResponse<any[]>>('/english/grammar/errors')
+    return res.data.data
+  },
+  addGrammarError: async (data: any): Promise<any> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/grammar/errors', data)
+    return res.data.data
+  },
+  updateErrorStatus: async (id: string, status: string): Promise<any> => {
+    const res = await apiClient.patch<ApiResponse<any>>(`/english/grammar/errors/${id}/status`, { status })
+    return res.data.data
   }
 }

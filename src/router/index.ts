@@ -137,6 +137,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'Phiên học English' }
       },
       {
+        path: 'english/reading',
+        name: 'EnglishReading',
+        component: () => import('@/views/english/EnglishReadingView.vue'),
+        meta: { title: 'Reading Workspace' }
+      },
+      {
+        path: 'english/writing',
+        name: 'EnglishWriting',
+        component: () => import('@/views/english/EnglishWritingView.vue'),
+        meta: { title: 'Writing & Error Bank' }
+      },
+      {
         path: 'english/vocabulary',
         name: 'EnglishVocabulary',
         component: () => import('@/views/english/EnglishVocabularyView.vue'),
