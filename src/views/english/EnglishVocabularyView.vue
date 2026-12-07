@@ -59,13 +59,19 @@
 
               <div class="rating-buttons mt-6 justify-center">
                 <el-button type="danger" plain @click="answerCard('AGAIN')">Again (1 ngày)</el-button>
-                <el-button type="warning" plain @click="answerCard('HARD')">Hard (2 ngày)</el-button>
-                <el-button type="primary" @click="answerCard('GOOD')">Good (4 ngày)</el-button>
-                <el-button type="success" @click="answerCard('EASY')">Easy (7 ngày)</el-button>
+                <el-button type="warning" plain @click="answerCard('HARD')">Hard (Giữ mức)</el-button>
+                <el-button type="primary" @click="answerCard('GOOD')">Good (Mức tiếp)</el-button>
+                <el-button type="success" @click="answerCard('EASY')">Easy (+2 mức)</el-button>
               </div>
             </div>
-            <div v-else class="mt-6">
-              <el-button type="primary" size="large" @click="showAnswer = true">Hiện đáp án</el-button>
+            <div v-if="!showAnswer" class="mt-6">
+              <div class="text-sm text-gray-500 mb-3">
+                🧠 <strong>Active Recall:</strong> Tự nhớ lại <em>nghĩa, cách phát âm, cách sử dụng</em> trước khi lật thẻ
+              </div>
+              <el-button type="primary" size="large" @click="showAnswer = true">🔄 Lật thẻ xem đáp án</el-button>
+            </div>
+            <div v-else class="mt-4">
+              <el-button size="small" plain @click="showAnswer = false">↩️ Úp thẻ lại</el-button>
             </div>
           </div>
         </el-card>
