@@ -503,7 +503,7 @@ const form = reactive<FormState>({
   description: '',
   originalDescription: '',
   note: '',
-  reasonableness: undefined,
+  reasonableness: 'NORMAL',
   allocations: [] as DebtAllocation[]
 })
 
