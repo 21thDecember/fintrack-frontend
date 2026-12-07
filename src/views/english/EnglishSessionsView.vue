@@ -13,7 +13,7 @@
     </div>
 
     <el-card shadow="never">
-      <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
+      <div class="toolbar-row">
         <el-select v-model="filterSkill" placeholder="Lọc theo kỹ năng" clearable style="width: 200px" @change="loadSessions">
           <el-option label="🎧 Listening" value="LISTENING" />
           <el-option label="🗣️ Speaking" value="SPEAKING" />
@@ -172,5 +172,13 @@ onMounted(() => {
     color: var(--app-text-muted); background: var(--app-card-bg); border: 1px solid var(--app-card-border);
     &.active { background: rgba(59, 130, 246, 0.12); color: #3B82F6; border-color: rgba(59, 130, 246, 0.3); }
   }
+}
+.toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 </style>

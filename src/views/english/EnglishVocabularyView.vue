@@ -54,7 +54,7 @@
 
       <el-tab-pane label="Ngân hàng từ vựng" name="bank">
         <el-card shadow="never">
-          <div class="flex justify-between items-center mb-4 flex-wrap gap-3">
+          <div class="toolbar-row">
             <el-input v-model="keyword" placeholder="Tìm từ vựng hoặc nghĩa..." clearable style="width: 260px" @input="loadVocab" />
             <el-button type="primary" @click="vocabModalOpen = true">+ Thêm từ vựng</el-button>
           </div>
@@ -188,5 +188,13 @@ onMounted(() => {
   padding: 24px 16px;
   .term-text { font-size: 2rem; font-weight: 800; color: var(--app-text); }
   .rating-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+}
+.toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 </style>

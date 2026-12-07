@@ -96,7 +96,7 @@
 
       <el-card shadow="never" class="section-card">
         <template #header>
-          <div class="flex justify-between items-center">
+          <div class="card-header-row">
             <span class="font-bold">Mục tiêu học tập</span>
             <el-button size="small" type="primary" plain @click="goalModalOpen = true">+ Thêm mục tiêu</el-button>
           </div>
@@ -312,5 +312,11 @@ onMounted(loadDashboard)
     background: rgba(0, 0, 0, 0.02);
     border: 1px solid var(--app-card-border);
   }
+}
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 </style>
