@@ -15,63 +15,79 @@
             <div class="font-bold text-base">Bạn đã hoàn thành hết thẻ đến hạn hôm nay!</div>
             <el-button class="mt-4" type="primary" plain @click="activeTab = 'bank'">Xem ngân hàng từ vựng</el-button>
           </div>
-          <div v-else class="flashcard-box">
-            <div class="text-xs text-gray-400 mb-2">Còn {{ queue.length }} thẻ</div>
-            <div class="term-text">{{ currentCard.term }}</div>
-            <div v-if="currentCard.partOfSpeech" class="text-xs font-semibold uppercase tracking-wide text-indigo-500 mt-1">
-              {{ currentCard.partOfSpeech }}
-            </div>
-            <div class="flex items-center justify-center gap-2 mt-2">
-              <span v-if="currentCard.pronunciationText" class="text-sm text-gray-500">{{ currentCard.pronunciationText }}</span>
-              <el-button size="small" plain round @click="speak(currentCard.term, 'en-GB')">🔊 UK</el-button>
-              <el-button size="small" plain round @click="speak(currentCard.term, 'en-US')">🔊 US</el-button>
-            </div>
-
-            <div v-if="showAnswer" class="answer-box mt-6 text-left">
-              <div v-if="currentCard.meaningVietnamese" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">1. Meaning</div>
-                <div class="text-lg font-bold text-emerald-600">{{ currentCard.meaningVietnamese }}</div>
-              </div>
-              <div v-if="currentCard.definitionEnglish" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">2. English definition</div>
-                <div class="text-sm text-gray-700">{{ currentCard.definitionEnglish }}</div>
-              </div>
-              <div v-if="currentCard.collocations" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">4. Collocations</div>
-                <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.collocations }}</div>
-              </div>
-              <div v-if="currentCard.wordFamily" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">5. Word family</div>
-                <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.wordFamily }}</div>
-              </div>
-              <div v-if="currentCard.exampleSentence" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">6. Example</div>
-                <div class="text-sm italic text-gray-600 p-2 bg-gray-50 rounded">"{{ currentCard.exampleSentence }}"</div>
-              </div>
-              <div v-if="currentCard.learnerExample" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">7. My own example</div>
-                <div class="text-sm italic text-indigo-700 p-2 bg-indigo-50 rounded">"{{ currentCard.learnerExample }}"</div>
-              </div>
-              <div v-if="currentCard.synonyms" class="mb-3">
-                <div class="text-xs font-semibold text-gray-400 uppercase">8. Synonyms / Related words</div>
-                <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.synonyms }}</div>
+          <div v-else class="flashcard-scene">
+            <div class="text-xs text-gray-400 mb-3 text-center">Còn {{ queue.length }} thẻ cần ôn</div>
+            <div class="flashcard-3d" :class="{ 'is-flipped': showAnswer }" @click="!showAnswer && (showAnswer = true)">
+              <!-- Front Face -->
+              <div class="flashcard-face flashcard-front">
+                <div v-if="currentCard.partOfSpeech" class="pos-badge">{{ currentCard.partOfSpeech }}</div>
+                <div class="term-text">{{ currentCard.term }}</div>
+                <div class="flex items-center justify-center gap-2 mt-3" @click.stop>
+                  <span v-if="currentCard.pronunciationText" class="text-sm text-gray-500">{{ currentCard.pronunciationText }}</span>
+                  <el-button size="small" plain round @click="speak(currentCard.term, 'en-GB')">🔊 UK</el-button>
+                  <el-button size="small" plain round @click="speak(currentCard.term, 'en-US')">🔊 US</el-button>
+                </div>
+                <div class="active-recall-hint mt-8">
+                  🧠 <strong>Active Recall:</strong> Tự nhớ lại <em>nghĩa, cách phát âm, cách sử dụng</em>
+                </div>
+                <el-button class="mt-4" type="primary" size="large" round @click.stop="showAnswer = true">
+                  🔄 Lật thẻ xem đáp án
+                </el-button>
               </div>
 
-              <div class="rating-buttons mt-6 justify-center">
-                <el-button type="danger" plain @click="answerCard('AGAIN')">Again (1 ngày)</el-button>
-                <el-button type="warning" plain @click="answerCard('HARD')">Hard (Giữ mức)</el-button>
-                <el-button type="primary" @click="answerCard('GOOD')">Good (Mức tiếp)</el-button>
-                <el-button type="success" @click="answerCard('EASY')">Easy (+2 mức)</el-button>
+              <!-- Back Face -->
+              <div class="flashcard-face flashcard-back">
+                <div class="flex items-center justify-between border-b pb-3 mb-4">
+                  <div>
+                    <span class="text-xl font-bold">{{ currentCard.term }}</span>
+                    <span v-if="currentCard.partOfSpeech" class="ml-2 text-xs font-semibold text-indigo-500 uppercase">{{ currentCard.partOfSpeech }}</span>
+                    <span v-if="currentCard.pronunciationText" class="ml-2 text-sm text-gray-400">{{ currentCard.pronunciationText }}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <el-button size="small" plain round @click.stop="speak(currentCard.term, 'en-GB')">🔊 UK</el-button>
+                    <el-button size="small" plain round @click.stop="speak(currentCard.term, 'en-US')">🔊 US</el-button>
+                    <el-button size="small" plain round @click.stop="showAnswer = false">↩️ Úp thẻ</el-button>
+                  </div>
+                </div>
+
+                <div class="back-grid text-left">
+                  <div v-if="currentCard.meaningVietnamese" class="back-item">
+                    <div class="back-label">1. Meaning</div>
+                    <div class="text-base font-bold text-emerald-600">{{ currentCard.meaningVietnamese }}</div>
+                  </div>
+                  <div v-if="currentCard.definitionEnglish" class="back-item">
+                    <div class="back-label">2. English definition</div>
+                    <div class="text-sm text-gray-700">{{ currentCard.definitionEnglish }}</div>
+                  </div>
+                  <div v-if="currentCard.collocations" class="back-item">
+                    <div class="back-label">4. Collocations</div>
+                    <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.collocations }}</div>
+                  </div>
+                  <div v-if="currentCard.wordFamily" class="back-item">
+                    <div class="back-label">5. Word family</div>
+                    <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.wordFamily }}</div>
+                  </div>
+                  <div v-if="currentCard.exampleSentence" class="back-item">
+                    <div class="back-label">6. Example</div>
+                    <div class="text-sm italic text-gray-600 p-2 bg-gray-50 rounded">"{{ currentCard.exampleSentence }}"</div>
+                  </div>
+                  <div v-if="currentCard.learnerExample" class="back-item">
+                    <div class="back-label">7. My own example</div>
+                    <div class="text-sm italic text-indigo-700 p-2 bg-indigo-50 rounded">"{{ currentCard.learnerExample }}"</div>
+                  </div>
+                  <div v-if="currentCard.synonyms" class="back-item" style="grid-column: 1 / -1">
+                    <div class="back-label">8. Synonyms / Related words</div>
+                    <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.synonyms }}</div>
+                  </div>
+                </div>
+
+                <div class="rating-buttons mt-6 pt-4 border-t justify-center" @click.stop>
+                  <el-button type="danger" plain @click="answerCard('AGAIN')">Again (1 ngày)</el-button>
+                  <el-button type="warning" plain @click="answerCard('HARD')">Hard (Giữ mức)</el-button>
+                  <el-button type="primary" @click="answerCard('GOOD')">Good (Mức tiếp)</el-button>
+                  <el-button type="success" @click="answerCard('EASY')">Easy (+2 mức)</el-button>
+                </div>
               </div>
-            </div>
-            <div v-if="!showAnswer" class="mt-6">
-              <div class="text-sm text-gray-500 mb-3">
-                🧠 <strong>Active Recall:</strong> Tự nhớ lại <em>nghĩa, cách phát âm, cách sử dụng</em> trước khi lật thẻ
-              </div>
-              <el-button type="primary" size="large" @click="showAnswer = true">🔄 Lật thẻ xem đáp án</el-button>
-            </div>
-            <div v-else class="mt-4">
-              <el-button size="small" plain @click="showAnswer = false">↩️ Úp thẻ lại</el-button>
             </div>
           </div>
         </el-card>
@@ -84,24 +100,40 @@
             <el-button type="primary" @click="vocabModalOpen = true">+ Thêm từ vựng</el-button>
           </div>
 
-          <el-table :data="vocabList" v-loading="loading" style="width: 100%">
-            <el-table-column prop="term" label="Từ / Cụm từ" min-width="160">
+          <el-table :data="vocabList" v-loading="loading" style="width: 100%; cursor: pointer" @row-click="openDetail">
+            <el-table-column prop="term" label="Từ / Cụm từ" min-width="170">
               <template #default="{ row }">
-                <strong>{{ row.term }}</strong>
+                <div class="flex items-center gap-2">
+                  <strong>{{ row.term }}</strong>
+                  <el-tag v-if="row.partOfSpeech" size="small" type="info">{{ row.partOfSpeech }}</el-tag>
+                </div>
                 <div v-if="row.pronunciationText" class="text-xs text-gray-400">{{ row.pronunciationText }}</div>
               </template>
             </el-table-column>
+            <el-table-column label="Phát âm" width="130" align="center">
+              <template #default="{ row }">
+                <div class="flex items-center justify-center gap-1" @click.stop>
+                  <el-button size="small" plain circle title="Phát âm UK" @click="speak(row.term, 'en-GB')">🇬🇧</el-button>
+                  <el-button size="small" plain circle title="Phát âm US" @click="speak(row.term, 'en-US')">🇺🇸</el-button>
+                </div>
+              </template>
+            </el-table-column>
             <el-table-column prop="meaningVietnamese" label="Nghĩa tiếng Việt" min-width="180" />
-            <el-table-column prop="exampleSentence" label="Ví dụ" min-width="220" />
-            <el-table-column label="Chu kỳ" width="100" align="center">
+            <el-table-column prop="exampleSentence" label="Ví dụ" min-width="220" show-overflow-tooltip />
+            <el-table-column label="Chu kỳ" width="90" align="center">
               <template #default="{ row }">{{ row.intervalDays }} ngày</template>
+            </el-table-column>
+            <el-table-column label="" width="95" align="center">
+              <template #default="{ row }">
+                <el-button size="small" type="primary" plain @click.stop="openDetail(row)">Chi tiết</el-button>
+              </template>
             </el-table-column>
           </el-table>
         </el-card>
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="600px">
+    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="860px" style="max-width: 95vw">
       <el-form :model="vocabForm" label-position="top">
         <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px">
           <el-form-item label="Từ / Cụm từ">
@@ -152,6 +184,48 @@
         <el-button type="primary" @click="saveVocab">Lưu từ vựng</el-button>
       </template>
     </el-dialog>
+
+    <!-- Detail Modal -->
+    <el-dialog v-model="detailModalOpen" :title="selectedVocab ? `${selectedVocab.term} ${selectedVocab.partOfSpeech ? '(' + selectedVocab.partOfSpeech + ')' : ''}` : 'Chi tiết từ vựng'" width="760px" style="max-width: 95vw">
+      <div v-if="selectedVocab" class="space-y-4">
+        <div class="flex items-center gap-3 pb-3 border-b">
+          <span v-if="selectedVocab.pronunciationText" class="text-base text-gray-500">{{ selectedVocab.pronunciationText }}</span>
+          <el-button size="small" plain round @click="speak(selectedVocab.term, 'en-GB')">🔊 UK</el-button>
+          <el-button size="small" plain round @click="speak(selectedVocab.term, 'en-US')">🔊 US</el-button>
+          <el-tag size="small" type="success" class="ml-auto">Chu kỳ: {{ selectedVocab.intervalDays }} ngày</el-tag>
+        </div>
+        <div class="back-grid">
+          <div v-if="selectedVocab.meaningVietnamese">
+            <div class="back-label">1. Meaning</div>
+            <div class="text-base font-bold text-emerald-600">{{ selectedVocab.meaningVietnamese }}</div>
+          </div>
+          <div v-if="selectedVocab.definitionEnglish">
+            <div class="back-label">2. English definition</div>
+            <div class="text-sm text-gray-700">{{ selectedVocab.definitionEnglish }}</div>
+          </div>
+          <div v-if="selectedVocab.collocations">
+            <div class="back-label">4. Collocations</div>
+            <div class="text-sm text-gray-700 whitespace-pre-line">{{ selectedVocab.collocations }}</div>
+          </div>
+          <div v-if="selectedVocab.wordFamily">
+            <div class="back-label">5. Word family</div>
+            <div class="text-sm text-gray-700 whitespace-pre-line">{{ selectedVocab.wordFamily }}</div>
+          </div>
+          <div v-if="selectedVocab.exampleSentence">
+            <div class="back-label">6. Example</div>
+            <div class="text-sm italic text-gray-600 p-2 bg-gray-50 rounded">"{{ selectedVocab.exampleSentence }}"</div>
+          </div>
+          <div v-if="selectedVocab.learnerExample">
+            <div class="back-label">7. My own example</div>
+            <div class="text-sm italic text-indigo-700 p-2 bg-indigo-50 rounded">"{{ selectedVocab.learnerExample }}"</div>
+          </div>
+          <div v-if="selectedVocab.synonyms" style="grid-column: 1 / -1">
+            <div class="back-label">8. Synonyms / Related words</div>
+            <div class="text-sm text-gray-700 whitespace-pre-line">{{ selectedVocab.synonyms }}</div>
+          </div>
+        </div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -169,6 +243,13 @@ const vocabList = ref<EnglishVocabularyItem[]>([])
 const keyword = ref('')
 const showAnswer = ref(false)
 const vocabModalOpen = ref(false)
+const detailModalOpen = ref(false)
+const selectedVocab = ref<EnglishVocabularyItem | null>(null)
+
+function openDetail(row: any) {
+  selectedVocab.value = row
+  detailModalOpen.value = true
+}
 
 const vocabForm = reactive({
   term: '',
@@ -278,12 +359,82 @@ onMounted(() => {
     &.active { background: rgba(59, 130, 246, 0.12); color: #3B82F6; border-color: rgba(59, 130, 246, 0.3); }
   }
 }
-.flashcard-box {
-  text-align: center;
-  padding: 24px 16px;
-  .term-text { font-size: 2rem; font-weight: 800; color: var(--app-text); }
-  .rating-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.flashcard-scene {
+  perspective: 1200px;
+  max-width: 760px;
+  margin: 0 auto;
 }
+.flashcard-3d {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.flashcard-3d.is-flipped {
+  transform: rotateY(180deg);
+  cursor: default;
+}
+.flashcard-face {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 28px 24px;
+  border: 1px solid var(--el-border-color-light, #e4e7ed);
+  background: var(--el-bg-color, #ffffff);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+.flashcard-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.04), rgba(16, 185, 129, 0.04));
+}
+.flashcard-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateY(180deg);
+  min-height: 360px;
+}
+.pos-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366f1;
+  margin-bottom: 10px;
+}
+.term-text {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--app-text);
+}
+.active-recall-hint {
+  font-size: 0.875rem;
+  color: var(--el-text-color-secondary, #909399);
+}
+.back-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.back-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--el-text-color-secondary, #909399);
+  margin-bottom: 4px;
+}
+.rating-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .toolbar-row {
   display: flex;
   justify-content: space-between;
