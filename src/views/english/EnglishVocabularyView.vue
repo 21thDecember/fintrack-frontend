@@ -18,22 +18,46 @@
           <div v-else class="flashcard-box">
             <div class="text-xs text-gray-400 mb-2">Còn {{ queue.length }} thẻ</div>
             <div class="term-text">{{ currentCard.term }}</div>
-            <div v-if="currentCard.pronunciationText" class="text-sm text-gray-500 mt-1">
-              {{ currentCard.pronunciationText }}
+            <div v-if="currentCard.partOfSpeech" class="text-xs font-semibold uppercase tracking-wide text-indigo-500 mt-1">
+              {{ currentCard.partOfSpeech }}
+            </div>
+            <div class="flex items-center justify-center gap-2 mt-2">
+              <span v-if="currentCard.pronunciationText" class="text-sm text-gray-500">{{ currentCard.pronunciationText }}</span>
+              <el-button size="small" plain round @click="speak(currentCard.term, 'en-GB')">🔊 UK</el-button>
+              <el-button size="small" plain round @click="speak(currentCard.term, 'en-US')">🔊 US</el-button>
             </div>
 
-            <div v-if="showAnswer" class="answer-box mt-6">
-              <div v-if="currentCard.meaningVietnamese" class="text-lg font-bold text-emerald-600">
-                {{ currentCard.meaningVietnamese }}
+            <div v-if="showAnswer" class="answer-box mt-6 text-left">
+              <div v-if="currentCard.meaningVietnamese" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">1. Meaning</div>
+                <div class="text-lg font-bold text-emerald-600">{{ currentCard.meaningVietnamese }}</div>
               </div>
-              <div v-if="currentCard.definitionEnglish" class="text-sm text-gray-600 mt-2">
-                {{ currentCard.definitionEnglish }}
+              <div v-if="currentCard.definitionEnglish" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">2. English definition</div>
+                <div class="text-sm text-gray-700">{{ currentCard.definitionEnglish }}</div>
               </div>
-              <div v-if="currentCard.exampleSentence" class="text-sm italic text-gray-500 mt-3 p-3 bg-gray-50 rounded-lg">
-                "{{ currentCard.exampleSentence }}"
+              <div v-if="currentCard.collocations" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">4. Collocations</div>
+                <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.collocations }}</div>
+              </div>
+              <div v-if="currentCard.wordFamily" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">5. Word family</div>
+                <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.wordFamily }}</div>
+              </div>
+              <div v-if="currentCard.exampleSentence" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">6. Example</div>
+                <div class="text-sm italic text-gray-600 p-2 bg-gray-50 rounded">"{{ currentCard.exampleSentence }}"</div>
+              </div>
+              <div v-if="currentCard.learnerExample" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">7. My own example</div>
+                <div class="text-sm italic text-indigo-700 p-2 bg-indigo-50 rounded">"{{ currentCard.learnerExample }}"</div>
+              </div>
+              <div v-if="currentCard.synonyms" class="mb-3">
+                <div class="text-xs font-semibold text-gray-400 uppercase">8. Synonyms / Related words</div>
+                <div class="text-sm text-gray-700 whitespace-pre-line">{{ currentCard.synonyms }}</div>
               </div>
 
-              <div class="rating-buttons mt-6">
+              <div class="rating-buttons mt-6 justify-center">
                 <el-button type="danger" plain @click="answerCard('AGAIN')">Again (1 ngày)</el-button>
                 <el-button type="warning" plain @click="answerCard('HARD')">Hard (2 ngày)</el-button>
                 <el-button type="primary" @click="answerCard('GOOD')">Good (4 ngày)</el-button>
@@ -71,27 +95,50 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="480px">
+    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="600px">
       <el-form :model="vocabForm" label-position="top">
-        <el-form-item label="Từ / Cụm từ">
-          <div style="display: flex; gap: 8px; width: 100%">
-            <el-input v-model="vocabForm.term" placeholder="VD: idempotent, tradeoff..." @keyup.enter="lookupWithAI" />
-            <el-button type="primary" plain :loading="aiLookupLoading" :disabled="!vocabForm.term.trim()" @click="lookupWithAI">
-              AI Tra từ
-            </el-button>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px">
+          <el-form-item label="Từ / Cụm từ">
+            <div style="display: flex; gap: 8px; width: 100%">
+              <el-input v-model="vocabForm.term" placeholder="VD: Analytics, idempotent..." @keyup.enter="lookupWithAI" />
+              <el-button type="primary" plain :loading="aiLookupLoading" :disabled="!vocabForm.term.trim()" @click="lookupWithAI">
+                AI Tra từ
+              </el-button>
+            </div>
+          </el-form-item>
+          <el-form-item label="Loại từ (Part of Speech)">
+            <el-input v-model="vocabForm.partOfSpeech" placeholder="Noun, Verb, Adj..." />
+          </el-form-item>
+        </div>
+        <el-form-item label="3. Pronunciation (Phiên âm & Nghe UK / US)">
+          <div style="display: flex; gap: 8px; width: 100%; align-items: center">
+            <el-input v-model="vocabForm.pronunciationText" placeholder="/ˌæn.əˈlɪt.ɪks/" />
+            <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-GB')">🔊 UK</el-button>
+            <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-US')">🔊 US</el-button>
           </div>
         </el-form-item>
-        <el-form-item label="Phiên âm">
-          <el-input v-model="vocabForm.pronunciationText" placeholder="/ˌaɪ.dɛmˈpoʊ.tənt/" />
+        <el-form-item label="1. Meaning (Nghĩa tiếng Việt)">
+          <el-input v-model="vocabForm.meaningVietnamese" placeholder="Phân tích dữ liệu" />
         </el-form-item>
-        <el-form-item label="Nghĩa tiếng Việt">
-          <el-input v-model="vocabForm.meaningVietnamese" />
-        </el-form-item>
-        <el-form-item label="Định nghĩa tiếng Anh">
+        <el-form-item label="2. English definition">
           <el-input v-model="vocabForm.definitionEnglish" type="textarea" :rows="2" />
         </el-form-item>
-        <el-form-item label="Câu ví dụ">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+          <el-form-item label="4. Collocations – Cụm từ thường đi cùng">
+            <el-input v-model="vocabForm.collocations" type="textarea" :rows="3" placeholder="- Data analytics&#10;- Business analytics" />
+          </el-form-item>
+          <el-form-item label="5. Word family – Họ từ">
+            <el-input v-model="vocabForm.wordFamily" type="textarea" :rows="3" placeholder="- Analyze (v): Phân tích&#10;- Analysis (n): Sự phân tích" />
+          </el-form-item>
+        </div>
+        <el-form-item label="6. Example – Ví dụ">
           <el-input v-model="vocabForm.exampleSentence" type="textarea" :rows="2" />
+        </el-form-item>
+        <el-form-item label="7. My own example – Ví dụ của bản thân">
+          <el-input v-model="vocabForm.learnerExample" type="textarea" :rows="2" placeholder="I use data analytics to improve..." />
+        </el-form-item>
+        <el-form-item label="8. Synonyms / Related words">
+          <el-input v-model="vocabForm.synonyms" type="textarea" :rows="2" placeholder="- Analysis&#10;- Data interpretation" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -119,10 +166,15 @@ const vocabModalOpen = ref(false)
 
 const vocabForm = reactive({
   term: '',
+  partOfSpeech: '',
   pronunciationText: '',
   meaningVietnamese: '',
   definitionEnglish: '',
+  collocations: '',
+  wordFamily: '',
   exampleSentence: '',
+  learnerExample: '',
+  synonyms: '',
   itemType: 'WORD' as const
 })
 
@@ -153,15 +205,28 @@ async function answerCard(result: 'AGAIN' | 'HARD' | 'GOOD' | 'EASY') {
 
 const aiLookupLoading = ref(false)
 
+function speak(text: string, lang: 'en-GB' | 'en-US') {
+  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return
+  window.speechSynthesis.cancel()
+  const utter = new SpeechSynthesisUtterance(text)
+  utter.lang = lang
+  window.speechSynthesis.speak(utter)
+}
+
 async function lookupWithAI() {
   if (!vocabForm.term.trim()) return
   aiLookupLoading.value = true
   try {
-    const res = await englishApi.lookupVocabulary(vocabForm.term.trim())
+    const res: any = await englishApi.lookupVocabulary(vocabForm.term.trim())
+    if (res.partOfSpeech) vocabForm.partOfSpeech = res.partOfSpeech
     if (res.pronunciationText) vocabForm.pronunciationText = res.pronunciationText
     if (res.meaningVietnamese) vocabForm.meaningVietnamese = res.meaningVietnamese
     if (res.definitionEnglish) vocabForm.definitionEnglish = res.definitionEnglish
+    if (res.collocations) vocabForm.collocations = res.collocations
+    if (res.wordFamily) vocabForm.wordFamily = res.wordFamily
     if (res.exampleSentence) vocabForm.exampleSentence = res.exampleSentence
+    if (res.learnerExample) vocabForm.learnerExample = res.learnerExample
+    if (res.synonyms) vocabForm.synonyms = res.synonyms
     ElMessage.success('Đã tra từ bằng AI!')
   } catch (e: any) {
     ElMessage.error(e?.response?.data?.message || 'Không thể tra từ bằng AI')
@@ -175,7 +240,11 @@ async function saveVocab() {
   await englishApi.createVocabulary(vocabForm)
   ElMessage.success('Đã thêm từ vựng!')
   vocabModalOpen.value = false
-  Object.assign(vocabForm, { term: '', pronunciationText: '', meaningVietnamese: '', definitionEnglish: '', exampleSentence: '' })
+  Object.assign(vocabForm, {
+    term: '', partOfSpeech: '', pronunciationText: '', meaningVietnamese: '',
+    definitionEnglish: '', collocations: '', wordFamily: '', exampleSentence: '',
+    learnerExample: '', synonyms: ''
+  })
   loadQueue()
   loadVocab()
 }

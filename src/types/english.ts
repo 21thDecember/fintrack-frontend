@@ -70,6 +70,10 @@ export interface EnglishVocabularyItem {
   meaningVietnamese?: string
   exampleSentence?: string
   learnerExample?: string
+  partOfSpeech?: string
+  collocations?: string
+  wordFamily?: string
+  synonyms?: string
   tags?: string
   level?: string
   status: 'ACTIVE' | 'MASTERED' | 'ARCHIVED'
