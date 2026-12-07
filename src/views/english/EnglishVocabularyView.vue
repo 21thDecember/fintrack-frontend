@@ -74,7 +74,12 @@
     <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="480px">
       <el-form :model="vocabForm" label-position="top">
         <el-form-item label="Từ / Cụm từ">
-          <el-input v-model="vocabForm.term" placeholder="VD: idempotent, tradeoff..." />
+          <div style="display: flex; gap: 8px; width: 100%">
+            <el-input v-model="vocabForm.term" placeholder="VD: idempotent, tradeoff..." @keyup.enter="lookupWithAI" />
+            <el-button type="primary" plain :loading="aiLookupLoading" :disabled="!vocabForm.term.trim()" @click="lookupWithAI">
+              AI Tra từ
+            </el-button>
+          </div>
         </el-form-item>
         <el-form-item label="Phiên âm">
           <el-input v-model="vocabForm.pronunciationText" placeholder="/ˌaɪ.dɛmˈpoʊ.tənt/" />
@@ -144,6 +149,25 @@ async function answerCard(result: 'AGAIN' | 'HARD' | 'GOOD' | 'EASY') {
   queue.value.shift()
   showAnswer.value = false
   loadVocab()
+}
+
+const aiLookupLoading = ref(false)
+
+async function lookupWithAI() {
+  if (!vocabForm.term.trim()) return
+  aiLookupLoading.value = true
+  try {
+    const res = await englishApi.lookupVocabulary(vocabForm.term.trim())
+    if (res.pronunciationText) vocabForm.pronunciationText = res.pronunciationText
+    if (res.meaningVietnamese) vocabForm.meaningVietnamese = res.meaningVietnamese
+    if (res.definitionEnglish) vocabForm.definitionEnglish = res.definitionEnglish
+    if (res.exampleSentence) vocabForm.exampleSentence = res.exampleSentence
+    ElMessage.success('Đã tra từ bằng AI!')
+  } catch (e: any) {
+    ElMessage.error(e?.response?.data?.message || 'Không thể tra từ bằng AI')
+  } finally {
+    aiLookupLoading.value = false
+  }
 }
 
 async function saveVocab() {
