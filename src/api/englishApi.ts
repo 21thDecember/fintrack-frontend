@@ -60,6 +60,13 @@ export const englishApi = {
     const res = await apiClient.patch<ApiResponse<EnglishVocabularyItem>>(`/english/vocabulary/${id}/archive`)
     return res.data.data
   },
+  updateVocabulary: async (id: string, data: Partial<EnglishVocabularyItem>): Promise<EnglishVocabularyItem> => {
+    const res = await apiClient.put<ApiResponse<EnglishVocabularyItem>>(`/english/vocabulary/${id}`, data)
+    return res.data.data
+  },
+  deleteVocabulary: async (id: string): Promise<void> => {
+    await apiClient.delete(`/english/vocabulary/${id}`)
+  },
   lookupVocabulary: async (term: string): Promise<{ pronunciationText?: string; meaningVietnamese?: string; definitionEnglish?: string; exampleSentence?: string }> => {
     const res = await apiClient.post<ApiResponse<any>>('/english/vocabulary/ai-lookup', { term }, { timeout: 60000 })
     return res.data.data

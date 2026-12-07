@@ -183,7 +183,7 @@
         <el-card shadow="never">
           <div class="toolbar-row">
             <el-input v-model="keyword" placeholder="Tìm từ vựng hoặc nghĩa..." clearable style="width: 260px" @input="loadVocab" />
-            <el-button type="primary" @click="vocabModalOpen = true">+ Thêm từ vựng</el-button>
+            <el-button type="primary" @click="openAdd">+ Thêm từ vựng</el-button>
           </div>
 
           <el-table :data="vocabList" v-loading="loading" style="width: 100%; cursor: pointer" @row-click="openDetail">
@@ -196,7 +196,7 @@
                 <div v-if="row.pronunciationText" class="text-xs text-gray-400">{{ row.pronunciationText }}</div>
               </template>
             </el-table-column>
-            <el-table-column label="Phát âm" width="130" align="center">
+            <el-table-column label="Phát âm" width="110" align="center">
               <template #default="{ row }">
                 <div class="flex items-center justify-center gap-1" @click.stop>
                   <el-button size="small" plain circle title="Phát âm UK" @click="speak(row.term, 'en-GB')">🇬🇧</el-button>
@@ -204,14 +204,20 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="meaningVietnamese" label="Nghĩa tiếng Việt" min-width="180" />
-            <el-table-column prop="exampleSentence" label="Ví dụ" min-width="220" show-overflow-tooltip />
-            <el-table-column label="Chu kỳ" width="90" align="center">
-              <template #default="{ row }">{{ row.intervalDays }} ngày</template>
-            </el-table-column>
-            <el-table-column label="" width="95" align="center">
+            <el-table-column prop="meaningVietnamese" label="Nghĩa tiếng Việt" min-width="170" />
+            <el-table-column label="Ôn tiếp theo" width="120" align="center">
               <template #default="{ row }">
-                <el-button size="small" type="primary" plain @click.stop="openDetail(row)">Chi tiết</el-button>
+                <div>{{ row.intervalDays }} ngày</div>
+                <div v-if="row.nextReviewAt" class="text-xs text-gray-400">{{ formatDate(row.nextReviewAt) }}</div>
+              </template>
+            </el-table-column>
+            <el-table-column label="Thao tác" width="210" align="center">
+              <template #default="{ row }">
+                <div class="flex items-center justify-center gap-1" @click.stop>
+                  <el-button size="small" plain @click="openDetail(row)">Chi tiết</el-button>
+                  <el-button size="small" type="primary" plain @click="openEdit(row)">Sửa</el-button>
+                  <el-button size="small" type="danger" plain @click="confirmDelete(row)">Xóa</el-button>
+                </div>
               </template>
             </el-table-column>
           </el-table>
@@ -219,7 +225,7 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="vocabModalOpen" title="Thêm từ vựng mới" width="960px" top="5vh" style="max-width: 95vw">
+    <el-dialog v-model="vocabModalOpen" :title="editingVocabId ? 'Chỉnh sửa từ vựng' : 'Thêm từ vựng mới'" width="960px" top="5vh" style="max-width: 95vw">
       <el-form :model="vocabForm" label-position="top" size="default">
         <div class="modal-grid-3">
           <el-form-item label="Từ / Cụm từ" style="grid-column: span 1">
@@ -269,6 +275,20 @@
           </el-form-item>
           <el-form-item label="7. My own example – Ví dụ của bản thân">
             <el-input v-model="vocabForm.learnerExample" type="textarea" :rows="2" placeholder="I use data analytics to improve..." />
+          </el-form-item>
+        </div>
+
+        <div v-if="editingVocabId" class="modal-grid-2">
+          <el-form-item label="Ngày recall tiếp theo">
+            <el-date-picker
+              v-model="vocabForm.nextReviewAt"
+              type="datetime"
+              placeholder="Chọn ngày ôn tập tiếp theo"
+              style="width: 100%"
+            />
+          </el-form-item>
+          <el-form-item label="Chu kỳ hiện tại (ngày)">
+            <el-input-number v-model="vocabForm.intervalDays" :min="0" style="width: 100%" />
           </el-form-item>
         </div>
       </el-form>
@@ -327,7 +347,7 @@ import EnglishSubNav from '@/components/english/EnglishSubNav.vue'
 import { ref, reactive, computed, onMounted } from 'vue'
 import { englishApi } from '@/api/englishApi'
 import type { EnglishVocabularyItem } from '@/types/english'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const activeTab = ref('review')
 const loading = ref(false)
@@ -336,12 +356,18 @@ const vocabList = ref<EnglishVocabularyItem[]>([])
 const keyword = ref('')
 const showAnswer = ref(false)
 const vocabModalOpen = ref(false)
+const editingVocabId = ref<string | null>(null)
 const detailModalOpen = ref(false)
 const selectedVocab = ref<EnglishVocabularyItem | null>(null)
 
 function openDetail(row: any) {
   selectedVocab.value = row
   detailModalOpen.value = true
+}
+
+function formatDate(iso?: string) {
+  if (!iso) return ''
+  return new Date(iso).toLocaleDateString('vi-VN')
 }
 
 const vocabForm = reactive({
@@ -355,6 +381,8 @@ const vocabForm = reactive({
   exampleSentence: '',
   learnerExample: '',
   synonyms: '',
+  nextReviewAt: null as Date | string | null,
+  intervalDays: 0,
   itemType: 'WORD' as const
 })
 
@@ -440,16 +468,68 @@ async function lookupWithAI() {
   }
 }
 
-async function saveVocab() {
-  if (!vocabForm.term.trim()) return
-  await englishApi.createVocabulary(vocabForm)
-  ElMessage.success('Đã thêm từ vựng!')
-  vocabModalOpen.value = false
+function openAdd() {
+  editingVocabId.value = null
   Object.assign(vocabForm, {
     term: '', partOfSpeech: '', pronunciationText: '', meaningVietnamese: '',
     definitionEnglish: '', collocations: '', wordFamily: '', exampleSentence: '',
-    learnerExample: '', synonyms: ''
+    learnerExample: '', synonyms: '', nextReviewAt: null, intervalDays: 0
   })
+  vocabModalOpen.value = true
+}
+
+function openEdit(row: any) {
+  editingVocabId.value = row.id
+  Object.assign(vocabForm, {
+    term: row.term || '',
+    partOfSpeech: row.partOfSpeech || '',
+    pronunciationText: row.pronunciationText || '',
+    meaningVietnamese: row.meaningVietnamese || '',
+    definitionEnglish: row.definitionEnglish || '',
+    collocations: row.collocations || '',
+    wordFamily: row.wordFamily || '',
+    exampleSentence: row.exampleSentence || '',
+    learnerExample: row.learnerExample || '',
+    synonyms: row.synonyms || '',
+    nextReviewAt: row.nextReviewAt ? new Date(row.nextReviewAt) : null,
+    intervalDays: row.intervalDays ?? 0
+  })
+  vocabModalOpen.value = true
+}
+
+async function confirmDelete(row: any) {
+  try {
+    await ElMessageBox.confirm(`Bạn có chắc muốn xóa từ "${row.term}" khỏi kho từ vựng?`, 'Xác nhận xóa', {
+      type: 'warning',
+      confirmButtonText: 'Xóa',
+      cancelButtonText: 'Hủy'
+    })
+    await englishApi.deleteVocabulary(row.id)
+    ElMessage.success('Đã xóa từ vựng!')
+    loadQueue()
+    loadVocab()
+  } catch {
+    // cancelled
+  }
+}
+
+async function saveVocab() {
+  if (!vocabForm.term.trim()) return
+  const payload: any = { ...vocabForm }
+  if (payload.nextReviewAt instanceof Date) {
+    payload.nextReviewAt = payload.nextReviewAt.toISOString()
+  }
+  if (editingVocabId.value) {
+    await englishApi.updateVocabulary(editingVocabId.value, payload)
+    ElMessage.success('Đã cập nhật từ vựng!')
+  } else {
+    delete payload.nextReviewAt
+    delete payload.intervalDays
+    await englishApi.createVocabulary(payload)
+    ElMessage.success('Đã thêm từ vựng!')
+  }
+  vocabModalOpen.value = false
+  editingVocabId.value = null
   loadQueue()
   loadVocab()
 }
