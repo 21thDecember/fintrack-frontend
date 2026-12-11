@@ -2,7 +2,7 @@
   <div class="english-page">
     <div class="page-top-bar">
       <div class="title-group">
-        <h1 class="page-title">Weekly Review & Analytics <span class="lifeos-pill">LifeOS</span></h1>
+        <h1 class="page-title">Weekly Review & Analytics</h1>
       </div>
       <EnglishSubNav />
     </div>

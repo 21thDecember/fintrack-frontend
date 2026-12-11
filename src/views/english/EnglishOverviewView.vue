@@ -4,7 +4,6 @@
       <div class="title-group">
         <h1 class="page-title">
           English OS
-          <span class="lifeos-pill">LifeOS</span>
         </h1>
       </div>
       <EnglishSubNav />

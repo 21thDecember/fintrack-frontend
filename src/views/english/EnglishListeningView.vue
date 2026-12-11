@@ -2,7 +2,7 @@
   <div class="english-page">
     <div class="page-top-bar">
       <div class="title-group">
-        <h1 class="page-title">Listening Workspace <span class="lifeos-pill">LifeOS</span></h1>
+        <h1 class="page-title">Listening Workspace</h1>
       </div>
       <EnglishSubNav />
     </div>

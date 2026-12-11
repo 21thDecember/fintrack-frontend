@@ -2,7 +2,7 @@
   <div class="english-page">
     <div class="page-top-bar">
       <div class="title-group">
-        <h1 class="page-title">Từ vựng & Ôn tập <span class="lifeos-pill">LifeOS</span></h1>
+        <h1 class="page-title">Từ vựng & Ôn tập</h1>
       </div>
       <EnglishSubNav />
     </div>

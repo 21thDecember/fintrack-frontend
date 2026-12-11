@@ -5,7 +5,6 @@
       <div class="title-group">
         <h1 class="page-title">
           Quản lý Mục tiêu
-          <span class="lifeos-pill">LifeOS</span>
         </h1>
       </div>
 
@@ -16,59 +15,29 @@
       </div>
     </div>
 
-    <!-- Statistics Cards -->
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-top">
-          <span class="stat-label">Tổng mục tiêu</span>
-          <div class="stat-icon-wrap blue">
-            <el-icon><Trophy /></el-icon>
-          </div>
-        </div>
-        <div class="stat-main">
-          <span class="stat-num">{{ goalStore.statistics?.totalGoals || 0 }}</span>
-          <span class="stat-unit">mục tiêu</span>
-        </div>
+    <!-- Compact Inline Statistics -->
+    <div class="inline-stats">
+      <div class="stat-pill">
+        <span class="stat-label">Tổng mục tiêu</span>
+        <span class="stat-value">{{ goalStore.statistics?.totalGoals || 0 }}</span>
       </div>
-
-      <div class="stat-box">
-        <div class="stat-top">
-          <span class="stat-label">Đang thực hiện</span>
-          <div class="stat-icon-wrap amber">
-            <el-icon><Flag /></el-icon>
-          </div>
-        </div>
-        <div class="stat-main">
-          <span class="stat-num amber">{{ goalStore.statistics?.inProgressGoals || 0 }}</span>
-          <span class="stat-unit">mục tiêu</span>
-        </div>
+      <span class="stat-sep" />
+      <div class="stat-pill">
+        <span class="stat-dot dot-amber" />
+        <span class="stat-label">Đang thực hiện</span>
+        <span class="stat-value">{{ goalStore.statistics?.inProgressGoals || 0 }}</span>
       </div>
-
-      <div class="stat-box" :class="{ 'has-overdue': (goalStore.statistics?.overdueGoals || 0) > 0 }">
-        <div class="stat-top">
-          <span class="stat-label">Quá hạn</span>
-          <div class="stat-icon-wrap red">
-            <el-icon><Warning /></el-icon>
-          </div>
-        </div>
-        <div class="stat-main">
-          <span class="stat-num red">{{ goalStore.statistics?.overdueGoals || 0 }}</span>
-          <span v-if="(goalStore.statistics?.overdueGoals || 0) > 0" class="stat-alert-text">Cần chú ý!</span>
-          <span v-else class="stat-unit">đúng hạn</span>
-        </div>
+      <span class="stat-sep" />
+      <div class="stat-pill">
+        <span class="stat-dot dot-red" />
+        <span class="stat-label">Quá hạn</span>
+        <span class="stat-value text-red-500">{{ goalStore.statistics?.overdueGoals || 0 }}</span>
       </div>
-
-      <div class="stat-box">
-        <div class="stat-top">
-          <span class="stat-label">Tiến độ trung bình</span>
-          <div class="stat-icon-wrap green">
-            <el-icon><CircleCheckFilled /></el-icon>
-          </div>
-        </div>
-        <div class="stat-main">
-          <span class="stat-num green">{{ goalStore.statistics?.averageProgressPercentage || 0 }}%</span>
-          <span class="stat-unit">({{ goalStore.statistics?.completedGoals || 0 }} hoàn thành)</span>
-        </div>
+      <span class="stat-sep" />
+      <div class="stat-pill">
+        <span class="stat-dot dot-green" />
+        <span class="stat-label">Tiến độ TB</span>
+        <span class="stat-value text-emerald-600">{{ goalStore.statistics?.averageProgressPercentage || 0 }}%</span>
       </div>
     </div>
 
@@ -573,9 +542,6 @@
 import { ref, reactive, computed, onMounted } from 'vue'
 import {
   Plus,
-  Trophy,
-  Flag,
-  Warning,
   CircleCheckFilled,
   ArrowRight,
   Edit,
@@ -1712,4 +1678,27 @@ onMounted(() => {
     gap: 8px;
   }
 }
+.inline-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  .stat-label { font-size: 0.8rem; color: var(--color-text-secondary); }
+  .stat-value { font-size: 0.95rem; font-weight: 700; color: var(--color-text-primary); }
+}
+.stat-sep { width: 1px; height: 16px; background: var(--color-border); }
+.stat-dot { width: 7px; height: 7px; border-radius: 9999px; display: inline-block; }
+.dot-amber { background: var(--color-warning); }
+.dot-red { background: var(--color-danger); }
+.dot-green { background: var(--color-success); }
 </style>
