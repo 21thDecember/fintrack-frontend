@@ -42,10 +42,10 @@ const progressLength = computed(() => {
 })
 
 const gaugeColor = computed(() => {
-  if (props.rate >= 50) return '#10B981' // Excellent green
-  if (props.rate >= 20) return '#3B82F6' // Good blue
-  if (props.rate >= 0) return '#F59E0B' // Warning orange
-  return '#EF4444' // Negative red
+  if (props.rate >= 50) return 'var(--color-success)' // Excellent green
+  if (props.rate >= 20) return 'var(--color-primary)' // Good blue
+  if (props.rate >= 0) return 'var(--color-warning)' // Warning orange
+  return 'var(--color-danger)' // Negative red
 })
 
 const statusText = computed(() => {

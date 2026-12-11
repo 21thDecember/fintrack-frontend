@@ -252,7 +252,7 @@ onUnmounted(() => {
 
   &.deploying {
     background: rgba(245, 158, 11, 0.12);
-    color: #F59E0B;
+    color: var(--color-warning);
     border: 1px solid rgba(245, 158, 11, 0.25);
   }
 
@@ -266,7 +266,7 @@ onUnmounted(() => {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #F59E0B;
+    background: var(--color-warning);
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
     animation: dot-pulse 1.5s infinite;
 
@@ -357,7 +357,7 @@ onUnmounted(() => {
 
         &.amber {
           background: rgba(245, 158, 11, 0.12);
-          color: #F59E0B;
+          color: var(--color-warning);
         }
       }
     }
@@ -403,8 +403,8 @@ onUnmounted(() => {
     border-color: var(--color-success);
 
     &:hover {
-      background: #059669;
-      border-color: #059669;
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
     }
   }
 

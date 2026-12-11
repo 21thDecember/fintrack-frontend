@@ -630,7 +630,7 @@ onMounted(() => {
 
       .head-icon {
         font-size: 18px;
-        color: #3b82f6;
+        color: var(--color-primary);
 
         &.course-color { color: #2563eb; }
         &.book-color { color: #16a34a; }
@@ -652,7 +652,7 @@ onMounted(() => {
     }
 
     .see-more:hover {
-      color: #3b82f6;
+      color: var(--color-primary);
     }
   }
 }
@@ -706,7 +706,7 @@ onMounted(() => {
             position: relative;
 
             &.has-activity {
-              background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+              background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-primary) 100%);
               box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
             }
 
@@ -735,7 +735,7 @@ onMounted(() => {
             transform: translateX(-50%) translateY(-2px);
           }
           .bar-date {
-            color: #0284c7;
+            color: var(--color-primary);
             font-weight: 600;
           }
         }
@@ -866,7 +866,7 @@ onMounted(() => {
                   font-size: 12px;
                   color: #e2e8f0;
                   &.filled {
-                    color: #f59e0b;
+                    color: var(--color-warning);
                   }
                 }
               }
@@ -940,7 +940,7 @@ onMounted(() => {
           height: 50px;
           border-radius: 10px;
           background: #e0f2fe;
-          color: #0284c7;
+          color: var(--color-primary);
           display: flex;
           flex-direction: column;
           align-items: center;

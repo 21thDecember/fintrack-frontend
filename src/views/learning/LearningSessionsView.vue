@@ -546,7 +546,7 @@ onMounted(() => {
                   border-color 0.2s ease;
 
       &:hover {
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        box-shadow: none;
         transform: translateY(-2px);
         border-color: rgba(37, 99, 235, 0.3);
 
@@ -644,7 +644,7 @@ onMounted(() => {
             margin-top: 4px;
 
             &:hover {
-              border-color: #f59e0b;
+              border-color: var(--color-warning);
               background: rgba(245, 158, 11, 0.05);
               transform: translateY(-1px);
               box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);

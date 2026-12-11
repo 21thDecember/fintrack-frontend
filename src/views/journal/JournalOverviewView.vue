@@ -550,9 +550,9 @@ onMounted(() => {
       font-size: 18px;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-      &.journal-icon { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+      &.journal-icon { background: rgba(59, 130, 246, 0.1); color: var(--color-primary); }
       &.mood-icon { background: rgba(245, 158, 11, 0.1); }
-      &.count-icon { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+      &.count-icon { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
       &.avg-icon { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
     }
   }
@@ -666,7 +666,7 @@ onMounted(() => {
   }
 
   &:not(.is-empty):hover {
-    border-color: var(--el-color-primary, #3b82f6);
+    border-color: var(--el-color-primary, var(--color-primary));
     background: rgba(59, 130, 246, 0.04);
     transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(59, 130, 246, 0.1);
@@ -677,10 +677,10 @@ onMounted(() => {
   }
 
   &.is-today {
-    border-color: #3b82f6;
+    border-color: var(--color-primary);
     background: rgba(59, 130, 246, 0.08);
     .day-num {
-      color: #3b82f6;
+      color: var(--color-primary);
       font-weight: 700;
     }
   }
@@ -730,9 +730,9 @@ onMounted(() => {
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 
   &:hover {
-    border-color: #3b82f6;
+    border-color: var(--color-primary);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    box-shadow: none;
   }
 
   &:active {
@@ -748,7 +748,7 @@ onMounted(() => {
     .date-str {
       font-size: 11px;
       font-weight: 600;
-      color: #3b82f6;
+      color: var(--color-primary);
       background: rgba(59, 130, 246, 0.1);
       padding: 2px 8px;
       border-radius: 6px;
@@ -786,7 +786,7 @@ onMounted(() => {
     justify-content: flex-end;
     .read-more {
       font-size: 11px;
-      color: #3b82f6;
+      color: var(--color-primary);
       font-weight: 600;
     }
   }

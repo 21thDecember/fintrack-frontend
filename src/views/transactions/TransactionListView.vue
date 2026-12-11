@@ -899,7 +899,7 @@ onMounted(() => {
 
   &.reasonable {
     background: rgba(16, 185, 129, 0.12);
-    color: #059669;
+    color: var(--color-primary-hover);
 
     .r-dot {
       background: var(--color-success);
@@ -951,7 +951,7 @@ onMounted(() => {
   }
 
   &.reasonable {
-    color: #059669;
+    color: var(--color-primary-hover);
     .r-dot { background: var(--color-success); }
   }
   &.normal {

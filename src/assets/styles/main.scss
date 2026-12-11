@@ -362,3 +362,25 @@ body,
   --el-table-border-color: var(--color-border);
   --el-table-header-bg-color: var(--color-surface-secondary);
 }
+
+/* QUIET FOCUS – Unified Page & Stat Strip Rules */
+.page-top-bar .page-title,
+.dashboard-header .welcome-title {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: var(--color-text-primary) !important;
+  letter-spacing: -0.01em;
+}
+
+.stats-row .stat-box {
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 14px 16px !important;
+}
+
+.stats-row .stat-box:hover {
+  box-shadow: none !important;
+  border-color: var(--color-accent) !important;
+}

@@ -197,7 +197,7 @@ function handleBackdropClick() {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: #10B981;
+    background: var(--color-success);
     opacity: 0.2;
     animation: ripple 2s infinite ease-out;
 
@@ -245,13 +245,13 @@ function handleBackdropClick() {
 
   &.deploying {
     background: rgba(245, 158, 11, 0.12);
-    color: #F59E0B;
+    color: var(--color-warning);
     border: 1px solid rgba(245, 158, 11, 0.25);
   }
 
   &.ready {
     background: rgba(16, 185, 129, 0.12);
-    color: #10B981;
+    color: var(--color-success);
     border: 1px solid rgba(16, 185, 129, 0.25);
   }
 
@@ -259,12 +259,12 @@ function handleBackdropClick() {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #F59E0B;
+    background: var(--color-warning);
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
     animation: dot-pulse 1.5s infinite;
 
     &.green-dot {
-      background: #10B981;
+      background: var(--color-success);
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
     }
   }
@@ -321,8 +321,8 @@ function handleBackdropClick() {
       font-weight: 600;
       color: var(--app-text);
 
-      &.green { color: #10B981; }
-      &.amber { color: #F59E0B; }
+      &.green { color: var(--color-success); }
+      &.amber { color: var(--color-warning); }
     }
   }
 
@@ -336,7 +336,7 @@ function handleBackdropClick() {
 
     .progress-fill {
       height: 100%;
-      background: #10B981;
+      background: var(--color-success);
       transition: width 1s linear;
     }
   }
@@ -359,12 +359,12 @@ function handleBackdropClick() {
     border-radius: 10px;
     font-weight: 700;
     font-size: 0.875rem;
-    background: #10B981;
-    border-color: #10B981;
+    background: var(--color-success);
+    border-color: var(--color-success);
 
     &:hover {
-      background: #059669;
-      border-color: #059669;
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
     }
   }
 

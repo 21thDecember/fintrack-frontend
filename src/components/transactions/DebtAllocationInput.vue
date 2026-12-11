@@ -105,7 +105,7 @@
         </div>
         <div class="summary-item">
           <span>Bạn bè nợ lại:</span>
-          <strong style="color: #3B82F6;">+{{ formatCurrency(totalAllocated) }}</strong>
+          <strong style="color: var(--color-primary);">+{{ formatCurrency(totalAllocated) }}</strong>
         </div>
         <div class="summary-item your-share">
           <span>Thực tế bạn chi:</span>
@@ -392,12 +392,12 @@ onMounted(() => {
       font-size: 0.9375rem;
 
       .header-icon {
-        color: #3B82F6;
+        color: var(--color-primary);
       }
 
       .your-share-badge {
         font-size: 0.8125rem;
-        color: #10B981;
+        color: var(--color-success);
       }
     }
 
@@ -478,7 +478,7 @@ onMounted(() => {
     font-size: 0.875rem;
 
     &.is-overflow {
-      border: 1px solid #EF4444;
+      border: 1px solid var(--color-danger);
       background-color: rgba(239, 68, 68, 0.05);
     }
   }
@@ -487,7 +487,7 @@ onMounted(() => {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #EF4444;
+    color: var(--color-danger);
     font-size: 0.8125rem;
     margin-top: 8px;
     font-weight: 500;
@@ -515,10 +515,10 @@ onMounted(() => {
       font-size: 14px;
     }
     &.text-success {
-      color: #10B981;
+      color: var(--color-success);
     }
     &.text-danger {
-      color: #EF4444;
+      color: var(--color-danger);
     }
   }
 }

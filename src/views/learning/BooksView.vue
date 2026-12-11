@@ -80,7 +80,7 @@
                   <span>Trang <strong>{{ b.currentPage }}/{{ b.totalPages }}</strong></span>
                   <span class="prog-percent">{{ b.progressPercent }}%</span>
                 </div>
-                <el-progress :percentage="b.progressPercent || 0" :show-text="false" :stroke-width="8" color="#10b981" />
+                <el-progress :percentage="b.progressPercent || 0" :show-text="false" :stroke-width="8" color="var(--color-success)" />
               </div>
               <div v-else class="no-pages-info">
                 <span class="text-muted">Chưa cấu hình tổng số trang</span>
@@ -154,7 +154,7 @@
                   <el-dropdown-item command="status_reading" v-if="b.status !== 'READING'">Chuyển sang: Đang đọc</el-dropdown-item>
                   <el-dropdown-item command="status_completed" v-if="b.status !== 'COMPLETED'">Đánh dấu đã đọc xong</el-dropdown-item>
                   <el-dropdown-item command="status_paused" v-if="b.status !== 'PAUSED'">Tạm dừng đọc</el-dropdown-item>
-                  <el-dropdown-item command="delete" divided style="color: #ef4444">Xóa cuốn sách</el-dropdown-item>
+                  <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Xóa cuốn sách</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -740,7 +740,7 @@ onMounted(() => {
                 border-color 0.2s ease;
 
     &:hover {
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: none;
       transform: translateY(-3px);
       border-color: rgba(16, 185, 129, 0.35);
 
@@ -756,7 +756,7 @@ onMounted(() => {
 
       .book-spine {
         width: 60px;
-        background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+        background: linear-gradient(145deg, var(--color-success) 0%, var(--color-primary-hover) 100%);
         border-radius: 6px;
         padding: 10px 4px;
         display: flex;
@@ -834,7 +834,7 @@ onMounted(() => {
 
             .prog-percent {
               font-weight: 700;
-              color: #10b981;
+              color: var(--color-success);
             }
           }
 
@@ -892,7 +892,7 @@ onMounted(() => {
               box-shadow 0.2s ease;
 
   &:hover {
-    border-color: #10b981;
+    border-color: var(--color-success);
     background: rgba(16, 185, 129, 0.05);
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
@@ -904,7 +904,7 @@ onMounted(() => {
     gap: 6px;
     font-size: 11px;
     font-weight: 600;
-    color: #059669;
+    color: var(--color-primary-hover);
     margin-bottom: 4px;
     text-transform: uppercase;
     letter-spacing: 0.5px;

@@ -803,7 +803,7 @@ onMounted(() => {
   border-radius: 9999px;
   flex-shrink: 0;
   &.prio-high { background: var(--color-danger); }
-  &.prio-medium { background: #F59E0B; }
+  &.prio-medium { background: var(--color-warning); }
   &.prio-low { background: #CBD5E1; }
 }
 .type-pill {

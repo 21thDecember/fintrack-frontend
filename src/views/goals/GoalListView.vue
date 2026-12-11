@@ -691,8 +691,8 @@ function getStatusTagClass(status: GoalStatus) {
 
 function getProgressColor(pct: number) {
   if (pct >= 100) return 'var(--color-success)'
-  if (pct >= 50) return '#6366F1'
-  return '#F59E0B'
+  if (pct >= 50) return 'var(--color-info)'
+  return 'var(--color-warning)'
 }
 
 async function quickAdjustNumeric(goal: Goal, delta: number) {
@@ -837,7 +837,7 @@ onMounted(() => {
           padding: 2px 8px;
           border-radius: 9999px;
           background: rgba(99, 102, 241, 0.15);
-          color: #6366F1;
+          color: var(--color-info);
           letter-spacing: 0.04em;
         }
       }
@@ -960,7 +960,7 @@ onMounted(() => {
           transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
           &.blue { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); }
-          &.amber { background: rgba(245, 158, 11, 0.12); color: #F59E0B; }
+          &.amber { background: rgba(245, 158, 11, 0.12); color: var(--color-warning); }
           &.red { background: rgba(239, 68, 68, 0.12); color: var(--color-danger); }
           &.green { background: rgba(16, 185, 129, 0.12); color: var(--color-success); }
         }
@@ -977,7 +977,7 @@ onMounted(() => {
           font-weight: 800;
           color: var(--app-text);
 
-          &.amber { color: #F59E0B; }
+          &.amber { color: var(--color-warning); }
           &.red { color: var(--color-danger); }
           &.green { color: var(--color-success); }
         }
@@ -1041,8 +1041,8 @@ onMounted(() => {
       }
 
       &.active {
-        background: #6366F1;
-        border-color: #6366F1;
+        background: var(--color-info);
+        border-color: var(--color-info);
         color: #FFFFFF;
         font-weight: 700;
         box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
@@ -1145,7 +1145,7 @@ onMounted(() => {
 
               &.tag-career { background: rgba(59, 130, 246, 0.12); color: #2563EB; }
               &.tag-learning { background: rgba(147, 51, 234, 0.12); color: #7C3AED; }
-              &.tag-finance { background: rgba(16, 185, 129, 0.12); color: #059669; }
+              &.tag-finance { background: rgba(16, 185, 129, 0.12); color: var(--color-primary-hover); }
               &.tag-health { background: rgba(244, 63, 94, 0.12); color: #E11D48; }
               &.tag-personal { background: rgba(245, 158, 11, 0.12); color: #D97706; }
               &.tag-other { background: rgba(107, 114, 128, 0.12); color: #4B5563; }
@@ -1157,8 +1157,8 @@ onMounted(() => {
               padding: 2px 7px;
               border-radius: 6px;
 
-              &.type-milestone { background: rgba(99, 102, 241, 0.12); color: #6366F1; }
-              &.type-numeric { background: rgba(16, 185, 129, 0.12); color: #059669; }
+              &.type-milestone { background: rgba(99, 102, 241, 0.12); color: var(--color-info); }
+              &.type-numeric { background: rgba(16, 185, 129, 0.12); color: var(--color-primary-hover); }
               &.type-percentage { background: rgba(245, 158, 11, 0.12); color: #D97706; }
               &.type-task { background: rgba(14, 165, 233, 0.12); color: #0284C7; }
             }
@@ -1171,7 +1171,7 @@ onMounted(() => {
 
               &.status-not-started { background: rgba(107, 114, 128, 0.1); color: var(--app-text-muted); }
               &.status-in-progress { background: rgba(245, 158, 11, 0.15); color: #D97706; }
-              &.status-completed { background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 700; }
+              &.status-completed { background: rgba(16, 185, 129, 0.15); color: var(--color-primary-hover); font-weight: 700; }
               &.status-cancelled { background: rgba(239, 68, 68, 0.12); color: #DC2626; }
             }
           }
@@ -1190,7 +1190,7 @@ onMounted(() => {
               transition: color 0.2s;
 
               &:hover {
-                color: #6366F1;
+                color: var(--color-info);
               }
             }
 
@@ -1225,7 +1225,7 @@ onMounted(() => {
 
               .progress-pct {
                 font-weight: 700;
-                color: #6366F1;
+                color: var(--color-info);
               }
             }
 
@@ -1284,14 +1284,14 @@ onMounted(() => {
                   transition: all 0.15s;
 
                   &:hover {
-                    background: #6366F1;
-                    border-color: #6366F1;
+                    background: var(--color-info);
+                    border-color: var(--color-info);
                     color: #fff;
                   }
 
                   &.active {
-                    background: #6366F1;
-                    border-color: #6366F1;
+                    background: var(--color-info);
+                    border-color: var(--color-info);
                     color: #fff;
                   }
                 }
@@ -1303,7 +1303,7 @@ onMounted(() => {
                 font-weight: 600;
                 border-radius: 6px;
                 background: rgba(99, 102, 241, 0.1);
-                color: #6366F1;
+                color: var(--color-info);
                 border: none;
                 cursor: pointer;
                 text-decoration: none;
@@ -1311,7 +1311,7 @@ onMounted(() => {
                 transition: all 0.15s;
 
                 &:hover {
-                  background: #6366F1;
+                  background: var(--color-info);
                   color: #fff;
                 }
 
@@ -1335,7 +1335,7 @@ onMounted(() => {
 
           .detail-link {
             font-weight: 700;
-            color: #6366F1;
+            color: var(--color-info);
             text-decoration: none;
             display: flex;
             align-items: center;
@@ -1386,11 +1386,11 @@ onMounted(() => {
       }
 
       &.active {
-        border-color: #6366F1;
+        border-color: var(--color-info);
         background: rgba(99, 102, 241, 0.08);
 
         .type-title {
-          color: #6366F1;
+          color: var(--color-info);
           font-weight: 700;
         }
       }
@@ -1501,7 +1501,7 @@ onMounted(() => {
         .preview-pct {
           font-weight: 800;
           font-size: 1rem;
-          color: #6366F1;
+          color: var(--color-info);
         }
       }
     }
@@ -1537,7 +1537,7 @@ onMounted(() => {
         .unit-tag {
           font-size: 0.8125rem;
           font-weight: 600;
-          color: #6366F1;
+          color: var(--color-info);
         }
       }
 
@@ -1575,8 +1575,8 @@ onMounted(() => {
         transition: all 0.15s;
 
         &:hover {
-          border-color: #6366F1;
-          color: #6366F1;
+          border-color: var(--color-info);
+          color: var(--color-info);
         }
 
         &.reset {
@@ -1619,7 +1619,7 @@ onMounted(() => {
         transition: all 0.15s;
 
         &:hover {
-          border-color: #6366F1;
+          border-color: var(--color-info);
         }
 
         &.done {

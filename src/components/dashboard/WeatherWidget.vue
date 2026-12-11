@@ -246,13 +246,13 @@ onMounted(() => {
       align-items: center;
       gap: 5px;
       font-weight: 700;
-      color: #3B82F6;
+      color: var(--color-primary);
 
       .pin-dot {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #3B82F6;
+        background: var(--color-primary);
         animation: pulsePin 2s infinite;
       }
     }
@@ -349,8 +349,8 @@ onMounted(() => {
       transition: all 0.2s;
 
       &:hover:not(:disabled) {
-        color: #3B82F6;
-        border-color: #3B82F6;
+        color: var(--color-primary);
+        border-color: var(--color-primary);
         background: rgba(59, 130, 246, 0.08);
       }
 
@@ -486,7 +486,7 @@ onMounted(() => {
         &.today {
           background: rgba(59, 130, 246, 0.06);
           font-weight: 600;
-          color: #3B82F6;
+          color: var(--color-primary);
         }
 
         .day-label {
@@ -520,7 +520,7 @@ onMounted(() => {
           align-items: center;
           gap: 2px;
           font-size: 0.6875rem;
-          color: #3B82F6;
+          color: var(--color-primary);
           font-weight: 600;
 
           &.none {
@@ -559,7 +559,7 @@ onMounted(() => {
     text-align: center;
     padding: 12px;
     font-size: 0.8125rem;
-    color: #EF4444;
+    color: var(--color-danger);
   }
 
   .popover-footer {

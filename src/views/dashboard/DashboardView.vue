@@ -163,7 +163,7 @@
                 </router-link>
                 <span class="goal-pct">{{ goal.progressPercentage }}%</span>
               </div>
-              <el-progress :percentage="goal.progressPercentage" :show-text="false" :stroke-width="6" color="#6366F1" />
+              <el-progress :percentage="goal.progressPercentage" :show-text="false" :stroke-width="6" color="var(--color-info)" />
             </div>
           </div>
         </div>
@@ -691,7 +691,7 @@ const spendingRatio = computed(() => {
 const spendingRatioColor = computed(() => {
   const ratio = spendingRatio.value
   if (ratio <= 70) return 'var(--color-success)'
-  if (ratio <= 90) return '#F59E0B'
+  if (ratio <= 90) return 'var(--color-warning)'
   return 'var(--color-danger)'
 })
 
@@ -938,7 +938,7 @@ onMounted(() => {
 
             &.purple {
               background: rgba(99, 102, 241, 0.08);
-              color: #6366F1;
+              color: var(--color-info);
             }
 
             &.emerald {
@@ -1020,7 +1020,7 @@ onMounted(() => {
             letter-spacing: -0.02em;
             color: var(--app-text);
 
-            &.purple { color: #6366F1; }
+            &.purple { color: var(--color-info); }
             &.green { color: var(--color-success); }
             &.red { color: var(--color-danger); }
           }
@@ -1276,7 +1276,7 @@ onMounted(() => {
 
               &.courses {
                 background: rgba(99, 102, 241, 0.08);
-                color: #6366F1;
+                color: var(--color-info);
               }
 
               &.books {
@@ -1416,7 +1416,7 @@ onMounted(() => {
               &.done {
                 background: rgba(16, 185, 129, 0.08);
                 border-color: rgba(16, 185, 129, 0.25);
-                color: #059669;
+                color: var(--color-primary-hover);
 
                 &:hover {
                   background: rgba(16, 185, 129, 0.15);
@@ -1608,7 +1608,7 @@ onMounted(() => {
 
         .debt-due {
           font-size: 0.6875rem;
-          color: #F59E0B;
+          color: var(--color-warning);
         }
       }
 

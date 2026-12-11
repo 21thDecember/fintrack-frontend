@@ -145,11 +145,11 @@ function shouldShowLabel(idx: number, total: number) {
         border-radius: 3px;
 
         &.income {
-          background-color: #10B981;
+          background-color: var(--color-success);
         }
 
         &.expense {
-          background-color: #EF4444;
+          background-color: var(--color-danger);
         }
       }
     }
@@ -214,11 +214,11 @@ function shouldShowLabel(idx: number, total: number) {
     }
 
     &.income-bar {
-      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      background: linear-gradient(180deg, #34D399 0%, var(--color-success) 100%);
     }
 
     &.expense-bar {
-      background: linear-gradient(180deg, #F87171 0%, #EF4444 100%);
+      background: linear-gradient(180deg, #F87171 0%, var(--color-danger) 100%);
     }
   }
 

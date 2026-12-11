@@ -917,7 +917,7 @@ onMounted(() => {
 
         &:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+          box-shadow: none;
           border-color: rgba(16, 185, 129, 0.35);
         }
 

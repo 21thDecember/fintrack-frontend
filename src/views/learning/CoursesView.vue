@@ -157,7 +157,7 @@
                   <el-dropdown-item command="status_in_progress" v-if="c.status !== 'IN_PROGRESS'">Chuyển sang: Đang học</el-dropdown-item>
                   <el-dropdown-item command="status_completed" v-if="c.status !== 'COMPLETED'">Đánh dấu hoàn thành</el-dropdown-item>
                   <el-dropdown-item command="status_paused" v-if="c.status !== 'PAUSED'">Tạm dừng</el-dropdown-item>
-                  <el-dropdown-item command="delete" divided style="color: #ef4444">Xóa khóa học</el-dropdown-item>
+                  <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Xóa khóa học</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -754,7 +754,7 @@ onMounted(() => {
                 border-color 0.2s ease;
 
     &:hover {
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: none;
       transform: translateY(-3px);
       border-color: rgba(59, 130, 246, 0.3);
     }
@@ -870,7 +870,7 @@ onMounted(() => {
               box-shadow 0.2s ease;
 
   &:hover {
-    border-color: #3b82f6;
+    border-color: var(--color-primary);
     background: rgba(59, 130, 246, 0.05);
     transform: translateY(-1px);
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);

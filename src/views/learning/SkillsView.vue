@@ -68,7 +68,7 @@
               <el-dropdown-menu>
                 <el-dropdown-item command="edit">Chỉnh sửa</el-dropdown-item>
                 <el-dropdown-item command="history">Xem lịch sử tiến bộ</el-dropdown-item>
-                <el-dropdown-item command="delete" divided style="color: #ef4444">Xóa kỹ năng</el-dropdown-item>
+                <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Xóa kỹ năng</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -100,7 +100,7 @@
               :percentage="Math.min(100, Math.round((s.currentLevel / s.targetLevel) * 100))"
               :show-text="false"
               :stroke-width="6"
-              color="#f59e0b"
+              color="var(--color-warning)"
             />
           </div>
         </div>
@@ -612,7 +612,7 @@ onMounted(() => {
                 border-color 0.2s ease;
 
     &:hover {
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      box-shadow: none;
       transform: translateY(-3px);
       border-color: rgba(245, 158, 11, 0.35);
     }
@@ -683,7 +683,7 @@ onMounted(() => {
             font-size: 14px;
             color: #cbd5e1;
             &.active {
-              color: #f59e0b;
+              color: var(--color-warning);
             }
           }
         }
@@ -772,7 +772,7 @@ onMounted(() => {
         color: var(--app-text-muted, #64748b);
       }
       .arrow-sym {
-        color: #f59e0b;
+        color: var(--color-warning);
       }
       .badge-new {
         color: #d97706;

@@ -52,12 +52,12 @@ const formattedValue = computed(() => {
   font-weight: 600;
 
   &.trend-up {
-    color: #10B981;
+    color: var(--color-success);
     background-color: rgba(16, 185, 129, 0.12);
   }
 
   &.trend-down {
-    color: #EF4444;
+    color: var(--color-danger);
     background-color: rgba(239, 68, 68, 0.12);
   }
 

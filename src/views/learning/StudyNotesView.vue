@@ -603,20 +603,20 @@ onMounted(() => {
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
   }
 
   &.type-course {
-    border-top: 3px solid #3b82f6;
-    &:hover { border-color: rgba(59, 130, 246, 0.35); border-top-color: #3b82f6; }
+    border-top: 3px solid var(--color-primary);
+    &:hover { border-color: rgba(59, 130, 246, 0.35); border-top-color: var(--color-primary); }
   }
   &.type-book {
-    border-top: 3px solid #10b981;
-    &:hover { border-color: rgba(16, 185, 129, 0.35); border-top-color: #10b981; }
+    border-top: 3px solid var(--color-success);
+    &:hover { border-color: rgba(16, 185, 129, 0.35); border-top-color: var(--color-success); }
   }
   &.type-session {
-    border-top: 3px solid #f59e0b;
-    &:hover { border-color: rgba(245, 158, 11, 0.35); border-top-color: #f59e0b; }
+    border-top: 3px solid var(--color-warning);
+    &:hover { border-color: rgba(245, 158, 11, 0.35); border-top-color: var(--color-warning); }
   }
 
   .card-header {
@@ -676,7 +676,7 @@ onMounted(() => {
       padding: 20px 0;
       text-align: center;
       &:hover {
-        color: #3b82f6;
+        color: var(--color-primary);
       }
     }
   }

@@ -456,7 +456,7 @@ watch(() => route.query.date, (newDate) => {
 
     .saved-tag {
       font-size: 11px;
-      color: #10b981;
+      color: var(--color-success);
       background: rgba(16, 185, 129, 0.1);
       padding: 3px 8px;
       border-radius: 6px;
@@ -508,7 +508,7 @@ watch(() => route.query.date, (newDate) => {
       }
 
       &:hover {
-        border-color: #3b82f6;
+        border-color: var(--color-primary);
         background: rgba(59, 130, 246, 0.04);
         transform: translateY(-2px);
         box-shadow: 0 4px 10px rgba(59, 130, 246, 0.1);
@@ -523,12 +523,12 @@ watch(() => route.query.date, (newDate) => {
       }
 
       &.is-selected {
-        border-color: #3b82f6;
+        border-color: var(--color-primary);
         background: rgba(59, 130, 246, 0.1);
         transform: translateY(-2px) scale(1.04);
         box-shadow: 0 4px 12px rgba(59, 130, 246, 0.18);
         .mood-label {
-          color: #3b82f6;
+          color: var(--color-primary);
           font-weight: 700;
         }
       }
@@ -560,7 +560,7 @@ watch(() => route.query.date, (newDate) => {
       }
 
       &:hover {
-        border-color: #f59e0b;
+        border-color: var(--color-warning);
         transform: translateY(-2px);
       }
 
@@ -569,7 +569,7 @@ watch(() => route.query.date, (newDate) => {
       }
 
       &.is-selected {
-        border-color: #f59e0b;
+        border-color: var(--color-warning);
         background: rgba(245, 158, 11, 0.12);
         transform: translateY(-2px);
         .energy-label {

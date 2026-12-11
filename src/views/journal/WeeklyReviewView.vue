@@ -1057,7 +1057,7 @@ onMounted(() => {
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    box-shadow: none;
 
     .stat-icon-wrapper {
       transform: scale(1.08);
@@ -1083,9 +1083,9 @@ onMounted(() => {
       font-size: 16px;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-      &.journal-icon { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+      &.journal-icon { background: rgba(59, 130, 246, 0.1); color: var(--color-primary); }
       &.mood-icon { background: rgba(245, 158, 11, 0.1); }
-      &.task-icon { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+      &.task-icon { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
       &.habit-icon { background: rgba(236, 72, 153, 0.1); color: #ec4899; }
       &.finance-icon { background: rgba(139, 92, 246, 0.1); }
     }
@@ -1103,7 +1103,7 @@ onMounted(() => {
       small { font-size: 13px; font-weight: normal; }
 
       &.expense-text {
-        color: #ef4444;
+        color: var(--color-danger);
       }
     }
     .stat-subtext {
@@ -1111,7 +1111,7 @@ onMounted(() => {
       color: var(--app-text-muted, #94a3b8);
 
       &.income-text {
-        color: #10b981;
+        color: var(--color-success);
         font-weight: 600;
       }
     }
@@ -1143,7 +1143,7 @@ onMounted(() => {
     flex-wrap: wrap;
 
     .header-badge {
-      background: #3b82f6;
+      background: var(--color-primary);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
@@ -1163,7 +1163,7 @@ onMounted(() => {
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      color: #10b981;
+      color: var(--color-success);
       font-weight: 600;
       background: rgba(16, 185, 129, 0.1);
       padding: 3px 10px;
@@ -1272,9 +1272,9 @@ onMounted(() => {
     font-weight: 600;
     color: var(--app-text, #334155);
 
-    &.text-keep { color: #10b981; }
-    &.text-stop { color: #ef4444; }
-    &.text-start { color: #3b82f6; }
+    &.text-keep { color: var(--color-success); }
+    &.text-stop { color: var(--color-danger); }
+    &.text-start { color: var(--color-primary); }
   }
 }
 
@@ -1312,9 +1312,9 @@ onMounted(() => {
       font-weight: 800;
       flex-shrink: 0;
 
-      &.p1 { background: rgba(239, 68, 68, 0.12); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
-      &.p2 { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
-      &.p3 { background: rgba(59, 130, 246, 0.12); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+      &.p1 { background: rgba(239, 68, 68, 0.12); color: var(--color-danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+      &.p2 { background: rgba(245, 158, 11, 0.12); color: var(--color-warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+      &.p3 { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); border: 1px solid rgba(59, 130, 246, 0.2); }
     }
   }
 }
@@ -1353,12 +1353,12 @@ onMounted(() => {
   transition: all 0.15s ease;
 
   &:hover {
-    border-color: #3b82f6;
+    border-color: var(--color-primary);
     transform: translateX(2px);
   }
 
   &.active {
-    border-color: #3b82f6;
+    border-color: var(--color-primary);
     background: rgba(59, 130, 246, 0.08);
   }
 

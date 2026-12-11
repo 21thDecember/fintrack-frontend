@@ -49,11 +49,11 @@ const formattedAmount = computed(() => {
   white-space: nowrap;
 
   &.is-income {
-    color: #10B981;
+    color: var(--color-success);
   }
 
   &.is-expense {
-    color: #EF4444;
+    color: var(--color-danger);
   }
 
   &.is-neutral {

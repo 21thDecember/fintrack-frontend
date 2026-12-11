@@ -446,7 +446,7 @@ onMounted(() => {
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
 
     .stat-icon-wrapper {
       transform: scale(1.08);
@@ -474,7 +474,7 @@ onMounted(() => {
 
       &.mood-icon { background: rgba(59, 130, 246, 0.1); }
       &.energy-icon { background: rgba(245, 158, 11, 0.1); }
-      &.record-icon { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+      &.record-icon { background: rgba(16, 185, 129, 0.1); color: var(--color-success); }
       &.main-mood-icon { background: rgba(139, 92, 246, 0.1); }
     }
   }
@@ -580,7 +580,7 @@ onMounted(() => {
       }
 
       &:not(.is-empty):hover {
-        border-color: #3b82f6;
+        border-color: var(--color-primary);
         background: rgba(59, 130, 246, 0.04);
         transform: translateY(-2px);
         box-shadow: 0 4px 10px rgba(59, 130, 246, 0.1);
@@ -591,10 +591,10 @@ onMounted(() => {
       }
 
       &.is-today {
-        border-color: #3b82f6;
+        border-color: var(--color-primary);
         background: rgba(59, 130, 246, 0.08);
         .day-num {
-          color: #3b82f6;
+          color: var(--color-primary);
           font-weight: 700;
         }
       }

@@ -597,8 +597,8 @@ function getProgressTypeLabel(type?: GoalType) {
 
 function getProgressColor(pct: number) {
   if (pct >= 100) return 'var(--color-success)'
-  if (pct >= 50) return '#6366F1'
-  return '#F59E0B'
+  if (pct >= 50) return 'var(--color-info)'
+  return 'var(--color-warning)'
 }
 
 function getStatusLabel(status: GoalStatus) {
@@ -744,7 +744,7 @@ onMounted(() => {
       transition: color 0.2s;
 
       &:hover {
-        color: #6366F1;
+        color: var(--color-info);
       }
     }
   }
@@ -815,7 +815,7 @@ onMounted(() => {
               padding: 3px 10px;
               border-radius: 6px;
               background: rgba(99, 102, 241, 0.15);
-              color: #6366F1;
+              color: var(--color-info);
             }
 
             .status-pill {
@@ -826,7 +826,7 @@ onMounted(() => {
 
               &.status-not-started { background: rgba(107, 114, 128, 0.1); color: var(--app-text-muted); }
               &.status-in-progress { background: rgba(245, 158, 11, 0.15); color: #D97706; }
-              &.status-completed { background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 700; }
+              &.status-completed { background: rgba(16, 185, 129, 0.15); color: var(--color-primary-hover); font-weight: 700; }
               &.status-cancelled { background: rgba(239, 68, 68, 0.12); color: #DC2626; }
             }
 
@@ -847,8 +847,8 @@ onMounted(() => {
               padding: 3px 9px;
               border-radius: 6px;
 
-              &.type-milestone { background: rgba(99, 102, 241, 0.12); color: #6366F1; }
-              &.type-numeric { background: rgba(16, 185, 129, 0.12); color: #059669; }
+              &.type-milestone { background: rgba(99, 102, 241, 0.12); color: var(--color-info); }
+              &.type-numeric { background: rgba(16, 185, 129, 0.12); color: var(--color-primary-hover); }
               &.type-percentage { background: rgba(245, 158, 11, 0.12); color: #D97706; }
               &.type-task { background: rgba(14, 165, 233, 0.12); color: #0284C7; }
             }
@@ -925,7 +925,7 @@ onMounted(() => {
           .progress-box-pct {
             font-size: 1.125rem;
             font-weight: 800;
-            color: #6366F1;
+            color: var(--color-info);
           }
         }
 
@@ -1014,7 +1014,7 @@ onMounted(() => {
             .slider-val {
               font-size: 0.875rem;
               font-weight: 700;
-              color: #6366F1;
+              color: var(--color-info);
               min-width: 40px;
             }
           }
@@ -1037,8 +1037,8 @@ onMounted(() => {
               transition: all 0.15s;
 
               &:hover {
-                border-color: #6366F1;
-                color: #6366F1;
+                border-color: var(--color-info);
+                color: var(--color-info);
               }
             }
           }
@@ -1273,7 +1273,7 @@ onMounted(() => {
           .link-more {
             font-size: 0.75rem;
             font-weight: 600;
-            color: #6366F1;
+            color: var(--color-info);
             text-decoration: none;
 
             &:hover {
@@ -1318,7 +1318,7 @@ onMounted(() => {
                 flex-shrink: 0;
 
                 &.green { background: var(--color-success); }
-                &.amber { background: #F59E0B; }
+                &.amber { background: var(--color-warning); }
               }
 
               .item-title {
@@ -1386,11 +1386,11 @@ onMounted(() => {
       }
 
       &.active {
-        border-color: #6366F1;
+        border-color: var(--color-info);
         background: rgba(99, 102, 241, 0.08);
 
         .type-title {
-          color: #6366F1;
+          color: var(--color-info);
           font-weight: 700;
         }
       }

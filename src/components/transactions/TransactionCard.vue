@@ -89,7 +89,7 @@ function getCategoryInitials(name?: string) {
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    box-shadow: none;
     border-color: rgba(16, 185, 129, 0.35);
 
     .category-icon-box {
@@ -159,7 +159,7 @@ function getCategoryInitials(name?: string) {
     }
 
     .person-tag {
-      color: #059669;
+      color: var(--color-primary-hover);
       font-weight: 500;
     }
 

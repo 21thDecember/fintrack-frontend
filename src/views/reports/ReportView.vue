@@ -687,7 +687,7 @@ onMounted(() => {
           &.in { background-color: var(--color-success); }
           &.out { background-color: var(--color-danger); }
           &.new-in { background-color: var(--color-primary); }
-          &.new-out { background-color: #F59E0B; }
+          &.new-out { background-color: var(--color-warning); }
         }
       }
     }

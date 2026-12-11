@@ -152,9 +152,9 @@ const skillList: { key: EnglishSkill; label: string; emoji: string; color: strin
   { key: 'LISTENING', label: 'Listening', emoji: '🎧', color: 'var(--color-primary)' },
   { key: 'SPEAKING', label: 'Speaking', emoji: '🗣️', color: 'var(--color-success)' },
   { key: 'READING', label: 'Reading', emoji: '📖', color: '#8B5CF6' },
-  { key: 'WRITING', label: 'Writing', emoji: '✍️', color: '#F59E0B' },
+  { key: 'WRITING', label: 'Writing', emoji: '✍️', color: 'var(--color-warning)' },
   { key: 'VOCABULARY', label: 'Vocabulary', emoji: '🗂️', color: '#EC4899' },
-  { key: 'GRAMMAR', label: 'Grammar', emoji: '🧩', color: '#6366F1' }
+  { key: 'GRAMMAR', label: 'Grammar', emoji: '🧩', color: 'var(--color-info)' }
 ]
 
 async function loadDashboard() {
@@ -275,7 +275,7 @@ onMounted(loadDashboard)
       display: flex;
       align-items: baseline;
       gap: 6px;
-      .stat-num { font-size: 1.5rem; font-weight: 800; &.blue { color: var(--color-primary); } &.amber { color: #F59E0B; } &.green { color: var(--color-success); } }
+      .stat-num { font-size: 1.5rem; font-weight: 800; &.blue { color: var(--color-primary); } &.amber { color: var(--color-warning); } &.green { color: var(--color-success); } }
       .stat-unit { font-size: 0.75rem; color: var(--app-text-muted); }
     }
   }
