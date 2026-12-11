@@ -132,12 +132,12 @@ function categoryLabel(cat?: string) {
   return map[(cat || '').toUpperCase()] || cat || 'Grammar'
 }
 
-function categoryTagType(cat?: string): '' | 'success' | 'warning' | 'danger' | 'info' {
+function categoryTagType(cat?: string): 'primary' | 'success' | 'warning' | 'danger' | 'info' {
   const c = (cat || '').toUpperCase()
   if (c === 'GRAMMAR' || c === 'SPELLING') return 'danger'
   if (c === 'VOCABULARY' || c === 'COLLOCATION') return 'warning'
   if (c === 'COHERENCE' || c === 'NATURALNESS') return 'info'
-  return ''
+  return 'primary'
 }
 
 const form = reactive({
