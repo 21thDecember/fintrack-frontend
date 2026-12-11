@@ -464,7 +464,7 @@ onMounted(() => {
         padding: 4px 10px;
         border-radius: 6px;
         background: rgba(16, 185, 129, 0.1);
-        color: #10B981;
+        color: var(--color-success);
         box-shadow: none;
       }
     }

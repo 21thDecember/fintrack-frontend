@@ -8,7 +8,7 @@
         subtitle="Cần thu hồi sớm"
         :icon="Money"
         icon-bg="rgba(16, 185, 129, 0.12)"
-        icon-color="#10B981"
+        icon-color="var(--color-success)"
       />
 
       <StatCard
@@ -17,7 +17,7 @@
         subtitle="Cần sắp xếp dòng tiền"
         :icon="CreditCard"
         icon-bg="rgba(239, 68, 68, 0.12)"
-        icon-color="#EF4444"
+        icon-color="var(--color-danger)"
       />
 
       <StatCard
@@ -27,7 +27,7 @@
         subtitle="Chưa tất toán xong"
         :icon="Document"
         icon-bg="rgba(59, 130, 246, 0.12)"
-        icon-color="#3B82F6"
+        icon-color="var(--color-primary)"
       />
     </div>
 
@@ -698,7 +698,7 @@ onMounted(() => {
           height: 32px;
           border-radius: 8px;
           background: rgba(16, 185, 129, 0.12);
-          color: #10B981;
+          color: var(--color-success);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -741,15 +741,15 @@ onMounted(() => {
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
         &:hover {
-          border-color: #10B981;
+          border-color: var(--color-success);
           background: var(--app-card-bg);
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
         }
 
         &.is-active {
-          border-color: #10B981;
+          border-color: var(--color-success);
           background: rgba(16, 185, 129, 0.06);
-          box-shadow: 0 0 0 1px #10B981;
+          box-shadow: 0 0 0 1px var(--color-success);
         }
 
         .badge-header {
@@ -774,7 +774,7 @@ onMounted(() => {
             padding: 2px 6px;
             border-radius: 10px;
             background: rgba(59, 130, 246, 0.1);
-            color: #3B82F6;
+            color: var(--color-primary);
           }
         }
 
@@ -789,10 +789,10 @@ onMounted(() => {
             justify-content: space-between;
 
             &.receivable {
-              color: #10B981;
+              color: var(--color-success);
             }
             &.payable {
-              color: #EF4444;
+              color: var(--color-danger);
             }
             &.net {
               margin-top: 4px;
@@ -873,7 +873,7 @@ onMounted(() => {
       gap: 2px;
 
       .person-link {
-        color: #10B981;
+        color: var(--color-success);
         &:hover {
           text-decoration: underline;
         }

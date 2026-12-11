@@ -902,7 +902,7 @@ onMounted(() => {
     color: #059669;
 
     .r-dot {
-      background: #10B981;
+      background: var(--color-success);
     }
 
     &:hover {
@@ -915,7 +915,7 @@ onMounted(() => {
     color: #475569;
 
     .r-dot {
-      background: #64748B;
+      background: var(--color-text-secondary);
     }
 
     &:hover {
@@ -928,7 +928,7 @@ onMounted(() => {
     color: #DC2626;
 
     .r-dot {
-      background: #EF4444;
+      background: var(--color-danger);
     }
 
     &:hover {
@@ -952,15 +952,15 @@ onMounted(() => {
 
   &.reasonable {
     color: #059669;
-    .r-dot { background: #10B981; }
+    .r-dot { background: var(--color-success); }
   }
   &.normal {
     color: #475569;
-    .r-dot { background: #64748B; }
+    .r-dot { background: var(--color-text-secondary); }
   }
   &.unreasonable {
     color: #DC2626;
-    .r-dot { background: #EF4444; }
+    .r-dot { background: var(--color-danger); }
   }
 }
 </style>

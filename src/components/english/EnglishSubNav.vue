@@ -80,7 +80,7 @@ function isActive(path: string) {
   align-items: center;
   gap: 4px;
   background: #ffffff;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--color-border);
   border-radius: 20px;
   padding: 6px 8px;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
@@ -101,7 +101,7 @@ function isActive(path: string) {
   gap: 4px;
   padding: 8px 14px;
   border-radius: 14px;
-  color: #64748B;
+  color: var(--color-text-secondary);
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
@@ -112,8 +112,8 @@ function isActive(path: string) {
   color: #334155;
 }
 .pill-item.active {
-  background: #EFF6FF;
-  color: #3478F6;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 .pill-item.active::after {
   content: '';
@@ -123,7 +123,7 @@ function isActive(path: string) {
   right: 16px;
   height: 2.5px;
   border-radius: 9999px;
-  background: #3478F6;
+  background: var(--color-primary);
 }
 .pill-icon {
   display: inline-flex;

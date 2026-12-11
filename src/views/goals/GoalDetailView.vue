@@ -596,7 +596,7 @@ function getProgressTypeLabel(type?: GoalType) {
 }
 
 function getProgressColor(pct: number) {
-  if (pct >= 100) return '#10B981'
+  if (pct >= 100) return 'var(--color-success)'
   if (pct >= 50) return '#6366F1'
   return '#F59E0B'
 }
@@ -887,16 +887,16 @@ onMounted(() => {
           gap: 6px;
 
           &.is-overdue {
-            color: #EF4444;
+            color: var(--color-danger);
             font-weight: 700;
 
             .overdue-tag {
-              color: #EF4444;
+              color: var(--color-danger);
             }
           }
 
           &.is-completed {
-            color: #10B981;
+            color: var(--color-success);
             font-weight: 600;
           }
         }
@@ -1134,12 +1134,12 @@ onMounted(() => {
               transition: all 0.2s;
 
               &:hover {
-                border-color: #10B981;
+                border-color: var(--color-success);
               }
 
               &.checked {
-                background: #10B981;
-                border-color: #10B981;
+                background: var(--color-success);
+                border-color: var(--color-success);
               }
             }
 
@@ -1317,7 +1317,7 @@ onMounted(() => {
                 border-radius: 50%;
                 flex-shrink: 0;
 
-                &.green { background: #10B981; }
+                &.green { background: var(--color-success); }
                 &.amber { background: #F59E0B; }
               }
 

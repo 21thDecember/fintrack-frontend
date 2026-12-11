@@ -16,169 +16,59 @@
         </el-button>
       </div>
 
-      <!-- Navigation Menu: Parent & Submenu Structure -->
+      <!-- Navigation Menu: QUIET FOCUS Grouped Structure -->
       <nav class="sidebar-menu">
-        <!-- Dashboard Standalone Item -->
+        <div v-if="!isCollapsed" class="nav-section-label">PERSONAL</div>
         <router-link
           to="/dashboard"
           class="nav-link"
           :class="{ 'router-link-active': isRouteActive('/dashboard') }"
           :title="isCollapsed ? 'Dashboard' : undefined"
         >
-          <el-icon :size="20" class="nav-icon"><Odometer /></el-icon>
+          <el-icon :size="18" class="nav-icon"><Odometer /></el-icon>
           <span v-if="!isCollapsed" class="nav-label">Dashboard</span>
         </router-link>
+        <router-link
+          v-for="sub in lifeosItems"
+          :key="sub.path"
+          :to="sub.path"
+          class="nav-link"
+          :class="{ 'router-link-active': isRouteActive(sub.path) }"
+          :title="isCollapsed ? sub.label : undefined"
+        >
+          <el-icon :size="18" class="nav-icon"><component :is="sub.icon" /></el-icon>
+          <span v-if="!isCollapsed" class="nav-label">{{ sub.label }}</span>
+        </router-link>
 
-        <!-- Module 1: LifeOS (Quản lý cá nhân) -->
-        <div class="nav-group" :class="{ 'is-open': openGroups.lifeos, 'is-active': isGroupActive('lifeos') }">
-          <el-popover
-            :disabled="!isCollapsed"
-            placement="right"
-            :width="190"
-            trigger="hover"
-            popper-class="sidebar-flyout-popper"
-          >
-            <template #reference>
-              <button
-                type="button"
-                class="nav-parent-btn"
-                :class="{ 'is-active': isGroupActive('lifeos') }"
-                @click="toggleGroup('lifeos')"
-                :title="isCollapsed ? 'LifeOS (Cá nhân)' : undefined"
-              >
-                <div class="parent-left">
-                  <el-icon :size="20" class="nav-icon"><Compass /></el-icon>
-                  <span v-if="!isCollapsed" class="nav-label">LifeOS</span>
-                </div>
-                <div v-if="!isCollapsed" class="parent-right">
-                  <el-icon class="arrow-icon" :class="{ rotated: openGroups.lifeos }">
-                    <ArrowDown />
-                  </el-icon>
-                </div>
-              </button>
-            </template>
+        <div v-if="!isCollapsed" class="nav-section-label mt-3">FINANCE</div>
+        <div v-else class="nav-divider" />
+        <router-link
+          v-for="sub in financeItems"
+          :key="sub.path"
+          :to="sub.path"
+          class="nav-link"
+          :class="{ 'router-link-active': isRouteActive(sub.path) }"
+          :title="isCollapsed ? sub.label : undefined"
+        >
+          <el-icon :size="18" class="nav-icon"><component :is="sub.icon" /></el-icon>
+          <span v-if="!isCollapsed" class="nav-label">{{ sub.label }}</span>
+          <el-badge
+            v-if="!isCollapsed && sub.path === '/transactions' && unclassifiedCount > 0"
+            :value="unclassifiedCount"
+            type="warning"
+            class="ml-auto"
+          />
+        </router-link>
 
-            <!-- Flyout for Collapsed Sidebar -->
-            <div class="popover-nav-list">
-              <div class="popover-header">LifeOS</div>
-              <router-link
-                v-for="sub in lifeosItems"
-                :key="sub.path"
-                :to="sub.path"
-                class="popover-sub-link"
-                :class="{ active: isRouteActive(sub.path) }"
-              >
-                <el-icon :size="16"><component :is="sub.icon" /></el-icon>
-                <span>{{ sub.label }}</span>
-              </router-link>
-            </div>
-          </el-popover>
-
-          <!-- Submenu when Expanded -->
-          <transition name="submenu-slide">
-            <div v-if="!isCollapsed && openGroups.lifeos" class="submenu-list">
-              <router-link
-                v-for="sub in lifeosItems"
-                :key="sub.path"
-                :to="sub.path"
-                class="nav-sub-link"
-                :class="{ 'router-link-active': isRouteActive(sub.path) }"
-              >
-                <el-icon :size="16" class="sub-icon"><component :is="sub.icon" /></el-icon>
-                <span class="sub-label">{{ sub.label }}</span>
-              </router-link>
-            </div>
-          </transition>
-        </div>
-
-        <!-- Module 2: Quản lý Tài chính -->
-        <div class="nav-group" :class="{ 'is-open': openGroups.finance, 'is-active': isGroupActive('finance') }">
-          <el-popover
-            :disabled="!isCollapsed"
-            placement="right"
-            :width="200"
-            trigger="hover"
-            popper-class="sidebar-flyout-popper"
-          >
-            <template #reference>
-              <button
-                type="button"
-                class="nav-parent-btn"
-                :class="{ 'is-active': isGroupActive('finance') }"
-                @click="toggleGroup('finance')"
-                :title="isCollapsed ? 'Quản lý Tài chính' : undefined"
-              >
-                <div class="parent-left">
-                  <el-icon :size="20" class="nav-icon"><Wallet /></el-icon>
-                  <span v-if="!isCollapsed" class="nav-label">Tài chính</span>
-                </div>
-                <div v-if="!isCollapsed" class="parent-right">
-                  <el-badge
-                    v-if="!openGroups.finance && unclassifiedCount > 0"
-                    :value="unclassifiedCount"
-                    type="warning"
-                    class="group-badge"
-                  />
-                  <el-icon class="arrow-icon" :class="{ rotated: openGroups.finance }">
-                    <ArrowDown />
-                  </el-icon>
-                </div>
-              </button>
-            </template>
-
-            <!-- Flyout for Collapsed Sidebar -->
-            <div class="popover-nav-list">
-              <div class="popover-header">Tài chính</div>
-              <router-link
-                v-for="sub in financeItems"
-                :key="sub.path"
-                :to="sub.path"
-                class="popover-sub-link"
-                :class="{ active: isRouteActive(sub.path) }"
-              >
-                <el-icon :size="16"><component :is="sub.icon" /></el-icon>
-                <span>{{ sub.label }}</span>
-                <el-badge
-                  v-if="sub.path === '/transactions' && unclassifiedCount > 0"
-                  :value="unclassifiedCount"
-                  type="warning"
-                  class="popover-badge"
-                />
-              </router-link>
-            </div>
-          </el-popover>
-
-          <!-- Submenu when Expanded -->
-          <transition name="submenu-slide">
-            <div v-if="!isCollapsed && openGroups.finance" class="submenu-list">
-              <router-link
-                v-for="sub in financeItems"
-                :key="sub.path"
-                :to="sub.path"
-                class="nav-sub-link"
-                :class="{ 'router-link-active': isRouteActive(sub.path) }"
-              >
-                <el-icon :size="16" class="sub-icon"><component :is="sub.icon" /></el-icon>
-                <span class="sub-label">{{ sub.label }}</span>
-                <el-badge
-                  v-if="sub.path === '/transactions' && unclassifiedCount > 0"
-                  :value="unclassifiedCount"
-                  class="nav-badge"
-                  type="warning"
-                />
-              </router-link>
-            </div>
-          </transition>
-        </div>
-
-        <!-- Settings Standalone Item -->
+        <div v-if="!isCollapsed" class="nav-section-label mt-3">SETTINGS</div>
+        <div v-else class="nav-divider" />
         <router-link
           to="/settings"
           class="nav-link"
           :class="{ 'router-link-active': isRouteActive('/settings') }"
           :title="isCollapsed ? 'Cài đặt' : undefined"
         >
-          <el-icon :size="20" class="nav-icon"><Setting /></el-icon>
+          <el-icon :size="18" class="nav-icon"><Setting /></el-icon>
           <span v-if="!isCollapsed" class="nav-label">Cài đặt</span>
         </router-link>
       </nav>
@@ -444,7 +334,6 @@ import {
   Moon,
   Sunny,
   SwitchButton,
-  ArrowDown,
   Menu,
   EditPen,
   Reading
@@ -495,15 +384,6 @@ const currentRouteTitle = computed(() => {
 const unclassifiedCount = computed(() => {
   return transactionStore.transactions.filter(t => t.classificationStatus === 'UNCLASSIFIED').length
 })
-
-function toggleGroup(groupId: string) {
-  if (isCollapsed.value) {
-    isCollapsed.value = false
-    openGroups.value[groupId] = true
-    return
-  }
-  openGroups.value[groupId] = !openGroups.value[groupId]
-}
 
 function isGroupActive(groupId: string): boolean {
   if (groupId === 'lifeos') {
@@ -632,6 +512,20 @@ function handleLogout() {
       border-radius: 4px;
     }
 
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+      padding: 6px 12px 4px;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--color-border);
+      margin: 6px 12px;
+    }
+
     /* Standalone Nav Link (Dashboard, Settings) */
     .nav-link {
       display: flex;
@@ -656,12 +550,12 @@ function handleLogout() {
       }
 
       &.router-link-active {
-        background-color: rgba(16, 185, 129, 0.08);
-        color: #10B981;
+        background-color: var(--color-primary-soft);
+        color: var(--color-primary);
         font-weight: 600;
 
         .nav-icon {
-          color: #10B981;
+          color: var(--color-primary);
         }
       }
 
@@ -766,12 +660,12 @@ function handleLogout() {
           }
 
           &.router-link-active {
-            background-color: rgba(16, 185, 129, 0.08);
-            color: #10B981;
+            background-color: var(--color-primary-soft);
+            color: var(--color-primary);
             font-weight: 600;
 
             .sub-icon {
-              color: #10B981;
+              color: var(--color-primary);
             }
           }
 
@@ -802,7 +696,7 @@ function handleLogout() {
       min-width: 0;
 
       .user-avatar {
-        background: #10B981;
+        background: var(--color-primary);
         color: #FFFFFF;
         font-weight: 700;
       }
@@ -987,7 +881,7 @@ html.dark {
     }
 
     &.router-link-active {
-      color: #10B981;
+      color: var(--color-primary);
       font-weight: 600;
     }
   }
@@ -1004,7 +898,7 @@ html.dark {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #10B981;
+      background: var(--color-primary);
       color: #FFFFFF;
       display: flex;
       align-items: center;
@@ -1071,7 +965,7 @@ html.dark {
 
       &.active {
         background: rgba(16, 185, 129, 0.12);
-        color: #10B981;
+        color: var(--color-primary);
       }
     }
 
@@ -1108,7 +1002,7 @@ html.dark {
 
           &.finance-tag {
             background: rgba(16, 185, 129, 0.15);
-            color: #10B981;
+            color: var(--color-primary);
           }
         }
       }
@@ -1136,7 +1030,7 @@ html.dark {
 
           &.active {
             background: rgba(16, 185, 129, 0.12);
-            color: #10B981;
+            color: var(--color-primary);
             font-weight: 600;
           }
 
@@ -1161,7 +1055,7 @@ html.dark {
       gap: 8px;
 
       .user-avatar {
-        background: #10B981;
+        background: var(--color-primary);
         color: #FFFFFF;
         font-weight: 700;
       }
@@ -1246,7 +1140,7 @@ html.dark {
 
       &.active {
         background: rgba(16, 185, 129, 0.12);
-        color: #10B981;
+        color: var(--color-primary);
         font-weight: 600;
       }
 

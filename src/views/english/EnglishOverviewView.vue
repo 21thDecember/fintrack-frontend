@@ -150,8 +150,8 @@ const goalForm = reactive({
 })
 
 const skillList: { key: EnglishSkill; label: string; emoji: string; color: string }[] = [
-  { key: 'LISTENING', label: 'Listening', emoji: '🎧', color: '#3B82F6' },
-  { key: 'SPEAKING', label: 'Speaking', emoji: '🗣️', color: '#10B981' },
+  { key: 'LISTENING', label: 'Listening', emoji: '🎧', color: 'var(--color-primary)' },
+  { key: 'SPEAKING', label: 'Speaking', emoji: '🗣️', color: 'var(--color-success)' },
   { key: 'READING', label: 'Reading', emoji: '📖', color: '#8B5CF6' },
   { key: 'WRITING', label: 'Writing', emoji: '✍️', color: '#F59E0B' },
   { key: 'VOCABULARY', label: 'Vocabulary', emoji: '🗂️', color: '#EC4899' },
@@ -206,7 +206,7 @@ onMounted(loadDashboard)
       padding: 2px 8px;
       border-radius: 9999px;
       background: rgba(16, 185, 129, 0.12);
-      color: #10B981;
+      color: var(--color-success);
     }
   }
 }
@@ -225,7 +225,7 @@ onMounted(loadDashboard)
     border: 1px solid var(--app-card-border);
     &.active {
       background: rgba(59, 130, 246, 0.12);
-      color: #3B82F6;
+      color: var(--color-primary);
       border-color: rgba(59, 130, 246, 0.3);
     }
   }
@@ -251,8 +251,8 @@ onMounted(loadDashboard)
       font-size: 0.8125rem;
       &.active {
         background: rgba(59, 130, 246, 0.12);
-        color: #3B82F6;
-        border-color: #3B82F6;
+        color: var(--color-primary);
+        border-color: var(--color-primary);
       }
     }
   }
@@ -276,7 +276,7 @@ onMounted(loadDashboard)
       display: flex;
       align-items: baseline;
       gap: 6px;
-      .stat-num { font-size: 1.5rem; font-weight: 800; &.blue { color: #3B82F6; } &.amber { color: #F59E0B; } &.green { color: #10B981; } }
+      .stat-num { font-size: 1.5rem; font-weight: 800; &.blue { color: var(--color-primary); } &.amber { color: #F59E0B; } &.green { color: var(--color-success); } }
       .stat-unit { font-size: 0.75rem; color: var(--app-text-muted); }
     }
   }

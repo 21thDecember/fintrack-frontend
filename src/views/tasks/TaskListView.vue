@@ -628,7 +628,7 @@ onMounted(() => {
 .page-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin: 0;
 }
 .header-actions {
@@ -648,12 +648,12 @@ onMounted(() => {
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #64748B;
+    color: var(--color-text-secondary);
     cursor: pointer;
     transition: all 0.15s ease;
     &.active {
       background: #ffffff;
-      color: #0F172A;
+      color: var(--color-text-primary);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
   }
@@ -666,7 +666,7 @@ onMounted(() => {
   gap: 8px;
   padding: 8px 14px;
   background: #ffffff;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 }
 .stat-pill {
@@ -680,14 +680,14 @@ onMounted(() => {
   cursor: pointer;
   transition: background 0.15s ease;
   &:hover { background: #F8FAFC; }
-  .stat-label { font-size: 0.8rem; color: #64748B; }
-  .stat-value { font-size: 0.95rem; font-weight: 700; color: #0F172A; }
+  .stat-label { font-size: 0.8rem; color: var(--color-text-secondary); }
+  .stat-value { font-size: 0.95rem; font-weight: 700; color: var(--color-text-primary); }
 }
-.stat-sep { width: 1px; height: 16px; background: #E2E8F0; }
+.stat-sep { width: 1px; height: 16px; background: var(--color-border); }
 .stat-dot, .col-dot { width: 7px; height: 7px; border-radius: 9999px; display: inline-block; }
-.dot-blue { background: #3478F6; }
-.dot-red { background: #EF4444; }
-.dot-green { background: #10B981; }
+.dot-blue { background: var(--color-primary); }
+.dot-red { background: var(--color-danger); }
+.dot-green { background: var(--color-success); }
 .dot-slate { background: #94A3B8; }
 
 .quick-add-bar {
@@ -695,7 +695,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 6px 10px;
   flex-wrap: wrap;
@@ -714,9 +714,9 @@ onMounted(() => {
     border-radius: 6px;
     font-size: 0.78rem;
     font-weight: 500;
-    color: #64748B;
+    color: var(--color-text-secondary);
     cursor: pointer;
-    &.active { background: #ffffff; color: #3478F6; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    &.active { background: #ffffff; color: var(--color-primary); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
   }
 }
 
@@ -738,10 +738,10 @@ onMounted(() => {
     border-radius: 8px;
     font-size: 0.84rem;
     font-weight: 600;
-    color: #64748B;
+    color: var(--color-text-secondary);
     cursor: pointer;
     &:hover { background: #F1F5F9; color: #334155; }
-    &.active { background: #EFF6FF; color: #3478F6; }
+    &.active { background: var(--color-primary-soft); color: var(--color-primary); }
   }
 }
 .filter-row {
@@ -753,7 +753,7 @@ onMounted(() => {
 
 .list-container {
   background: #ffffff;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -792,7 +792,7 @@ onMounted(() => {
 .task-title {
   font-size: 0.92rem;
   font-weight: 500;
-  color: #0F172A;
+  color: var(--color-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -802,7 +802,7 @@ onMounted(() => {
   height: 8px;
   border-radius: 9999px;
   flex-shrink: 0;
-  &.prio-high { background: #EF4444; }
+  &.prio-high { background: var(--color-danger); }
   &.prio-medium { background: #F59E0B; }
   &.prio-low { background: #CBD5E1; }
 }
@@ -817,7 +817,7 @@ onMounted(() => {
 }
 .subtask-count {
   font-size: 0.75rem;
-  color: #64748B;
+  color: var(--color-text-secondary);
   background: #F1F5F9;
   padding: 1px 7px;
   border-radius: 9999px;
@@ -831,8 +831,8 @@ onMounted(() => {
 }
 .due-text {
   font-size: 0.78rem;
-  color: #64748B;
-  &.is-overdue { color: #EF4444; font-weight: 600; }
+  color: var(--color-text-secondary);
+  &.is-overdue { color: var(--color-danger); font-weight: 600; }
 }
 .row-actions {
   display: flex;
@@ -847,12 +847,12 @@ onMounted(() => {
   border-radius: 6px;
   border: none;
   background: transparent;
-  color: #64748B;
+  color: var(--color-text-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  &:hover { background: #E2E8F0; color: #0F172A; }
+  &:hover { background: var(--color-border); color: var(--color-text-primary); }
   &.danger:hover { background: #FEE2E2; color: #DC2626; }
 }
 
@@ -893,7 +893,7 @@ onMounted(() => {
 }
 .kanban-col {
   background: #F8FAFC;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 12px;
   min-height: 380px;
@@ -902,7 +902,7 @@ onMounted(() => {
   gap: 10px;
   transition: background 0.15s ease, border-color 0.15s ease;
   &.is-drag-over {
-    background: #EFF6FF;
+    background: var(--color-primary-soft);
     border-color: #93C5FD;
   }
 }
@@ -911,12 +911,12 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 2px 4px;
-  .col-title { font-size: 0.88rem; font-weight: 700; color: #0F172A; }
+  .col-title { font-size: 0.88rem; font-weight: 700; color: var(--color-text-primary); }
   .col-count {
     font-size: 0.75rem;
     font-weight: 600;
-    color: #64748B;
-    background: #E2E8F0;
+    color: var(--color-text-secondary);
+    background: var(--color-border);
     padding: 1px 7px;
     border-radius: 9999px;
   }
@@ -929,7 +929,7 @@ onMounted(() => {
 }
 .kanban-card {
   background: #ffffff;
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 12px;
   cursor: grab;
@@ -939,12 +939,12 @@ onMounted(() => {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   }
   &:active { cursor: grabbing; }
-  &.is-overdue-card { border-left: 3px solid #EF4444; }
+  &.is-overdue-card { border-left: 3px solid var(--color-danger); }
 }
 .kanban-card-title {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin-bottom: 8px;
   line-height: 1.35;
 }

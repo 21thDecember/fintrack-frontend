@@ -132,13 +132,13 @@ onMounted(loadRecords)
 .english-page { display: flex; flex-direction: column; gap: 16px; }
 .page-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   .page-title { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
-    .lifeos-pill { font-size: 0.75rem; padding: 2px 8px; border-radius: 9999px; background: rgba(16, 185, 129, 0.12); color: #10B981; }
+    .lifeos-pill { font-size: 0.75rem; padding: 2px 8px; border-radius: 9999px; background: rgba(16, 185, 129, 0.12); color: var(--color-success); }
   }
 }
 .nav-pills { display: flex; gap: 8px; flex-wrap: wrap;
   .nav-pill { padding: 6px 14px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; text-decoration: none;
     color: var(--app-text-muted); background: var(--app-card-bg); border: 1px solid var(--app-card-border);
-    &.active { background: rgba(59, 130, 246, 0.12); color: #3B82F6; border-color: rgba(59, 130, 246, 0.3); }
+    &.active { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); border-color: rgba(59, 130, 246, 0.3); }
   }
 }
 .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; @media (max-width: 900px) { grid-template-columns: 1fr; } }

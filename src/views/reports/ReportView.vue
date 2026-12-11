@@ -119,7 +119,7 @@
             subtitle="Từ công việc & thưởng"
             :icon="Bottom"
             icon-bg="rgba(16, 185, 129, 0.12)"
-            icon-color="#10B981"
+            icon-color="var(--color-success)"
           />
 
           <StatCard
@@ -128,7 +128,7 @@
             subtitle="Đã trừ phần bạn bè trả"
             :icon="Top"
             icon-bg="rgba(239, 68, 68, 0.12)"
-            icon-color="#EF4444"
+            icon-color="var(--color-danger)"
           />
 
           <StatCard
@@ -137,7 +137,7 @@
             subtitle="Thu nhập + Thu hồi nợ"
             :icon="Download"
             icon-bg="rgba(59, 130, 246, 0.12)"
-            icon-color="#3B82F6"
+            icon-color="var(--color-primary)"
           />
 
           <StatCard
@@ -248,7 +248,7 @@
             :trend="monthlyData.comparison.incomeChangePercentage"
             :icon="Bottom"
             icon-bg="rgba(16, 185, 129, 0.12)"
-            icon-color="#10B981"
+            icon-color="var(--color-success)"
           />
 
           <StatCard
@@ -258,7 +258,7 @@
             :trend="monthlyData.comparison.expenseChangePercentage"
             :icon="Top"
             icon-bg="rgba(239, 68, 68, 0.12)"
-            icon-color="#EF4444"
+            icon-color="var(--color-danger)"
           />
 
           <StatCard
@@ -269,7 +269,7 @@
             :trend="monthlyData.savingsRate - monthlyData.comparison.previousMonthSavingsRate"
             :icon="Coin"
             icon-bg="rgba(59, 130, 246, 0.12)"
-            icon-color="#3B82F6"
+            icon-color="var(--color-primary)"
           />
 
           <StatCard
@@ -335,11 +335,11 @@
                         :style="{
                           backgroundColor:
                             item.reasonableness === 'REASONABLE'
-                              ? '#10B981'
+                              ? 'var(--color-success)'
                               : item.reasonableness === 'NORMAL'
-                                ? '#64748B'
+                                ? 'var(--color-text-secondary)'
                                 : item.reasonableness === 'UNREASONABLE'
-                                  ? '#EF4444'
+                                  ? 'var(--color-danger)'
                                   : '#CBD5E1'
                         }"
                       ></span>
@@ -352,11 +352,11 @@
                     :percentage="item.percentage"
                     :color="
                       item.reasonableness === 'REASONABLE'
-                        ? '#10B981'
+                        ? 'var(--color-success)'
                         : item.reasonableness === 'NORMAL'
-                          ? '#64748B'
+                          ? 'var(--color-text-secondary)'
                           : item.reasonableness === 'UNREASONABLE'
-                            ? '#EF4444'
+                            ? 'var(--color-danger)'
                             : '#CBD5E1'
                     "
                     :stroke-width="8"
@@ -684,9 +684,9 @@ onMounted(() => {
           height: 8px;
           border-radius: 50%;
 
-          &.in { background-color: #10B981; }
-          &.out { background-color: #EF4444; }
-          &.new-in { background-color: #3B82F6; }
+          &.in { background-color: var(--color-success); }
+          &.out { background-color: var(--color-danger); }
+          &.new-in { background-color: var(--color-primary); }
           &.new-out { background-color: #F59E0B; }
         }
       }
@@ -713,7 +713,7 @@ onMounted(() => {
         height: 26px;
         border-radius: 6px;
         background: rgba(16, 185, 129, 0.15);
-        color: #10B981;
+        color: var(--color-success);
         font-weight: 700;
         font-size: 0.8125rem;
         display: flex;
@@ -778,7 +778,7 @@ onMounted(() => {
 
       .t-bar {
         width: 100%;
-        background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+        background: linear-gradient(180deg, #34D399 0%, var(--color-success) 100%);
         border-radius: 6px 6px 0 0;
         transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
       }

@@ -206,7 +206,7 @@ onUnmounted(() => {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: #10B981;
+    background: var(--color-success);
     opacity: 0.2;
     animation: ripple 2s infinite ease-out;
 
@@ -258,7 +258,7 @@ onUnmounted(() => {
 
   &.ready {
     background: rgba(16, 185, 129, 0.12);
-    color: #10B981;
+    color: var(--color-success);
     border: 1px solid rgba(16, 185, 129, 0.25);
   }
 
@@ -271,7 +271,7 @@ onUnmounted(() => {
     animation: dot-pulse 1.5s infinite;
 
     &.green-dot {
-      background: #10B981;
+      background: var(--color-success);
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
     }
   }
@@ -352,7 +352,7 @@ onUnmounted(() => {
 
         &.green {
           background: rgba(16, 185, 129, 0.12);
-          color: #10B981;
+          color: var(--color-success);
         }
 
         &.amber {
@@ -377,7 +377,7 @@ onUnmounted(() => {
 
       .progress-fill {
         height: 100%;
-        background: #10B981;
+        background: var(--color-success);
         transition: width 1s linear;
       }
     }
@@ -399,8 +399,8 @@ onUnmounted(() => {
     width: 100%;
     border-radius: 10px;
     font-weight: 700;
-    background: #10B981;
-    border-color: #10B981;
+    background: var(--color-success);
+    border-color: var(--color-success);
 
     &:hover {
       background: #059669;

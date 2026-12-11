@@ -318,7 +318,7 @@ onMounted(() => {
       }
 
       &.is-selected {
-        outline: 3px solid #10B981;
+        outline: 3px solid var(--color-success);
         outline-offset: 2px;
       }
     }

@@ -826,13 +826,13 @@ onMounted(async () => {
       transition: color 0.2s ease;
 
       &.text-expense {
-        color: #EF4444;
+        color: var(--color-danger);
       }
       &.text-income {
-        color: #10B981;
+        color: var(--color-success);
       }
       &.text-transfer {
-        color: #3B82F6;
+        color: var(--color-primary);
       }
     }
   }

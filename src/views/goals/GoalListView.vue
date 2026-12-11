@@ -724,7 +724,7 @@ function getStatusTagClass(status: GoalStatus) {
 }
 
 function getProgressColor(pct: number) {
-  if (pct >= 100) return '#10B981'
+  if (pct >= 100) return 'var(--color-success)'
   if (pct >= 50) return '#6366F1'
   return '#F59E0B'
 }
@@ -993,10 +993,10 @@ onMounted(() => {
           font-size: 1rem;
           transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-          &.blue { background: rgba(59, 130, 246, 0.12); color: #3B82F6; }
+          &.blue { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); }
           &.amber { background: rgba(245, 158, 11, 0.12); color: #F59E0B; }
-          &.red { background: rgba(239, 68, 68, 0.12); color: #EF4444; }
-          &.green { background: rgba(16, 185, 129, 0.12); color: #10B981; }
+          &.red { background: rgba(239, 68, 68, 0.12); color: var(--color-danger); }
+          &.green { background: rgba(16, 185, 129, 0.12); color: var(--color-success); }
         }
       }
 
@@ -1012,8 +1012,8 @@ onMounted(() => {
           color: var(--app-text);
 
           &.amber { color: #F59E0B; }
-          &.red { color: #EF4444; }
-          &.green { color: #10B981; }
+          &.red { color: var(--color-danger); }
+          &.green { color: var(--color-success); }
         }
 
         .stat-unit {
@@ -1023,7 +1023,7 @@ onMounted(() => {
 
         .stat-alert-text {
           font-size: 0.75rem;
-          color: #EF4444;
+          color: var(--color-danger);
           font-weight: 700;
         }
       }
@@ -1276,7 +1276,7 @@ onMounted(() => {
               }
 
               .meta-overdue {
-                color: #EF4444;
+                color: var(--color-danger);
                 font-weight: 700;
               }
             }
@@ -1615,13 +1615,13 @@ onMounted(() => {
 
         &.reset {
           background: rgba(239, 68, 68, 0.08);
-          color: #EF4444;
+          color: var(--color-danger);
           border-color: rgba(239, 68, 68, 0.2);
         }
 
         &.max {
           background: rgba(16, 185, 129, 0.08);
-          color: #10B981;
+          color: var(--color-success);
           border-color: rgba(16, 185, 129, 0.2);
         }
       }
@@ -1673,8 +1673,8 @@ onMounted(() => {
           color: #fff;
 
           &.checked {
-            background: #10B981;
-            border-color: #10B981;
+            background: var(--color-success);
+            border-color: var(--color-success);
           }
         }
 

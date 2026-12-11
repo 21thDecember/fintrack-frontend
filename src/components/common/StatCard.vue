@@ -13,9 +13,9 @@
           <span v-if="subtitle" class="stat-subtitle">{{ subtitle }}</span>
         </div>
       </div>
-      <div v-if="icon || $slots.icon" class="stat-icon-wrapper" :style="{ backgroundColor: iconBg || 'rgba(16, 185, 129, 0.12)' }">
+      <div v-if="icon || $slots.icon" class="stat-icon-wrapper" :style="{ backgroundColor: iconBg || 'var(--color-primary-soft)' }">
         <slot name="icon">
-          <el-icon :size="24" :style="{ color: iconColor || '#10B981' }">
+          <el-icon :size="20" :style="{ color: iconColor || 'var(--color-primary)' }">
             <component :is="icon" />
           </el-icon>
         </slot>
@@ -57,13 +57,12 @@ const displayValue = computed(() => {
 .stat-card {
   height: 100%;
   border-radius: 12px;
-  border: 1px solid var(--app-card-border);
+  border: 1px solid var(--color-border);
   box-shadow: none !important;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+  transition: border-color 0.15s ease !important;
 
   &:hover {
-    border-color: rgba(16, 185, 129, 0.4) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+    border-color: var(--color-accent) !important;
   }
 
   .stat-card-content {

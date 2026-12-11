@@ -584,10 +584,10 @@
                   <el-tag size="small" type="info">{{ ps.openDebtsCount ?? ps.activeDebtsCount ?? 0 }} khoản</el-tag>
                 </div>
                 <div style="font-size: 12px; display: flex; gap: 12px; margin-top: 4px;">
-                  <span :style="{ color: (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? '#10B981' : 'var(--app-text-muted)' }">
+                  <span :style="{ color: (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? 'var(--color-success)' : 'var(--app-text-muted)' }">
                     Họ nợ: {{ (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.totalReceivable ?? ps.receivableAmount ?? 0) }}
                   </span>
-                  <span :style="{ color: (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? '#EF4444' : 'var(--app-text-muted)' }">
+                  <span :style="{ color: (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? 'var(--color-danger)' : 'var(--app-text-muted)' }">
                     Mình nợ: {{ (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? '-' : '' }}{{ formatCurrency(ps.totalPayable ?? ps.payableAmount ?? 0) }}
                   </span>
                 </div>
@@ -690,9 +690,9 @@ const spendingRatio = computed(() => {
 
 const spendingRatioColor = computed(() => {
   const ratio = spendingRatio.value
-  if (ratio <= 70) return '#10B981'
+  if (ratio <= 70) return 'var(--color-success)'
   if (ratio <= 90) return '#F59E0B'
-  return '#EF4444'
+  return 'var(--color-danger)'
 })
 
 async function fetchDashboard() {
@@ -943,7 +943,7 @@ onMounted(() => {
 
             &.emerald {
               background: rgba(16, 185, 129, 0.08);
-              color: #10B981;
+              color: var(--color-success);
             }
           }
 
@@ -970,7 +970,7 @@ onMounted(() => {
               font-size: 0.6875rem;
               font-weight: 600;
               background: rgba(16, 185, 129, 0.08);
-              color: #10B981;
+              color: var(--color-success);
             }
 
             .finance-sub {
@@ -1021,8 +1021,8 @@ onMounted(() => {
             color: var(--app-text);
 
             &.purple { color: #6366F1; }
-            &.green { color: #10B981; }
-            &.red { color: #EF4444; }
+            &.green { color: var(--color-success); }
+            &.red { color: var(--color-danger); }
           }
         }
 
@@ -1069,14 +1069,14 @@ onMounted(() => {
               height: 6px;
               border-radius: 50%;
 
-              &.green { background: #10B981; }
-              &.blue { background: #3B82F6; }
-              &.red { background: #EF4444; }
+              &.green { background: var(--color-success); }
+              &.blue { background: var(--color-primary); }
+              &.red { background: var(--color-danger); }
             }
 
             .arrow-icon {
-              &.green { color: #10B981; }
-              &.red { color: #EF4444; }
+              &.green { color: var(--color-success); }
+              &.red { color: var(--color-danger); }
             }
 
             .pill-label {
@@ -1091,9 +1091,9 @@ onMounted(() => {
             font-weight: 700;
             margin-top: 2px;
 
-            &.green { color: #10B981; }
-            &.blue { color: #3B82F6; }
-            &.red { color: #EF4444; }
+            &.green { color: var(--color-success); }
+            &.blue { color: var(--color-primary); }
+            &.red { color: var(--color-danger); }
           }
 
           .pill-caption {
@@ -1281,7 +1281,7 @@ onMounted(() => {
 
               &.books {
                 background: rgba(16, 185, 129, 0.08);
-                color: #10B981;
+                color: var(--color-success);
               }
             }
           }
@@ -1331,7 +1331,7 @@ onMounted(() => {
                 transition: all 0.15s ease;
 
                 &:hover {
-                  border-color: #10B981;
+                  border-color: var(--color-success);
                   background: rgba(16, 185, 129, 0.1);
                 }
 
@@ -1349,7 +1349,7 @@ onMounted(() => {
                 text-overflow: ellipsis;
 
                 &.overdue {
-                  color: #EF4444;
+                  color: var(--color-danger);
                   font-weight: 600;
                 }
 
@@ -1380,13 +1380,13 @@ onMounted(() => {
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
-                &.high { background: #EF4444; }
+                &.high { background: var(--color-danger); }
               }
 
               .overdue-tag {
                 font-size: 0.6875rem;
                 font-weight: 600;
-                color: #EF4444;
+                color: var(--color-danger);
                 background: rgba(239, 68, 68, 0.08);
                 padding: 1px 5px;
                 border-radius: 4px;

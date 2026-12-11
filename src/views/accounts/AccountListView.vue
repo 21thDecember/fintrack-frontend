@@ -281,8 +281,8 @@ onMounted(() => {
         flex-shrink: 0;
         transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
-        &.bank { background: rgba(59, 130, 246, 0.12); color: #3B82F6; }
-        &.cash { background: rgba(16, 185, 129, 0.12); color: #10B981; }
+        &.bank { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); }
+        &.cash { background: rgba(16, 185, 129, 0.12); color: var(--color-success); }
         &.other { background: rgba(139, 92, 246, 0.12); color: #8B5CF6; }
       }
 
