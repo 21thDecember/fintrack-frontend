@@ -127,7 +127,7 @@
           <!-- Icon + Name + Frequency -->
           <div class="habit-info">
             <span class="habit-cat-icon" :class="habit.frequency === 'DAILY' ? 'cat-daily' : 'cat-weekly'">
-              {{ habit.frequency === 'DAILY' ? '☀️' : '📅' }}
+              {{ getHabitIcon(habit) }}
             </span>
             <div class="min-w-0">
               <div class="habit-name" :class="{ 'text-slate-400 line-through': isHabitDoneOnSelectedDate(habit) }">
@@ -254,6 +254,20 @@
         </el-form-item>
         <el-form-item label="Mô tả">
           <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="Ghi chú thêm..." />
+        </el-form-item>
+        <el-form-item label="Biểu tượng">
+          <div class="icon-picker-grid">
+            <button
+              v-for="ic in habitIconOptions"
+              :key="ic"
+              type="button"
+              class="icon-opt"
+              :class="{ active: selectedIcon === ic }"
+              @click="selectedIcon = ic"
+            >
+              {{ ic }}
+            </button>
+          </div>
         </el-form-item>
         <div class="modal-grid-2">
           <el-form-item label="Tần suất">
@@ -422,6 +436,35 @@ const detailHeatmap = computed(() => {
   })
 })
 
+// Habit Icons (smart defaults + localStorage custom selection)
+const ICON_STORAGE_KEY = 'fintrack_habit_icons'
+const habitIconOptions = ['📚', '😴', '📝', '🧴', '💧', '🏃', '🛡️', '🗣️', '🧘', '💻', '🎯', '🥗', '🎵', '💰', '☀️', '📅']
+const customIcons = reactive<Record<string, string>>(
+  JSON.parse(localStorage.getItem(ICON_STORAGE_KEY) || '{}')
+)
+const selectedIcon = ref('☀️')
+
+function getHabitIcon(habit: Habit): string {
+  if (customIcons[habit.id]) return customIcons[habit.id]
+  const n = (habit.name || '').toLowerCase()
+  if (n.includes('đọc') || n.includes('sách') || n.includes('book') || n.includes('read')) return '📚'
+  if (n.includes('ngủ') || n.includes('sleep')) return '😴'
+  if (n.includes('review') || n.includes('nhật ký') || n.includes('viết')) return '📝'
+  if (n.includes('skincare') || n.includes('da') || n.includes('mặt')) return '🧴'
+  if (n.includes('nước') || n.includes('water')) return '💧'
+  if (n.includes('vận động') || n.includes('tập') || n.includes('gym') || n.includes('chạy')) return '🏃'
+  if (n.includes('nofap') || n.includes('kỷ luật') || n.includes('cai')) return '🛡️'
+  if (n.includes('tiếng anh') || n.includes('english') || n.includes('học')) return '🗣️'
+  if (n.includes('thiền') || n.includes('meditate')) return '🧘'
+  if (n.includes('code') || n.includes('lập trình')) return '💻'
+  return habit.frequency === 'WEEKLY' ? '📅' : '☀️'
+}
+
+function saveCustomIcon(habitId: string, icon: string) {
+  customIcons[habitId] = icon
+  localStorage.setItem(ICON_STORAGE_KEY, JSON.stringify(customIcons))
+}
+
 // Create / Edit / Delete
 const modalOpen = ref(false)
 const isEditMode = ref(false)
@@ -445,6 +488,7 @@ const formRules: FormRules = {
 function openCreateModal() {
   isEditMode.value = false
   editingId.value = null
+  selectedIcon.value = '☀️'
   Object.assign(formData, {
     name: '',
     description: '',
@@ -459,6 +503,7 @@ function openCreateModal() {
 function openEditModal(habit: Habit) {
   isEditMode.value = true
   editingId.value = habit.id
+  selectedIcon.value = getHabitIcon(habit)
   Object.assign(formData, {
     name: habit.name,
     description: habit.description || '',
@@ -495,8 +540,10 @@ async function saveHabit() {
     try {
       if (isEditMode.value && editingId.value) {
         await habitStore.updateHabit(editingId.value, formData)
+        saveCustomIcon(editingId.value, selectedIcon.value)
       } else {
-        await habitStore.createHabit(formData)
+        const created = await habitStore.createHabit(formData)
+        if (created?.id) saveCustomIcon(created.id, selectedIcon.value)
       }
       modalOpen.value = false
     } finally {
@@ -744,6 +791,23 @@ onMounted(async () => {
   background: #F8FAFC; border-radius: 8px;
 }
 .modal-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.icon-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.icon-opt {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  &:hover { border-color: #93C5FD; background: #EFF6FF; }
+  &.active { border-color: #3478F6; background: #DBEAFE; box-shadow: 0 0 0 2px rgba(52, 120, 246, 0.2); }
+}
 
 @media (max-width: 768px) {
   .summary-grid { grid-template-columns: repeat(2, 1fr); }
