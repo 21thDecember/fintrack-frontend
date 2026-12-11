@@ -1,154 +1,156 @@
 <template>
   <div class="transaction-list-view">
-    <!-- Top Filter Bar -->
-    <el-card class="filter-card" shadow="never">
-      <div class="filter-container">
-        <!-- Row 1: Primary Search & Date Range & Reset -->
-        <div class="filter-row primary-row">
-          <div class="filter-item search-item">
-            <el-input
-              v-model="searchQuery"
-              placeholder="Tìm theo nội dung, mô tả..."
-              :prefix-icon="Search"
-              clearable
-              @input="handleSearch"
-            />
-          </div>
+    <!-- 1. Clean Header -->
+    <header class="tx-header">
+      <h1 class="tx-title">Giao dịch</h1>
+      <router-link to="/transactions/create">
+        <el-button type="primary" :icon="Plus">Ghi nhận giao dịch</el-button>
+      </router-link>
+    </header>
 
-          <div class="filter-item date-item">
-            <el-date-picker
-              v-model="dateRange"
-              type="daterange"
-              range-separator="-"
-              start-placeholder="Từ ngày"
-              end-placeholder="Đến ngày"
-              format="DD/MM/YYYY"
-              value-format="YYYY-MM-DD"
-              :shortcuts="dateShortcuts"
-              @change="handleDateRangeChange"
-            />
-          </div>
-
-          <div class="filter-actions">
-            <el-button
-              :type="hasActiveFilters ? 'primary' : 'default'"
-              :plain="hasActiveFilters"
-              class="reset-btn"
-              @click="handleResetFilters"
-            >
-              <el-icon><RefreshRight /></el-icon>
-              <span>Đặt lại</span>
-              <span v-if="activeFilterCount > 0" class="filter-count">({{ activeFilterCount }})</span>
-            </el-button>
-          </div>
-        </div>
-
-        <!-- Row 2: Secondary Selects -->
-        <div class="filter-row facet-row">
-          <div class="filter-item select-item">
-            <el-select
-              v-model="selectedAccount"
-              placeholder="Tất cả tài khoản"
-              clearable
-              @change="handleFilterChange"
-            >
-              <el-option
-                v-for="acc in accountStore.accounts"
-                :key="acc.id"
-                :label="acc.name"
-                :value="acc.id"
-              />
-            </el-select>
-          </div>
-
-          <div class="filter-item select-item">
-            <el-select
-              v-model="selectedCategory"
-              placeholder="Tất cả danh mục"
-              clearable
-              @change="handleFilterChange"
-            >
-              <el-option
-                v-for="cat in categoryStore.categories"
-                :key="cat.id"
-                :label="cat.name"
-                :value="cat.id"
-              />
-            </el-select>
-          </div>
-
-          <div class="filter-item select-item">
-            <el-select
-              v-model="selectedSource"
-              placeholder="Nguồn giao dịch"
-              clearable
-              @change="handleFilterChange"
-            >
-              <el-option label="Ngân hàng (Bank)" value="BANK" />
-              <el-option label="Thủ công (Manual)" value="MANUAL" />
-              <el-option label="Hệ thống (System)" value="SYSTEM" />
-            </el-select>
-          </div>
-
-          <div class="filter-item select-item">
-            <el-select
-              v-model="selectedStatus"
-              placeholder="Trạng thái phân loại"
-              clearable
-              @change="handleFilterChange"
-            >
-              <el-option label="Chưa phân loại" value="UNCLASSIFIED" />
-              <el-option label="Đã phân loại" value="CLASSIFIED" />
-            </el-select>
-          </div>
-
-          <div class="filter-item select-item">
-            <el-select
-              v-model="selectedReasonableness"
-              placeholder="Đánh giá chi tiêu"
-              clearable
-              @change="handleFilterChange"
-            >
-              <el-option label="Hợp lí" value="REASONABLE">
-                <span class="r-menu-item reasonable"><span class="r-dot"></span>Hợp lí</span>
-              </el-option>
-              <el-option label="Bình thường" value="NORMAL">
-                <span class="r-menu-item normal"><span class="r-dot"></span>Bình thường</span>
-              </el-option>
-              <el-option label="Không hợp lí" value="UNREASONABLE">
-                <span class="r-menu-item unreasonable"><span class="r-dot"></span>Không hợp lí</span>
-              </el-option>
-            </el-select>
-          </div>
-        </div>
+    <!-- 2. Compact Inline Summary -->
+    <div class="tx-inline-summary">
+      <div class="tx-stat">
+        <span class="tx-stat-label">Thu</span>
+        <strong class="tx-stat-val text-income">+{{ formatCurrency(transactionStore.totalIn) }}</strong>
       </div>
-    </el-card>
-
-    <!-- Summary Row: Total In, Total Out, Net for current filter -->
-    <div class="summary-bar">
-      <div class="summary-pill in">
-        <span class="label">Tổng thu:</span>
-        <strong class="value text-income">+{{ formatCurrency(transactionStore.totalIn) }}</strong>
+      <span class="tx-sep" />
+      <div class="tx-stat">
+        <span class="tx-stat-label">Chi</span>
+        <strong class="tx-stat-val text-expense">-{{ formatCurrency(transactionStore.totalOut) }}</strong>
       </div>
-      <div class="summary-pill out">
-        <span class="label">Tổng chi:</span>
-        <strong class="value text-expense">-{{ formatCurrency(transactionStore.totalOut) }}</strong>
-      </div>
-      <div class="summary-pill diff">
-        <span class="label">Chênh lệch:</span>
+      <span class="tx-sep" />
+      <div class="tx-stat">
+        <span class="tx-stat-label">Chênh lệch</span>
         <strong
-          class="value"
+          class="tx-stat-val"
           :class="transactionStore.balanceDiff >= 0 ? 'text-income' : 'text-expense'"
         >
           {{ formatCurrency(transactionStore.balanceDiff) }}
         </strong>
       </div>
-      <div class="action-add-btn" v-if="!isMobile">
-        <router-link to="/transactions/create">
-          <el-button type="primary" :icon="Plus">
-            Ghi nhận giao dịch
+    </div>
+
+    <!-- 3. Streamlined Filter Bar -->
+    <div class="tx-filter-bar">
+      <div class="filter-row primary-row">
+        <div class="filter-item search-item">
+          <el-input
+            v-model="searchQuery"
+            placeholder="Tìm giao dịch..."
+            :prefix-icon="Search"
+            clearable
+            @input="handleSearch"
+          />
+        </div>
+
+        <div class="filter-item date-item">
+          <el-date-picker
+            v-model="dateRange"
+            type="daterange"
+            range-separator="-"
+            start-placeholder="Từ ngày"
+            end-placeholder="Đến ngày"
+            format="DD/MM/YYYY"
+            value-format="YYYY-MM-DD"
+            :shortcuts="dateShortcuts"
+            @change="handleDateRangeChange"
+          />
+        </div>
+
+        <div class="filter-actions">
+          <el-button
+            :type="showAdvancedFilters || activeFilterCount > 0 ? 'primary' : 'default'"
+            plain
+            @click="showAdvancedFilters = !showAdvancedFilters"
+          >
+            Bộ lọc
+            <span v-if="activeFilterCount > 0" class="ml-1">({{ activeFilterCount }})</span>
           </el-button>
-        </router-link>
+          <el-button
+            v-if="hasActiveFilters"
+            text
+            type="info"
+            :icon="RefreshRight"
+            @click="handleResetFilters"
+          >
+            Đặt lại
+          </el-button>
+        </div>
+      </div>
+
+      <!-- Collapsible Secondary Filters -->
+      <div v-if="showAdvancedFilters" class="filter-row facet-row">
+        <el-select
+          v-model="selectedAccount"
+          placeholder="Tài khoản"
+          clearable
+          size="small"
+          @change="handleFilterChange"
+        >
+          <el-option
+            v-for="acc in accountStore.accounts"
+            :key="acc.id"
+            :label="acc.name"
+            :value="acc.id"
+          />
+        </el-select>
+
+        <el-select
+          v-model="selectedCategory"
+          placeholder="Danh mục"
+          clearable
+          size="small"
+          @change="handleFilterChange"
+        >
+          <el-option
+            v-for="cat in categoryStore.categories"
+            :key="cat.id"
+            :label="cat.name"
+            :value="cat.id"
+          />
+        </el-select>
+
+        <el-select
+          v-model="selectedSource"
+          placeholder="Nguồn"
+          clearable
+          size="small"
+          @change="handleFilterChange"
+        >
+          <el-option label="Ngân hàng (Bank)" value="BANK" />
+          <el-option label="Thủ công (Manual)" value="MANUAL" />
+          <el-option label="Hệ thống (System)" value="SYSTEM" />
+        </el-select>
+
+        <el-select
+          v-model="selectedStatus"
+          placeholder="Phân loại"
+          clearable
+          size="small"
+          @change="handleFilterChange"
+        >
+          <el-option label="Chưa phân loại" value="UNCLASSIFIED" />
+          <el-option label="Đã phân loại" value="CLASSIFIED" />
+        </el-select>
+
+        <el-select
+          v-model="selectedReasonableness"
+          placeholder="Đánh giá"
+          clearable
+          size="small"
+          @change="handleFilterChange"
+        >
+          <el-option label="Hợp lí" value="REASONABLE">
+            <span class="r-menu-item reasonable"><span class="r-dot"></span>Hợp lí</span>
+          </el-option>
+          <el-option label="Bình thường" value="NORMAL">
+            <span class="r-menu-item normal"><span class="r-dot"></span>Bình thường</span>
+          </el-option>
+          <el-option label="Không hợp lí" value="UNREASONABLE">
+            <span class="r-menu-item unreasonable"><span class="r-dot"></span>Không hợp lí</span>
+          </el-option>
+        </el-select>
       </div>
     </div>
 
@@ -422,6 +424,7 @@ const activeFilterCount = computed(() => {
 })
 
 const hasActiveFilters = computed(() => activeFilterCount.value > 0)
+const showAdvancedFilters = ref(false)
 
 const dateShortcuts = [
   {
@@ -959,8 +962,57 @@ onMounted(() => {
     .r-dot { background: var(--color-text-secondary); }
   }
   &.unreasonable {
-    color: #DC2626;
+    color: var(--color-danger);
     .r-dot { background: var(--color-danger); }
+  }
+}
+
+.tx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  .tx-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+}
+
+.tx-inline-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  .tx-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    .tx-stat-label { font-size: 13px; color: var(--color-text-secondary); }
+    .tx-stat-val { font-size: 15px; font-weight: 600; }
+  }
+  .tx-sep { width: 1px; height: 16px; background: var(--color-border); }
+}
+
+.tx-filter-bar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  .facet-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
   }
 }
 </style>
