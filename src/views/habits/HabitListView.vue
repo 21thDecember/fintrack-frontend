@@ -396,7 +396,11 @@ const filteredHabits = computed(() => {
 })
 
 async function handleCheckin(habit: Habit) {
-  await habitStore.checkin(habit.id, habitStore.selectedDate)
+  if (isHabitDoneOnSelectedDate(habit)) {
+    await habitStore.removeCheckin(habit.id, habitStore.selectedDate)
+  } else {
+    await habitStore.checkin(habit.id, habitStore.selectedDate)
+  }
   await loadWeek()
 }
 
