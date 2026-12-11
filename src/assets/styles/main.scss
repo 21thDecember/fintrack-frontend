@@ -1,25 +1,54 @@
 :root {
-  --el-color-primary: #10B981;
-  --el-color-primary-light-3: #6EE7B7;
-  --el-color-primary-light-5: #A7F3D0;
-  --el-color-primary-light-7: #D1FAE5;
-  --el-color-primary-light-8: #ECFDF5;
-  --el-color-primary-light-9: #F0FDF4;
-  --el-color-primary-dark-2: #059669;
+  /* Background */
+  --color-background: #F7F8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F0F2ED;
 
-  --el-color-success: #10B981;
-  --el-color-danger: #EF4444;
-  --el-color-warning: #F59E0B;
-  --el-color-info: #6366F1;
+  /* Brand */
+  --color-primary: #315B40;
+  --color-primary-hover: #254A33;
+  --color-primary-soft: #E8F0E9;
 
-  --el-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --app-bg: #F8FAFC;
+  /* Accent */
+  --color-accent: #779681;
+  --color-highlight: #D9A65A;
+
+  /* Text */
+  --color-text-primary: #303832;
+  --color-text-secondary: #778078;
+  --color-text-muted: #A0A79F;
+
+  /* Border */
+  --color-border: #E5E9E2;
+
+  /* Semantic */
+  --color-success: #27845B;
+  --color-warning: #C28A38;
+  --color-danger: #CF5D58;
+  --color-info: #5685B7;
+
+  /* Element Plus & App Aliases */
+  --el-color-primary: #315B40;
+  --el-color-primary-light-3: #5A7E66;
+  --el-color-primary-light-5: #84A08E;
+  --el-color-primary-light-7: #B5C7BB;
+  --el-color-primary-light-8: #D1DDD5;
+  --el-color-primary-light-9: #E8F0E9;
+  --el-color-primary-dark-2: #254A33;
+
+  --el-color-success: #27845B;
+  --el-color-danger: #CF5D58;
+  --el-color-warning: #C28A38;
+  --el-color-info: #5685B7;
+
+  --el-font-family: 'Inter', 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --app-bg: #F7F8F5;
   --app-card-bg: #FFFFFF;
-  --app-card-border: #E2E8F0;
-  --app-text: #0F172A;
-  --app-text-muted: #64748B;
+  --app-card-border: #E5E9E2;
+  --app-text: #303832;
+  --app-text-muted: #778078;
   --app-sidebar-bg: #FFFFFF;
-  --app-sidebar-border: #E2E8F0;
+  --app-sidebar-border: #E5E9E2;
 }
 
 html.dark {
