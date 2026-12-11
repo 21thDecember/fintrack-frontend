@@ -1,34 +1,34 @@
-// QUIET FOCUS – Global Design Tokens
-$color-background: #F7F8F5;
+// QUIET MINIMALISM – Global Design Tokens
+$color-background: #F8F8F5;
 $color-surface: #FFFFFF;
-$color-surface-secondary: #F0F2ED;
+$color-surface-secondary: #F2F2EE;
 
-$color-primary: #315B40;
-$color-primary-hover: #254A33;
-$color-primary-soft: #E8F0E9;
-$color-primary-light: #779681;
-$color-primary-dark: #254A33;
+$color-primary: #82947A;
+$color-primary-hover: #6E8067;
+$color-primary-soft: #EEF1EC;
+$color-primary-light: #9BAE94;
+$color-primary-dark: #6E8067;
 
-$color-accent: #779681;
-$color-highlight: #D9A65A;
+$color-accent: #82947A;
+$color-highlight: #D8A56D;
 
-$color-text-main: #303832;
-$color-text-regular: #303832;
-$color-text-secondary: #778078;
-$color-text-muted: #A0A79F;
-$color-border: #E5E9E2;
+$color-text-main: #252823;
+$color-text-regular: #252823;
+$color-text-secondary: #85877F;
+$color-text-muted: #A6A8A1;
+$color-border: #EAEAE5;
 
-$color-income: #27845B;
-$color-expense: #CF5D58;
-$color-transfer: #5685B7;
-$color-warning: #C28A38;
-$color-info: #5685B7;
+$color-income: #77977B;
+$color-expense: #C77F79;
+$color-transfer: #82947A;
+$color-warning: #D8A56D;
+$color-info: #82947A;
 
-$color-bg-page: #F7F8F5;
+$color-bg-page: #F8F8F5;
 $color-bg-card: #FFFFFF;
 
-// Spacing & Radius
-$border-radius-base: 10px;
-$border-radius-sm: 8px;
-$border-radius-lg: 12px;
+// Spacing & Radius (4px/8px system, 10-14px radius)
+$border-radius-base: 12px;
+$border-radius-sm: 10px;
+$border-radius-lg: 14px;
 $transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);

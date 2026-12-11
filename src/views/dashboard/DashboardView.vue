@@ -3,7 +3,7 @@
     <!-- Top Filter & Welcome Header -->
     <div class="dashboard-header">
       <div class="welcome-box">
-        <h1 class="welcome-title">Xin chào, {{ authStore.user?.fullName || 'bạn' }} 👋</h1>
+        <h1 class="welcome-title">Xin chào, {{ authStore.user?.fullName || 'bạn' }}</h1>
       </div>
 
       <!-- Header Right Group: Weather & Time Filter -->
@@ -47,9 +47,7 @@
       <div class="daily-focus-card large">
         <div class="card-body">
           <div class="card-head">
-            <span class="card-title">
-              <span class="emoji">📌</span> Công việc hôm nay
-            </span>
+            <span class="card-title">Công việc hôm nay</span>
             <router-link to="/tasks" class="view-link green">
               Xem tất cả →
             </router-link>

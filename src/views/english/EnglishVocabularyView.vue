@@ -558,7 +558,7 @@ onMounted(() => {
   }
 }
 .review-stage {
-  background: #F7F8FC;
+  background: var(--color-background);
   border-radius: 24px;
   padding: 28px 20px 40px;
   display: flex;
@@ -629,7 +629,7 @@ onMounted(() => {
 }
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-primary), #8875ED);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary));
   border-radius: 9999px;
   transition: width 0.35s ease;
 }
@@ -688,7 +688,7 @@ onMounted(() => {
   border-radius: 9999px;
   &.pos-noun { background: var(--color-primary-soft); color: var(--color-primary); }
   &.pos-verb { background: #ECFDF5; color: var(--color-primary-hover); }
-  &.pos-adj { background: #F5F3FF; color: #8875ED; }
+  &.pos-adj { background: #F5F3FF; color: var(--color-primary); }
   &.pos-adv { background: #FFFBEB; color: #D97706; }
   &.pos-default { background: #F1F5F9; color: #475569; }
 }

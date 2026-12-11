@@ -1,54 +1,54 @@
 :root {
   /* Background */
-  --color-background: #F7F8F5;
+  --color-background: #F8F8F5;
   --color-surface: #FFFFFF;
-  --color-surface-secondary: #F0F2ED;
+  --color-surface-secondary: #F2F2EE;
 
   /* Brand */
-  --color-primary: #315B40;
-  --color-primary-hover: #254A33;
-  --color-primary-soft: #E8F0E9;
+  --color-primary: #82947A;
+  --color-primary-hover: #6E8067;
+  --color-primary-soft: #EEF1EC;
 
   /* Accent */
-  --color-accent: #779681;
-  --color-highlight: #D9A65A;
+  --color-accent: #82947A;
+  --color-highlight: #D8A56D;
 
   /* Text */
-  --color-text-primary: #303832;
-  --color-text-secondary: #778078;
-  --color-text-muted: #A0A79F;
+  --color-text-primary: #252823;
+  --color-text-secondary: #85877F;
+  --color-text-muted: #A6A8A1;
 
   /* Border */
-  --color-border: #E5E9E2;
+  --color-border: #EAEAE5;
 
   /* Semantic */
-  --color-success: #27845B;
-  --color-warning: #C28A38;
-  --color-danger: #CF5D58;
-  --color-info: #5685B7;
+  --color-success: #77977B;
+  --color-warning: #D8A56D;
+  --color-danger: #C77F79;
+  --color-info: #82947A;
 
   /* Element Plus & App Aliases */
-  --el-color-primary: #315B40;
-  --el-color-primary-light-3: #5A7E66;
-  --el-color-primary-light-5: #84A08E;
-  --el-color-primary-light-7: #B5C7BB;
-  --el-color-primary-light-8: #D1DDD5;
-  --el-color-primary-light-9: #E8F0E9;
-  --el-color-primary-dark-2: #254A33;
+  --el-color-primary: #82947A;
+  --el-color-primary-light-3: #9BAE94;
+  --el-color-primary-light-5: #B8C6B2;
+  --el-color-primary-light-7: #D5DDD1;
+  --el-color-primary-light-8: #E4E9E1;
+  --el-color-primary-light-9: #EEF1EC;
+  --el-color-primary-dark-2: #6E8067;
 
-  --el-color-success: #27845B;
-  --el-color-danger: #CF5D58;
-  --el-color-warning: #C28A38;
-  --el-color-info: #5685B7;
+  --el-color-success: #77977B;
+  --el-color-danger: #C77F79;
+  --el-color-warning: #D8A56D;
+  --el-color-info: #82947A;
 
-  --el-font-family: 'Inter', 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --app-bg: #F7F8F5;
+  --el-font-family: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --app-bg: #F8F8F5;
   --app-card-bg: #FFFFFF;
-  --app-card-border: #E5E9E2;
-  --app-text: #303832;
-  --app-text-muted: #778078;
+  --app-card-border: #EAEAE5;
+  --app-text: #252823;
+  --app-text-muted: #85877F;
   --app-sidebar-bg: #FFFFFF;
-  --app-sidebar-border: #E5E9E2;
+  --app-sidebar-border: #EAEAE5;
 }
 
 html.dark {
