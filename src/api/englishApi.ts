@@ -100,6 +100,10 @@ export const englishApi = {
     const res = await apiClient.post<ApiResponse<any>>('/english/writing/review', data, { timeout: 60000 })
     return res.data.data
   },
+  fixSentence: async (sentence: string, tone = 'Natural'): Promise<{ corrected: string; explanation?: string; grammarPoints?: string[]; alternatives?: { style: string; sentence: string }[] }> => {
+    const res = await apiClient.post<ApiResponse<any>>('/english/writing/fix-sentence', { sentence, tone }, { timeout: 60000 })
+    return res.data.data
+  },
   getGrammarErrors: async (): Promise<any[]> => {
     const res = await apiClient.get<ApiResponse<any[]>>('/english/grammar/errors')
     return res.data.data

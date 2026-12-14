@@ -8,6 +8,63 @@
     </div>
 
     <el-tabs v-model="activeTab">
+      <el-tab-pane label="Quick Sentence Fix" name="sentence">
+        <el-card shadow="never">
+          <div class="sentence-input-row">
+            <el-input
+              v-model="sentenceInput"
+              placeholder="Enter a sentence to fix, e.g. set the rule that using english for all new features"
+              clearable
+              style="flex: 1"
+              @keyup.enter="handleFixSentence"
+            />
+            <el-select v-model="sentenceTone" style="width: 150px">
+              <el-option label="Natural" value="Natural" />
+              <el-option label="Professional" value="Professional" />
+              <el-option label="Concise" value="Concise" />
+            </el-select>
+            <el-button type="primary" :loading="fixingSentence" :disabled="!sentenceInput.trim()" @click="handleFixSentence">
+              Fix Sentence
+            </el-button>
+          </div>
+
+          <div v-if="sentenceResult" class="sentence-result mt-6">
+            <div class="result-section">
+              <div class="result-label">Corrected Sentence</div>
+              <div class="corrected-box">
+                <span class="text-base font-semibold text-slate-900">{{ sentenceResult.corrected }}</span>
+                <el-button size="small" plain @click="copyText(sentenceResult.corrected)">Copy</el-button>
+              </div>
+            </div>
+
+            <div v-if="sentenceResult.explanation" class="result-section">
+              <div class="result-label">Explanation</div>
+              <p class="text-sm text-slate-600 m-0">{{ sentenceResult.explanation }}</p>
+            </div>
+
+            <div v-if="sentenceResult.grammarPoints?.length" class="result-section">
+              <div class="result-label">Key Grammar Points</div>
+              <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1 m-0">
+                <li v-for="(pt, idx) in sentenceResult.grammarPoints" :key="idx">{{ pt }}</li>
+              </ul>
+            </div>
+
+            <div v-if="sentenceResult.alternatives?.length" class="result-section">
+              <div class="result-label">Alternative Phrasings</div>
+              <div class="alt-list">
+                <div v-for="(alt, idx) in sentenceResult.alternatives" :key="idx" class="alt-item">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <el-tag size="small" type="info">{{ alt.style }}</el-tag>
+                    <span class="text-sm text-slate-800">{{ alt.sentence }}</span>
+                  </div>
+                  <el-button size="small" text type="primary" @click="copyText(alt.sentence)">Copy</el-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </el-card>
+      </el-tab-pane>
+
       <el-tab-pane label="Write & AI Review" name="editor">
         <div class="writing-grid">
           <el-card shadow="never">
@@ -115,10 +172,39 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { englishApi } from '@/api/englishApi'
 import { ElMessage } from 'element-plus'
 
-const activeTab = ref('editor')
+const activeTab = ref('sentence')
 const saving = ref(false)
 const selectedRecord = ref<any | null>(null)
 const errors = ref<any[]>([])
+
+const sentenceInput = ref('')
+const sentenceTone = ref('Natural')
+const fixingSentence = ref(false)
+const sentenceResult = ref<{
+  corrected: string
+  explanation?: string
+  grammarPoints?: string[]
+  alternatives?: { style: string; sentence: string }[]
+} | null>(null)
+
+async function handleFixSentence() {
+  const text = sentenceInput.value.trim()
+  if (!text) return
+  fixingSentence.value = true
+  try {
+    sentenceResult.value = await englishApi.fixSentence(text, sentenceTone.value)
+  } catch (e: any) {
+    ElMessage.error(e?.response?.data?.message || 'Unable to check sentence')
+  } finally {
+    fixingSentence.value = false
+  }
+}
+
+async function copyText(text: string) {
+  if (!text) return
+  await navigator.clipboard.writeText(text)
+  ElMessage.success('Copied to clipboard')
+}
 
 function categoryLabel(cat?: string) {
   const map: Record<string, string> = {
@@ -229,4 +315,50 @@ onMounted(loadData)
 }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .issue-item { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--app-card-border); margin-bottom: 8px; }
+</style>
+
+<style scoped>
+.sentence-input-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sentence-result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.result-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+.corrected-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-border);
+}
+.alt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.alt-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+}
 </style>
