@@ -366,11 +366,10 @@ function formatDisplayDate(dateStr: string) {
 }
 
 // Filters
-const activeFilter = ref<'all' | 'maintaining' | 'missed'>('all')
+const activeFilter = ref<'all' | 'maintaining'>('all')
 const filterTabs = [
   { id: 'all', label: 'All' },
-  { id: 'maintaining', label: 'On Track' },
-  { id: 'missed', label: 'Needs Attention' }
+  { id: 'maintaining', label: 'On Track' }
 ] as const
 
 function getSelectedDateCount(habit: Habit): number {
@@ -388,9 +387,6 @@ function isHabitDoneOnSelectedDate(habit: Habit): boolean {
 const filteredHabits = computed(() => {
   if (activeFilter.value === 'maintaining') {
     return habitStore.habits.filter(h => isHabitDoneOnSelectedDate(h) || h.currentStreak > 0)
-  }
-  if (activeFilter.value === 'missed') {
-    return habitStore.habits.filter(h => !isHabitDoneOnSelectedDate(h))
   }
   return habitStore.habits
 })
