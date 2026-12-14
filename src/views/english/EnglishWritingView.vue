@@ -65,6 +65,68 @@
         </el-card>
       </el-tab-pane>
 
+      <el-tab-pane label="VI → EN Writer" name="vi2en">
+        <el-card shadow="never">
+          <div class="sentence-input-row">
+            <el-input
+              v-model="viInput"
+              placeholder="Enter a Vietnamese sentence or idea to express in natural English..."
+              clearable
+              style="flex: 1"
+              @keyup.enter="handleTranslateViToEn"
+            />
+            <el-select v-model="viTone" style="width: 150px">
+              <el-option label="Natural" value="Natural" />
+              <el-option label="Professional" value="Professional" />
+              <el-option label="Concise" value="Concise" />
+            </el-select>
+            <el-button type="primary" :loading="translatingVi" :disabled="!viInput.trim()" @click="handleTranslateViToEn">
+              Write in English
+            </el-button>
+          </div>
+
+          <div v-if="viResult" class="sentence-result mt-6">
+            <div class="result-section">
+              <div class="result-label">Suggested English</div>
+              <div class="corrected-box">
+                <span class="text-base font-semibold text-slate-900">{{ viResult.primary }}</span>
+                <el-button size="small" plain @click="copyText(viResult.primary)">Copy</el-button>
+              </div>
+            </div>
+
+            <div v-if="viResult.nuanceNote" class="result-section">
+              <div class="result-label">Usage Note</div>
+              <p class="text-sm text-slate-600 m-0">{{ viResult.nuanceNote }}</p>
+            </div>
+
+            <div v-if="viResult.alternatives?.length" class="result-section">
+              <div class="result-label">Other Ways to Say It</div>
+              <div class="alt-list">
+                <div v-for="(alt, idx) in viResult.alternatives" :key="idx" class="alt-item">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <el-tag size="small" type="info">{{ alt.style }}</el-tag>
+                    <span class="text-sm text-slate-800">{{ alt.sentence }}</span>
+                  </div>
+                  <el-button size="small" text type="primary" @click="copyText(alt.sentence)">Copy</el-button>
+                </div>
+              </div>
+            </div>
+
+            <div v-if="viResult.keyPhrases?.length" class="result-section">
+              <div class="result-label">Key Phrases (highlight any phrase to add to Vocabulary)</div>
+              <div class="alt-list">
+                <div v-for="(kp, idx) in viResult.keyPhrases" :key="idx" class="alt-item">
+                  <div class="text-sm">
+                    <strong class="text-slate-900">{{ kp.phrase }}</strong>
+                    <span class="text-slate-500"> — {{ kp.meaning }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </el-card>
+      </el-tab-pane>
+
       <el-tab-pane label="Write & AI Review" name="editor">
         <div class="writing-grid">
           <el-card shadow="never">
@@ -204,6 +266,29 @@ async function copyText(text: string) {
   if (!text) return
   await navigator.clipboard.writeText(text)
   ElMessage.success('Copied to clipboard')
+}
+
+const viInput = ref('')
+const viTone = ref('Natural')
+const translatingVi = ref(false)
+const viResult = ref<{
+  primary: string
+  nuanceNote?: string
+  alternatives?: { style: string; sentence: string }[]
+  keyPhrases?: { phrase: string; meaning: string }[]
+} | null>(null)
+
+async function handleTranslateViToEn() {
+  const text = viInput.value.trim()
+  if (!text) return
+  translatingVi.value = true
+  try {
+    viResult.value = await englishApi.translateViToEn(text, viTone.value)
+  } catch (e: any) {
+    ElMessage.error(e?.response?.data?.message || 'Unable to translate sentence')
+  } finally {
+    translatingVi.value = false
+  }
 }
 
 function categoryLabel(cat?: string) {

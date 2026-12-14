@@ -10,11 +10,13 @@
       <span class="pill-icon" v-html="tab.icon" aria-hidden="true"></span>
       <span class="pill-label">{{ tab.label }}</span>
     </router-link>
+    <EnglishSelectionPopup />
   </nav>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
+import EnglishSelectionPopup from './EnglishSelectionPopup.vue'
 
 const route = useRoute()
 
