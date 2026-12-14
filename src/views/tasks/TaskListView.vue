@@ -217,7 +217,7 @@
         v-for="col in kanbanColumns"
         :key="col.status"
         class="kanban-col"
-        :class="{ 'is-drag-over': dragOverStatus === col.status }"
+        :class="[`col-${col.status.toLowerCase()}`, { 'is-drag-over': dragOverStatus === col.status }]"
         @dragover.prevent="dragOverStatus = col.status"
         @dragleave="dragOverStatus = null"
         @drop="onDropTask($event, col.status)"
@@ -238,14 +238,14 @@
             v-for="task in tasksByStatus(col.status)"
             :key="task.id"
             class="kanban-card"
-            :class="{ 'is-overdue-card': task.isOverdue && task.status !== 'COMPLETED' }"
+            :class="[`card-prio-${task.priority.toLowerCase()}`, { 'is-overdue-card': task.isOverdue && task.status !== 'COMPLETED' }]"
             draggable="true"
             @dragstart="onDragStart($event, task)"
             @click="openEditModal(task)"
           >
             <div class="kanban-card-title">{{ task.title }}</div>
             <div class="kanban-card-meta">
-              <span class="priority-dot" :class="`prio-${task.priority.toLowerCase()}`" />
+              <span class="prio-pill" :class="`prio-${task.priority.toLowerCase()}`">{{ task.priority }}</span>
               <span v-if="task.dueDate" class="due-text" :class="{ 'is-overdue': task.isOverdue && task.status !== 'COMPLETED' }">
                 {{ formatDueShort(task.dueDate) }}
               </span>
@@ -892,7 +892,7 @@ onMounted(() => {
   padding-bottom: 8px;
 }
 .kanban-col {
-  background: #F8FAFC;
+  background: #F6F6F3;
   border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 12px;
@@ -901,9 +901,19 @@ onMounted(() => {
   flex-direction: column;
   gap: 10px;
   transition: background 0.15s ease, border-color 0.15s ease;
+  &.col-in_progress {
+    background: #F3F6F8;
+    border-color: #DCE6EE;
+    .col-count { background: #E3ECF3; color: #4A739B; }
+  }
+  &.col-completed {
+    background: #F2F6F2;
+    border-color: #DDE8DD;
+    .col-count { background: #E2EEE3; color: #4B7450; }
+  }
   &.is-drag-over {
     background: var(--color-primary-soft);
-    border-color: #93C5FD;
+    border-color: var(--color-primary);
   }
 }
 .kanban-col-header {
@@ -935,6 +945,7 @@ onMounted(() => {
 .kanban-card {
   background: #ffffff;
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border);
   border-radius: 10px;
   padding: 12px;
   cursor: grab;
@@ -944,7 +955,20 @@ onMounted(() => {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   }
   &:active { cursor: grabbing; }
-  &.is-overdue-card { border-left: 3px solid var(--color-danger); }
+  &.card-prio-high { border-left-color: var(--color-danger); }
+  &.card-prio-medium { border-left-color: var(--color-warning); }
+  &.card-prio-low { border-left-color: var(--color-primary); }
+  &.is-overdue-card { border-left-color: var(--color-danger); }
+}
+.prio-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  &.prio-high { background: #FBEAEA; color: #B85C56; }
+  &.prio-medium { background: #FAF0E1; color: #A97635; }
+  &.prio-low { background: #EEF1EC; color: #5D7055; }
 }
 .kanban-card-title {
   font-size: 0.88rem;
