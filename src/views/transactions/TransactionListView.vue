@@ -324,26 +324,32 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Actions" width="110" align="center">
+          <el-table-column label="Actions" width="96" align="center">
             <template #default="{ row }">
-              <el-button
-                type="primary"
-                link
-                size="small"
-                @click="router.push(`/transactions/${row.id}`)"
-              >
-                Edit
-              </el-button>
-              <el-popconfirm
-                title="Are you sure you want to delete this transaction?"
-                confirm-button-text="Delete"
-                cancel-button-text="Cancel"
-                @confirm="handleDelete(row.id)"
-              >
-                <template #reference>
-                  <el-button type="danger" link size="small">Delete</el-button>
-                </template>
-              </el-popconfirm>
+              <div class="tx-row-actions">
+                <el-button
+                  circle
+                  size="small"
+                  text
+                  title="Edit transaction"
+                  @click="router.push(`/transactions/${row.id}`)"
+                >
+                  <el-icon><Edit /></el-icon>
+                </el-button>
+                <el-popconfirm
+                  title="Are you sure you want to delete this transaction?"
+                  confirm-button-text="Delete"
+                  cancel-button-text="Cancel"
+                  confirm-button-type="danger"
+                  @confirm="handleDelete(row.id)"
+                >
+                  <template #reference>
+                    <el-button circle size="small" text type="danger" title="Delete transaction">
+                      <el-icon><Delete /></el-icon>
+                    </el-button>
+                  </template>
+                </el-popconfirm>
+              </div>
             </template>
           </el-table-column>
         </el-table>
@@ -381,7 +387,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { Search, Plus, RefreshRight, EditPen } from '@element-plus/icons-vue'
+import { Search, Plus, RefreshRight, EditPen, Edit, Delete } from '@element-plus/icons-vue'
 import { useTransactionStore } from '@/stores/transaction'
 import { useAccountStore } from '@/stores/account'
 import { useCategoryStore } from '@/stores/category'
@@ -576,135 +582,7 @@ onMounted(() => {
   max-width: 100%;
   width: 100%;
 
-  .filter-card {
-    border-radius: 12px;
 
-    :deep(.el-card__body) {
-      padding: 14px 16px;
-    }
-
-    .filter-container {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-
-      .filter-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-
-        &.primary-row {
-          flex-wrap: wrap;
-
-          .search-item {
-            flex: 1 1 280px;
-            min-width: 240px;
-
-            :deep(.el-input) {
-              width: 100%;
-            }
-          }
-
-          .date-item {
-            flex: 0 0 290px;
-            width: 290px;
-
-            :deep(.el-date-editor) {
-              width: 100% !important;
-            }
-
-            :deep(.el-date-editor--daterange.el-input__wrapper) {
-              width: 100% !important;
-              max-width: 100% !important;
-              box-sizing: border-box !important;
-            }
-          }
-
-          .filter-actions {
-            flex: 0 0 auto;
-
-            .reset-btn {
-              display: inline-flex;
-              align-items: center;
-              gap: 6px;
-              height: 32px;
-              padding: 0 14px;
-              font-weight: 500;
-              transition: all 0.2s ease;
-
-              .filter-count {
-                font-weight: 600;
-                font-size: 0.8rem;
-                opacity: 0.9;
-              }
-            }
-          }
-        }
-
-        &.facet-row {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 12px;
-          width: 100%;
-
-          .select-item {
-            width: 100%;
-
-            :deep(.el-select) {
-              width: 100% !important;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  @media (max-width: 1024px) {
-    .filter-card {
-      .filter-container {
-        .filter-row {
-          &.primary-row {
-            .date-item {
-              flex: 1 1 260px;
-              width: auto;
-            }
-          }
-          &.facet-row {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-      }
-    }
-  }
-
-  @media (max-width: 640px) {
-    .filter-card {
-      .filter-container {
-        .filter-row {
-          &.primary-row {
-            flex-direction: column;
-            align-items: stretch;
-
-            .search-item,
-            .date-item,
-            .filter-actions {
-              width: 100%;
-              flex: 1 1 100%;
-            }
-
-            .reset-btn {
-              width: 100%;
-              justify-content: center;
-            }
-          }
-          &.facet-row {
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-          }
-        }
-      }
-    }
-  }
 
   .summary-bar {
     display: flex;
@@ -1007,6 +885,35 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  .primary-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    .search-item {
+      flex: 1 1 240px;
+      min-width: 180px;
+    }
+
+    .date-item {
+      flex: 0 0 260px;
+      width: 260px;
+
+      :deep(.el-date-editor) {
+        width: 100% !important;
+      }
+    }
+
+    .filter-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
   .facet-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -1014,5 +921,26 @@ onMounted(() => {
     padding-top: 10px;
     border-top: 1px solid var(--color-border);
   }
+
+  @media (max-width: 640px) {
+    .primary-row {
+      flex-direction: column;
+      align-items: stretch;
+
+      .search-item,
+      .date-item,
+      .filter-actions {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+  }
+}
+
+.tx-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
 }
 </style>
