@@ -223,7 +223,7 @@
         @drop="onDropTask($event, col.status)"
       >
         <div class="kanban-col-header">
-          <div class="flex items-center gap-2">
+          <div class="col-title-group">
             <span class="col-dot" :class="col.dotClass" />
             <span class="col-title">{{ col.label }}</span>
             <span class="col-count">{{ tasksByStatus(col.status).length }}</span>
@@ -911,13 +911,18 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 2px 4px;
+  .col-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   .col-title { font-size: 0.88rem; font-weight: 700; color: var(--color-text-primary); }
   .col-count {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-text-secondary);
     background: var(--color-border);
-    padding: 1px 7px;
+    padding: 2px 8px;
     border-radius: 9999px;
   }
 }
