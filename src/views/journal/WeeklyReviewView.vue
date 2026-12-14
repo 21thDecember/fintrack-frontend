@@ -151,9 +151,9 @@
         </div>
       </div>
 
-      <!-- Row 1: Section 1 & Section 2 -->
+      <!-- Row 1: Weekly Summary & Wins -->
       <div class="sections-grid-row">
-        <!-- Section 1: Weekly Summary -->
+        <!-- Weekly Summary -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
@@ -165,39 +165,17 @@
 
           <div class="section-card-body">
             <div class="field-item">
-              <label class="field-label">How did my week go?</label>
               <el-input
                 v-model="formData.summaryOverview"
                 type="textarea"
-                :autosize="{ minRows: 3, maxRows: 12 }"
-                placeholder="Briefly summarize your pace, overall feelings, and key events of the past week..."
+                :autosize="{ minRows: 5, maxRows: 16 }"
+                placeholder="How did your week go? Summarize 3 words to describe this week and your most memorable event..."
               />
-            </div>
-
-            <div class="fields-grid-2">
-              <div class="field-item">
-                <label class="field-label">3 words to describe this week:</label>
-                <el-input
-                  v-model="formData.threeWords"
-                  type="textarea"
-                  :autosize="{ minRows: 1, maxRows: 4 }"
-                  placeholder="e.g. Busy, Productive, Peaceful..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label">Most memorable event:</label>
-                <el-input
-                  v-model="formData.memorableEvent"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="The standout moment, meeting, or event of the week..."
-                />
-              </div>
             </div>
           </div>
         </div>
 
-        <!-- Section 2: Wins -->
+        <!-- Wins & Achievements -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
@@ -209,42 +187,20 @@
 
           <div class="section-card-body">
             <div class="field-item">
-              <label class="field-label">Things I completed:</label>
               <el-input
                 v-model="formData.completedThings"
                 type="textarea"
-                :autosize="{ minRows: 3, maxRows: 12 }"
-                placeholder="Projects, tasks, or goals you finished this week..."
+                :autosize="{ minRows: 5, maxRows: 16 }"
+                placeholder="Things you completed, what you're proud of, and habits you maintained..."
               />
-            </div>
-
-            <div class="fields-grid-2">
-              <div class="field-item">
-                <label class="field-label">What I'm proud of:</label>
-                <el-input
-                  v-model="formData.proudOf"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="A good decision, overcoming a challenge, or staying persistent..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label">Habits I maintained:</label>
-                <el-input
-                  v-model="formData.habitsMaintained"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Good habits you stayed consistent with this week..."
-                />
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Row 2: Section 3 & Section 6 -->
+      <!-- Row 2: Lessons Learned & Financial Review -->
       <div class="sections-grid-row">
-        <!-- Section 3: Lessons Learned -->
+        <!-- Lessons Learned -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
@@ -255,51 +211,18 @@
           </div>
 
           <div class="section-card-body">
-            <div class="fields-grid-2">
-              <div class="field-item">
-                <label class="field-label">What I didn't do well:</label>
-                <el-input
-                  v-model="formData.notDoneWell"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 8 }"
-                  placeholder="Delayed plans, mistakes, or things you weren't satisfied with..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label">What did I procrastinate on?</label>
-                <el-input
-                  v-model="formData.procrastinatedOn"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 8 }"
-                  placeholder="Tasks you hesitated to start or postponed repeatedly..."
-                />
-              </div>
-            </div>
-
-            <div class="fields-grid-2">
-              <div class="field-item">
-                <label class="field-label">Root cause:</label>
-                <el-input
-                  v-model="formData.rootCause"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Lack of planning, social media distractions, fatigue, or stress..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label">Lesson learned:</label>
-                <el-input
-                  v-model="formData.lessonLearned"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Key takeaways to improve and avoid repeating next week..."
-                />
-              </div>
+            <div class="field-item">
+              <el-input
+                v-model="formData.lessonLearned"
+                type="textarea"
+                :autosize="{ minRows: 5, maxRows: 16 }"
+                placeholder="What didn't go well, what you procrastinated on, root causes, and key lessons learned..."
+              />
             </div>
           </div>
         </div>
 
-        <!-- Section 6: Financial Review -->
+        <!-- Financial Review -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
@@ -310,107 +233,43 @@
           </div>
 
           <div class="section-card-body">
-            <div class="fields-grid-2">
-              <div class="field-item">
-                <label class="field-label">Total income:</label>
-                <el-input
-                  v-model="formData.totalIncome"
-                  type="textarea"
-                  :autosize="{ minRows: 1, maxRows: 4 }"
-                  placeholder="e.g. 15,000,000 ₫ (click 'Auto-fill Stats' for actuals)"
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label">Total expenses:</label>
-                <el-input
-                  v-model="formData.totalExpenses"
-                  type="textarea"
-                  :autosize="{ minRows: 1, maxRows: 4 }"
-                  placeholder="e.g. 3,500,000 ₫ (click 'Auto-fill Stats' for actuals)"
-                />
-              </div>
-            </div>
-
-            <div class="fields-grid-2">
-              <div class="field-item">
-                <label class="field-label">Biggest expense:</label>
-                <el-input
-                  v-model="formData.biggestExpense"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="The expense that took up the largest share of your weekly budget..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label">Unnecessary expenses:</label>
-                <el-input
-                  v-model="formData.unnecessaryExpenses"
-                  type="textarea"
-                  :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Impulse purchases or non-essential spending..."
-                />
-              </div>
-            </div>
-
             <div class="field-item">
-              <label class="field-label">Financial lesson:</label>
               <el-input
                 v-model="formData.financialLesson"
                 type="textarea"
-                :autosize="{ minRows: 2, maxRows: 6 }"
-                placeholder="Takeaways on budgeting, spending habits, or financial discipline..."
+                :autosize="{ minRows: 5, maxRows: 16 }"
+                placeholder="Total income, total expenses, biggest/unnecessary expenses, and financial lessons..."
               />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Row 3: Section 7 & Section 8 -->
+      <!-- Row 3: Self-Improvement & Next Week Priorities -->
       <div class="sections-grid-row-3-1">
-        <!-- Section 6: Self-Improvement -->
+        <!-- Self-Improvement -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🚀</span>
               <span class="sec-title">Self-Improvement</span>
             </div>
-            <span class="sec-hint">Keep - Stop - Start framework for continuous growth</span>
+            <span class="sec-hint">Keep · Stop · Start</span>
           </div>
 
           <div class="section-card-body">
-            <div class="fields-grid-3">
-              <div class="field-item">
-                <label class="field-label text-keep">Keep:</label>
-                <el-input
-                  v-model="formData.keep"
-                  type="textarea"
-                  :autosize="{ minRows: 3, maxRows: 10 }"
-                  placeholder="Habits and behaviors working well and creating high value..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label text-stop">Stop:</label>
-                <el-input
-                  v-model="formData.stop"
-                  type="textarea"
-                  :autosize="{ minRows: 3, maxRows: 10 }"
-                  placeholder="Bad habits, time-wasters, or things draining your energy..."
-                />
-              </div>
-              <div class="field-item">
-                <label class="field-label text-start">Start:</label>
-                <el-input
-                  v-model="formData.start"
-                  type="textarea"
-                  :autosize="{ minRows: 3, maxRows: 10 }"
-                  placeholder="New actions or experiments to begin next week..."
-                />
-              </div>
+            <div class="field-item">
+              <el-input
+                v-model="formData.keep"
+                type="textarea"
+                :autosize="{ minRows: 4, maxRows: 14 }"
+                placeholder="Keep (what's working well), Stop (what drains energy), Start (new experiments next week)..."
+              />
             </div>
           </div>
         </div>
 
-        <!-- Section 7: Next Week Priorities -->
+        <!-- Next Week Priorities -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
@@ -448,44 +307,23 @@
         </div>
       </div>
 
-      <!-- Section 8: Reflection -->
+      <!-- Reflection -->
       <div class="section-card">
         <div class="section-card-head">
           <div class="sec-title-group">
             <span class="sec-icon">🧘</span>
             <span class="sec-title">Reflection & Alignment</span>
           </div>
-          <span class="sec-hint">Reconnect with your core values and who you want to become</span>
+          <span class="sec-hint">Core values, character, and reminders for next week</span>
         </div>
 
         <div class="section-card-body">
           <div class="field-item">
-            <label class="field-label">Who am I becoming?</label>
             <el-input
               v-model="formData.becomingWho"
               type="textarea"
-              :autosize="{ minRows: 2, maxRows: 8 }"
-              placeholder="Reflect on the growth, character, and qualities you are building daily..."
-            />
-          </div>
-
-          <div class="field-item">
-            <label class="field-label">Am I living true to my values?</label>
-            <el-input
-              v-model="formData.livingTrueValues"
-              type="textarea"
-              :autosize="{ minRows: 2, maxRows: 8 }"
-              placeholder="Did your decisions and actions this week align with your principles..."
-            />
-          </div>
-
-          <div class="field-item">
-            <label class="field-label">What do I need to remind myself of next week?</label>
-            <el-input
-              v-model="formData.reminderForNextWeek"
-              type="textarea"
-              :autosize="{ minRows: 2, maxRows: 6 }"
-              placeholder="An important message, motto, or reminder for yourself..."
+              :autosize="{ minRows: 4, maxRows: 14 }"
+              placeholder="Who are you becoming? Are you living true to your values? What do you need to remind yourself of next week?"
             />
           </div>
         </div>
@@ -762,11 +600,69 @@ async function loadWeekData() {
     weeklySummary.value = sumRes
 
     if (revRes) {
-      // If content is JSON, populate directly
+      // If content is JSON, populate and merge any legacy multi-cell fields
       if (revRes.content) {
         try {
           const parsed = JSON.parse(revRes.content)
           Object.assign(formData, parsed)
+
+          const joinParts = (parts: Array<string | undefined>, labels?: string[]) =>
+            parts
+              .map((val, idx) => (val?.trim() ? (labels?.[idx] ? `${labels[idx]}: ${val.trim()}` : val.trim()) : ''))
+              .filter(Boolean)
+              .join('\n')
+
+          if (parsed.threeWords || parsed.memorableEvent) {
+            formData.summaryOverview = joinParts(
+              [parsed.summaryOverview, parsed.threeWords, parsed.memorableEvent],
+              ['', '3 words', 'Memorable event']
+            )
+            formData.threeWords = ''
+            formData.memorableEvent = ''
+          }
+          if (parsed.proudOf || parsed.habitsMaintained) {
+            formData.completedThings = joinParts(
+              [parsed.completedThings, parsed.proudOf, parsed.habitsMaintained],
+              ['', 'Proud of', 'Habits maintained']
+            )
+            formData.proudOf = ''
+            formData.habitsMaintained = ''
+          }
+          if (parsed.notDoneWell || parsed.procrastinatedOn || parsed.rootCause) {
+            formData.lessonLearned = joinParts(
+              [parsed.notDoneWell, parsed.procrastinatedOn, parsed.rootCause, parsed.lessonLearned],
+              ['What didn\'t go well', 'Procrastinated on', 'Root cause', 'Lesson learned']
+            )
+            formData.notDoneWell = ''
+            formData.procrastinatedOn = ''
+            formData.rootCause = ''
+          }
+          if (parsed.totalIncome || parsed.totalExpenses || parsed.biggestExpense || parsed.unnecessaryExpenses) {
+            formData.financialLesson = joinParts(
+              [parsed.totalIncome, parsed.totalExpenses, parsed.biggestExpense, parsed.unnecessaryExpenses, parsed.financialLesson],
+              ['Total income', 'Total expenses', 'Biggest expense', 'Unnecessary expenses', 'Financial lesson']
+            )
+            formData.totalIncome = ''
+            formData.totalExpenses = ''
+            formData.biggestExpense = ''
+            formData.unnecessaryExpenses = ''
+          }
+          if (parsed.stop || parsed.start) {
+            formData.keep = joinParts(
+              [parsed.keep, parsed.stop, parsed.start],
+              ['Keep', 'Stop', 'Start']
+            )
+            formData.stop = ''
+            formData.start = ''
+          }
+          if (parsed.livingTrueValues || parsed.reminderForNextWeek) {
+            formData.becomingWho = joinParts(
+              [parsed.becomingWho, parsed.livingTrueValues, parsed.reminderForNextWeek],
+              ['Who am I becoming', 'Living true to values', 'Reminder for next week']
+            )
+            formData.livingTrueValues = ''
+            formData.reminderForNextWeek = ''
+          }
         } catch {
           // If content was raw markdown, populate summary
           formData.summaryOverview = revRes.summary || revRes.content
@@ -831,27 +727,29 @@ function autoPopulateStats() {
     return
   }
 
-  // Financial fields
+  // Financial summary into Financial Review
+  const financeLines: string[] = []
   if (s.totalIncome !== undefined) {
-    formData.totalIncome = formatCurrency(s.totalIncome)
+    financeLines.push(`Total income: ${formatCurrency(s.totalIncome)}`)
   }
   if (s.totalExpense !== undefined) {
-    formData.totalExpenses = formatCurrency(s.totalExpense)
+    financeLines.push(`Total expenses: ${formatCurrency(s.totalExpense)}`)
+  }
+  if (financeLines.length > 0 && !formData.financialLesson?.trim()) {
+    formData.financialLesson = financeLines.join('\n')
   }
 
-  // Tasks completed
+  // Tasks & Habits into Wins & Achievements
+  const winLines: string[] = []
   if (s.completedTasksCount !== undefined && s.completedTasksCount > 0) {
     const taskRatio = s.totalTasksCount ? `${s.completedTasksCount}/${s.totalTasksCount}` : `${s.completedTasksCount}`
-    if (!formData.completedThings) {
-      formData.completedThings = `Completed ${taskRatio} weekly goal tasks`
-    }
+    winLines.push(`Completed ${taskRatio} weekly goal tasks`)
   }
-
-  // Habits maintained
   if (s.habitCheckinsCount !== undefined && s.habitCheckinsCount > 0) {
-    if (!formData.habitsMaintained) {
-      formData.habitsMaintained = `Maintained ${s.habitCheckinsCount} habit check-ins`
-    }
+    winLines.push(`Maintained ${s.habitCheckinsCount} habit check-ins`)
+  }
+  if (winLines.length > 0 && !formData.completedThings?.trim()) {
+    formData.completedThings = winLines.join('\n')
   }
 
   ElMessage.success('Weekly stats auto-filled!')
@@ -868,32 +766,19 @@ function generateMarkdownFromForm(): string {
 **Date:** ${dateStr}
 
 ## Weekly Summary
-- How did my week go? ${formData.summaryOverview || ''}
-- 3 words to describe this week: ${formData.threeWords || ''}
-- Most memorable event: ${formData.memorableEvent || ''}
+${formData.summaryOverview || ''}
 
-## Wins
-- Things I completed: ${formData.completedThings || ''}
-- What I'm proud of: ${formData.proudOf || ''}
-- Habits I maintained: ${formData.habitsMaintained || ''}
+## Wins & Achievements
+${formData.completedThings || ''}
 
 ## Lessons Learned
-- What I didn't do well: ${formData.notDoneWell || ''}
-- What did I procrastinate on? ${formData.procrastinatedOn || ''}
-- Root cause: ${formData.rootCause || ''}
-- Lesson learned: ${formData.lessonLearned || ''}
+${formData.lessonLearned || ''}
 
 ## Financial Review
-- Total income: ${formData.totalIncome || ''}
-- Total expenses: ${formData.totalExpenses || ''}
-- Biggest expense: ${formData.biggestExpense || ''}
-- Unnecessary expenses: ${formData.unnecessaryExpenses || ''}
-- Financial lesson: ${formData.financialLesson || ''}
+${formData.financialLesson || ''}
 
 ## Self-Improvement
-- Keep: ${formData.keep || ''}
-- Stop: ${formData.stop || ''}
-- Start: ${formData.start || ''}
+${formData.keep || ''}
 
 ## Next Week
 ### My 3 priorities
@@ -901,10 +786,8 @@ function generateMarkdownFromForm(): string {
 2. ${formData.priority2 || ''}
 3. ${formData.priority3 || ''}
 
-## Reflection
-- Who am I becoming? ${formData.becomingWho || ''}
-- Am I living true to my values? ${formData.livingTrueValues || ''}
-- What do I need to remind myself of next week? ${formData.reminderForNextWeek || ''}`
+## Reflection & Alignment
+${formData.becomingWho || ''}`
 }
 
 // Copy Markdown
