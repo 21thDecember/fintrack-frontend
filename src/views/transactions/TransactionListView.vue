@@ -58,6 +58,50 @@
           />
         </div>
 
+        <div class="filter-item category-item">
+          <el-select
+            v-model="selectedCategory"
+            placeholder="Category"
+            clearable
+            filterable
+            @change="handleFilterChange"
+          >
+            <el-option
+              v-for="cat in categoryStore.categories"
+              :key="cat.id"
+              :label="cat.name"
+              :value="cat.id"
+            >
+              <div class="cat-option-row">
+                <span
+                  class="cat-color-dot"
+                  :style="{ backgroundColor: cat.color || '#94A3B8' }"
+                ></span>
+                <span>{{ cat.name }}</span>
+              </div>
+            </el-option>
+          </el-select>
+        </div>
+
+        <div class="filter-item rating-item">
+          <el-select
+            v-model="selectedReasonableness"
+            placeholder="Rating"
+            clearable
+            @change="handleFilterChange"
+          >
+            <el-option label="Reasonable" value="REASONABLE">
+              <span class="r-menu-item reasonable"><span class="r-dot"></span>Reasonable</span>
+            </el-option>
+            <el-option label="Normal" value="NORMAL">
+              <span class="r-menu-item normal"><span class="r-dot"></span>Normal</span>
+            </el-option>
+            <el-option label="Unreasonable" value="UNREASONABLE">
+              <span class="r-menu-item unreasonable"><span class="r-dot"></span>Unreasonable</span>
+            </el-option>
+          </el-select>
+        </div>
+
         <div class="filter-actions">
           <el-button
             :type="showAdvancedFilters || activeFilterCount > 0 ? 'primary' : 'default'"
@@ -97,21 +141,6 @@
         </el-select>
 
         <el-select
-          v-model="selectedCategory"
-          placeholder="Category"
-          clearable
-          size="small"
-          @change="handleFilterChange"
-        >
-          <el-option
-            v-for="cat in categoryStore.categories"
-            :key="cat.id"
-            :label="cat.name"
-            :value="cat.id"
-          />
-        </el-select>
-
-        <el-select
           v-model="selectedSource"
           placeholder="Source"
           clearable
@@ -132,24 +161,6 @@
         >
           <el-option label="Unclassified" value="UNCLASSIFIED" />
           <el-option label="Classified" value="CLASSIFIED" />
-        </el-select>
-
-        <el-select
-          v-model="selectedReasonableness"
-          placeholder="Rating"
-          clearable
-          size="small"
-          @change="handleFilterChange"
-        >
-          <el-option label="Reasonable" value="REASONABLE">
-            <span class="r-menu-item reasonable"><span class="r-dot"></span>Reasonable</span>
-          </el-option>
-          <el-option label="Normal" value="NORMAL">
-            <span class="r-menu-item normal"><span class="r-dot"></span>Normal</span>
-          </el-option>
-          <el-option label="Unreasonable" value="UNREASONABLE">
-            <span class="r-menu-item unreasonable"><span class="r-dot"></span>Unreasonable</span>
-          </el-option>
         </el-select>
       </div>
     </div>
@@ -906,6 +917,16 @@ onMounted(() => {
       }
     }
 
+    .category-item {
+      flex: 0 0 170px;
+      width: 170px;
+    }
+
+    .rating-item {
+      flex: 0 0 145px;
+      width: 145px;
+    }
+
     .filter-actions {
       flex: 0 0 auto;
       display: flex;
@@ -929,6 +950,8 @@ onMounted(() => {
 
       .search-item,
       .date-item,
+      .category-item,
+      .rating-item,
       .filter-actions {
         width: 100%;
         flex: 1 1 100%;
