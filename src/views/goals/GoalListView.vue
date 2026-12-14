@@ -9,6 +9,24 @@
       </div>
 
       <div class="action-group">
+        <div class="view-switcher" role="tablist" aria-label="Display mode">
+          <button
+            type="button"
+            class="switch-btn"
+            :class="{ active: displayMode === 'grid' }"
+            @click="setDisplayMode('grid')"
+          >
+            ☷ Grid
+          </button>
+          <button
+            type="button"
+            class="switch-btn"
+            :class="{ active: displayMode === 'kanban' }"
+            @click="setDisplayMode('kanban')"
+          >
+            ▦ Kanban
+          </button>
+        </div>
         <el-button type="primary" :icon="Plus" @click="openCreateModal()">
           New Goal
         </el-button>
@@ -59,6 +77,102 @@
     <div class="goals-content-area">
       <div v-if="goalStore.loading" class="loading-state">
         <el-loading :loading="true" />
+      </div>
+
+      <!-- Kanban View -->
+      <div v-else-if="displayMode === 'kanban'" class="kanban-board">
+        <div
+          v-for="col in kanbanColumns"
+          :key="col.status"
+          class="kanban-col"
+          :class="[`col-${col.status.toLowerCase()}`, { 'is-drag-over': dragOverStatus === col.status }]"
+          @dragover.prevent="dragOverStatus = col.status"
+          @dragleave="dragOverStatus = null"
+          @drop="onDropGoal($event, col.status)"
+        >
+          <div class="kanban-col-header">
+            <div class="col-title-group">
+              <span class="col-dot" :class="col.dotClass" />
+              <span class="col-title">{{ col.label }}</span>
+              <span class="col-count">{{ goalsByStatus(col.status).length }}</span>
+            </div>
+            <button type="button" class="col-add-btn" title="New Goal" @click="openCreateModal(col.status)">
+              <el-icon><Plus /></el-icon>
+            </button>
+          </div>
+
+          <div class="kanban-cards">
+            <div
+              v-for="goal in goalsByStatus(col.status)"
+              :key="goal.id"
+              class="kanban-card"
+              :class="[`card-prio-${goal.priority.toLowerCase()}`, { 'is-overdue-card': goal.isOverdue && goal.status !== 'COMPLETED' }]"
+              draggable="true"
+              @dragstart="onDragStart($event, goal)"
+            >
+              <div class="kanban-card-top">
+                <span class="cat-tag" :class="getCategoryTagClass(goal.category)">
+                  {{ getCategoryLabel(goal.category) }}
+                </span>
+                <span class="type-tag" :class="getTypeTagClass(goal.goalType)">
+                  {{ getTypeLabel(goal.goalType) }}
+                </span>
+              </div>
+
+              <router-link :to="'/goals/' + goal.id" class="kanban-card-title">
+                {{ goal.title }}
+              </router-link>
+
+              <p v-if="goal.description" class="kanban-card-desc">
+                {{ goal.description }}
+              </p>
+
+              <div class="kanban-progress">
+                <div class="kanban-progress-row">
+                  <span v-if="goal.goalType === 'NUMERIC'" class="kanban-metric">
+                    🎯 {{ goal.currentValue || 0 }} / {{ goal.targetValue || 0 }} {{ goal.unit || '' }}
+                  </span>
+                  <span v-else-if="goal.goalType === 'PERCENTAGE'" class="kanban-metric">
+                    🎚️ {{ goal.currentValue || 0 }}%
+                  </span>
+                  <span v-else-if="goal.goalType === 'TASK_BASED'" class="kanban-metric">
+                    📋 Linked tasks
+                  </span>
+                  <span v-else class="kanban-metric">
+                    🏁 {{ goal.completedMilestones }}/{{ goal.totalMilestones }}
+                  </span>
+                  <span class="kanban-pct">{{ goal.progressPercentage }}%</span>
+                </div>
+                <el-progress
+                  :percentage="goal.progressPercentage"
+                  :show-text="false"
+                  :stroke-width="6"
+                  :color="getProgressColor(goal.progressPercentage)"
+                />
+              </div>
+
+              <div class="kanban-card-footer">
+                <span v-if="goal.targetDate" class="kanban-due" :class="{ 'is-overdue': goal.isOverdue && goal.status !== 'COMPLETED' }">
+                  Due: {{ goal.targetDate }}
+                </span>
+                <span v-else class="kanban-due-empty" />
+
+                <div class="kanban-card-actions">
+                  <button type="button" class="kanban-icon-btn" title="Update progress" @click.stop="openProgressModal(goal)">
+                    <el-icon><CircleCheckFilled /></el-icon>
+                  </button>
+                  <button type="button" class="kanban-icon-btn" title="Edit" @click.stop="openEditModal(goal)">
+                    <el-icon><Edit /></el-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div v-if="goalsByStatus(col.status).length === 0" class="kanban-empty">
+              Drag here or click + to add
+            </div>
+          </div>
+        </div>
       </div>
 
       <div v-else-if="goalStore.goals.length === 0" class="empty-goals-box">
@@ -553,6 +667,59 @@ import type { FormInstance, FormRules } from 'element-plus'
 
 const goalStore = useGoalStore()
 
+const STORAGE_KEY = 'lifeos_goals_display_mode'
+const displayMode = ref<'grid' | 'kanban'>(
+  (localStorage.getItem(STORAGE_KEY) as 'grid' | 'kanban') || 'grid'
+)
+
+function setDisplayMode(mode: 'grid' | 'kanban') {
+  displayMode.value = mode
+  localStorage.setItem(STORAGE_KEY, mode)
+}
+
+const kanbanColumns: { status: GoalStatus; label: string; dotClass: string }[] = [
+  { status: 'NOT_STARTED', label: 'Not Started', dotClass: 'dot-slate' },
+  { status: 'IN_PROGRESS', label: 'In Progress', dotClass: 'dot-amber' },
+  { status: 'COMPLETED', label: 'Completed', dotClass: 'dot-green' }
+]
+
+const dragOverStatus = ref<GoalStatus | null>(null)
+const draggedGoalId = ref<string | null>(null)
+
+function goalsByStatus(status: GoalStatus) {
+  return goalStore.goals.filter(g => g.status === status)
+}
+
+function onDragStart(e: DragEvent, goal: Goal) {
+  draggedGoalId.value = goal.id
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = 'move'
+    e.dataTransfer.setData('text/plain', goal.id)
+  }
+}
+
+async function onDropGoal(e: DragEvent, targetStatus: GoalStatus) {
+  dragOverStatus.value = null
+  const goalId = draggedGoalId.value || e.dataTransfer?.getData('text/plain')
+  draggedGoalId.value = null
+  if (!goalId) return
+  const goal = goalStore.goals.find(g => g.id === goalId)
+  if (!goal || goal.status === targetStatus) return
+  await goalStore.updateGoal(goalId, {
+    title: goal.title,
+    description: goal.description,
+    category: goal.category,
+    priority: goal.priority,
+    status: targetStatus,
+    goalType: goal.goalType,
+    targetValue: goal.targetValue,
+    currentValue: goal.currentValue,
+    unit: goal.unit,
+    startDate: goal.startDate,
+    targetDate: goal.targetDate
+  })
+}
+
 const categories = [
   { key: 'ALL', label: 'All', icon: '🌐' },
   { key: 'CAREER', label: 'Career', icon: '💼' },
@@ -738,7 +905,7 @@ async function toggleModalMilestone(m: Milestone) {
   }
 }
 
-function openCreateModal() {
+function openCreateModal(defaultStatus: GoalStatus = 'NOT_STARTED') {
   isEditMode.value = false
   currentGoalId.value = null
   Object.assign(formData, {
@@ -746,7 +913,7 @@ function openCreateModal() {
     description: '',
     category: 'PERSONAL',
     priority: 'MEDIUM',
-    status: 'NOT_STARTED',
+    status: defaultStatus,
     goalType: 'MILESTONE',
     targetValue: 100,
     currentValue: 0,
@@ -1701,4 +1868,273 @@ onMounted(() => {
 .dot-amber { background: var(--color-warning); }
 .dot-red { background: var(--color-danger); }
 .dot-green { background: var(--color-success); }
+.dot-slate { background: var(--color-text-muted); }
+
+/* View Switcher */
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.view-switcher {
+  display: inline-flex;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.switch-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  &.active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  &:hover:not(.active) {
+    color: var(--color-text-primary);
+  }
+}
+
+/* Kanban */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.kanban-col {
+  background: #F6F6F3;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &.col-in_progress {
+    background: #F8F6F2;
+    border-color: #EAE3D5;
+    .col-count { background: #F1E6D2; color: #9E6B24; }
+  }
+
+  &.col-completed {
+    background: #F2F6F2;
+    border-color: #DDE8DD;
+    .col-count { background: #E2EEE3; color: #3D6B44; }
+  }
+
+  &.is-drag-over {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+  }
+}
+
+.kanban-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px;
+
+  .col-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    display: inline-block;
+  }
+
+  .col-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .col-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-border);
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+}
+
+.col-add-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  &:hover {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+  }
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.kanban-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.card-prio-high { border-left-color: var(--color-danger); }
+  &.card-prio-medium { border-left-color: var(--color-warning); }
+  &.card-prio-low { border-left-color: var(--color-primary); }
+  &.is-overdue-card { border-left-color: var(--color-danger); }
+}
+
+.kanban-card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kanban-card-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  line-height: 1.35;
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.kanban-card-desc {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kanban-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kanban-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.kanban-metric {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.kanban-pct {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.kanban-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.kanban-due {
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+  &.is-overdue {
+    color: var(--color-danger);
+    font-weight: 600;
+  }
+}
+
+.kanban-due-empty {
+  flex: 1;
+}
+
+.kanban-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kanban-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  &:hover {
+    background: var(--color-surface-secondary);
+    color: var(--color-primary);
+  }
+}
+
+.kanban-empty {
+  text-align: center;
+  padding: 28px 12px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
+}
 </style>
