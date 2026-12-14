@@ -4,7 +4,7 @@
       <div class="login-header">
         <div class="logo-box">💰</div>
         <h1 class="login-title">FinTrack VN</h1>
-        <p class="login-subtitle">Hệ thống Quản lý Tài chính Cá nhân</p>
+        <p class="login-subtitle">Personal Finance & Life Management</p>
       </div>
 
       <el-card class="login-card" shadow="always">
@@ -15,16 +15,16 @@
           label-position="top"
           @submit.prevent="handleLogin"
         >
-          <el-form-item label="Tên đăng nhập" prop="username">
+          <el-form-item label="Username" prop="username">
             <el-input
               v-model="form.username"
-              placeholder="Nhập tên đăng nhập"
+              placeholder="Enter your username"
               :prefix-icon="User"
               size="large"
             />
           </el-form-item>
 
-          <el-form-item label="Mật khẩu" prop="password">
+          <el-form-item label="Password" prop="password">
             <el-input
               v-model="form.password"
               type="password"
@@ -36,8 +36,8 @@
           </el-form-item>
 
           <div class="login-options">
-            <el-checkbox v-model="form.rememberMe">Ghi nhớ đăng nhập</el-checkbox>
-            <el-link type="primary" :underline="false">Quên mật khẩu?</el-link>
+            <el-checkbox v-model="form.rememberMe">Remember me</el-checkbox>
+            <el-link type="primary" :underline="false">Forgot password?</el-link>
           </div>
 
           <el-button
@@ -47,13 +47,13 @@
             :loading="authStore.loading"
             native-type="submit"
           >
-            Đăng nhập ngay
+            Sign In
           </el-button>
         </el-form>
       </el-card>
 
       <footer class="login-footer">
-        © 2026 FinTrack VN • Quản lý ngân sách, sổ nợ & tài sản an toàn
+        © 2026 FinTrack VN • Securely manage your budget, debts & assets
       </footer>
     </div>
   </div>
@@ -83,8 +83,8 @@ const form = reactive({
 })
 
 const rules: FormRules = {
-  username: [{ required: true, message: 'Vui lòng nhập tên đăng nhập', trigger: 'blur' }],
-  password: [{ required: true, message: 'Vui lòng nhập mật khẩu', trigger: 'blur' }]
+  username: [{ required: true, message: 'Please enter your username', trigger: 'blur' }],
+  password: [{ required: true, message: 'Please enter your password', trigger: 'blur' }]
 }
 
 async function handleLogin() {

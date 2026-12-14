@@ -7,19 +7,19 @@ const routes: RouteRecordRaw[] = [
     path: '/login',
     name: 'Login',
     component: () => import('@/views/auth/LoginView.vue'),
-    meta: { title: 'Đăng nhập', guestOnly: true }
+    meta: { title: 'Sign In', guestOnly: true }
   },
   {
     path: '/deploying',
     name: 'Deploying',
     component: () => import('@/views/system/DeployingView.vue'),
-    meta: { title: 'Hệ thống đang triển khai', allowAnonymous: true }
+    meta: { title: 'System Deploying', allowAnonymous: true }
   },
   {
     path: '/maintenance',
     name: 'Maintenance',
     component: () => import('@/views/system/DeployingView.vue'),
-    meta: { title: 'Bảo trì hệ thống', allowAnonymous: true }
+    meta: { title: 'System Maintenance', allowAnonymous: true }
   },
   {
     path: '/',
@@ -31,55 +31,55 @@ const routes: RouteRecordRaw[] = [
         path: 'dashboard',
         name: 'Dashboard',
         component: () => import('@/views/dashboard/DashboardView.vue'),
-        meta: { title: 'Tổng quan LifeOS' }
+        meta: { title: 'LifeOS Overview' }
       },
       {
         path: 'tasks',
         name: 'Tasks',
         component: () => import('@/views/tasks/TaskListView.vue'),
-        meta: { title: 'Quản lý Công việc' }
+        meta: { title: 'Tasks' }
       },
       {
         path: 'habits',
         name: 'Habits',
         component: () => import('@/views/habits/HabitListView.vue'),
-        meta: { title: 'Theo dõi Thói quen' }
+        meta: { title: 'Habits' }
       },
       {
         path: 'goals',
         name: 'Goals',
         component: () => import('@/views/goals/GoalListView.vue'),
-        meta: { title: 'Mục tiêu cá nhân' }
+        meta: { title: 'Personal Goals' }
       },
       {
         path: 'goals/:id',
         name: 'GoalDetail',
         component: () => import('@/views/goals/GoalDetailView.vue'),
-        meta: { title: 'Chi tiết Mục tiêu' }
+        meta: { title: 'Goal Details' }
       },
       {
         path: 'journals',
         name: 'Journals',
         component: () => import('@/views/journal/JournalOverviewView.vue'),
-        meta: { title: 'Nhật ký & Đánh giá' }
+        meta: { title: 'Journal & Reviews' }
       },
       {
         path: 'journals/daily',
         name: 'DailyJournal',
         component: () => import('@/views/journal/DailyJournalView.vue'),
-        meta: { title: 'Nhật ký ngày & Tâm trạng' }
+        meta: { title: 'Daily Journal & Mood' }
       },
       {
         path: 'journals/mood',
         name: 'MoodCalendar',
         component: () => import('@/views/journal/MoodCalendarView.vue'),
-        meta: { title: 'Lịch theo dõi Tâm trạng' }
+        meta: { title: 'Mood Calendar' }
       },
       {
         path: 'journals/reviews',
         name: 'WeeklyReview',
         component: () => import('@/views/journal/WeeklyReviewView.vue'),
-        meta: { title: 'Tổng kết & Đánh giá Tuần' }
+        meta: { title: 'Weekly Review' }
       },
       {
         path: 'learning',
@@ -90,37 +90,37 @@ const routes: RouteRecordRaw[] = [
             path: 'overview',
             name: 'LearningOverview',
             component: () => import('@/views/learning/LearningOverviewView.vue'),
-            meta: { title: 'Học tập & Kỹ năng' }
+            meta: { title: 'Learning & Skills' }
           },
           {
             path: 'courses',
             name: 'LearningCourses',
             component: () => import('@/views/learning/CoursesView.vue'),
-            meta: { title: 'Khóa học' }
+            meta: { title: 'Courses' }
           },
           {
             path: 'books',
             name: 'LearningBooks',
             component: () => import('@/views/learning/BooksView.vue'),
-            meta: { title: 'Tủ sách' }
+            meta: { title: 'Books' }
           },
           {
             path: 'skills',
             name: 'LearningSkills',
             component: () => import('@/views/learning/SkillsView.vue'),
-            meta: { title: 'Kỹ năng' }
+            meta: { title: 'Skills' }
           },
           {
             path: 'sessions',
             name: 'LearningSessions',
             component: () => import('@/views/learning/LearningSessionsView.vue'),
-            meta: { title: 'Lịch sử học' }
+            meta: { title: 'Study Sessions' }
           },
           {
             path: 'notes',
             name: 'LearningNotes',
             component: () => import('@/views/learning/StudyNotesView.vue'),
-            meta: { title: 'Sổ tay ghi chú' }
+            meta: { title: 'Study Notes' }
           }
         ]
       },
@@ -134,25 +134,25 @@ const routes: RouteRecordRaw[] = [
         path: 'english/sessions',
         name: 'EnglishSessions',
         component: () => import('@/views/english/EnglishSessionsView.vue'),
-        meta: { title: 'Phiên học English' }
+        meta: { title: 'English Sessions' }
       },
       {
         path: 'english/listening',
         name: 'EnglishListening',
         component: () => import('@/views/english/EnglishListeningView.vue'),
-        meta: { title: 'Luyện nghe English' }
+        meta: { title: 'English Listening' }
       },
       {
         path: 'english/speaking',
         name: 'EnglishSpeaking',
         component: () => import('@/views/english/EnglishSpeakingView.vue'),
-        meta: { title: 'Luyện nói English' }
+        meta: { title: 'English Speaking' }
       },
       {
         path: 'english/analytics',
         name: 'EnglishAnalytics',
         component: () => import('@/views/english/EnglishAnalyticsView.vue'),
-        meta: { title: 'Tổng kết tuần English' }
+        meta: { title: 'English Weekly Review' }
       },
       {
         path: 'english/reading',
@@ -170,67 +170,67 @@ const routes: RouteRecordRaw[] = [
         path: 'english/vocabulary',
         name: 'EnglishVocabulary',
         component: () => import('@/views/english/EnglishVocabularyView.vue'),
-        meta: { title: 'Từ vựng & Ôn tập' }
+        meta: { title: 'Vocabulary & Review' }
       },
       {
         path: 'english/resources',
         name: 'EnglishResources',
         component: () => import('@/views/english/EnglishResourcesView.vue'),
-        meta: { title: 'Kho Tài liệu English' }
+        meta: { title: 'English Resources' }
       },
       {
         path: 'transactions',
         name: 'Transactions',
         component: () => import('@/views/transactions/TransactionListView.vue'),
-        meta: { title: 'Sổ giao dịch' }
+        meta: { title: 'Transactions' }
       },
       {
         path: 'transactions/create',
         name: 'TransactionCreate',
         component: () => import('@/views/transactions/TransactionFormView.vue'),
-        meta: { title: 'Ghi nhận giao dịch' }
+        meta: { title: 'New Transaction' }
       },
       {
         path: 'transactions/:id',
         name: 'TransactionEdit',
         component: () => import('@/views/transactions/TransactionFormView.vue'),
-        meta: { title: 'Chỉnh sửa giao dịch' }
+        meta: { title: 'Edit Transaction' }
       },
       {
         path: 'debts',
         name: 'Debts',
         component: () => import('@/views/debts/DebtListView.vue'),
-        meta: { title: 'Quản lý Công nợ' }
+        meta: { title: 'Debts' }
       },
       {
         path: 'debts/:id',
         name: 'DebtDetail',
         component: () => import('@/views/debts/DebtDetailView.vue'),
-        meta: { title: 'Chi tiết khoản nợ' }
+        meta: { title: 'Debt Details' }
       },
       {
         path: 'reports',
         name: 'Reports',
         component: () => import('@/views/reports/ReportView.vue'),
-        meta: { title: 'Báo cáo & Phân tích' }
+        meta: { title: 'Reports & Analytics' }
       },
       {
         path: 'accounts',
         name: 'Accounts',
         component: () => import('@/views/accounts/AccountListView.vue'),
-        meta: { title: 'Quản lý Tài khoản' }
+        meta: { title: 'Accounts' }
       },
       {
         path: 'categories',
         name: 'Categories',
         component: () => import('@/views/categories/CategoryListView.vue'),
-        meta: { title: 'Danh mục Thu & Chi' }
+        meta: { title: 'Categories' }
       },
       {
         path: 'settings',
         name: 'Settings',
         component: () => import('@/views/settings/SettingsView.vue'),
-        meta: { title: 'Cài đặt hệ thống' }
+        meta: { title: 'System Settings' }
       }
     ]
   },
@@ -251,7 +251,7 @@ const router = createRouter({
 // Navigation Guards: Auth check & Page title
 router.beforeEach((to, _from, next) => {
   const token = localStorage.getItem('token')
-  const title = (to.meta?.title as string) || 'Quản Lý Tài Chính Cá Nhân'
+  const title = (to.meta?.title as string) || 'Personal Finance'
   document.title = `${title} | FinTrack VN`
 
   const hasValidToken = !!token && !isTokenExpired(token)
@@ -261,8 +261,8 @@ router.beforeEach((to, _from, next) => {
   } else if (to.meta?.requiresAuth) {
     if (!hasValidToken) {
       if (token) {
-        // Token tồn tại nhưng đã hết hạn hoặc không hợp lệ
-        clearAuthSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.')
+        // Token exists but is expired or invalid
+        clearAuthSession('Your session has expired. Please sign in again.')
       }
       next('/login')
     } else {
@@ -272,7 +272,7 @@ router.beforeEach((to, _from, next) => {
     if (hasValidToken) {
       next('/dashboard')
     } else {
-      // Nếu có token cũ nhưng đã hết hạn trên trang guestOnly (/login), dọn dẹp sạch
+      // Clean up expired token on guestOnly (/login) route
       if (token) {
         clearAuthSession()
       }

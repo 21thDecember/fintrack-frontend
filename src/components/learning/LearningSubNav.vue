@@ -71,12 +71,12 @@ const currentTab = computed(() => {
 })
 
 const navTabs = [
-  { key: 'overview', path: '/learning/overview', label: 'Tổng quan', icon: DataAnalysis },
-  { key: 'courses', path: '/learning/courses', label: 'Khóa học', icon: VideoPlay },
-  { key: 'books', path: '/learning/books', label: 'Tủ sách', icon: Reading },
-  { key: 'skills', path: '/learning/skills', label: 'Kỹ năng', icon: Aim },
-  { key: 'sessions', path: '/learning/sessions', label: 'Lịch sử học', icon: Timer },
-  { key: 'notes', path: '/learning/notes', label: 'Sổ tay ghi chú', icon: Notebook }
+  { key: 'overview', path: '/learning/overview', label: 'Overview', icon: DataAnalysis },
+  { key: 'courses', path: '/learning/courses', label: 'Courses', icon: VideoPlay },
+  { key: 'books', path: '/learning/books', label: 'Books', icon: Reading },
+  { key: 'skills', path: '/learning/skills', label: 'Skills', icon: Aim },
+  { key: 'sessions', path: '/learning/sessions', label: 'Sessions', icon: Timer },
+  { key: 'notes', path: '/learning/notes', label: 'Study Notes', icon: Notebook }
 ]
 </script>
 

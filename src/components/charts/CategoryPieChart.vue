@@ -1,7 +1,7 @@
 <template>
   <div class="category-pie-chart">
     <div v-if="!data || data.length === 0" class="empty-chart">
-      <el-empty description="Chưa có dữ liệu chi tiêu" :image-size="80" />
+      <el-empty description="No expense data yet" :image-size="80" />
     </div>
 
     <div v-else class="chart-content">
@@ -29,7 +29,7 @@
           />
         </svg>
         <div class="donut-center">
-          <span class="center-label">Tổng chi</span>
+          <span class="center-label">Total Expense</span>
           <strong class="center-value">{{ formatCompactCurrency(totalExpense) }}</strong>
         </div>
       </div>

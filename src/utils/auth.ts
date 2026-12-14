@@ -1,5 +1,5 @@
 /**
- * Tiện ích xử lý JWT và kiểm tra hạn phiên đăng nhập
+ * JWT utilities and session expiration checks
  */
 
 export interface JwtPayload {
@@ -11,7 +11,7 @@ export interface JwtPayload {
 }
 
 /**
- * Giải mã phần payload của JWT token mà không cần thư viện ngoài
+ * Decode JWT token payload without external libraries
  */
 export function parseJwt(token: string | null): JwtPayload | null {
   if (!token || typeof token !== 'string') return null
@@ -28,28 +28,28 @@ export function parseJwt(token: string | null): JwtPayload | null {
     )
     return JSON.parse(jsonPayload)
   } catch (error) {
-    console.warn('[JWT] Lỗi khi giải mã token:', error)
+    console.warn('[JWT] Failed to decode token:', error)
     return null
   }
 }
 
 /**
- * Kiểm tra token đã hết hạn chưa.
- * Trả về true nếu token không tồn tại, sai định dạng hoặc thời điểm exp <= hiện tại.
+ * Check if token is expired.
+ * Returns true if missing, malformed, or exp <= current time.
  */
 export function isTokenExpired(token: string | null): boolean {
   if (!token) return true
   const payload = parseJwt(token)
   if (!payload || typeof payload.exp !== 'number') {
-    // Không đọc được exp hoặc token không hợp lệ -> coi như hết hạn
+    // Cannot read exp or invalid token -> treat as expired
     return true
   }
-  // exp được tính bằng giây (Unix timestamp), nhân 1000 để so sánh với Date.now() (mili giây)
+  // exp is in seconds (Unix timestamp); multiply by 1000 to compare with Date.now() (ms)
   return payload.exp * 1000 <= Date.now()
 }
 
 /**
- * Xóa sạch thông tin xác thực phiên người dùng
+ * Clear user session authentication data
  */
 export function clearAuthSession(expiredMessage?: string): void {
   localStorage.removeItem('token')

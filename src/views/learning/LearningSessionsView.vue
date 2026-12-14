@@ -2,12 +2,12 @@
   <div class="sessions-page">
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
-      title="Lịch sử học tập"
-      subtitle="Ghi chép và rà soát tất cả các phiên học thực tế theo ngày, khóa học, sách và kỹ năng."
+      title="Study History"
+      subtitle="Log and review all your study sessions by date, course, book, and skill."
     >
       <template #action>
         <el-button type="success" round size="default" :icon="Plus" @click="openCreateModal">
-          Ghi phiên học
+          Log Session
         </el-button>
       </template>
     </LearningSubNav>
@@ -19,9 +19,9 @@
           <el-date-picker
             v-model="dateRange"
             type="daterange"
-            range-separator="đến"
-            start-placeholder="Từ ngày"
-            end-placeholder="Đến ngày"
+            range-separator="to"
+            start-placeholder="From date"
+            end-placeholder="To date"
             value-format="YYYY-MM-DD"
             style="width: 260px"
             @change="handleFilterChange"
@@ -31,7 +31,7 @@
         <div class="filter-item">
           <el-select
             v-model="selectedCourseId"
-            placeholder="Lọc theo khóa học"
+            placeholder="Filter by course"
             clearable
             filterable
             style="width: 200px"
@@ -44,7 +44,7 @@
         <div class="filter-item">
           <el-select
             v-model="selectedBookId"
-            placeholder="Lọc theo sách"
+            placeholder="Filter by book"
             clearable
             filterable
             style="width: 200px"
@@ -57,7 +57,7 @@
         <div class="filter-item">
           <el-select
             v-model="selectedSkillId"
-            placeholder="Lọc theo kỹ năng"
+            placeholder="Filter by skill"
             clearable
             filterable
             style="width: 180px"
@@ -70,7 +70,7 @@
         <div class="filter-item search-item">
           <el-input
             v-model="searchKeyword"
-            placeholder="Tìm theo tiêu đề, ghi chú..."
+            placeholder="Search by title, notes..."
             clearable
             style="width: 220px"
             @input="handleFilterChange"
@@ -86,8 +86,8 @@
     <!-- Sessions List -->
     <div v-loading="loading" class="sessions-container">
       <div v-if="!sessions.length" class="empty-state">
-        <el-empty description="Không có phiên học nào khớp với bộ lọc">
-          <el-button type="success" round @click="openCreateModal">Ghi phiên học đầu tiên</el-button>
+        <el-empty description="No study sessions match your filters">
+          <el-button type="success" round @click="openCreateModal">Log Your First Session</el-button>
         </el-empty>
       </div>
 
@@ -101,7 +101,7 @@
             <div class="session-badge-col">
               <div class="dur-circle">
                 <span class="dur-val">{{ s.durationMinutes }}</span>
-                <span class="dur-txt">phút</span>
+                <span class="dur-txt">min</span>
               </div>
             </div>
 
@@ -127,7 +127,7 @@
                 </el-tag>
               </div>
 
-              <div v-if="s.notes" class="session-notes-box" @click="openQuickNotesModal(s)" title="Bấm để xem hoặc chỉnh sửa ghi chép chi tiết">
+              <div v-if="s.notes" class="session-notes-box" @click="openQuickNotesModal(s)" title="Click to view or edit detailed notes">
                 <el-icon><Notebook /></el-icon>
                 <span class="notes-text-span">{{ s.notes }}</span>
               </div>
@@ -141,14 +141,14 @@
               :type="s.notes ? 'warning' : 'default'"
               plain
               @click="openQuickNotesModal(s)"
-              title="Ghi chép chi tiết"
+              title="Detailed Notes"
             >
               <el-icon><Notebook /></el-icon>
             </el-button>
-            <el-button size="small" circle @click="openEditModal(s)" title="Chỉnh sửa">
+            <el-button size="small" circle @click="openEditModal(s)" title="Edit">
               <el-icon><Edit /></el-icon>
             </el-button>
-            <el-button size="small" circle type="danger" plain @click="deleteSession(s)" title="Xóa phiên học">
+            <el-button size="small" circle type="danger" plain @click="deleteSession(s)" title="Delete Session">
               <el-icon><Delete /></el-icon>
             </el-button>
           </div>
@@ -171,62 +171,62 @@
     <!-- Create / Edit Session Dialog -->
     <el-dialog
       v-model="showSessionDialog"
-      :title="isEditMode ? 'Chỉnh sửa phiên học' : 'Ghi nhận phiên học mới'"
+      :title="isEditMode ? 'Edit Study Session' : 'Log New Study Session'"
       width="540px"
       destroy-on-close
     >
       <el-form :model="sessionForm" label-position="top">
-        <el-form-item label="Tiêu đề phiên học" required>
-          <el-input v-model="sessionForm.title" placeholder="VD: Luyện nghe tiếng Anh, Làm bài tập Spring JPA..." />
+        <el-form-item label="Session Title" required>
+          <el-input v-model="sessionForm.title" placeholder="e.g. English listening, Spring JPA exercises..." />
         </el-form-item>
 
         <div class="form-row-2">
-          <el-form-item label="Thời lượng (phút)" required>
+          <el-form-item label="Duration (minutes)" required>
             <el-input-number v-model="sessionForm.durationMinutes" :min="1" :max="1440" :step="5" style="width: 100%" />
           </el-form-item>
-          <el-form-item label="Ngày học" required>
+          <el-form-item label="Study Date" required>
             <el-date-picker v-model="sessionForm.learningDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Khóa học liên quan">
-            <el-select v-model="sessionForm.courseId" placeholder="Chọn khóa học" clearable filterable style="width: 100%">
+          <el-form-item label="Linked Course">
+            <el-select v-model="sessionForm.courseId" placeholder="Select course" clearable filterable style="width: 100%">
               <el-option v-for="c in courseOptions" :key="c.id" :label="c.title" :value="c.id" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Sách liên quan">
-            <el-select v-model="sessionForm.bookId" placeholder="Chọn sách" clearable filterable style="width: 100%">
+          <el-form-item label="Linked Book">
+            <el-select v-model="sessionForm.bookId" placeholder="Select book" clearable filterable style="width: 100%">
               <el-option v-for="b in bookOptions" :key="b.id" :label="b.title" :value="b.id" />
             </el-select>
           </el-form-item>
         </div>
 
-        <el-form-item label="Kỹ năng liên quan">
-          <el-select v-model="sessionForm.skillId" placeholder="Chọn kỹ năng" clearable filterable style="width: 100%">
+        <el-form-item label="Linked Skill">
+          <el-select v-model="sessionForm.skillId" placeholder="Select skill" clearable filterable style="width: 100%">
             <el-option v-for="s in skillOptions" :key="s.id" :label="s.name" :value="s.id" />
           </el-select>
         </el-form-item>
 
-        <el-form-item label="Mô tả nội dung học">
-          <el-input v-model="sessionForm.description" placeholder="Tóm tắt ngắn gọn những gì đã học..." />
+        <el-form-item label="Description">
+          <el-input v-model="sessionForm.description" placeholder="Brief summary of what you studied..." />
         </el-form-item>
 
-        <el-form-item label="Ghi chú chi tiết">
+        <el-form-item label="Detailed Notes">
           <el-input
             v-model="sessionForm.notes"
             type="textarea"
             :autosize="{ minRows: 4, maxRows: 14 }"
-            placeholder="Những bài học, câu hỏi hoặc ý tưởng phát sinh trong buổi học..."
+            placeholder="Key lessons, questions, or ideas from this session..."
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showSessionDialog = false">Hủy</el-button>
+          <el-button @click="showSessionDialog = false">Cancel</el-button>
           <el-button type="primary" :loading="savingSession" @click="saveSession">
-            {{ isEditMode ? 'Lưu thay đổi' : 'Lưu phiên học' }}
+            {{ isEditMode ? 'Save Changes' : 'Save Session' }}
           </el-button>
         </span>
       </template>
@@ -235,7 +235,7 @@
     <!-- Quick Session Notes Dialog -->
     <el-dialog
       v-model="showNotesDialog"
-      :title="`📝 Ghi chép phiên học: ${selectedSessionForNotes?.title || ''}`"
+      :title="`📝 Session Notes: ${selectedSessionForNotes?.title || ''}`"
       width="680px"
       destroy-on-close
       class="session-notes-dialog"
@@ -243,7 +243,7 @@
       <div v-if="selectedSessionForNotes" class="session-notes-content">
         <div class="notes-meta-bar">
           <span>📅 {{ selectedSessionForNotes.learningDate }}</span>
-          <span>⏱️ {{ selectedSessionForNotes.durationMinutes }} phút</span>
+          <span>⏱️ {{ selectedSessionForNotes.durationMinutes }} min</span>
           <span v-if="selectedSessionForNotes.courseTitle">🎓 {{ selectedSessionForNotes.courseTitle }}</span>
           <span v-if="selectedSessionForNotes.bookTitle">📖 {{ selectedSessionForNotes.bookTitle }}</span>
           <span v-if="selectedSessionForNotes.skillName">🎯 {{ selectedSessionForNotes.skillName }}</span>
@@ -252,19 +252,19 @@
           v-model="sessionNotesText"
           type="textarea"
           :autosize="{ minRows: 8, maxRows: 22 }"
-          placeholder="Ghi lại kiến thức chi tiết, bài học rút ra, mã nguồn hoặc thắc mắc từ buổi học..."
+          placeholder="Record detailed knowledge, takeaways, code snippets, or questions from this session..."
           class="notes-textarea"
         />
         <div class="notes-char-count">
-          <span>{{ sessionNotesText ? sessionNotesText.length : 0 }} ký tự</span>
-          <span>Hỗ trợ ghi chép nội dung dài</span>
+          <span>{{ sessionNotesText ? sessionNotesText.length : 0 }} characters</span>
+          <span>Supports long-form notes</span>
         </div>
       </div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showNotesDialog = false">Đóng</el-button>
+          <el-button @click="showNotesDialog = false">Close</el-button>
           <el-button type="primary" :loading="savingNotes" @click="saveSessionNotes">
-            Lưu ghi chú
+            Save Notes
           </el-button>
         </span>
       </template>
@@ -356,7 +356,7 @@ const loadSessions = async () => {
     totalElements.value = res.totalElements || 0
   } catch (err) {
     console.error('Failed to load sessions', err)
-    ElMessage.error('Không thể tải lịch sử học tập')
+    ElMessage.error('Unable to load study history')
   } finally {
     loading.value = false
   }
@@ -420,11 +420,11 @@ const openEditModal = (s: LearningSession) => {
 
 const saveSession = async () => {
   if (!sessionForm.value.title.trim()) {
-    ElMessage.warning('Vui lòng nhập tiêu đề phiên học')
+    ElMessage.warning('Please enter a session title')
     return
   }
   if (!sessionForm.value.durationMinutes || sessionForm.value.durationMinutes <= 0) {
-    ElMessage.warning('Thời lượng học phải lớn hơn 0')
+    ElMessage.warning('Duration must be greater than 0')
     return
   }
 
@@ -432,16 +432,16 @@ const saveSession = async () => {
   try {
     if (isEditMode.value && editingSessionId.value) {
       await learningApi.updateSession(editingSessionId.value, sessionForm.value)
-      ElMessage.success('Cập nhật phiên học thành công!')
+      ElMessage.success('Study session updated!')
     } else {
       await learningApi.createSession(sessionForm.value)
-      ElMessage.success('Lưu phiên học thành công!')
+      ElMessage.success('Study session saved!')
     }
     showSessionDialog.value = false
     await loadSessions()
   } catch (err: any) {
     console.error('Failed to save session', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu phiên học')
+    ElMessage.error(err.response?.data?.message || 'Failed to save study session')
   } finally {
     savingSession.value = false
   }
@@ -450,16 +450,16 @@ const saveSession = async () => {
 const deleteSession = async (s: LearningSession) => {
   try {
     await ElMessageBox.confirm(
-      `Bạn có chắc muốn xóa phiên học "${s.title}" (${s.durationMinutes} phút)?`,
-      'Xác nhận xóa',
+      `Are you sure you want to delete the session "${s.title}" (${s.durationMinutes} min)?`,
+      'Confirm Delete',
       {
-        confirmButtonText: 'Xóa',
-        cancelButtonText: 'Hủy',
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel',
         type: 'warning'
       }
     )
     await learningApi.deleteSession(s.id)
-    ElMessage.success('Đã xóa phiên học')
+    ElMessage.success('Study session deleted')
     await loadSessions()
   } catch {
     // User cancelled
@@ -483,11 +483,11 @@ const saveSessionNotes = async () => {
     selectedSessionForNotes.value.notes = updated.notes
     const found = sessions.value.find(s => s.id === updated.id)
     if (found) found.notes = updated.notes
-    ElMessage.success('Đã lưu ghi chú phiên học!')
+    ElMessage.success('Session notes saved!')
     showNotesDialog.value = false
   } catch (err: any) {
     console.error('Failed to save session notes', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu ghi chú')
+    ElMessage.error(err.response?.data?.message || 'Failed to save notes')
   } finally {
     savingNotes.value = false
   }

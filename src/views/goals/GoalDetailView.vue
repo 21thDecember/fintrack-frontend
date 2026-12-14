@@ -4,7 +4,7 @@
     <div class="back-nav-bar">
       <router-link to="/goals" class="back-link">
         <el-icon><Back /></el-icon>
-        <span>Quay lại danh sách mục tiêu</span>
+        <span>Back to Goals</span>
       </router-link>
     </div>
 
@@ -43,7 +43,7 @@
           </div>
 
           <div class="banner-actions">
-            <el-button :icon="Edit" @click="openEditGoalModal">Chỉnh sửa mục tiêu</el-button>
+            <el-button :icon="Edit" @click="openEditGoalModal">Edit Goal</el-button>
           </div>
         </div>
 
@@ -51,7 +51,7 @@
         <div class="banner-dates-row">
           <div v-if="goalStore.currentGoal.startDate" class="date-item">
             <el-icon><Calendar /></el-icon>
-            <span>Bắt đầu: <strong>{{ goalStore.currentGoal.startDate }}</strong></span>
+            <span>Start: <strong>{{ goalStore.currentGoal.startDate }}</strong></span>
           </div>
 
           <div
@@ -60,13 +60,13 @@
             :class="{ 'is-overdue': goalStore.currentGoal.isOverdue }"
           >
             <el-icon><Flag /></el-icon>
-            <span>Hạn chót: <strong>{{ goalStore.currentGoal.targetDate }}</strong></span>
-            <span v-if="goalStore.currentGoal.isOverdue" class="overdue-tag">(Quá hạn!)</span>
+            <span>Target: <strong>{{ goalStore.currentGoal.targetDate }}</strong></span>
+            <span v-if="goalStore.currentGoal.isOverdue" class="overdue-tag">(Overdue!)</span>
           </div>
 
           <div v-if="goalStore.currentGoal.completedAt" class="date-item is-completed">
             <el-icon><CircleCheckFilled /></el-icon>
-            <span>Hoàn thành: {{ formatDateTime(goalStore.currentGoal.completedAt) }}</span>
+            <span>Completed: {{ formatDateTime(goalStore.currentGoal.completedAt) }}</span>
           </div>
         </div>
 
@@ -83,10 +83,10 @@
             :color="getProgressColor(goalStore.currentGoal.progressPercentage)"
           />
 
-          <!-- Live Inline Progress Controller (Nơi điều chỉnh tiến trình) -->
+          <!-- Live Inline Progress Controller -->
           <div v-if="goalStore.currentGoal.goalType === 'NUMERIC'" class="detail-numeric-control">
             <div class="numeric-control-left">
-              <span class="control-label">Điều chỉnh tiến trình:</span>
+              <span class="control-label">Adjust progress:</span>
               <div class="control-stepper">
                 <el-button size="small" @click="handleInlineAdjustNumeric(-1)">-1</el-button>
                 <el-input-number
@@ -107,7 +107,7 @@
 
             <div class="numeric-control-right">
               <span class="stat-compare">
-                Đã đạt <strong>{{ goalStore.currentGoal.currentValue || 0 }}</strong> / <strong>{{ goalStore.currentGoal.targetValue || 0 }} {{ goalStore.currentGoal.unit || '' }}</strong>
+                Achieved <strong>{{ goalStore.currentGoal.currentValue || 0 }}</strong> / <strong>{{ goalStore.currentGoal.targetValue || 0 }} {{ goalStore.currentGoal.unit || '' }}</strong>
               </span>
               <el-button
                 v-if="goalStore.currentGoal.targetValue && (goalStore.currentGoal.currentValue || 0) < goalStore.currentGoal.targetValue"
@@ -116,14 +116,14 @@
                 plain
                 @click="handleInlineAdjustNumeric((goalStore.currentGoal.targetValue || 0) - (goalStore.currentGoal.currentValue || 0))"
               >
-                🎉 Đạt 100%
+                🎉 Reach 100%
               </el-button>
             </div>
           </div>
 
           <div v-else-if="goalStore.currentGoal.goalType === 'PERCENTAGE'" class="detail-percentage-control">
             <div class="pct-slider-row">
-              <span class="control-label">Kéo điều chỉnh %:</span>
+              <span class="control-label">Adjust %:</span>
               <div class="pct-slider-bar">
                 <el-slider
                   v-model="detailAdjustValue"
@@ -137,7 +137,7 @@
             </div>
 
             <div class="pct-chips-row">
-              <span class="chips-label">Chọn nhanh:</span>
+              <span class="chips-label">Quick select:</span>
               <button type="button" class="pct-chip" @click="handleInlineAdjustPercentage(25)">25%</button>
               <button type="button" class="pct-chip" @click="handleInlineAdjustPercentage(50)">50%</button>
               <button type="button" class="pct-chip" @click="handleInlineAdjustPercentage(75)">75%</button>
@@ -146,12 +146,12 @@
           </div>
 
           <div v-else-if="goalStore.currentGoal.goalType === 'TASK_BASED'" class="progress-box-meta">
-            <span>Tiến độ tính tự động dựa trên các công việc liên kết đã hoàn thành ({{ completedTasksCount }}/{{ totalTasksCount }} việc)</span>
+            <span>Progress is calculated automatically from completed linked tasks ({{ completedTasksCount }}/{{ totalTasksCount }} tasks)</span>
           </div>
 
           <div v-else class="progress-box-meta">
-            <span>{{ goalStore.currentGoal.completedMilestones }} / {{ goalStore.currentGoal.totalMilestones }} cột mốc đã hoàn thành</span>
-            <span>Tiến độ tính tự động dựa trên các cột mốc</span>
+            <span>{{ goalStore.currentGoal.completedMilestones }} / {{ goalStore.currentGoal.totalMilestones }} milestones completed</span>
+            <span>Progress is calculated automatically from milestones</span>
           </div>
         </div>
       </div>
@@ -160,8 +160,8 @@
       <div class="milestones-card">
         <div class="card-head">
           <h2 class="card-title">
-            <span>🏁 Các cột mốc (Milestones)</span>
-            <span class="count-badge">({{ goalStore.currentGoal.milestones?.length || 0 }} cột mốc)</span>
+            <span>🏁 Milestones</span>
+            <span class="count-badge">({{ goalStore.currentGoal.milestones?.length || 0 }} milestones)</span>
           </h2>
         </div>
 
@@ -171,7 +171,7 @@
             v-if="!goalStore.currentGoal.milestones || goalStore.currentGoal.milestones.length === 0"
             class="empty-milestones"
           >
-            Chưa có cột mốc nào. Hãy thêm cột mốc đầu tiên bên dưới để chia nhỏ mục tiêu!
+            No milestones yet. Add your first milestone below to break down this goal!
           </div>
 
           <div
@@ -191,7 +191,7 @@
 
               <div class="milestone-details">
                 <div class="milestone-title-row">
-                  <span class="step-num">Mốc {{ index + 1 }}</span>
+                  <span class="step-num">Step {{ index + 1 }}</span>
                   <span class="step-title" :class="{ strike: m.status === 'COMPLETED' }">
                     {{ m.title }}
                   </span>
@@ -203,16 +203,16 @@
 
                 <div v-if="m.dueDate" class="step-due">
                   <el-icon><Calendar /></el-icon>
-                  <span>Hạn: {{ m.dueDate }}</span>
+                  <span>Due: {{ m.dueDate }}</span>
                 </div>
               </div>
             </div>
 
             <div class="milestone-actions">
               <el-popconfirm
-                title="Xóa cột mốc này?"
-                confirm-button-text="Xóa"
-                cancel-button-text="Hủy"
+                title="Delete this milestone?"
+                confirm-button-text="Delete"
+                cancel-button-text="Cancel"
                 confirm-button-type="danger"
                 @confirm="goalStore.deleteMilestone(goalStore.currentGoal!.id, m.id)"
               >
@@ -230,20 +230,20 @@
         <div class="add-milestone-bar">
           <el-input
             v-model="newMilestoneTitle"
-            placeholder="+ Tiêu đề cột mốc mới (Ví dụ: Đạt Reading 7.5, Tiết kiệm được 50 triệu...)"
+            placeholder="+ New milestone title (e.g., Score 7.5 Reading, Save $5,000...)"
             class="input-milestone-title"
             @keyup.enter="handleAddMilestone"
           />
           <el-date-picker
             v-model="newMilestoneDueDate"
             type="date"
-            placeholder="Hạn cột mốc"
+            placeholder="Milestone due date"
             format="YYYY-MM-DD"
             value-format="YYYY-MM-DD"
             style="width: 170px"
           />
           <el-button type="primary" :icon="Plus" @click="handleAddMilestone">
-            Thêm mốc
+            Add Milestone
           </el-button>
         </div>
       </div>
@@ -254,17 +254,17 @@
         <div class="linked-card">
           <div class="card-head">
             <h3 class="card-title">
-              <span>📋 Công việc liên kết</span>
+              <span>📋 Linked Tasks</span>
               <span class="count-badge">({{ goalStore.currentGoal.linkedTasks?.length || 0 }})</span>
             </h3>
-            <router-link to="/tasks" class="link-more">Quản lý tasks ➔</router-link>
+            <router-link to="/tasks" class="link-more">Manage tasks ➔</router-link>
           </div>
 
           <div
             v-if="!goalStore.currentGoal.linkedTasks || goalStore.currentGoal.linkedTasks.length === 0"
             class="empty-linked"
           >
-            Chưa có công việc nào gắn với mục tiêu này.
+            No tasks linked to this goal yet.
           </div>
 
           <div v-else class="linked-items-list">
@@ -288,17 +288,17 @@
         <div class="linked-card">
           <div class="card-head">
             <h3 class="card-title">
-              <span>⚡ Thói quen hỗ trợ</span>
+              <span>⚡ Supporting Habits</span>
               <span class="count-badge">({{ goalStore.currentGoal.linkedHabits?.length || 0 }})</span>
             </h3>
-            <router-link to="/habits" class="link-more">Quản lý thói quen ➔</router-link>
+            <router-link to="/habits" class="link-more">Manage habits ➔</router-link>
           </div>
 
           <div
             v-if="!goalStore.currentGoal.linkedHabits || goalStore.currentGoal.linkedHabits.length === 0"
             class="empty-linked"
           >
-            Chưa có thói quen nào hỗ trợ mục tiêu này.
+            No habits linked to this goal yet.
           </div>
 
           <div v-else class="linked-items-list">
@@ -322,21 +322,21 @@
     <!-- Edit Goal Modal -->
     <el-dialog
       v-model="isEditModalOpen"
-      title="Chỉnh sửa Mục tiêu"
+      title="Edit Goal"
       width="580px"
       destroy-on-close
     >
       <el-form ref="editFormRef" :model="editFormData" :rules="editFormRules" label-position="top">
-        <el-form-item label="Tên mục tiêu" prop="title">
+        <el-form-item label="Goal Title" prop="title">
           <el-input v-model="editFormData.title" />
         </el-form-item>
 
-        <el-form-item label="Mô tả" prop="description">
+        <el-form-item label="Description" prop="description">
           <el-input v-model="editFormData.description" type="textarea" :rows="2" />
         </el-form-item>
 
         <!-- Goal Type Selector -->
-        <el-form-item label="Loại mục tiêu & Cách tính tiến trình" prop="goalType">
+        <el-form-item label="Goal Type & Progress Tracking" prop="goalType">
           <div class="goal-type-grid">
             <div
               class="goal-type-card"
@@ -345,8 +345,8 @@
             >
               <div class="type-icon">🏁</div>
               <div class="type-text">
-                <div class="type-title">Cột mốc</div>
-                <div class="type-desc">Checklist các bước mốc quan trọng</div>
+                <div class="type-title">Milestones</div>
+                <div class="type-desc">Checklist of key steps</div>
               </div>
             </div>
 
@@ -357,8 +357,8 @@
             >
               <div class="type-icon">📊</div>
               <div class="type-text">
-                <div class="type-title">Con số / Định lượng</div>
-                <div class="type-desc">Đo lường bằng số (tiền, km, sách, kg...)</div>
+                <div class="type-title">Numeric Target</div>
+                <div class="type-desc">Measure by number (money, km, books, kg...)</div>
               </div>
             </div>
 
@@ -369,8 +369,8 @@
             >
               <div class="type-icon">🎚️</div>
               <div class="type-text">
-                <div class="type-title">Phần trăm (0-100%)</div>
-                <div class="type-desc">Tự điều chỉnh mức độ tiến triển</div>
+                <div class="type-title">Percentage (0-100%)</div>
+                <div class="type-desc">Manually adjust completion percentage</div>
               </div>
             </div>
 
@@ -381,8 +381,8 @@
             >
               <div class="type-icon">📋</div>
               <div class="type-text">
-                <div class="type-title">Công việc liên kết</div>
-                <div class="type-desc">Tự tính theo Tasks đã hoàn thành</div>
+                <div class="type-title">Linked Tasks</div>
+                <div class="type-desc">Auto-calculated from completed tasks</div>
               </div>
             </div>
           </div>
@@ -390,36 +390,36 @@
 
         <!-- Dynamic configuration based on goalType -->
         <div v-if="editFormData.goalType === 'NUMERIC'" class="form-row-3 numeric-setup-box">
-          <el-form-item label="Mục tiêu cần đạt" prop="targetValue">
+          <el-form-item label="Target Value" prop="targetValue">
             <el-input-number
               v-model="editFormData.targetValue"
               :min="1"
               :step="1"
               style="width: 100%"
-              placeholder="VD: 100"
+              placeholder="e.g., 100"
             />
           </el-form-item>
 
-          <el-form-item label="Hiện tại đã đạt" prop="currentValue">
+          <el-form-item label="Current Value" prop="currentValue">
             <el-input-number
               v-model="editFormData.currentValue"
               :min="0"
               :step="1"
               style="width: 100%"
-              placeholder="VD: 0"
+              placeholder="e.g., 0"
             />
           </el-form-item>
 
-          <el-form-item label="Đơn vị tính" prop="unit">
+          <el-form-item label="Unit" prop="unit">
             <el-input
               v-model="editFormData.unit"
-              placeholder="km, quyển, VNĐ, kg..."
+              placeholder="km, books, USD, kg..."
             />
           </el-form-item>
         </div>
 
         <div v-else-if="editFormData.goalType === 'PERCENTAGE'" class="percentage-setup-box">
-          <el-form-item label="Tiến độ hiện tại (%)">
+          <el-form-item label="Current Progress (%)">
             <div class="slider-with-input">
               <el-slider
                 v-model="editFormData.currentValue"
@@ -433,29 +433,29 @@
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Lĩnh vực / Nhóm" prop="category">
+          <el-form-item label="Category" prop="category">
             <el-select v-model="editFormData.category" style="width: 100%">
-              <el-option label="💼 Sự nghiệp (CAREER)" value="CAREER" />
-              <el-option label="📚 Học tập (LEARNING)" value="LEARNING" />
-              <el-option label="💰 Tài chính (FINANCE)" value="FINANCE" />
-              <el-option label="💪 Sức khỏe (HEALTH)" value="HEALTH" />
-              <el-option label="🌱 Cá nhân (PERSONAL)" value="PERSONAL" />
-              <el-option label="✨ Khác (OTHER)" value="OTHER" />
+              <el-option label="💼 Career" value="CAREER" />
+              <el-option label="📚 Learning" value="LEARNING" />
+              <el-option label="💰 Finance" value="FINANCE" />
+              <el-option label="💪 Health" value="HEALTH" />
+              <el-option label="🌱 Personal" value="PERSONAL" />
+              <el-option label="✨ Other" value="OTHER" />
             </el-select>
           </el-form-item>
 
-          <el-form-item label="Trạng thái" prop="status">
+          <el-form-item label="Status" prop="status">
             <el-select v-model="editFormData.status" style="width: 100%">
-              <el-option label="Chưa bắt đầu" value="NOT_STARTED" />
-              <el-option label="Đang thực hiện" value="IN_PROGRESS" />
-              <el-option label="Đã hoàn thành" value="COMPLETED" />
-              <el-option label="Đã hủy" value="CANCELLED" />
+              <el-option label="Not Started" value="NOT_STARTED" />
+              <el-option label="In Progress" value="IN_PROGRESS" />
+              <el-option label="Completed" value="COMPLETED" />
+              <el-option label="Cancelled" value="CANCELLED" />
             </el-select>
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Ngày bắt đầu" prop="startDate">
+          <el-form-item label="Start Date" prop="startDate">
             <el-date-picker
               v-model="editFormData.startDate"
               type="date"
@@ -465,7 +465,7 @@
             />
           </el-form-item>
 
-          <el-form-item label="Hạn dự kiến" prop="targetDate">
+          <el-form-item label="Target Date" prop="targetDate">
             <el-date-picker
               v-model="editFormData.targetDate"
               type="date"
@@ -479,8 +479,8 @@
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="isEditModalOpen = false">Hủy</el-button>
-          <el-button type="primary" :loading="isSaving" @click="handleUpdateGoal">Lưu thay đổi</el-button>
+          <el-button @click="isEditModalOpen = false">Cancel</el-button>
+          <el-button type="primary" :loading="isSaving" @click="handleUpdateGoal">Save Changes</el-button>
         </div>
       </template>
     </el-dialog>
@@ -551,27 +551,27 @@ const editFormData = reactive<GoalRequest>({
 })
 
 const editFormRules: FormRules = {
-  title: [{ required: true, message: 'Vui lòng nhập tên mục tiêu', trigger: 'blur' }]
+  title: [{ required: true, message: 'Please enter a goal title', trigger: 'blur' }]
 }
 
 function getCategoryLabel(category: GoalCategory) {
   switch (category) {
-    case 'CAREER': return '💼 Sự nghiệp'
-    case 'LEARNING': return '📚 Học tập'
-    case 'FINANCE': return '💰 Tài chính'
-    case 'HEALTH': return '💪 Sức khỏe'
-    case 'PERSONAL': return '🌱 Cá nhân'
-    case 'OTHER': return '✨ Khác'
+    case 'CAREER': return '💼 Career'
+    case 'LEARNING': return '📚 Learning'
+    case 'FINANCE': return '💰 Finance'
+    case 'HEALTH': return '💪 Health'
+    case 'PERSONAL': return '🌱 Personal'
+    case 'OTHER': return '✨ Other'
   }
 }
 
 function getTypeLabel(type?: GoalType) {
   switch (type) {
-    case 'NUMERIC': return '📊 Định lượng'
-    case 'PERCENTAGE': return '🎚️ Phần trăm'
-    case 'TASK_BASED': return '📋 Công việc'
+    case 'NUMERIC': return '📊 Numeric'
+    case 'PERCENTAGE': return '🎚️ Percentage'
+    case 'TASK_BASED': return '📋 Task-Based'
     case 'MILESTONE':
-    default: return '🏁 Cột mốc'
+    default: return '🏁 Milestone'
   }
 }
 
@@ -587,11 +587,11 @@ function getTypeTagClass(type?: GoalType) {
 
 function getProgressTypeLabel(type?: GoalType) {
   switch (type) {
-    case 'NUMERIC': return 'Tiến độ định lượng'
-    case 'PERCENTAGE': return 'Tiến độ hoàn thành'
-    case 'TASK_BASED': return 'Tiến độ công việc'
+    case 'NUMERIC': return 'Numeric Progress'
+    case 'PERCENTAGE': return 'Completion Progress'
+    case 'TASK_BASED': return 'Task Progress'
     case 'MILESTONE':
-    default: return 'Tiến độ cột mốc'
+    default: return 'Milestone Progress'
   }
 }
 
@@ -603,10 +603,10 @@ function getProgressColor(pct: number) {
 
 function getStatusLabel(status: GoalStatus) {
   switch (status) {
-    case 'NOT_STARTED': return 'Chưa bắt đầu'
-    case 'IN_PROGRESS': return 'Đang thực hiện'
-    case 'COMPLETED': return 'Hoàn thành'
-    case 'CANCELLED': return 'Đã hủy'
+    case 'NOT_STARTED': return 'Not Started'
+    case 'IN_PROGRESS': return 'In Progress'
+    case 'COMPLETED': return 'Completed'
+    case 'CANCELLED': return 'Cancelled'
   }
 }
 
@@ -621,9 +621,9 @@ function getStatusTagClass(status: GoalStatus) {
 
 function getPriorityLabel(priority: GoalPriority) {
   switch (priority) {
-    case 'HIGH': return 'Ưu tiên cao'
-    case 'MEDIUM': return 'Ưu tiên trung bình'
-    case 'LOW': return 'Ưu tiên thấp'
+    case 'HIGH': return 'High Priority'
+    case 'MEDIUM': return 'Medium Priority'
+    case 'LOW': return 'Low Priority'
   }
 }
 

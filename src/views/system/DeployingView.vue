@@ -7,7 +7,7 @@
         <span class="brand-name">FinTrack VN</span>
       </div>
       <el-button size="small" text @click="toggleDark">
-        {{ isDark ? '☀️ Giao diện sáng' : '🌙 Giao diện tối' }}
+        {{ isDark ? '☀️ Light Mode' : '🌙 Dark Mode' }}
       </el-button>
     </header>
 
@@ -37,29 +37,29 @@
         <div class="bento-grid">
           <div class="bento-item">
             <div class="item-header">
-              <span class="item-title">🌐 Giao diện (Frontend)</span>
-              <span class="tag-status green">Đã sẵn sàng</span>
+              <span class="item-title">🌐 Frontend</span>
+              <span class="tag-status green">Ready</span>
             </div>
-            <div class="item-detail">Phiên bản: <strong>v1.0.0</strong></div>
+            <div class="item-detail">Version: <strong>v1.0.0</strong></div>
           </div>
 
           <div class="bento-item">
             <div class="item-header">
-              <span class="item-title">⚙️ Máy chủ (Backend API)</span>
+              <span class="item-title">⚙️ Backend API</span>
               <span class="tag-status" :class="deployStore.isBackendAlive ? 'green' : 'amber'">
-                {{ deployStore.isBackendAlive ? 'Đang hoạt động' : 'Đang triển khai' }}
+                {{ deployStore.isBackendAlive ? 'Online' : 'Deploying' }}
               </span>
             </div>
             <div class="item-detail">
-              Trạng thái: 
-              <strong>{{ deployStore.isBackendAlive ? '200 OK (Sẵn sàng)' : 'Đang đợi kết nối...' }}</strong>
+              Status: 
+              <strong>{{ deployStore.isBackendAlive ? '200 OK (Ready)' : 'Waiting for connection...' }}</strong>
             </div>
           </div>
 
           <div class="bento-item full-width">
             <div class="item-header">
-              <span class="item-title">⏱️ Chu kỳ kiểm tra tự động</span>
-              <span class="item-countdown">thử lại sau <strong>{{ deployStore.retrySeconds }}s</strong></span>
+              <span class="item-title">⏱️ Auto Health Check</span>
+              <span class="item-countdown">retrying in <strong>{{ deployStore.retrySeconds }}s</strong></span>
             </div>
             <div class="progress-bar">
               <div
@@ -80,7 +80,7 @@
             @click="deployStore.checkHealth()"
           >
             <el-icon v-if="!deployStore.isChecking" style="margin-right: 6px;"><Refresh /></el-icon>
-            Kiểm tra kết nối lại ngay
+            Check Connection Now
           </el-button>
 
           <el-button
@@ -88,12 +88,12 @@
             class="btn-secondary"
             @click="router.push('/dashboard')"
           >
-            Vào Bảng điều khiển (Dashboard)
+            Go to Dashboard
           </el-button>
         </div>
 
         <div class="page-footer">
-          Hệ thống sẽ tự động chuyển hướng khi Backend hoàn tất khởi động.
+          You will be redirected automatically once the backend is back online.
         </div>
       </div>
     </main>
@@ -112,16 +112,16 @@ const deployStore = useDeployStore()
 const { isDark, toggleDark } = useTheme()
 
 const badgeText = computed(() => {
-  if (deployStore.isBackendAlive) return 'Hệ thống đã sẵn sàng'
-  return 'Hệ thống đang triển khai'
+  if (deployStore.isBackendAlive) return 'System Ready'
+  return 'System Deploying'
 })
 
 onMounted(() => {
   // Trigger check and retry when visiting this page directly
   deployStore.triggerDeploy(
     'backend',
-    'Hệ thống đang được triển khai & cập nhật',
-    'Máy chủ Backend hoặc Frontend đang cập nhật phiên bản mới. Trang sẽ tự động đưa bạn vào ứng dụng khi hoàn tất.'
+    'System Update in Progress',
+    'The backend or frontend server is updating to a new version. You will be redirected automatically once complete.'
   )
 })
 

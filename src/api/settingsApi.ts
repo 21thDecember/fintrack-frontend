@@ -10,12 +10,12 @@ export interface ClassificationRule {
 }
 
 const defaultRules: ClassificationRule[] = [
-  { id: '1', keyword: 'GRAB', categoryId: 'cat-exp-2', categoryName: 'Di chuyển', priority: 1 },
-  { id: '2', keyword: 'SHOPEE', categoryId: 'cat-exp-3', categoryName: 'Mua sắm', priority: 2 },
-  { id: '3', keyword: 'EVN', categoryId: 'cat-exp-8', categoryName: 'Hóa đơn & Tiện ích', priority: 3 },
-  { id: '4', keyword: 'TIKI', categoryId: 'cat-exp-3', categoryName: 'Mua sắm', priority: 4 },
-  { id: '5', keyword: 'HIGHLANDS', categoryId: 'cat-exp-1', categoryName: 'Ăn uống', priority: 5 },
-  { id: '6', keyword: 'LUONG', categoryId: 'cat-inc-1', categoryName: 'Lương', priority: 6 }
+  { id: '1', keyword: 'GRAB', categoryId: 'cat-exp-2', categoryName: 'Transport', priority: 1 },
+  { id: '2', keyword: 'SHOPEE', categoryId: 'cat-exp-3', categoryName: 'Shopping', priority: 2 },
+  { id: '3', keyword: 'EVN', categoryId: 'cat-exp-8', categoryName: 'Bills & Utilities', priority: 3 },
+  { id: '4', keyword: 'TIKI', categoryId: 'cat-exp-3', categoryName: 'Shopping', priority: 4 },
+  { id: '5', keyword: 'HIGHLANDS', categoryId: 'cat-exp-1', categoryName: 'Food & Dining', priority: 5 },
+  { id: '6', keyword: 'LUONG', categoryId: 'cat-inc-1', categoryName: 'Salary', priority: 6 }
 ]
 
 export const settingsApi = {

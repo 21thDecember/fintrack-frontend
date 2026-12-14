@@ -30,7 +30,7 @@ export const useAccountStore = defineStore('account', () => {
     try {
       const created = await accountApi.createAccount(data)
       accounts.value.push(created)
-      ElMessage.success('Đã thêm tài khoản thành công')
+      ElMessage.success('Account added successfully')
       return created
     } catch (err) {
       console.error('Failed to create account', err)
@@ -46,7 +46,7 @@ export const useAccountStore = defineStore('account', () => {
       const updated = await accountApi.updateAccount(id, data)
       const idx = accounts.value.findIndex(a => a.id === id)
       if (idx !== -1) accounts.value[idx] = updated
-      ElMessage.success('Đã cập nhật tài khoản')
+      ElMessage.success('Account updated')
       return updated
     } catch (err) {
       console.error('Failed to update account', err)
@@ -61,7 +61,7 @@ export const useAccountStore = defineStore('account', () => {
       const updated = await accountApi.toggleActive(id, isActive)
       const idx = accounts.value.findIndex(a => a.id === id)
       if (idx !== -1) accounts.value[idx] = updated
-      ElMessage.success(isActive ? 'Đã kích hoạt tài khoản' : 'Đã tạm ngưng tài khoản')
+      ElMessage.success(isActive ? 'Account activated' : 'Account deactivated')
     } catch (err) {
       console.error('Failed to toggle account active status', err)
       throw err

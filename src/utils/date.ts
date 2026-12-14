@@ -1,10 +1,10 @@
 import dayjs from 'dayjs'
-import 'dayjs/locale/vi'
+import 'dayjs/locale/en'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import isToday from 'dayjs/plugin/isToday'
 import isYesterday from 'dayjs/plugin/isYesterday'
 
-dayjs.locale('vi')
+dayjs.locale('en')
 dayjs.extend(relativeTime)
 dayjs.extend(isToday)
 dayjs.extend(isYesterday)
@@ -28,10 +28,10 @@ export function formatRelativeTime(date: string | Date | null | undefined): stri
   if (!date) return ''
   const d = dayjs(date)
   if (d.isToday()) {
-    return `Hôm nay, ${d.format('HH:mm')}`
+    return `Today, ${d.format('HH:mm')}`
   }
   if (d.isYesterday()) {
-    return `Hôm qua, ${d.format('HH:mm')}`
+    return `Yesterday, ${d.format('HH:mm')}`
   }
   return d.fromNow()
 }

@@ -9,50 +9,50 @@
 
     <div class="two-col-grid">
       <el-card shadow="never">
-        <template #header><span class="font-bold">Luyện nói & Ghi âm Transcript</span></template>
+        <template #header><span class="font-bold">Speaking Practice & Transcript</span></template>
         <el-form :model="form" label-position="top">
-          <el-form-item label="Chủ đề / Câu hỏi">
-            <el-input v-model="form.topic" placeholder="VD: Tell me about a challenging bug you fixed in Java" />
+          <el-form-item label="Topic / Question">
+            <el-input v-model="form.topic" placeholder="e.g. Tell me about a challenging bug you fixed in Java" />
           </el-form-item>
-          <el-form-item label="Chế độ">
+          <el-form-item label="Mode">
             <el-select v-model="form.mode" style="width: 100%">
-              <el-option label="Interview Practice (Phỏng vấn IT)" value="INTERVIEW_PRACTICE" />
+              <el-option label="Interview Practice (IT)" value="INTERVIEW_PRACTICE" />
               <el-option label="Free Talk" value="FREE_TALK" />
               <el-option label="Roleplay" value="ROLEPLAY" />
-              <el-option label="Retelling (Kể lại)" value="RETELLING" />
+              <el-option label="Retelling" value="RETELLING" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Nội dung bạn nói (Gõ hoặc bấm Nói bằng Micro)">
+          <el-form-item label="Your Speech (Type or use Microphone)">
             <div class="mb-2">
               <el-button size="small" :type="isRecording ? 'danger' : 'success'" plain @click="toggleSpeechToText">
-                {{ isRecording ? '⏹ Dừng ghi âm' : '🎙️ Bấm để nói (Speech-to-Text)' }}
+                {{ isRecording ? '⏹ Stop Recording' : '🎙️ Speak (Speech-to-Text)' }}
               </el-button>
             </div>
-            <el-input v-model="form.transcript" type="textarea" :rows="6" placeholder="Nội dung bài nói của bạn..." />
+            <el-input v-model="form.transcript" type="textarea" :rows="6" placeholder="Your spoken response..." />
           </el-form-item>
           <div class="btn-row">
-            <el-button :loading="saving" @click="submitSpeaking(false)">Chỉ lưu</el-button>
-            <el-button type="primary" :loading="saving" @click="submitSpeaking(true)">Lưu & AI Nhận xét</el-button>
+            <el-button :loading="saving" @click="submitSpeaking(false)">Save Only</el-button>
+            <el-button type="primary" :loading="saving" @click="submitSpeaking(true)">Save & AI Feedback</el-button>
           </div>
         </el-form>
       </el-card>
 
       <el-card shadow="never">
-        <template #header><span class="font-bold">{{ selected ? `${selected.topic} (Lần ${selected.attemptNumber})` : 'Phản hồi bài nói' }}</span></template>
+        <template #header><span class="font-bold">{{ selected ? `${selected.topic} (Attempt ${selected.attemptNumber})` : 'Speaking Feedback' }}</span></template>
         <div v-if="!selected" class="text-sm text-gray-400 py-10 text-center">
-          Thực hành nói và gửi transcript để AI gợi ý cách diễn đạt tự nhiên hơn.
+          Practice speaking and submit your transcript for AI suggestions on more natural phrasing.
         </div>
         <div v-else>
           <div v-if="parsedFeedback?.communicationEffectiveness" class="p-3 rounded-lg bg-blue-50/70 text-sm mb-3">
-            <strong class="text-blue-700 block mb-1">Hiệu quả giao tiếp:</strong>
+            <strong class="text-blue-700 block mb-1">Communication Effectiveness:</strong>
             {{ parsedFeedback.communicationEffectiveness }}
           </div>
           <div v-if="parsedFeedback?.correctedTranscript" class="mb-3">
-            <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Diễn đạt tự nhiên hơn</div>
+            <div class="text-xs font-bold text-emerald-600 uppercase mb-1">More Natural Phrasing</div>
             <div class="p-3 rounded-lg bg-emerald-50/60 text-sm">{{ parsedFeedback.correctedTranscript }}</div>
           </div>
           <div class="text-xs text-gray-400 mt-2">
-            * Lưu ý: Đánh giá dựa trên transcript, không đánh giá phát âm/ngữ điệu âm thanh.
+            * Note: Evaluation is based on transcript text only, not audio pronunciation or intonation.
           </div>
         </div>
       </el-card>
@@ -81,7 +81,7 @@ const parsedFeedback = computed(() => {
 function toggleSpeechToText() {
   const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
   if (!SpeechRecognition) {
-    ElMessage.warning('Trình duyệt không hỗ trợ Speech-to-Text. Bạn có thể gõ trực tiếp vào ô bên dưới.')
+    ElMessage.warning('Your browser does not support Speech-to-Text. Please type directly below.')
     return
   }
   if (isRecording.value && recognition) {
@@ -112,13 +112,13 @@ async function loadRecords() {
 
 async function submitSpeaking(runAi: boolean) {
   if (!form.transcript.trim()) {
-    ElMessage.warning('Vui lòng nhập nội dung bài nói')
+    ElMessage.warning('Please enter your speech transcript')
     return
   }
   saving.value = true
   try {
     selected.value = await englishApi.feedbackSpeaking({ ...form, runAi })
-    ElMessage.success('Đã lưu bài nói!')
+    ElMessage.success('Speaking record saved!')
     loadRecords()
   } finally {
     saving.value = false

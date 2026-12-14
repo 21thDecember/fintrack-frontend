@@ -2,38 +2,38 @@
   <div class="english-page">
     <div class="page-top-bar">
       <div class="title-group">
-        <h1 class="page-title">Từ vựng & Ôn tập</h1>
+        <h1 class="page-title">Vocabulary & Review</h1>
       </div>
       <EnglishSubNav />
     </div>
 
     <el-tabs v-model="activeTab">
-      <el-tab-pane :label="`Ôn tập hôm nay (${queue.length})`" name="review">
+      <el-tab-pane :label="`Today's Review (${queue.length})`" name="review">
         <div class="review-stage">
           <div v-if="queue.length === 0" class="empty-review-card">
             <div class="text-4xl mb-3">🎉</div>
-            <div class="font-bold text-lg text-slate-800">Bạn đã hoàn thành hết thẻ đến hạn hôm nay!</div>
-            <p class="text-sm text-slate-500 mt-1">Quay lại ngân hàng từ vựng để thêm từ mới hoặc xem lại danh sách.</p>
-            <el-button class="mt-5" type="primary" round @click="activeTab = 'bank'">Xem ngân hàng từ vựng</el-button>
+            <div class="font-bold text-lg text-slate-800">You've completed all due cards for today!</div>
+            <p class="text-sm text-slate-500 mt-1">Head back to the vocabulary bank to add new words or browse your list.</p>
+            <el-button class="mt-5" type="primary" round @click="activeTab = 'bank'">View Vocabulary Bank</el-button>
           </div>
 
           <div v-else class="flashcard-wrapper">
             <!-- Header -->
             <div class="review-header">
               <div class="review-header-top">
-                <span class="remaining-badge">Còn {{ queue.length }} thẻ cần ôn</span>
+                <span class="remaining-badge">{{ queue.length }} cards remaining</span>
                 <div class="flex items-center gap-3">
                   <span class="progress-counter">{{ reviewedInSession + 1 }} / {{ Math.max(totalQueueCount, queue.length + reviewedInSession) }}</span>
                   <el-popover placement="bottom-end" :width="220" trigger="click">
                     <template #reference>
-                      <button type="button" class="settings-btn" title="Cài đặt ôn tập" aria-label="Cài đặt ôn tập">
+                      <button type="button" class="settings-btn" title="Review settings" aria-label="Review settings">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                       </button>
                     </template>
                     <div class="space-y-3 text-sm">
-                      <div class="font-semibold text-slate-700">Cài đặt Flashcard</div>
+                      <div class="font-semibold text-slate-700">Flashcard Settings</div>
                       <div class="flex items-center justify-between">
-                        <span class="text-slate-600">Hiện phiên âm IPA</span>
+                        <span class="text-slate-600">Show IPA</span>
                         <el-switch v-model="showIpaOnFront" size="small" />
                       </div>
                     </div>
@@ -52,7 +52,7 @@
                 :class="{ 'is-flipped': showAnswer }"
                 tabindex="0"
                 role="button"
-                :aria-label="showAnswer ? 'Mặt sau flashcard' : 'Lật thẻ xem đáp án'"
+                :aria-label="showAnswer ? 'Flashcard back' : 'Flip card to see answer'"
                 @click="!showAnswer && (showAnswer = true)"
                 @keydown.enter.prevent="!showAnswer && (showAnswer = true)"
                 @keydown.space.prevent="showAnswer = !showAnswer"
@@ -90,12 +90,12 @@
 
                   <div class="active-recall-box">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-blue-600"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
-                    <span>Tự nhớ lại nghĩa, cách phát âm, cách sử dụng</span>
+                    <span>Recall the meaning, pronunciation, and usage</span>
                   </div>
 
                   <button type="button" class="flip-primary-btn" @click.stop="showAnswer = true">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                    <span>Lật thẻ xem đáp án</span>
+                    <span>Flip Card</span>
                   </button>
                 </div>
 
@@ -118,7 +118,7 @@
                       </button>
                       <button type="button" class="audio-btn" @click="showAnswer = false">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                        <span>Úp thẻ</span>
+                        <span>Flip Back</span>
                       </button>
                     </div>
                   </div>
@@ -157,19 +157,19 @@
                   <div class="rating-grid">
                     <button type="button" class="rate-btn rate-again" @click="answerCard('AGAIN')">
                       <span class="rate-title">Again</span>
-                      <span class="rate-desc">Chưa nhớ</span>
+                      <span class="rate-desc">Forgot</span>
                     </button>
                     <button type="button" class="rate-btn rate-hard" @click="answerCard('HARD')">
                       <span class="rate-title">Hard</span>
-                      <span class="rate-desc">Khó nhớ</span>
+                      <span class="rate-desc">Struggled</span>
                     </button>
                     <button type="button" class="rate-btn rate-good" @click="answerCard('GOOD')">
                       <span class="rate-title">Good</span>
-                      <span class="rate-desc">Nhớ được</span>
+                      <span class="rate-desc">Recalled</span>
                     </button>
                     <button type="button" class="rate-btn rate-easy" @click="answerCard('EASY')">
                       <span class="rate-title">Easy</span>
-                      <span class="rate-desc">Nhớ rất tốt</span>
+                      <span class="rate-desc">Effortless</span>
                     </button>
                   </div>
                 </div>
@@ -179,15 +179,15 @@
         </div>
       </el-tab-pane>
 
-      <el-tab-pane label="Ngân hàng từ vựng" name="bank">
+      <el-tab-pane label="Vocabulary Bank" name="bank">
         <el-card shadow="never">
           <div class="toolbar-row">
-            <el-input v-model="keyword" placeholder="Tìm từ vựng hoặc nghĩa..." clearable style="width: 260px" @input="loadVocab" />
-            <el-button type="primary" @click="openAdd">+ Thêm từ vựng</el-button>
+            <el-input v-model="keyword" placeholder="Search word or meaning..." clearable style="width: 260px" @input="loadVocab" />
+            <el-button type="primary" @click="openAdd">+ Add Vocabulary</el-button>
           </div>
 
           <el-table :data="vocabList" v-loading="loading" style="width: 100%; cursor: pointer" @row-click="openDetail">
-            <el-table-column prop="term" label="Từ / Cụm từ" min-width="170">
+            <el-table-column prop="term" label="Word / Phrase" min-width="170">
               <template #default="{ row }">
                 <div class="flex items-center gap-2">
                   <strong>{{ row.term }}</strong>
@@ -196,27 +196,27 @@
                 <div v-if="row.pronunciationText" class="text-xs text-gray-400">{{ row.pronunciationText }}</div>
               </template>
             </el-table-column>
-            <el-table-column label="Phát âm" width="110" align="center">
+            <el-table-column label="Audio" width="110" align="center">
               <template #default="{ row }">
                 <div class="flex items-center justify-center gap-1" @click.stop>
-                  <el-button size="small" plain circle title="Phát âm UK" @click="speak(row.term, 'en-GB')">🇬🇧</el-button>
-                  <el-button size="small" plain circle title="Phát âm US" @click="speak(row.term, 'en-US')">🇺🇸</el-button>
+                  <el-button size="small" plain circle title="UK pronunciation" @click="speak(row.term, 'en-GB')">🇬🇧</el-button>
+                  <el-button size="small" plain circle title="US pronunciation" @click="speak(row.term, 'en-US')">🇺🇸</el-button>
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="meaningVietnamese" label="Nghĩa tiếng Việt" min-width="170" />
-            <el-table-column label="Ôn tiếp theo" width="120" align="center">
+            <el-table-column prop="meaningVietnamese" label="Meaning" min-width="170" />
+            <el-table-column label="Next Review" width="120" align="center">
               <template #default="{ row }">
-                <div>{{ row.intervalDays }} ngày</div>
+                <div>{{ row.intervalDays }} days</div>
                 <div v-if="row.nextReviewAt" class="text-xs text-gray-400">{{ formatDate(row.nextReviewAt) }}</div>
               </template>
             </el-table-column>
-            <el-table-column label="Thao tác" width="210" align="center">
+            <el-table-column label="Actions" width="210" align="center">
               <template #default="{ row }">
                 <div class="flex items-center justify-center gap-1" @click.stop>
-                  <el-button size="small" plain @click="openDetail(row)">Chi tiết</el-button>
-                  <el-button size="small" type="primary" plain @click="openEdit(row)">Sửa</el-button>
-                  <el-button size="small" type="danger" plain @click="confirmDelete(row)">Xóa</el-button>
+                  <el-button size="small" plain @click="openDetail(row)">Details</el-button>
+                  <el-button size="small" type="primary" plain @click="openEdit(row)">Edit</el-button>
+                  <el-button size="small" type="danger" plain @click="confirmDelete(row)">Delete</el-button>
                 </div>
               </template>
             </el-table-column>
@@ -225,21 +225,21 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="vocabModalOpen" :title="editingVocabId ? 'Chỉnh sửa từ vựng' : 'Thêm từ vựng mới'" width="960px" top="5vh" style="max-width: 95vw">
+    <el-dialog v-model="vocabModalOpen" :title="editingVocabId ? 'Edit Vocabulary' : 'Add New Vocabulary'" width="960px" top="5vh" style="max-width: 95vw">
       <el-form :model="vocabForm" label-position="top" size="default">
         <div class="modal-grid-3">
-          <el-form-item label="Từ / Cụm từ" style="grid-column: span 1">
+          <el-form-item label="Word / Phrase" style="grid-column: span 1">
             <div style="display: flex; gap: 6px; width: 100%">
-              <el-input v-model="vocabForm.term" placeholder="VD: Analytics, idempotent..." @keyup.enter="lookupWithAI" />
+              <el-input v-model="vocabForm.term" placeholder="e.g. Analytics, idempotent..." @keyup.enter="lookupWithAI" />
               <el-button type="primary" plain :loading="aiLookupLoading" :disabled="!vocabForm.term.trim()" @click="lookupWithAI">
-                ✨ AI Tra từ
+                ✨ AI Lookup
               </el-button>
             </div>
           </el-form-item>
-          <el-form-item label="Loại từ (Part of Speech)">
+          <el-form-item label="Part of Speech">
             <el-input v-model="vocabForm.partOfSpeech" placeholder="Noun, Verb, Adj..." />
           </el-form-item>
-          <el-form-item label="3. Pronunciation (Phiên âm & Nghe)">
+          <el-form-item label="3. Pronunciation (IPA & Audio)">
             <div style="display: flex; gap: 6px; width: 100%; align-items: center">
               <el-input v-model="vocabForm.pronunciationText" placeholder="/ˌæn.əˈlɪt.ɪks/" />
               <el-button size="small" :disabled="!vocabForm.term.trim()" @click="speak(vocabForm.term, 'en-GB')">🔊 UK</el-button>
@@ -249,63 +249,63 @@
         </div>
 
         <div class="modal-grid-2">
-          <el-form-item label="1. Meaning (Nghĩa tiếng Việt)">
-            <el-input v-model="vocabForm.meaningVietnamese" placeholder="Phân tích dữ liệu" />
+          <el-form-item label="1. Meaning">
+            <el-input v-model="vocabForm.meaningVietnamese" placeholder="Meaning..." />
           </el-form-item>
-          <el-form-item label="2. English definition">
+          <el-form-item label="2. English Definition">
             <el-input v-model="vocabForm.definitionEnglish" placeholder="The discovery, interpretation, and communication..." />
           </el-form-item>
         </div>
 
         <div class="modal-grid-3">
-          <el-form-item label="4. Collocations – Cụm từ đi cùng">
+          <el-form-item label="4. Collocations">
             <el-input v-model="vocabForm.collocations" type="textarea" :rows="3" placeholder="- Data analytics&#10;- Business analytics" />
           </el-form-item>
-          <el-form-item label="5. Word family – Họ từ">
-            <el-input v-model="vocabForm.wordFamily" type="textarea" :rows="3" placeholder="- Analyze (v): Phân tích&#10;- Analysis (n): Sự phân tích" />
+          <el-form-item label="5. Word Family">
+            <el-input v-model="vocabForm.wordFamily" type="textarea" :rows="3" placeholder="- Analyze (v)&#10;- Analysis (n)" />
           </el-form-item>
-          <el-form-item label="8. Synonyms / Related words">
+          <el-form-item label="8. Synonyms / Related Words">
             <el-input v-model="vocabForm.synonyms" type="textarea" :rows="3" placeholder="- Analysis&#10;- Data interpretation" />
           </el-form-item>
         </div>
 
         <div class="modal-grid-2">
-          <el-form-item label="6. Example – Ví dụ">
+          <el-form-item label="6. Example">
             <el-input v-model="vocabForm.exampleSentence" type="textarea" :rows="2" />
           </el-form-item>
-          <el-form-item label="7. My own example – Ví dụ của bản thân">
+          <el-form-item label="7. My Own Example">
             <el-input v-model="vocabForm.learnerExample" type="textarea" :rows="2" placeholder="I use data analytics to improve..." />
           </el-form-item>
         </div>
 
         <div v-if="editingVocabId" class="modal-grid-2">
-          <el-form-item label="Ngày recall tiếp theo">
+          <el-form-item label="Next Review Date">
             <el-date-picker
               v-model="vocabForm.nextReviewAt"
               type="datetime"
-              placeholder="Chọn ngày ôn tập tiếp theo"
+              placeholder="Select next review date"
               style="width: 100%"
             />
           </el-form-item>
-          <el-form-item label="Chu kỳ hiện tại (ngày)">
+          <el-form-item label="Current Interval (days)">
             <el-input-number v-model="vocabForm.intervalDays" :min="0" style="width: 100%" />
           </el-form-item>
         </div>
       </el-form>
       <template #footer>
-        <el-button @click="vocabModalOpen = false">Hủy</el-button>
-        <el-button type="primary" @click="saveVocab">Lưu từ vựng</el-button>
+        <el-button @click="vocabModalOpen = false">Cancel</el-button>
+        <el-button type="primary" @click="saveVocab">Save Vocabulary</el-button>
       </template>
     </el-dialog>
 
     <!-- Detail Modal -->
-    <el-dialog v-model="detailModalOpen" :title="selectedVocab ? `${selectedVocab.term} ${selectedVocab.partOfSpeech ? '(' + selectedVocab.partOfSpeech + ')' : ''}` : 'Chi tiết từ vựng'" width="760px" style="max-width: 95vw">
+    <el-dialog v-model="detailModalOpen" :title="selectedVocab ? `${selectedVocab.term} ${selectedVocab.partOfSpeech ? '(' + selectedVocab.partOfSpeech + ')' : ''}` : 'Vocabulary Details'" width="760px" style="max-width: 95vw">
       <div v-if="selectedVocab" class="space-y-4">
         <div class="flex items-center gap-3 pb-3 border-b">
           <span v-if="selectedVocab.pronunciationText" class="text-base text-gray-500">{{ selectedVocab.pronunciationText }}</span>
           <el-button size="small" plain round @click="speak(selectedVocab.term, 'en-GB')">🔊 UK</el-button>
           <el-button size="small" plain round @click="speak(selectedVocab.term, 'en-US')">🔊 US</el-button>
-          <el-tag size="small" type="success" class="ml-auto">Chu kỳ: {{ selectedVocab.intervalDays }} ngày</el-tag>
+          <el-tag size="small" type="success" class="ml-auto">Interval: {{ selectedVocab.intervalDays }} days</el-tag>
         </div>
         <div class="back-grid">
           <div v-if="selectedVocab.meaningVietnamese">
@@ -460,9 +460,9 @@ async function lookupWithAI() {
     if (res.exampleSentence) vocabForm.exampleSentence = res.exampleSentence
     if (res.learnerExample) vocabForm.learnerExample = res.learnerExample
     if (res.synonyms) vocabForm.synonyms = res.synonyms
-    ElMessage.success('Đã tra từ bằng AI!')
+    ElMessage.success('AI lookup complete!')
   } catch (e: any) {
-    ElMessage.error(e?.response?.data?.message || 'Không thể tra từ bằng AI')
+    ElMessage.error(e?.response?.data?.message || 'Unable to look up word with AI')
   } finally {
     aiLookupLoading.value = false
   }
@@ -499,13 +499,13 @@ function openEdit(row: any) {
 
 async function confirmDelete(row: any) {
   try {
-    await ElMessageBox.confirm(`Bạn có chắc muốn xóa từ "${row.term}" khỏi kho từ vựng?`, 'Xác nhận xóa', {
+    await ElMessageBox.confirm(`Are you sure you want to delete "${row.term}" from your vocabulary bank?`, 'Confirm Delete', {
       type: 'warning',
-      confirmButtonText: 'Xóa',
-      cancelButtonText: 'Hủy'
+      confirmButtonText: 'Delete',
+      cancelButtonText: 'Cancel'
     })
     await englishApi.deleteVocabulary(row.id)
-    ElMessage.success('Đã xóa từ vựng!')
+    ElMessage.success('Vocabulary deleted!')
     loadQueue()
     loadVocab()
   } catch {
@@ -521,12 +521,12 @@ async function saveVocab() {
   }
   if (editingVocabId.value) {
     await englishApi.updateVocabulary(editingVocabId.value, payload)
-    ElMessage.success('Đã cập nhật từ vựng!')
+    ElMessage.success('Vocabulary updated!')
   } else {
     delete payload.nextReviewAt
     delete payload.intervalDays
     await englishApi.createVocabulary(payload)
-    ElMessage.success('Đã thêm từ vựng!')
+    ElMessage.success('Vocabulary added!')
   }
   vocabModalOpen.value = false
   editingVocabId.value = null

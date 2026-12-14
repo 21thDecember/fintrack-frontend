@@ -4,18 +4,18 @@
       <div class="chart-legend">
         <span class="legend-item">
           <span class="dot income"></span>
-          Thu nhập
+          Income
         </span>
         <span class="legend-item">
           <span class="dot expense"></span>
-          Chi tiêu
+          Expense
         </span>
       </div>
     </div>
 
     <!-- Empty state when no transactions -->
     <div v-if="!hasData" class="empty-chart">
-      <el-empty description="Chưa có dữ liệu thu chi trong kỳ" :image-size="70" />
+      <el-empty description="No income or expense data for this period" :image-size="70" />
     </div>
 
     <!-- Bars container when data exists -->
@@ -31,11 +31,11 @@
           <div class="chart-tooltip-content">
             <div class="tooltip-title">{{ item.label }}</div>
             <div class="tooltip-row text-income">
-              <span>Thu:</span>
+              <span>Income:</span>
               <strong>{{ formatCurrency(item.income) }}</strong>
             </div>
             <div class="tooltip-row text-expense">
-              <span>Chi:</span>
+              <span>Expense:</span>
               <strong>{{ formatCurrency(item.expense) }}</strong>
             </div>
           </div>

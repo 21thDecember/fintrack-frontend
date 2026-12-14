@@ -2,12 +2,12 @@
   <div class="books-page">
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
-      title="Tủ sách cá nhân"
-      subtitle="Theo dõi sách muốn đọc, đang đọc, ghi chép ý tưởng và số trang đã hoàn thành."
+      title="Personal Library"
+      subtitle="Track books to read, currently reading, key takeaways, and pages completed."
     >
       <template #action>
         <el-button type="primary" round size="default" :icon="Plus" @click="openCreateModal">
-          Thêm sách mới
+          Add Book
         </el-button>
       </template>
     </LearningSubNav>
@@ -16,19 +16,19 @@
     <div class="filter-card">
       <div class="status-tabs-wrap">
         <el-radio-group v-model="selectedStatus" size="default" @change="handleFilterChange">
-          <el-radio-button :value="''">Tất cả</el-radio-button>
-          <el-radio-button value="READING">Đang đọc</el-radio-button>
-          <el-radio-button value="WANT_TO_READ">Muốn đọc</el-radio-button>
-          <el-radio-button value="COMPLETED">Đã đọc xong</el-radio-button>
-          <el-radio-button value="PAUSED">Tạm dừng</el-radio-button>
-          <el-radio-button value="DROPPED">Bỏ dở</el-radio-button>
+          <el-radio-button :value="''">All</el-radio-button>
+          <el-radio-button value="READING">Reading</el-radio-button>
+          <el-radio-button value="WANT_TO_READ">Want to Read</el-radio-button>
+          <el-radio-button value="COMPLETED">Completed</el-radio-button>
+          <el-radio-button value="PAUSED">Paused</el-radio-button>
+          <el-radio-button value="DROPPED">Dropped</el-radio-button>
         </el-radio-group>
       </div>
 
       <div class="search-inputs">
         <el-input
           v-model="searchKeyword"
-          placeholder="Tìm theo tên sách, tác giả, ISBN..."
+          placeholder="Search by title, author, ISBN..."
           clearable
           style="width: 280px"
           @input="handleFilterChange"
@@ -43,8 +43,8 @@
     <!-- Books Grid -->
     <div v-loading="loading" class="books-grid">
       <div v-if="!books.length" class="empty-state">
-        <el-empty description="Không tìm thấy cuốn sách nào">
-          <el-button type="primary" round @click="openCreateModal">Thêm cuốn sách đầu tiên</el-button>
+        <el-empty description="No books found">
+          <el-button type="primary" round @click="openCreateModal">Add Your First Book</el-button>
         </el-empty>
       </div>
 
@@ -59,7 +59,7 @@
             <div class="spine-icon">
               <el-icon><Reading /></el-icon>
             </div>
-            <span class="category-name">{{ b.category || 'Sách' }}</span>
+            <span class="category-name">{{ b.category || 'Book' }}</span>
           </div>
 
           <!-- Book Info -->
@@ -70,20 +70,20 @@
                 {{ getStatusLabel(b.status) }}
               </el-tag>
             </div>
-            <span v-if="b.author" class="book-author">Tác giả: {{ b.author }}</span>
+            <span v-if="b.author" class="book-author">Author: {{ b.author }}</span>
             <p v-if="b.description" class="book-desc">{{ b.description }}</p>
 
             <!-- Progress bar -->
             <div class="reading-progress-wrap">
               <div v-if="b.totalPages && b.totalPages > 0" class="progress-details">
                 <div class="prog-labels">
-                  <span>Trang <strong>{{ b.currentPage }}/{{ b.totalPages }}</strong></span>
+                  <span>Page <strong>{{ b.currentPage }}/{{ b.totalPages }}</strong></span>
                   <span class="prog-percent">{{ b.progressPercent }}%</span>
                 </div>
                 <el-progress :percentage="b.progressPercent || 0" :show-text="false" :stroke-width="8" color="var(--color-success)" />
               </div>
               <div v-else class="no-pages-info">
-                <span class="text-muted">Chưa cấu hình tổng số trang</span>
+                <span class="text-muted">Total pages not configured</span>
               </div>
             </div>
 
@@ -91,7 +91,7 @@
             <div class="book-meta">
               <div class="meta-item">
                 <el-icon><Timer /></el-icon>
-                <span>{{ formatDuration(b.totalDurationMinutes) }} đã đọc</span>
+                <span>{{ formatDuration(b.totalDurationMinutes) }} read</span>
               </div>
               <div class="meta-item" v-if="b.isbn">
                 <el-icon><Document /></el-icon>
@@ -99,7 +99,7 @@
               </div>
               <div class="meta-item" v-if="b.targetDate">
                 <el-icon><Calendar /></el-icon>
-                <span>Hạn: {{ b.targetDate }}</span>
+                <span>Due: {{ b.targetDate }}</span>
               </div>
               <div class="meta-item goal-badge" v-if="b.goalTitle">
                 <el-tag size="small" type="warning" effect="plain" round>
@@ -111,10 +111,10 @@
         </div>
 
         <!-- Book Notes / Summary Preview -->
-        <div v-if="b.notes" class="book-notes-preview" @click="openNotesModal(b)" title="Bấm để xem và sửa đúc kết sách">
+        <div v-if="b.notes" class="book-notes-preview" @click="openNotesModal(b)" title="Click to view and edit book notes">
           <div class="notes-preview-head">
             <el-icon><Notebook /></el-icon>
-            <span>Đúc kết & Ghi chú sách</span>
+            <span>Book Summary & Notes</span>
           </div>
           <p class="notes-preview-text">{{ b.notes }}</p>
         </div>
@@ -123,7 +123,7 @@
         <div class="card-actions">
           <div class="left-actions">
             <el-button size="small" type="success" plain round @click="openPageModal(b)">
-              Cập nhật trang
+              Update Page
             </el-button>
             <el-button
               size="small"
@@ -133,11 +133,11 @@
               @click="openNotesModal(b)"
             >
               <el-icon><Notebook /></el-icon>
-              {{ b.notes ? 'Đúc kết sách' : '+ Đúc kết' }}
+              {{ b.notes ? 'Book Notes' : '+ Notes' }}
             </el-button>
             <a v-if="b.url" :href="b.url" target="_blank" rel="noopener noreferrer" class="link-btn">
               <el-button size="small" round plain>
-                <el-icon><Link /></el-icon> Link sách
+                <el-icon><Link /></el-icon> Book Link
               </el-button>
             </a>
           </div>
@@ -149,12 +149,12 @@
               </el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="notes">📖 Ghi chú & Đúc kết sách</el-dropdown-item>
-                  <el-dropdown-item command="edit">Chỉnh sửa</el-dropdown-item>
-                  <el-dropdown-item command="status_reading" v-if="b.status !== 'READING'">Chuyển sang: Đang đọc</el-dropdown-item>
-                  <el-dropdown-item command="status_completed" v-if="b.status !== 'COMPLETED'">Đánh dấu đã đọc xong</el-dropdown-item>
-                  <el-dropdown-item command="status_paused" v-if="b.status !== 'PAUSED'">Tạm dừng đọc</el-dropdown-item>
-                  <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Xóa cuốn sách</el-dropdown-item>
+                  <el-dropdown-item command="notes">📖 Book Summary & Notes</el-dropdown-item>
+                  <el-dropdown-item command="edit">Edit</el-dropdown-item>
+                  <el-dropdown-item command="status_reading" v-if="b.status !== 'READING'">Mark as: Reading</el-dropdown-item>
+                  <el-dropdown-item command="status_completed" v-if="b.status !== 'COMPLETED'">Mark as: Completed</el-dropdown-item>
+                  <el-dropdown-item command="status_paused" v-if="b.status !== 'PAUSED'">Pause Reading</el-dropdown-item>
+                  <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Delete Book</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -166,83 +166,83 @@
     <!-- Create / Edit Book Dialog -->
     <el-dialog
       v-model="showBookDialog"
-      :title="isEditMode ? 'Chỉnh sửa thông tin sách' : 'Thêm sách vào tủ'"
+      :title="isEditMode ? 'Edit Book Details' : 'Add New Book'"
       width="540px"
       destroy-on-close
     >
       <el-form :model="bookForm" label-position="top">
-        <el-form-item label="Tên sách" required>
-          <el-input v-model="bookForm.title" placeholder="VD: Clean Code, Designing Data-Intensive Applications..." />
+        <el-form-item label="Book Title" required>
+          <el-input v-model="bookForm.title" placeholder="e.g. Clean Code, Designing Data-Intensive Applications..." />
         </el-form-item>
 
         <div class="form-row-2">
-          <el-form-item label="Tác giả">
-            <el-input v-model="bookForm.author" placeholder="VD: Robert C. Martin, Martin Kleppmann..." />
+          <el-form-item label="Author">
+            <el-input v-model="bookForm.author" placeholder="e.g. Robert C. Martin, Martin Kleppmann..." />
           </el-form-item>
-          <el-form-item label="Danh mục">
-            <el-input v-model="bookForm.category" placeholder="VD: Công nghệ, Kỹ năng, Tư duy..." />
+          <el-form-item label="Category">
+            <el-input v-model="bookForm.category" placeholder="e.g. Technology, Skills, Mindset..." />
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Mã ISBN">
-            <el-input v-model="bookForm.isbn" placeholder="VD: 978-0132350884" />
+          <el-form-item label="ISBN">
+            <el-input v-model="bookForm.isbn" placeholder="e.g. 978-0132350884" />
           </el-form-item>
-          <el-form-item label="Đường dẫn tham khảo (URL)">
+          <el-form-item label="Reference URL">
             <el-input v-model="bookForm.url" placeholder="https://..." />
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Trạng thái đọc">
+          <el-form-item label="Reading Status">
             <el-select v-model="bookForm.status" style="width: 100%">
-              <el-option label="Muốn đọc (Want to read)" value="WANT_TO_READ" />
-              <el-option label="Đang đọc (Reading)" value="READING" />
-              <el-option label="Đã hoàn thành (Completed)" value="COMPLETED" />
-              <el-option label="Tạm dừng (Paused)" value="PAUSED" />
-              <el-option label="Bỏ dở (Dropped)" value="DROPPED" />
+              <el-option label="Want to Read" value="WANT_TO_READ" />
+              <el-option label="Reading" value="READING" />
+              <el-option label="Completed" value="COMPLETED" />
+              <el-option label="Paused" value="PAUSED" />
+              <el-option label="Dropped" value="DROPPED" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Mục tiêu liên kết (Goal)">
-            <el-select v-model="bookForm.goalId" placeholder="Chọn mục tiêu (nếu có)" clearable filterable style="width: 100%">
+          <el-form-item label="Linked Goal">
+            <el-select v-model="bookForm.goalId" placeholder="Select goal (optional)" clearable filterable style="width: 100%">
               <el-option v-for="g in goalOptions" :key="g.id" :label="g.title" :value="g.id" />
             </el-select>
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Trang hiện tại">
+          <el-form-item label="Current Page">
             <el-input-number v-model="bookForm.currentPage" :min="0" style="width: 100%" />
           </el-form-item>
-          <el-form-item label="Tổng số trang">
+          <el-form-item label="Total Pages">
             <el-input-number v-model="bookForm.totalPages" :min="1" style="width: 100%" />
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Ngày bắt đầu đọc">
+          <el-form-item label="Start Date">
             <el-date-picker v-model="bookForm.startDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
           </el-form-item>
-          <el-form-item label="Hạn dự kiến xong">
+          <el-form-item label="Target Date">
             <el-date-picker v-model="bookForm.targetDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
           </el-form-item>
         </div>
 
-        <el-form-item label="Ghi chú & Trích dẫn ngắn">
+        <el-form-item label="Notes & Short Quotes">
           <el-input
             v-model="bookForm.notes"
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 6 }"
-            placeholder="Ghi chú ý tưởng, bài học rút ra từ sách..."
+            placeholder="Record ideas and takeaways from the book..."
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showBookDialog = false">Hủy</el-button>
+          <el-button @click="showBookDialog = false">Cancel</el-button>
           <el-button type="primary" :loading="savingBook" @click="saveBook">
-            {{ isEditMode ? 'Lưu thay đổi' : 'Thêm sách' }}
+            {{ isEditMode ? 'Save Changes' : 'Add Book' }}
           </el-button>
         </span>
       </template>
@@ -251,7 +251,7 @@
     <!-- Quick Page Update Dialog -->
     <el-dialog
       v-model="showPageDialog"
-      title="Cập nhật trang sách đang đọc"
+      title="Update Reading Progress"
       width="420px"
       destroy-on-close
     >
@@ -259,7 +259,7 @@
         <h4 class="dialog-book-title">{{ selectedBookForPage.title }}</h4>
         <div class="counter-inputs">
           <div class="form-item">
-            <label>Trang hiện tại:</label>
+            <label>Current Page:</label>
             <el-input-number
               v-model="progressCurrentPage"
               :min="0"
@@ -268,7 +268,7 @@
             />
           </div>
           <div class="form-item">
-            <label>Tổng số trang của sách:</label>
+            <label>Total Pages:</label>
             <el-input-number
               v-model="progressTotalPages"
               :min="1"
@@ -279,8 +279,8 @@
       </div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showPageDialog = false">Hủy</el-button>
-          <el-button type="primary" :loading="savingPage" @click="savePage">Lưu trang đọc</el-button>
+          <el-button @click="showPageDialog = false">Cancel</el-button>
+          <el-button type="primary" :loading="savingPage" @click="savePage">Save Progress</el-button>
         </span>
       </template>
     </el-dialog>
@@ -288,7 +288,7 @@
     <!-- Book Summary & Notes Dialog -->
     <el-dialog
       v-model="showNotesDialog"
-      :title="`📖 Ghi chú & Đúc kết sách: ${selectedBookForNotes?.title || ''}`"
+      :title="`📖 Book Summary & Notes: ${selectedBookForNotes?.title || ''}`"
       width="720px"
       destroy-on-close
       class="book-notes-dialog"
@@ -300,15 +300,15 @@
               <el-icon><Document /></el-icon> {{ selectedBookForNotes.author }}
             </span>
             <span class="pages-pill">
-              <el-icon><Reading /></el-icon> Tiến độ: {{ selectedBookForNotes.currentPage || 0 }}/{{ selectedBookForNotes.totalPages || '?' }} trang ({{ selectedBookForNotes.progressPercent || 0 }}%)
+              <el-icon><Reading /></el-icon> Progress: {{ selectedBookForNotes.currentPage || 0 }}/{{ selectedBookForNotes.totalPages || '?' }} pages ({{ selectedBookForNotes.progressPercent || 0 }}%)
             </span>
           </div>
           <div class="template-actions">
             <el-button size="small" text type="success" @click="insertBookTemplate">
-              💡 Chèn mẫu đúc kết
+              💡 Insert Summary Template
             </el-button>
             <el-button size="small" text @click="copyNotesToClipboard">
-              📋 Sao chép
+              📋 Copy
             </el-button>
           </div>
         </div>
@@ -318,21 +318,21 @@
             v-model="bookNotesText"
             type="textarea"
             :autosize="{ minRows: 10, maxRows: 26 }"
-            placeholder="Ghi lại tóm tắt nội dung cuốn sách, những bài học tâm đắc nhất, trích dẫn hay (quotes) hoặc hành động rút ra..."
+            placeholder="Write a summary of the book, key takeaways, favorite quotes, or action items..."
             class="notes-textarea"
           />
         </div>
         <div class="notes-char-count">
-          <span>{{ bookNotesText ? bookNotesText.length : 0 }} ký tự</span>
-          <span>Tự do ghi chép dài không giới hạn</span>
+          <span>{{ bookNotesText ? bookNotesText.length : 0 }} characters</span>
+          <span>Unlimited notes</span>
         </div>
       </div>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showNotesDialog = false">Đóng</el-button>
+          <el-button @click="showNotesDialog = false">Close</el-button>
           <el-button type="primary" :loading="savingNotes" @click="saveBookNotes">
-            Lưu đúc kết sách
+            Save Notes
           </el-button>
         </span>
       </template>
@@ -400,12 +400,12 @@ const bookForm = ref<BookRequest>({
 })
 
 const formatDuration = (minutes: number): string => {
-  if (!minutes || minutes <= 0) return '0p'
+  if (!minutes || minutes <= 0) return '0m'
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  if (h === 0) return `${m}p`
+  if (h === 0) return `${m}m`
   if (m === 0) return `${h}h`
-  return `${h}h ${m}p`
+  return `${h}h ${m}m`
 }
 
 const getStatusTagType = (status: BookStatus): 'primary' | 'success' | 'warning' | 'info' | 'danger' => {
@@ -421,11 +421,11 @@ const getStatusTagType = (status: BookStatus): 'primary' | 'success' | 'warning'
 
 const getStatusLabel = (status: BookStatus): string => {
   switch (status) {
-    case 'READING': return 'Đang đọc'
-    case 'COMPLETED': return 'Đã xong'
-    case 'WANT_TO_READ': return 'Muốn đọc'
-    case 'PAUSED': return 'Tạm dừng'
-    case 'DROPPED': return 'Bỏ dở'
+    case 'READING': return 'Reading'
+    case 'COMPLETED': return 'Completed'
+    case 'WANT_TO_READ': return 'Want to Read'
+    case 'PAUSED': return 'Paused'
+    case 'DROPPED': return 'Dropped'
     default: return status
   }
 }
@@ -441,7 +441,7 @@ const loadBooks = async () => {
     books.value = res.content || []
   } catch (err) {
     console.error('Failed to load books', err)
-    ElMessage.error('Không thể tải danh sách sách')
+    ElMessage.error('Unable to load books')
   } finally {
     loading.value = false
   }
@@ -508,7 +508,7 @@ const openEditModal = (b: Book) => {
 
 const saveBook = async () => {
   if (!bookForm.value.title.trim()) {
-    ElMessage.warning('Vui lòng nhập tên cuốn sách')
+    ElMessage.warning('Please enter the book title')
     return
   }
   if (
@@ -516,7 +516,7 @@ const saveBook = async () => {
     bookForm.value.currentPage != null &&
     bookForm.value.currentPage > bookForm.value.totalPages
   ) {
-    ElMessage.warning('Trang hiện tại không được vượt quá tổng số trang')
+    ElMessage.warning('Current page cannot exceed total pages')
     return
   }
 
@@ -524,16 +524,16 @@ const saveBook = async () => {
   try {
     if (isEditMode.value && editingBookId.value) {
       await learningApi.updateBook(editingBookId.value, bookForm.value)
-      ElMessage.success('Cập nhật sách thành công!')
+      ElMessage.success('Book updated!')
     } else {
       await learningApi.addBook(bookForm.value)
-      ElMessage.success('Thêm sách thành công!')
+      ElMessage.success('Book added!')
     }
     showBookDialog.value = false
     await loadBooks()
   } catch (err: any) {
     console.error('Failed to save book', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu sách')
+    ElMessage.error(err.response?.data?.message || 'Failed to save book')
   } finally {
     savingBook.value = false
   }
@@ -552,7 +552,7 @@ const savePage = async () => {
     progressTotalPages.value != null &&
     progressCurrentPage.value > progressTotalPages.value
   ) {
-    ElMessage.warning('Trang hiện tại không được vượt quá tổng số trang')
+    ElMessage.warning('Current page cannot exceed total pages')
     return
   }
 
@@ -563,12 +563,12 @@ const savePage = async () => {
       progressCurrentPage.value,
       progressTotalPages.value
     )
-    ElMessage.success('Đã cập nhật trang đọc!')
+    ElMessage.success('Reading progress updated!')
     showPageDialog.value = false
     await loadBooks()
   } catch (err: any) {
     console.error('Failed to update page', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi cập nhật trang')
+    ElMessage.error(err.response?.data?.message || 'Failed to update page')
   } finally {
     savingPage.value = false
   }
@@ -581,18 +581,18 @@ const openNotesModal = (b: Book) => {
 }
 
 const insertBookTemplate = () => {
-  const template = `🌟 TỔNG QUAN & ĐÁNH GIÁ CUỐN SÁCH:
+  const template = `🌟 BOOK OVERVIEW & REVIEW:
 - 
 
-💡 BÀI HỌC TÂM ĐẮC NHẤT (KEY TAKEAWAYS):
+💡 KEY TAKEAWAYS:
 1. 
 2. 
 3. 
 
-💬 TRÍCH DẪN ĐẮC GIÁ (QUOTES):
+💬 FAVORITE QUOTES:
 - "..."
 
-🚀 HÀNH ĐỘNG / THỰC HÀNH RÚT RA:
+🚀 ACTION ITEMS / PRACTICE:
 - `
   if (!bookNotesText.value.trim()) {
     bookNotesText.value = template
@@ -603,14 +603,14 @@ const insertBookTemplate = () => {
 
 const copyNotesToClipboard = async () => {
   if (!bookNotesText.value) {
-    ElMessage.info('Chưa có nội dung ghi chú để sao chép')
+    ElMessage.info('No notes to copy')
     return
   }
   try {
     await navigator.clipboard.writeText(bookNotesText.value)
-    ElMessage.success('Đã sao chép ghi chú vào bộ nhớ tạm!')
+    ElMessage.success('Notes copied to clipboard!')
   } catch {
-    ElMessage.error('Không thể tự động sao chép')
+    ElMessage.error('Failed to copy notes')
   }
 }
 
@@ -625,11 +625,11 @@ const saveBookNotes = async () => {
     selectedBookForNotes.value.notes = updated.notes
     const found = books.value.find(b => b.id === updated.id)
     if (found) found.notes = updated.notes
-    ElMessage.success('Đã lưu đúc kết sách thành công!')
+    ElMessage.success('Book notes saved!')
     showNotesDialog.value = false
   } catch (err: any) {
     console.error('Failed to save book notes', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu đúc kết')
+    ElMessage.error(err.response?.data?.message || 'Failed to save notes')
   } finally {
     savingNotes.value = false
   }
@@ -644,24 +644,24 @@ const handleCardAction = async (command: string, b: Book) => {
     const newStatus = command.replace('status_', '').toUpperCase() as BookStatus
     try {
       await learningApi.updateBookStatus(b.id, newStatus)
-      ElMessage.success('Đã thay đổi trạng thái đọc')
+      ElMessage.success('Reading status updated')
       await loadBooks()
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Lỗi khi thay đổi trạng thái')
+      ElMessage.error(err.response?.data?.message || 'Failed to update status')
     }
   } else if (command === 'delete') {
     try {
       await ElMessageBox.confirm(
-        `Bạn có chắc chắn muốn xóa cuốn sách "${b.title}"? Lịch sử các phiên học đã ghi sẽ được bảo lưu.`,
-        'Xác nhận xóa',
+        `Are you sure you want to delete "${b.title}"? Recorded study session history will be preserved.`,
+        'Confirm Delete',
         {
-          confirmButtonText: 'Xóa',
-          cancelButtonText: 'Hủy',
+          confirmButtonText: 'Delete',
+          cancelButtonText: 'Cancel',
           type: 'warning'
         }
       )
       await learningApi.deleteBook(b.id)
-      ElMessage.success('Đã xóa cuốn sách')
+      ElMessage.success('Book deleted')
       await loadBooks()
     } catch {
       // User cancelled

@@ -2,12 +2,12 @@
   <div class="study-notes-page">
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
-      title="Sổ tay Ghi chú"
-      subtitle="Tổng hợp lý thuyết khóa học, đúc kết sách đã đọc và bài học ghi chép từ các phiên học."
+      title="Study Notes"
+      subtitle="Consolidate course theory, book takeaways, and study session notes in one place."
     >
       <template #action>
         <el-button type="warning" round size="default" :icon="Plus" @click="openCreateNoteModal">
-          Viết ghi chú mới
+          New Note
         </el-button>
       </template>
     </LearningSubNav>
@@ -17,16 +17,16 @@
       <div class="tabs-wrap">
         <el-radio-group v-model="selectedTab" size="default">
           <el-radio-button value="ALL">
-            Tất cả ({{ totalNotesCount }})
+            All ({{ totalNotesCount }})
           </el-radio-button>
           <el-radio-button value="COURSE">
-            🎓 Lý thuyết Khóa học ({{ courseNotesCount }})
+            🎓 Course Theory ({{ courseNotesCount }})
           </el-radio-button>
           <el-radio-button value="BOOK">
-            📖 Đúc kết Sách ({{ bookNotesCount }})
+            📖 Book Notes ({{ bookNotesCount }})
           </el-radio-button>
           <el-radio-button value="SESSION">
-            ⏱️ Ghi chép Phiên học ({{ sessionNotesCount }})
+            ⏱️ Session Notes ({{ sessionNotesCount }})
           </el-radio-button>
         </el-radio-group>
       </div>
@@ -34,21 +34,21 @@
       <div class="search-inputs">
         <el-input
           v-model="searchKeyword"
-          placeholder="Tìm trong nội dung ghi chú..."
+          placeholder="Search notes..."
           :prefix-icon="Search"
           clearable
           style="width: 260px"
         />
-        <el-checkbox v-model="onlyWithNotes" label="Chỉ hiện mục đã có ghi chú" border size="default" />
+        <el-checkbox v-model="onlyWithNotes" label="Only items with notes" border size="default" />
       </div>
     </div>
 
     <!-- Notes Grid -->
     <div v-loading="loading" class="notes-grid-container">
       <div v-if="!filteredNotes.length" class="empty-state">
-        <el-empty description="Không tìm thấy ghi chú nào phù hợp">
+        <el-empty description="No matching notes found">
           <el-button type="warning" round @click="openCreateNoteModal">
-            Viết ghi chú đầu tiên
+            Write Your First Note
           </el-button>
         </el-empty>
       </div>
@@ -71,10 +71,10 @@
             </div>
 
             <div class="card-top-actions">
-              <el-button size="small" text @click="copyNote(item)" title="Sao chép ghi chú">
+              <el-button size="small" text @click="copyNote(item)" title="Copy note">
                 <el-icon><DocumentCopy /></el-icon>
               </el-button>
-              <el-button size="small" type="primary" text @click="openEditModal(item)" title="Chỉnh sửa">
+              <el-button size="small" type="primary" text @click="openEditModal(item)" title="Edit">
                 <el-icon><Edit /></el-icon>
               </el-button>
             </div>
@@ -89,14 +89,14 @@
               {{ item.notes }}
             </div>
             <div v-else class="empty-note-placeholder" @click="openEditModal(item)">
-              <em>Chưa có nội dung ghi chú. Bấm vào đây để bắt đầu viết...</em>
+              <em>No notes yet. Click here to start writing...</em>
             </div>
           </div>
 
           <!-- Card Footer -->
           <div class="card-footer">
             <span class="note-stat-info">
-              {{ item.notes ? item.notes.length : 0 }} ký tự
+              {{ item.notes ? item.notes.length : 0 }} characters
             </span>
             <div class="footer-btns">
               <el-button
@@ -107,7 +107,7 @@
                 @click="openEditModal(item)"
               >
                 <el-icon><EditPen /></el-icon>
-                {{ item.notes ? 'Chỉnh sửa' : '+ Viết ghi chú' }}
+                {{ item.notes ? 'Edit' : '+ Write Note' }}
               </el-button>
             </div>
           </div>
@@ -118,7 +118,7 @@
     <!-- Edit Note Dialog -->
     <el-dialog
       v-model="showEditDialog"
-      :title="`📝 Ghi chú: ${editingItem?.title || ''}`"
+      :title="`📝 Notes: ${editingItem?.title || ''}`"
       width="720px"
       destroy-on-close
       class="edit-note-dialog"
@@ -133,10 +133,10 @@
 
           <div class="dialog-actions-right">
             <el-button size="small" text type="primary" @click="insertTemplateForEditing">
-              💡 Chèn mẫu gợi ý
+              💡 Insert Template
             </el-button>
             <el-button size="small" text @click="copyEditingText">
-              📋 Sao chép
+              📋 Copy
             </el-button>
           </div>
         </div>
@@ -152,16 +152,16 @@
         </div>
 
         <div class="dialog-char-counter">
-          <span>{{ editingText ? editingText.length : 0 }} ký tự</span>
-          <span>Tự động co giãn dòng, không giới hạn độ dài</span>
+          <span>{{ editingText ? editingText.length : 0 }} characters</span>
+          <span>Auto-resizes with no length limit</span>
         </div>
       </div>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showEditDialog = false">Hủy</el-button>
+          <el-button @click="showEditDialog = false">Cancel</el-button>
           <el-button type="primary" :loading="savingNote" @click="saveEditingNote">
-            Lưu ghi chú
+            Save Notes
           </el-button>
         </span>
       </template>
@@ -170,26 +170,26 @@
     <!-- Create New Note Modal (Select Target) -->
     <el-dialog
       v-model="showCreateModal"
-      title="Viết ghi chú học tập mới"
+      title="Write New Study Note"
       width="560px"
       destroy-on-close
     >
       <div class="create-note-wizard">
         <el-form label-position="top">
-          <el-form-item label="1. Chọn loại ghi chú muốn viết" required>
+          <el-form-item label="1. Select note type" required>
             <el-radio-group v-model="newNoteType" style="width: 100%" @change="handleTypeChange">
-              <el-radio-button value="COURSE">🎓 Lý thuyết Khóa học</el-radio-button>
-              <el-radio-button value="BOOK">📖 Đúc kết Sách</el-radio-button>
-              <el-radio-button value="SESSION">⏱️ Ghi chép Phiên học</el-radio-button>
+              <el-radio-button value="COURSE">🎓 Course Theory</el-radio-button>
+              <el-radio-button value="BOOK">📖 Book Notes</el-radio-button>
+              <el-radio-button value="SESSION">⏱️ Session Notes</el-radio-button>
             </el-radio-group>
           </el-form-item>
 
           <el-form-item
             v-if="newNoteType === 'COURSE'"
-            label="2. Chọn khóa học cần ghi chú lý thuyết"
+            label="2. Select course"
             required
           >
-            <el-select v-model="selectedTargetId" placeholder="Chọn khóa học..." filterable style="width: 100%">
+            <el-select v-model="selectedTargetId" placeholder="Select course..." filterable style="width: 100%">
               <el-option
                 v-for="c in courses"
                 :key="c.id"
@@ -201,10 +201,10 @@
 
           <el-form-item
             v-else-if="newNoteType === 'BOOK'"
-            label="2. Chọn cuốn sách cần ghi chú đúc kết"
+            label="2. Select book"
             required
           >
-            <el-select v-model="selectedTargetId" placeholder="Chọn cuốn sách..." filterable style="width: 100%">
+            <el-select v-model="selectedTargetId" placeholder="Select book..." filterable style="width: 100%">
               <el-option
                 v-for="b in books"
                 :key="b.id"
@@ -216,14 +216,14 @@
 
           <el-form-item
             v-else-if="newNoteType === 'SESSION'"
-            label="2. Chọn phiên học cần ghi chép"
+            label="2. Select study session"
             required
           >
-            <el-select v-model="selectedTargetId" placeholder="Chọn phiên học gần đây..." filterable style="width: 100%">
+            <el-select v-model="selectedTargetId" placeholder="Select recent session..." filterable style="width: 100%">
               <el-option
                 v-for="s in sessions"
                 :key="s.id"
-                :label="`${s.learningDate} - ${s.title} (${s.durationMinutes}p)`"
+                :label="`${s.learningDate} - ${s.title} (${s.durationMinutes}m)`"
                 :value="s.id"
               />
             </el-select>
@@ -233,9 +233,9 @@
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showCreateModal = false">Hủy</el-button>
+          <el-button @click="showCreateModal = false">Cancel</el-button>
           <el-button type="primary" :disabled="!selectedTargetId" @click="proceedToNoteEditor">
-            Tiếp tục viết ghi chú →
+            Continue to Editor →
           </el-button>
         </span>
       </template>
@@ -294,7 +294,7 @@ const allNoteItems = computed<NoteItem[]>(() => {
       id: c.id,
       type: 'COURSE',
       title: c.title,
-      subtitle: c.provider ? `Nền tảng: ${c.provider}` : undefined,
+      subtitle: c.provider ? `Provider: ${c.provider}` : undefined,
       notes: c.notes || ''
     })
   })
@@ -304,7 +304,7 @@ const allNoteItems = computed<NoteItem[]>(() => {
       id: b.id,
       type: 'BOOK',
       title: b.title,
-      subtitle: b.author ? `Tác giả: ${b.author}` : undefined,
+      subtitle: b.author ? `Author: ${b.author}` : undefined,
       notes: b.notes || ''
     })
   })
@@ -314,7 +314,7 @@ const allNoteItems = computed<NoteItem[]>(() => {
       id: s.id,
       type: 'SESSION',
       title: s.title,
-      subtitle: `${s.learningDate} • ${s.durationMinutes} phút`,
+      subtitle: `${s.learningDate} • ${s.durationMinutes} min`,
       notes: s.notes || ''
     })
   })
@@ -361,19 +361,19 @@ const getTypeIcon = (type: string) => {
 }
 
 const getTypeLabel = (type: string) => {
-  if (type === 'COURSE') return 'Khóa học'
-  if (type === 'BOOK') return 'Sách'
-  return 'Phiên học'
+  if (type === 'COURSE') return 'Course'
+  if (type === 'BOOK') return 'Book'
+  return 'Session'
 }
 
 const getPlaceholder = (type: string) => {
   if (type === 'COURSE') {
-    return 'Ghi chép lý thuyết quan trọng, bài học rút ra, mã code, phím tắt hoặc kiến thức cần nhớ...'
+    return 'Write down key concepts, takeaways, code snippets, shortcuts, or important details...'
   }
   if (type === 'BOOK') {
-    return 'Ghi lại tóm tắt nội dung cuốn sách, bài học tâm đắc, trích dẫn hay (quotes) hoặc hành động rút ra...'
+    return 'Write a book summary, key takeaways, favorite quotes, or action items...'
   }
-  return 'Ghi lại kiến thức chi tiết, câu hỏi hoặc suy nghĩ sau phiên học...'
+  return 'Record detailed knowledge, questions, or reflections from this session...'
 }
 
 const openEditModal = (item: NoteItem) => {
@@ -387,39 +387,39 @@ const insertTemplateForEditing = () => {
 
   let template = ''
   if (editingItem.value.type === 'COURSE') {
-    template = `💡 KIẾN THỨC TRỌNG TÂM:
+    template = `💡 KEY TAKEAWAYS:
 - 
 
-📖 LÝ THUYẾT & KHÁI NIỆM QUAN TRỌNG:
+📖 THEORY & CORE CONCEPTS:
 - 
 
-⚙️ VÍ DỤ / CÔNG THỨC / CODE MẪU:
+⚙️ EXAMPLES / FORMULAS / CODE SNIPPETS:
 - 
 
-⚠️ LƯU Ý / CÂU HỎI CẦN ÔN LẠI:
+⚠️ NOTES / QUESTIONS TO REVIEW:
 - `
   } else if (editingItem.value.type === 'BOOK') {
-    template = `🌟 TỔNG QUAN & ĐÁNH GIÁ CUỐN SÁCH:
+    template = `🌟 BOOK OVERVIEW & REVIEW:
 - 
 
-💡 BÀI HỌC TÂM ĐẮC NHẤT (KEY TAKEAWAYS):
+💡 KEY TAKEAWAYS:
 1. 
 2. 
 3. 
 
-💬 TRÍCH DẪN ĐẮC GIÁ (QUOTES):
+💬 FAVORITE QUOTES:
 - "..."
 
-🚀 HÀNH ĐỘNG / THỰC HÀNH RÚT RA:
+🚀 ACTION ITEMS / PRACTICE:
 - `
   } else {
-    template = `🎯 MỤC TIÊU BUỔI HỌC:
+    template = `🎯 SESSION GOALS:
 - 
 
-📝 NỘI DUNG ĐÃ TIẾP THU:
+📝 KEY LEARNINGS:
 - 
 
-🤔 VẤN ĐỀ CẦN TÌM HIỂU THÊM:
+🤔 QUESTIONS TO EXPLORE:
 - `
   }
 
@@ -432,27 +432,27 @@ const insertTemplateForEditing = () => {
 
 const copyNote = async (item: NoteItem) => {
   if (!item.notes?.trim()) {
-    ElMessage.info('Mục này chưa có nội dung ghi chú')
+    ElMessage.info('This item has no notes yet')
     return
   }
   try {
     await navigator.clipboard.writeText(item.notes)
-    ElMessage.success('Đã sao chép ghi chú vào bộ nhớ tạm!')
+    ElMessage.success('Notes copied to clipboard!')
   } catch {
-    ElMessage.error('Không thể tự động sao chép')
+    ElMessage.error('Failed to copy notes')
   }
 }
 
 const copyEditingText = async () => {
   if (!editingText.value.trim()) {
-    ElMessage.info('Chưa có nội dung để sao chép')
+    ElMessage.info('No content to copy')
     return
   }
   try {
     await navigator.clipboard.writeText(editingText.value)
-    ElMessage.success('Đã sao chép ghi chú vào bộ nhớ tạm!')
+    ElMessage.success('Notes copied to clipboard!')
   } catch {
-    ElMessage.error('Không thể tự động sao chép')
+    ElMessage.error('Failed to copy notes')
   }
 }
 
@@ -477,11 +477,11 @@ const saveEditingNote = async () => {
     }
 
     editingItem.value.notes = text
-    ElMessage.success('Đã lưu ghi chú thành công!')
+    ElMessage.success('Notes saved!')
     showEditDialog.value = false
   } catch (err: any) {
     console.error('Failed to save note', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu ghi chú')
+    ElMessage.error(err.response?.data?.message || 'Failed to save notes')
   } finally {
     savingNote.value = false
   }
@@ -522,7 +522,7 @@ const loadAllData = async () => {
     sessions.value = sRes.content || []
   } catch (err) {
     console.error('Failed to load study notes data', err)
-    ElMessage.error('Không thể tải danh sách ghi chú')
+    ElMessage.error('Unable to load study notes')
   } finally {
     loading.value = false
   }

@@ -9,45 +9,45 @@
 
     <div class="two-col-grid">
       <el-card shadow="never">
-        <template #header><span class="font-bold">Thêm bài nghe & Transcript</span></template>
+        <template #header><span class="font-bold">Add Listening Practice & Transcript</span></template>
         <el-form :model="form" label-position="top">
-          <el-form-item label="Tiêu đề bài nghe">
-            <el-input v-model="form.title" placeholder="VD: Spring Boot Interview - Transaction Management" />
+          <el-form-item label="Title">
+            <el-input v-model="form.title" placeholder="e.g. Spring Boot Interview - Transaction Management" />
           </el-form-item>
-          <el-form-item label="Chế độ luyện nghe">
+          <el-form-item label="Listening Mode">
             <el-select v-model="form.mode" style="width: 100%">
-              <el-option label="Intensive (Nghe chi tiết)" value="INTENSIVE" />
-              <el-option label="Extensive (Nghe mở rộng)" value="EXTENSIVE" />
-              <el-option label="Shadowing (Nhại theo)" value="SHADOWING" />
-              <el-option label="Dictation (Chép chính tả)" value="DICTATION" />
+              <el-option label="Intensive (Detailed listening)" value="INTENSIVE" />
+              <el-option label="Extensive (Broad listening)" value="EXTENSIVE" />
+              <el-option label="Shadowing" value="SHADOWING" />
+              <el-option label="Dictation" value="DICTATION" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Audio URL (tùy chọn)">
+          <el-form-item label="Audio URL (optional)">
             <el-input v-model="form.audioUrl" placeholder="https://..." />
           </el-form-item>
-          <el-form-item label="Transcript / Nội dung nghe">
-            <el-input v-model="form.transcript" type="textarea" :rows="6" placeholder="Dán transcript bài nghe vào đây..." />
+          <el-form-item label="Transcript / Content">
+            <el-input v-model="form.transcript" type="textarea" :rows="6" placeholder="Paste the listening transcript here..." />
           </el-form-item>
           <div class="btn-row">
-            <el-button :loading="saving" @click="submitListening(false)">Chỉ lưu</el-button>
-            <el-button type="primary" :loading="saving" @click="submitListening(true)">Lưu & AI Phân tích</el-button>
+            <el-button :loading="saving" @click="submitListening(false)">Save Only</el-button>
+            <el-button type="primary" :loading="saving" @click="submitListening(true)">Save & AI Analyze</el-button>
           </div>
         </el-form>
       </el-card>
 
       <el-card shadow="never">
-        <template #header><span class="font-bold">{{ selected?.title || 'Phân tích bài nghe' }}</span></template>
+        <template #header><span class="font-bold">{{ selected?.title || 'Listening Analysis' }}</span></template>
         <div v-if="!selected" class="text-sm text-gray-400 py-10 text-center">
-          Chọn bài nghe hoặc tạo mới để xem cụm từ quan trọng, mẹo shadowing & câu hỏi kiểm tra.
+          Select a listening record or create a new one to view key phrases, shadowing tips, and comprehension questions.
         </div>
         <div v-else>
           <audio v-if="selected.audioUrl" :src="selected.audioUrl" controls class="w-full mb-4" />
           <div v-if="parsedAnalysis?.shadowingTips" class="p-3 rounded-lg bg-blue-50/70 text-sm mb-3">
-            <strong class="text-blue-700 block mb-1">Mẹo luyện nghe / Shadowing:</strong>
+            <strong class="text-blue-700 block mb-1">Listening / Shadowing Tips:</strong>
             {{ parsedAnalysis.shadowingTips }}
           </div>
           <div v-if="parsedAnalysis?.keyPhrases?.length" class="mb-3">
-            <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Cụm từ cần nhớ</div>
+            <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Key Phrases</div>
             <div v-for="(p, i) in parsedAnalysis.keyPhrases" :key="i" class="text-sm py-1 border-b border-gray-100">
               <strong>{{ p.phrase }}</strong>: {{ p.meaning }}
             </div>
@@ -81,13 +81,13 @@ async function loadRecords() {
 
 async function submitListening(runAi: boolean) {
   if (!form.transcript.trim()) {
-    ElMessage.warning('Vui lòng nhập transcript')
+    ElMessage.warning('Please enter a transcript')
     return
   }
   saving.value = true
   try {
     selected.value = await englishApi.analyzeListening({ ...form, runAi })
-    ElMessage.success('Đã lưu bài nghe!')
+    ElMessage.success('Listening record saved!')
     loadRecords()
   } finally {
     saving.value = false

@@ -6,14 +6,14 @@ export const TRANSACTION_TYPE_CONFIG: Record<
   TransactionType,
   { label: string; direction: TransactionDirection; color: string; badgeType: 'success' | 'danger' | 'warning' | 'info' | 'primary' }
 > = {
-  INCOME: { label: 'Thu nhập', direction: 'IN', color: '#10B981', badgeType: 'success' },
-  EXPENSE: { label: 'Chi tiêu', direction: 'OUT', color: '#EF4444', badgeType: 'danger' },
-  TRANSFER: { label: 'Chuyển khoản', direction: 'NONE', color: '#3B82F6', badgeType: 'primary' },
-  BORROW_RECEIVED: { label: 'Đi vay (Nhận tiền)', direction: 'IN', color: '#8B5CF6', badgeType: 'info' },
-  LOAN_GIVEN: { label: 'Cho vay (Giao tiền)', direction: 'OUT', color: '#F59E0B', badgeType: 'warning' },
-  DEBT_REPAYMENT: { label: 'Trả nợ', direction: 'OUT', color: '#EC4899', badgeType: 'warning' },
-  DEBT_COLLECTION: { label: 'Thu hồi nợ', direction: 'IN', color: '#06B6D4', badgeType: 'success' },
-  ADJUSTMENT: { label: 'Điều chỉnh số dư', direction: 'NONE', color: '#6B7280', badgeType: 'info' }
+  INCOME: { label: 'Income', direction: 'IN', color: '#10B981', badgeType: 'success' },
+  EXPENSE: { label: 'Expense', direction: 'OUT', color: '#EF4444', badgeType: 'danger' },
+  TRANSFER: { label: 'Transfer', direction: 'NONE', color: '#3B82F6', badgeType: 'primary' },
+  BORROW_RECEIVED: { label: 'Borrowed (Cash In)', direction: 'IN', color: '#8B5CF6', badgeType: 'info' },
+  LOAN_GIVEN: { label: 'Lent Out (Cash Out)', direction: 'OUT', color: '#F59E0B', badgeType: 'warning' },
+  DEBT_REPAYMENT: { label: 'Debt Repayment', direction: 'OUT', color: '#EC4899', badgeType: 'warning' },
+  DEBT_COLLECTION: { label: 'Debt Collection', direction: 'IN', color: '#06B6D4', badgeType: 'success' },
+  ADJUSTMENT: { label: 'Balance Adjustment', direction: 'NONE', color: '#6B7280', badgeType: 'info' }
 }
 
 export function getTransactionTypeLabel(type: TransactionType | string): string {
@@ -25,8 +25,8 @@ export function getTransactionDirection(type: TransactionType): TransactionDirec
 }
 
 export const DEBT_TYPE_CONFIG: Record<DebtType, { label: string; tagType: 'success' | 'danger'; color: string }> = {
-  RECEIVABLE: { label: 'Phải thu (Người khác nợ mình)', tagType: 'success', color: '#10B981' },
-  PAYABLE: { label: 'Phải trả (Mình nợ người khác)', tagType: 'danger', color: '#EF4444' }
+  RECEIVABLE: { label: 'Receivable (Owed to me)', tagType: 'success', color: '#10B981' },
+  PAYABLE: { label: 'Payable (I owe)', tagType: 'danger', color: '#EF4444' }
 }
 
 export function getDebtTypeLabel(type: DebtType | string): string {
@@ -37,10 +37,10 @@ export const DEBT_STATUS_CONFIG: Record<
   DebtStatus,
   { label: string; badgeType: 'primary' | 'warning' | 'success' | 'info'; color: string }
 > = {
-  OPEN: { label: 'Chưa trả', badgeType: 'primary', color: '#3B82F6' },
-  PARTIAL: { label: 'Trả một phần', badgeType: 'warning', color: '#F59E0B' },
-  PAID: { label: 'Đã hoàn tất', badgeType: 'success', color: '#10B981' },
-  CANCELLED: { label: 'Đã hủy', badgeType: 'info', color: '#9CA3AF' }
+  OPEN: { label: 'Unpaid', badgeType: 'primary', color: '#3B82F6' },
+  PARTIAL: { label: 'Partially Paid', badgeType: 'warning', color: '#F59E0B' },
+  PAID: { label: 'Paid', badgeType: 'success', color: '#10B981' },
+  CANCELLED: { label: 'Cancelled', badgeType: 'info', color: '#9CA3AF' }
 }
 
 export function getDebtStatusLabel(status: DebtStatus | string): string {
@@ -52,20 +52,20 @@ export function getDebtStatusColor(status: DebtStatus | string): string {
 }
 
 export const ACCOUNT_TYPE_CONFIG: Record<AccountType, { label: string; icon: string }> = {
-  BANK: { label: 'Tài khoản Ngân hàng', icon: 'OfficeBuilding' },
-  CASH: { label: 'Tiền mặt', icon: 'Wallet' },
-  OTHER: { label: 'Khác', icon: 'CreditCard' }
+  BANK: { label: 'Bank Account', icon: 'OfficeBuilding' },
+  CASH: { label: 'Cash', icon: 'Wallet' },
+  OTHER: { label: 'Other', icon: 'CreditCard' }
 }
 
 export const SOURCE_CONFIG: Record<TransactionSource, { label: string; tagType: 'info' | 'primary' | 'warning' }> = {
-  BANK: { label: 'Ngân hàng', tagType: 'primary' },
-  MANUAL: { label: 'Thủ công', tagType: 'info' },
-  SYSTEM: { label: 'Hệ thống', tagType: 'warning' }
+  BANK: { label: 'Bank', tagType: 'primary' },
+  MANUAL: { label: 'Manual', tagType: 'info' },
+  SYSTEM: { label: 'System', tagType: 'warning' }
 }
 
 export const CLASSIFICATION_CONFIG: Record<ClassificationStatus, { label: string; tagType: 'warning' | 'success' }> = {
-  UNCLASSIFIED: { label: 'Chưa phân loại', tagType: 'warning' },
-  CLASSIFIED: { label: 'Đã phân loại', tagType: 'success' }
+  UNCLASSIFIED: { label: 'Unclassified', tagType: 'warning' },
+  CLASSIFIED: { label: 'Classified', tagType: 'success' }
 }
 
 export const PRESET_COLORS = [
@@ -75,16 +75,16 @@ export const PRESET_COLORS = [
 ]
 
 export const PRESET_ICONS = [
-  { name: 'briefcase', label: 'Lương / Sự nghiệp' },
-  { name: 'gift', label: 'Thưởng / Quà' },
-  { name: 'dollar-sign', label: 'Đầu tư' },
-  { name: 'utensils', label: 'Ăn uống' },
-  { name: 'car', label: 'Di chuyển' },
-  { name: 'shopping-bag', label: 'Mua sắm' },
-  { name: 'film', label: 'Giải trí' },
-  { name: 'heart-pulse', label: 'Sức khỏe' },
-  { name: 'graduation-cap', label: 'Giáo dục' },
-  { name: 'home', label: 'Nhà ở' },
-  { name: 'receipt', label: 'Hóa đơn' },
-  { name: 'more-horizontal', label: 'Khác' }
+  { name: 'briefcase', label: 'Salary / Career' },
+  { name: 'gift', label: 'Bonus / Gifts' },
+  { name: 'dollar-sign', label: 'Investments' },
+  { name: 'utensils', label: 'Food & Dining' },
+  { name: 'car', label: 'Transport' },
+  { name: 'shopping-bag', label: 'Shopping' },
+  { name: 'film', label: 'Entertainment' },
+  { name: 'heart-pulse', label: 'Health' },
+  { name: 'graduation-cap', label: 'Education' },
+  { name: 'home', label: 'Housing' },
+  { name: 'receipt', label: 'Bills' },
+  { name: 'more-horizontal', label: 'Other' }
 ]

@@ -36,7 +36,7 @@ apiClient.interceptors.request.use(
     const token = localStorage.getItem('token')
     if (token) {
       if (isTokenExpired(token) && !isLoginRequest) {
-        clearAuthSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.')
+        clearAuthSession('Your session has expired. Please sign in again.')
         if (window.location.pathname !== '/login') {
           window.location.href = '/login'
         }
@@ -162,7 +162,7 @@ function handleMockFallback(config: AxiosRequestConfig): AxiosResponse<any> {
         const person = mockPersons.find(p => p.id === body.personId)
         const newDebt = {
           id: `debt-${Date.now()}`,
-          personName: person?.name || 'Người quen',
+          personName: person?.name || 'Contact',
           remainingAmount: body.principalAmount,
           paidAmount: 0,
           status: 'OPEN' as const,
@@ -255,7 +255,7 @@ apiClient.interceptors.response.use(
     
     // Unauthorized or Forbidden: session expired or invalid credentials on protected routes
     if ((status === 401 || status === 403) && !isLoginRequest) {
-      clearAuthSession('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.')
+      clearAuthSession('Your session has expired. Please sign in again.')
       if (window.location.pathname !== '/login') {
         window.location.href = '/login'
       }
@@ -268,8 +268,8 @@ apiClient.interceptors.response.use(
         const { useDeployStore } = await import('@/stores/deploy')
         useDeployStore().triggerDeploy(
           'backend',
-          `Máy chủ Backend đang triển khai (HTTP ${status})`,
-          'Dịch vụ Backend đang được nâng cấp hoặc khởi động lại. Hệ thống sẽ tự động kết nối lại khi hoàn tất.'
+          `Backend server is deploying (HTTP ${status})`,
+          'Backend service is upgrading or restarting. Reconnecting automatically once ready.'
         )
       } catch (e) {
         console.error('[Deploy] Error triggering deploy store:', e)
@@ -296,7 +296,7 @@ apiClient.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    const message = error.response?.data?.message || 'Có lỗi xảy ra, vui lòng thử lại sau.'
+    const message = error.response?.data?.message || 'Something went wrong. Please try again later.'
     ElMessage.error(message)
     return Promise.reject(error)
   }

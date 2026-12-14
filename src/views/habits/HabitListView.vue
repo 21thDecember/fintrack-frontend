@@ -2,9 +2,9 @@
   <div class="habit-page">
     <!-- 1. Header -->
     <header class="habit-header">
-      <h1 class="page-title">Thói quen</h1>
+      <h1 class="page-title">Habits</h1>
       <el-button type="primary" @click="openCreateModal">
-        <el-icon class="mr-1"><Plus /></el-icon> Tạo thói quen
+        <el-icon class="mr-1"><Plus /></el-icon> New Habit
       </el-button>
     </header>
 
@@ -12,7 +12,7 @@
     <section class="summary-grid">
       <div class="metric-card">
         <div class="metric-top">
-          <span class="metric-label">Tổng thói quen</span>
+          <span class="metric-label">Total Habits</span>
           <span class="metric-icon bg-slate-100 text-slate-600">📋</span>
         </div>
         <div class="metric-value">{{ habitStore.statistics?.totalHabits ?? habitStore.habits.length }}</div>
@@ -20,7 +20,7 @@
 
       <div class="metric-card">
         <div class="metric-top">
-          <span class="metric-label">Hoàn thành hôm nay</span>
+          <span class="metric-label">Completed Today</span>
           <span class="metric-icon bg-emerald-50 text-emerald-600">✓</span>
         </div>
         <div class="metric-value text-emerald-600">
@@ -31,17 +31,17 @@
 
       <div class="metric-card">
         <div class="metric-top">
-          <span class="metric-label">Chuỗi cao nhất</span>
+          <span class="metric-label">Best Streak</span>
           <span class="metric-icon bg-amber-50 text-amber-600">🔥</span>
         </div>
         <div class="metric-value text-amber-600">
-          {{ bestCurrentStreak }} <span class="metric-sub">ngày</span>
+          {{ bestCurrentStreak }} <span class="metric-sub">days</span>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-top">
-          <span class="metric-label">Tỉ lệ hoàn thành</span>
+          <span class="metric-label">Completion Rate</span>
           <span class="metric-icon bg-blue-50 text-blue-600">📈</span>
         </div>
         <div class="metric-value text-blue-600">
@@ -56,7 +56,7 @@
         <span class="week-title">{{ weekRangeLabel }}</span>
         <div class="flex items-center gap-2">
           <el-button size="small" plain @click="shiftWeek(-1)">‹</el-button>
-          <el-button size="small" plain @click="goToday">Hôm nay</el-button>
+          <el-button size="small" plain @click="goToday">Today</el-button>
           <el-button size="small" plain @click="shiftWeek(1)">›</el-button>
         </div>
       </div>
@@ -98,13 +98,13 @@
           </button>
         </div>
         <span class="text-xs text-slate-400">
-          Ngày đang xem: {{ formatDisplayDate(habitStore.selectedDate) }}
+          Viewing date: {{ formatDisplayDate(habitStore.selectedDate) }}
         </span>
       </div>
 
       <div v-loading="habitStore.loading || habitStore.dateLoading" class="habit-rows">
         <div v-if="filteredHabits.length === 0" class="empty-state">
-          Chưa có thói quen nào trong mục này.
+          No habits found in this view.
         </div>
 
         <div
@@ -118,7 +118,7 @@
             type="button"
             class="checkin-btn"
             :class="{ checked: isHabitDoneOnSelectedDate(habit) }"
-            :title="isHabitDoneOnSelectedDate(habit) ? 'Đã hoàn thành' : 'Đánh dấu hoàn thành'"
+            :title="isHabitDoneOnSelectedDate(habit) ? 'Completed' : 'Mark as complete'"
             @click.stop="handleCheckin(habit)"
           >
             <el-icon v-if="isHabitDoneOnSelectedDate(habit)"><Check /></el-icon>
@@ -134,8 +134,8 @@
                 {{ habit.name }}
               </div>
               <div class="habit-freq">
-                {{ habit.frequency === 'DAILY' ? 'Hàng ngày' : 'Hàng tuần' }}
-                <span v-if="habit.currentStreak > 0" class="ml-2 text-amber-600">🔥 {{ habit.currentStreak }} ngày</span>
+                {{ habit.frequency === 'DAILY' ? 'Daily' : 'Weekly' }}
+                <span v-if="habit.currentStreak > 0" class="ml-2 text-amber-600">🔥 {{ habit.currentStreak }} days</span>
               </div>
             </div>
           </div>
@@ -159,13 +159,13 @@
           <!-- More Actions -->
           <div @click.stop>
             <el-dropdown trigger="click" @command="(cmd: string) => handleRowCommand(cmd, habit)">
-              <button type="button" class="more-btn" aria-label="Thao tác">⋮</button>
+              <button type="button" class="more-btn" aria-label="Actions">⋮</button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="detail">Xem phân tích</el-dropdown-item>
-                  <el-dropdown-item command="edit">Chỉnh sửa</el-dropdown-item>
+                  <el-dropdown-item command="detail">View Analytics</el-dropdown-item>
+                  <el-dropdown-item command="edit">Edit</el-dropdown-item>
                   <el-dropdown-item command="delete" divided>
-                    <span class="text-red-500">Xóa</span>
+                    <span class="text-red-500">Delete</span>
                   </el-dropdown-item>
                 </el-dropdown-menu>
               </template>
@@ -178,29 +178,29 @@
     <!-- 5. Habit Analytics Detail Modal -->
     <el-dialog
       v-model="detailOpen"
-      :title="selectedHabit ? selectedHabit.name : 'Phân tích thói quen'"
+      :title="selectedHabit ? selectedHabit.name : 'Habit Analytics'"
       width="680px"
       style="max-width: 95vw"
     >
       <div v-if="selectedHabit" class="analytics-body">
         <div class="analytics-kpis">
           <div class="kpi-box">
-            <span class="kpi-label">Chuỗi hiện tại</span>
-            <span class="kpi-val text-amber-600">🔥 {{ selectedHabit.currentStreak }} ngày</span>
+            <span class="kpi-label">Current Streak</span>
+            <span class="kpi-val text-amber-600">🔥 {{ selectedHabit.currentStreak }} days</span>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">Chuỗi tốt nhất</span>
-            <span class="kpi-val text-indigo-600">🏆 {{ selectedHabit.longestStreak }} ngày</span>
+            <span class="kpi-label">Best Streak</span>
+            <span class="kpi-val text-indigo-600">🏆 {{ selectedHabit.longestStreak }} days</span>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">Tỉ lệ hoàn thành</span>
+            <span class="kpi-label">Completion Rate</span>
             <span class="kpi-val text-emerald-600">{{ Math.round(selectedHabit.completionRate || 0) }}%</span>
           </div>
         </div>
 
         <!-- Weekly Completion Chart -->
         <div class="analytics-section">
-          <div class="section-title">7 ngày gần nhất</div>
+          <div class="section-title">Last 7 Days</div>
           <div class="weekly-bars">
             <div v-for="bar in detailWeeklyBars" :key="bar.dateStr" class="bar-col">
               <div class="bar-track">
@@ -213,28 +213,28 @@
 
         <!-- Monthly Heatmap (28 days) -->
         <div class="analytics-section">
-          <div class="section-title">Heatmap 28 ngày qua</div>
+          <div class="section-title">28-Day Heatmap</div>
           <div class="heatmap-grid">
             <div
               v-for="cell in detailHeatmap"
               :key="cell.dateStr"
               class="heatmap-cell"
               :class="{ active: cell.count > 0 }"
-              :title="`${cell.dateStr}: ${cell.count} lần`"
+              :title="`${cell.dateStr}: ${cell.count} times`"
             />
           </div>
         </div>
 
         <!-- Completion History -->
         <div class="analytics-section">
-          <div class="section-title">Lịch sử hoàn thành gần đây</div>
+          <div class="section-title">Recent Completion History</div>
           <div v-if="!selectedHabit.recentCheckins?.length" class="text-xs text-slate-400">
-            Chưa có lịch sử điểm danh.
+            No check-in history yet.
           </div>
           <div v-else class="history-list">
             <div v-for="c in selectedHabit.recentCheckins.slice(0, 8)" :key="c.id" class="history-item">
               <span class="text-sm text-slate-700">{{ formatDisplayDate(c.completionDate) }}</span>
-              <span class="text-xs font-semibold text-emerald-600">+{{ c.count }} lần</span>
+              <span class="text-xs font-semibold text-emerald-600">+{{ c.count }} times</span>
             </div>
           </div>
         </div>
@@ -244,18 +244,18 @@
     <!-- 6. Create / Edit Habit Modal -->
     <el-dialog
       v-model="modalOpen"
-      :title="isEditMode ? 'Chỉnh sửa thói quen' : 'Tạo thói quen mới'"
+      :title="isEditMode ? 'Edit Habit' : 'Create Habit'"
       width="480px"
       style="max-width: 95vw"
     >
       <el-form ref="formRef" :model="formData" :rules="formRules" label-position="top">
-        <el-form-item label="Tên thói quen" prop="name">
-          <el-input v-model="formData.name" placeholder="VD: Đọc sách 20 phút, Chạy bộ..." />
+        <el-form-item label="Habit Name" prop="name">
+          <el-input v-model="formData.name" placeholder="e.g., Read 20 mins, Go for a run..." />
         </el-form-item>
-        <el-form-item label="Mô tả">
-          <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="Ghi chú thêm..." />
+        <el-form-item label="Description">
+          <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="Additional notes..." />
         </el-form-item>
-        <el-form-item label="Biểu tượng">
+        <el-form-item label="Icon">
           <div class="icon-picker-grid">
             <button
               v-for="ic in habitIconOptions"
@@ -270,20 +270,20 @@
           </div>
         </el-form-item>
         <div class="modal-grid-2">
-          <el-form-item label="Tần suất">
+          <el-form-item label="Frequency">
             <el-select v-model="formData.frequency" style="width: 100%">
-              <el-option label="Hàng ngày" value="DAILY" />
-              <el-option label="Hàng tuần" value="WEEKLY" />
+              <el-option label="Daily" value="DAILY" />
+              <el-option label="Weekly" value="WEEKLY" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Mục tiêu / lần">
+          <el-form-item label="Target / session">
             <el-input-number v-model="formData.targetCount" :min="1" :max="20" style="width: 100%" />
           </el-form-item>
         </div>
       </el-form>
       <template #footer>
-        <el-button @click="modalOpen = false">Hủy</el-button>
-        <el-button type="primary" :loading="saving" @click="saveHabit">Lưu</el-button>
+        <el-button @click="modalOpen = false">Cancel</el-button>
+        <el-button type="primary" :loading="saving" @click="saveHabit">Save</el-button>
       </template>
     </el-dialog>
   </div>
@@ -317,7 +317,7 @@ const weekRangeLabel = computed(() => {
   return `${start.format('DD/MM')} – ${end.format('DD/MM/YYYY')}`
 })
 
-const dayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 const weekDays = computed(() => {
   const todayStr = dayjs().format('YYYY-MM-DD')
@@ -368,9 +368,9 @@ function formatDisplayDate(dateStr: string) {
 // Filters
 const activeFilter = ref<'all' | 'maintaining' | 'missed'>('all')
 const filterTabs = [
-  { id: 'all', label: 'Tất cả' },
-  { id: 'maintaining', label: 'Đang duy trì' },
-  { id: 'missed', label: 'Cần chú ý' }
+  { id: 'all', label: 'All' },
+  { id: 'maintaining', label: 'On Track' },
+  { id: 'missed', label: 'Needs Attention' }
 ] as const
 
 function getSelectedDateCount(habit: Habit): number {
@@ -486,7 +486,7 @@ const formData = reactive<HabitRequest>({
 })
 
 const formRules: FormRules = {
-  name: [{ required: true, message: 'Vui lòng nhập tên thói quen', trigger: 'blur' }]
+  name: [{ required: true, message: 'Please enter a habit name', trigger: 'blur' }]
 }
 
 function openCreateModal() {
@@ -524,10 +524,10 @@ async function handleRowCommand(cmd: string, habit: Habit) {
   else if (cmd === 'edit') openEditModal(habit)
   else if (cmd === 'delete') {
     try {
-      await ElMessageBox.confirm(`Xóa thói quen "${habit.name}"?`, 'Xác nhận', {
+      await ElMessageBox.confirm(`Delete habit "${habit.name}"?`, 'Confirm', {
         type: 'warning',
-        confirmButtonText: 'Xóa',
-        cancelButtonText: 'Hủy'
+        confirmButtonText: 'Delete',
+        cancelButtonText: 'Cancel'
       })
       await habitStore.deleteHabit(habit.id)
     } catch {

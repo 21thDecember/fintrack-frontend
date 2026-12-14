@@ -2,14 +2,14 @@
   <div class="english-page">
     <div class="page-top-bar">
       <div class="title-group">
-        <h1 class="page-title">Phiên học English</h1>
+        <h1 class="page-title">English Sessions</h1>
       </div>
       <EnglishSubNav />
     </div>
 
     <el-card shadow="never">
       <div class="toolbar-row">
-        <el-select v-model="filterSkill" placeholder="Lọc theo kỹ năng" clearable style="width: 200px" @change="loadSessions">
+        <el-select v-model="filterSkill" placeholder="Filter by skill" clearable style="width: 200px" @change="loadSessions">
           <el-option label="🎧 Listening" value="LISTENING" />
           <el-option label="🗣️ Speaking" value="SPEAKING" />
           <el-option label="📖 Reading" value="READING" />
@@ -17,42 +17,42 @@
           <el-option label="🗂️ Vocabulary" value="VOCABULARY" />
           <el-option label="🧩 Grammar" value="GRAMMAR" />
         </el-select>
-        <el-button type="primary" @click="modalOpen = true">+ Ghi nhận phiên học</el-button>
+        <el-button type="primary" @click="modalOpen = true">+ Log Session</el-button>
       </div>
 
       <el-table :data="sessions" v-loading="loading" style="width: 100%">
-        <el-table-column label="Kỹ năng" width="130">
+        <el-table-column label="Skill" width="130">
           <template #default="{ row }">
             <el-tag size="small" effect="light">{{ row.skill }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="title" label="Nội dung phiên học" min-width="220" />
-        <el-table-column prop="mode" label="Chế độ" width="140" />
-        <el-table-column label="Thời lượng" width="110" align="right">
+        <el-table-column prop="title" label="Session Content" min-width="220" />
+        <el-table-column prop="mode" label="Mode" width="140" />
+        <el-table-column label="Duration" width="110" align="right">
           <template #default="{ row }">
-            {{ Math.round((row.durationSeconds || 0) / 60) }} phút
+            {{ Math.round((row.durationSeconds || 0) / 60) }} min
           </template>
         </el-table-column>
-        <el-table-column label="Trạng thái" width="130" align="center">
+        <el-table-column label="Status" width="130" align="center">
           <template #default="{ row }">
             <el-tag :type="row.status === 'COMPLETED' ? 'success' : 'warning'" size="small">
-              {{ row.status === 'COMPLETED' ? 'Hoàn thành' : 'Đang học' }}
+              {{ row.status === 'COMPLETED' ? 'Completed' : 'In Progress' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="Thao tác" width="130" align="center">
+        <el-table-column label="Actions" width="130" align="center">
           <template #default="{ row }">
             <el-button v-if="row.status !== 'COMPLETED'" size="small" type="success" plain @click="markComplete(row as any)">
-              Hoàn thành
+              Complete
             </el-button>
           </template>
         </el-table-column>
       </el-table>
     </el-card>
 
-    <el-dialog v-model="modalOpen" title="Tạo phiên học mới" width="480px">
+    <el-dialog v-model="modalOpen" title="New Study Session" width="480px">
       <el-form :model="form" label-position="top">
-        <el-form-item label="Kỹ năng">
+        <el-form-item label="Skill">
           <el-select v-model="form.skill" style="width: 100%">
             <el-option label="🎧 Listening" value="LISTENING" />
             <el-option label="🗣️ Speaking" value="SPEAKING" />
@@ -62,31 +62,31 @@
             <el-option label="🧩 Grammar" value="GRAMMAR" />
           </el-select>
         </el-form-item>
-        <el-form-item label="Chế độ luyện tập">
+        <el-form-item label="Practice Mode">
           <el-select v-model="form.mode" style="width: 100%">
-            <el-option label="Extensive (Nghe/Đọc mở rộng)" value="EXTENSIVE" />
-            <el-option label="Intensive (Nghe/Đọc sâu)" value="INTENSIVE" />
-            <el-option label="Shadowing (Nhại theo)" value="SHADOWING" />
-            <el-option label="Dictation (Chép chính tả)" value="DICTATION" />
-            <el-option label="Interview Practice (Phỏng vấn)" value="INTERVIEW_PRACTICE" />
+            <el-option label="Extensive" value="EXTENSIVE" />
+            <el-option label="Intensive" value="INTENSIVE" />
+            <el-option label="Shadowing" value="SHADOWING" />
+            <el-option label="Dictation" value="DICTATION" />
+            <el-option label="Interview Practice" value="INTERVIEW_PRACTICE" />
             <el-option label="Free Talk" value="FREE_TALK" />
             <el-option label="Journal / Writing" value="JOURNAL" />
             <el-option label="Review" value="REVIEW" />
           </el-select>
         </el-form-item>
-        <el-form-item label="Tiêu đề phiên học">
-          <el-input v-model="form.title" placeholder="VD: Nghe podcast Java Backend 30 phút" />
+        <el-form-item label="Session Title">
+          <el-input v-model="form.title" placeholder="e.g. Listen to Java Backend podcast 30m" />
         </el-form-item>
-        <el-form-item label="Thời lượng (phút)">
+        <el-form-item label="Duration (minutes)">
           <el-input-number v-model="durationMinutes" :min="5" :step="5" style="width: 100%" />
         </el-form-item>
-        <el-form-item label="Ghi chú kết quả">
+        <el-form-item label="Outcome Notes">
           <el-input v-model="form.outcomeNotes" type="textarea" :rows="2" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="modalOpen = false">Hủy</el-button>
-        <el-button type="primary" @click="saveSession">Lưu & Hoàn thành</el-button>
+        <el-button @click="modalOpen = false">Cancel</el-button>
+        <el-button type="primary" @click="saveSession">Save & Complete</el-button>
       </template>
     </el-dialog>
   </div>
@@ -131,7 +131,7 @@ async function saveSession() {
     durationSeconds: durationMinutes.value * 60,
     status: 'COMPLETED'
   })
-  ElMessage.success('Đã ghi nhận phiên học!')
+  ElMessage.success('Session logged!')
   modalOpen.value = false
   form.title = ''
   form.outcomeNotes = ''
@@ -140,7 +140,7 @@ async function saveSession() {
 
 async function markComplete(row: EnglishSession) {
   await englishApi.completeSession(row.id, { durationSeconds: row.durationSeconds || 1800 })
-  ElMessage.success('Đã hoàn thành phiên học!')
+  ElMessage.success('Session completed!')
   loadSessions()
 }
 

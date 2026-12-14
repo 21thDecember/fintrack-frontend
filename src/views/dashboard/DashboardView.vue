@@ -3,7 +3,7 @@
     <!-- Top Filter & Welcome Header -->
     <div class="dashboard-header">
       <div class="welcome-box">
-        <h1 class="welcome-title">Xin chào, {{ authStore.user?.fullName || 'bạn' }}</h1>
+        <h1 class="welcome-title">Welcome back, {{ authStore.user?.fullName || 'there' }}</h1>
       </div>
 
       <!-- Header Right Group: Weather & Time Filter -->
@@ -14,10 +14,10 @@
         <!-- Time Filter Tabs -->
         <div class="time-filter">
           <el-radio-group v-model="selectedTimeRange" size="default" @change="handleTimeRangeChange">
-            <el-radio-button label="today">Hôm nay</el-radio-button>
-            <el-radio-button label="thisWeek">Tuần này</el-radio-button>
-            <el-radio-button label="thisMonth">Tháng này</el-radio-button>
-            <el-radio-button label="lastMonth">Tháng trước</el-radio-button>
+            <el-radio-button label="today">Today</el-radio-button>
+            <el-radio-button label="thisWeek">This Week</el-radio-button>
+            <el-radio-button label="thisMonth">This Month</el-radio-button>
+            <el-radio-button label="lastMonth">Last Month</el-radio-button>
           </el-radio-group>
         </div>
       </div>
@@ -33,9 +33,9 @@
     >
       <template #title>
         <div class="alert-content">
-          <span>Bạn có <strong>{{ dashboardData.summary.unclassifiedCount }}</strong> giao dịch ngân hàng mới chưa được phân loại danh mục.</span>
+          <span>You have <strong>{{ dashboardData.summary.unclassifiedCount }}</strong> new unclassified bank transactions.</span>
           <router-link to="/transactions?status=UNCLASSIFIED">
-            <el-button type="warning" size="small" plain round>Phân loại ngay →</el-button>
+            <el-button type="warning" size="small" plain round>Classify now →</el-button>
           </router-link>
         </div>
       </template>
@@ -47,14 +47,14 @@
       <div class="daily-focus-card large">
         <div class="card-body">
           <div class="card-head">
-            <span class="card-title">Công việc hôm nay</span>
+            <span class="card-title">Today's Tasks</span>
             <router-link to="/tasks" class="view-link green">
-              Xem tất cả →
+              View all →
             </router-link>
           </div>
 
           <div v-if="todayPendingTasks.length === 0" class="empty-note">
-            🎉 Không còn công việc tồn đọng hôm nay!
+            🎉 No pending tasks for today!
           </div>
           <div v-else class="item-list">
             <div
@@ -65,7 +65,7 @@
               <div class="item-left">
                 <button
                   class="mini-check"
-                  :title="'Đánh dấu hoàn thành: ' + task.title"
+                  :title="'Mark as complete: ' + task.title"
                   @click="taskStore.updateStatus(task.id, 'COMPLETED')"
                 />
                 <span class="item-name" :class="{ overdue: task.isOverdue }" :title="task.title">
@@ -73,15 +73,15 @@
                 </span>
               </div>
               <div class="item-right">
-                <span v-if="task.priority === 'HIGH'" class="priority-dot high" title="Ưu tiên cao" />
-                <span v-if="task.isOverdue" class="overdue-tag">Quá hạn</span>
+                <span v-if="task.priority === 'HIGH'" class="priority-dot high" title="High priority" />
+                <span v-if="task.isOverdue" class="overdue-tag">Overdue</span>
               </div>
             </div>
           </div>
         </div>
 
         <div class="card-foot">
-          <span>{{ taskStore.statistics?.completedTasks || 0 }}/{{ taskStore.statistics?.totalTasks || 0 }} đã xong</span>
+          <span>{{ taskStore.statistics?.completedTasks || 0 }}/{{ taskStore.statistics?.totalTasks || 0 }} done</span>
           <span class="foot-highlight green">{{ taskStore.statistics?.completionRate || 0 }}%</span>
         </div>
       </div>
@@ -91,15 +91,15 @@
         <div class="card-body">
           <div class="card-head">
             <span class="card-title">
-              <span class="emoji">⚡</span> Thói quen hôm nay
+              <span class="emoji">⚡</span> Today's Habits
             </span>
             <router-link to="/habits" class="view-link amber">
-              Xem tất cả →
+              View all →
             </router-link>
           </div>
 
           <div v-if="habitStore.todayHabits.length === 0" class="empty-note">
-            🌿 Không có thói quen trong lịch hôm nay.
+            🌿 No habits scheduled for today.
           </div>
           <div v-else class="item-list">
             <div
@@ -111,26 +111,26 @@
                 <span class="item-name" :class="{ completed: isHabitDone(habit) }" :title="habit.name">
                   {{ habit.name }}
                 </span>
-                <span v-if="habit.currentStreak > 0" class="habit-streak-badge" title="Chuỗi streak">
+                <span v-if="habit.currentStreak > 0" class="habit-streak-badge" title="Current streak">
                   🔥 {{ habit.currentStreak }}
                 </span>
               </div>
               <button
                 class="mini-checkin-btn"
                 :class="{ done: isHabitDone(habit) }"
-                :title="isHabitDone(habit) ? 'Đã điểm danh hôm nay (Nhấn để hủy điểm danh)' : 'Nhấn để điểm danh'"
+                :title="isHabitDone(habit) ? 'Checked in today (Click to undo)' : 'Click to check in'"
                 @click="toggleHabitCheckin(habit)"
               >
                 <el-icon v-if="isHabitDone(habit)" style="margin-right: 3px;"><Check /></el-icon>
-                {{ isHabitDone(habit) ? 'Đã xong' : '+1 Điểm danh' }}
+                {{ isHabitDone(habit) ? 'Done' : '+1 Check in' }}
               </button>
             </div>
           </div>
         </div>
 
         <div class="card-foot">
-          <span>{{ habitStore.statistics?.completedTodayCount || 0 }}/{{ habitStore.statistics?.todayScheduledCount || 0 }} thói quen</span>
-          <span class="foot-highlight amber">{{ habitStore.statistics?.overallCompletionRate || 0 }}% nhất quán</span>
+          <span>{{ habitStore.statistics?.completedTodayCount || 0 }}/{{ habitStore.statistics?.todayScheduledCount || 0 }} habits</span>
+          <span class="foot-highlight amber">{{ habitStore.statistics?.overallCompletionRate || 0 }}% consistency</span>
         </div>
       </div>
 
@@ -139,15 +139,15 @@
         <div class="card-body">
           <div class="card-head">
             <span class="card-title">
-              <span class="emoji">🎯</span> Mục tiêu trọng tâm
+              <span class="emoji">🎯</span> Focus Goals
             </span>
             <router-link to="/goals" class="view-link indigo">
-              Xem tất cả →
+              View all →
             </router-link>
           </div>
 
           <div v-if="goalStore.goals.length === 0" class="empty-note">
-            🚀 Hãy đặt mục tiêu đầu tiên của bạn!
+            🚀 Set your first goal!
           </div>
           <div v-else class="goal-list">
             <div
@@ -167,8 +167,8 @@
         </div>
 
         <div class="card-foot">
-          <span>{{ goalStore.statistics?.completedGoals || 0 }}/{{ goalStore.statistics?.totalGoals || 0 }} hoàn thành</span>
-          <span class="foot-highlight indigo">{{ goalStore.statistics?.averageProgressPercentage || 0 }}% TB</span>
+          <span>{{ goalStore.statistics?.completedGoals || 0 }}/{{ goalStore.statistics?.totalGoals || 0 }} completed</span>
+          <span class="foot-highlight indigo">{{ goalStore.statistics?.averageProgressPercentage || 0 }}% avg</span>
         </div>
       </div>
 
@@ -177,18 +177,18 @@
         <div class="card-body">
           <div class="card-head">
             <span class="card-title">
-              <span class="emoji">📖</span> Nhật ký & Tâm trạng
+              <span class="emoji">📖</span> Journal & Mood
             </span>
             <router-link to="/journals" class="view-link purple">
-              Xem tất cả →
+              View all →
             </router-link>
           </div>
 
           <div v-if="!todayJournal" class="empty-note">
-            🌿 Bạn chưa ghi lại tâm trạng & nhật ký hôm nay.
+            🌿 You haven't logged your mood or journal today.
             <div style="margin-top: 8px;">
               <router-link to="/journals/daily">
-                <el-button type="primary" size="small" round>Viết nhật ký</el-button>
+                <el-button type="primary" size="small" round>Write Journal</el-button>
               </router-link>
             </div>
           </div>
@@ -208,9 +208,9 @@
         </div>
 
         <div class="card-foot">
-          <span>{{ todayJournal?.content ? 'Đã viết nhật ký' : 'Chưa viết nội dung' }}</span>
+          <span>{{ todayJournal?.content ? 'Journal written' : 'No entry yet' }}</span>
           <router-link to="/journals/daily" class="foot-highlight purple">
-            {{ todayJournal ? 'Chỉnh sửa →' : 'Viết ngay →' }}
+            {{ todayJournal ? 'Edit →' : 'Write now →' }}
           </router-link>
         </div>
       </div>
@@ -220,37 +220,37 @@
         <div class="card-body">
           <div class="card-head">
             <span class="card-title">
-              <span class="emoji">📚</span> Học tập & Kỹ năng
+              <span class="emoji">📚</span> Learning & Skills
             </span>
             <router-link to="/learning" class="view-link blue">
-              Xem tất cả →
+              View all →
             </router-link>
           </div>
 
           <div v-if="!learningDashboard || learningDashboard.learningTimeTodayMinutes === 0" class="empty-note">
-            💡 Chưa ghi nhận giờ học hôm nay.
+            💡 No study time logged today.
             <div style="margin-top: 8px;">
               <router-link to="/learning/sessions">
-                <el-button type="success" size="small" round>Ghi phiên học</el-button>
+                <el-button type="success" size="small" round>Log Session</el-button>
               </router-link>
             </div>
           </div>
           <div v-else class="learning-preview-box">
             <div class="today-mood-row">
               <span class="mood-em">⏱️</span>
-              <span class="mood-lb">Hôm nay: <strong>{{ learningDashboard.learningTimeTodayMinutes }} phút</strong></span>
+              <span class="mood-lb">Today: <strong>{{ learningDashboard.learningTimeTodayMinutes }} min</strong></span>
             </div>
             <div class="learning-pills-row">
-              <span class="learn-badge courses">🎓 {{ learningDashboard.activeCoursesCount }} khóa học</span>
-              <span class="learn-badge books">📖 {{ learningDashboard.readingBooksCount }} sách đọc</span>
+              <span class="learn-badge courses">🎓 {{ learningDashboard.activeCoursesCount }} courses</span>
+              <span class="learn-badge books">📖 {{ learningDashboard.readingBooksCount }} books</span>
             </div>
           </div>
         </div>
 
         <div class="card-foot">
-          <span>{{ learningDashboard?.activeSkillsCount || 0 }} kỹ năng rèn luyện</span>
+          <span>{{ learningDashboard?.activeSkillsCount || 0 }} active skills</span>
           <router-link to="/learning" class="foot-highlight blue">
-            Vào học →
+            Start learning →
           </router-link>
         </div>
       </div>
@@ -266,22 +266,22 @@
               <el-icon :size="20"><Coin /></el-icon>
             </div>
             <div class="head-info">
-              <h3 class="finance-title">Tài sản & Công nợ</h3>
-              <span class="finance-sub">Tích lũy tổng thể hiện tại</span>
+              <h3 class="finance-title">Assets & Debts</h3>
+              <span class="finance-sub">Current overall balance</span>
             </div>
           </div>
           <router-link to="/accounts" class="quick-link">
-            Quản lý tài khoản →
+            Manage accounts →
           </router-link>
         </div>
 
         <!-- Net Worth Spotlight -->
         <div class="hero-spotlight">
-          <span class="hero-label">Tài sản ròng (Net Worth)</span>
+          <span class="hero-label">Net Worth</span>
           <div class="hero-value-wrap">
             <span class="hero-value purple">{{ formatCurrency(dashboardData?.summary?.netWorth || 0) }}</span>
           </div>
-          <span class="hero-formula">Số dư khả dụng + Phải thu - Phải trả</span>
+          <span class="hero-formula">Available Balance + Receivable - Payable</span>
         </div>
 
         <!-- Sub metrics breakdown: Balance, Receivable, Payable -->
@@ -289,28 +289,28 @@
           <div class="metric-pill">
             <div class="pill-head">
               <span class="dot-indicator green"></span>
-              <span class="pill-label">Số dư khả dụng</span>
+              <span class="pill-label">Available Balance</span>
             </div>
             <span class="pill-value green">{{ formatCurrency(dashboardData?.summary?.totalBalance || 0) }}</span>
-            <span class="pill-caption">Trên các tài khoản</span>
+            <span class="pill-caption">Across all accounts</span>
           </div>
 
           <div class="metric-pill">
             <div class="pill-head">
               <span class="dot-indicator blue"></span>
-              <span class="pill-label">Tổng phải thu</span>
+              <span class="pill-label">Total Receivable</span>
             </div>
             <span class="pill-value blue">+{{ formatCurrency(dashboardData?.summary?.totalReceivable || 0) }}</span>
-            <span class="pill-caption">Người nợ cần thu</span>
+            <span class="pill-caption">Owed to you</span>
           </div>
 
           <div class="metric-pill">
             <div class="pill-head">
               <span class="dot-indicator red"></span>
-              <span class="pill-label">Tổng phải trả</span>
+              <span class="pill-label">Total Payable</span>
             </div>
             <span class="pill-value red">{{ formatCurrency(dashboardData?.summary?.totalPayable || 0) }}</span>
-            <span class="pill-caption">Khoản nợ chưa trả</span>
+            <span class="pill-caption">Unpaid debts</span>
           </div>
         </div>
       </div>
@@ -324,20 +324,20 @@
             </div>
             <div class="head-info">
               <div class="title-with-badge">
-                <h3 class="finance-title">Dòng tiền & Thặng dư</h3>
+                <h3 class="finance-title">Cash Flow & Surplus</h3>
                 <span class="time-range-badge">{{ timeRangeLabel }}</span>
               </div>
-              <span class="finance-sub">Thu nhập và chi tiêu theo kỳ chọn</span>
+              <span class="finance-sub">Income and expenses for selected period</span>
             </div>
           </div>
           <router-link to="/transactions" class="quick-link">
-            Sổ giao dịch →
+            Transactions →
           </router-link>
         </div>
 
         <!-- Surplus Spotlight -->
         <div class="hero-spotlight">
-          <span class="hero-label">Thặng dư / Chênh lệch kỳ này</span>
+          <span class="hero-label">Period Surplus / Net</span>
           <div class="hero-value-wrap">
             <span
               class="hero-value"
@@ -346,7 +346,7 @@
               {{ (dashboardData?.summary?.balanceDiff || 0) > 0 ? '+' : '' }}{{ formatCurrency(dashboardData?.summary?.balanceDiff || 0) }}
             </span>
           </div>
-          <span class="hero-formula">Thu nhập trừ chi tiêu trong kỳ</span>
+          <span class="hero-formula">Income minus expenses in period</span>
         </div>
 
         <!-- Sub metrics breakdown: Income & Expense -->
@@ -354,26 +354,26 @@
           <div class="metric-pill">
             <div class="pill-head">
               <el-icon :size="14" class="arrow-icon green"><Bottom /></el-icon>
-              <span class="pill-label">Tổng thu nhập</span>
+              <span class="pill-label">Total Income</span>
             </div>
             <span class="pill-value green">+{{ formatCurrency(dashboardData?.summary?.totalIncome || 0) }}</span>
-            <span class="pill-caption">Dòng tiền vào</span>
+            <span class="pill-caption">Cash inflow</span>
           </div>
 
           <div class="metric-pill">
             <div class="pill-head">
               <el-icon :size="14" class="arrow-icon red"><Top /></el-icon>
-              <span class="pill-label">Tổng chi tiêu</span>
+              <span class="pill-label">Total Expenses</span>
             </div>
             <span class="pill-value red">-{{ formatCurrency(dashboardData?.summary?.totalExpense || 0) }}</span>
-            <span class="pill-caption">Dòng tiền ra</span>
+            <span class="pill-caption">Cash outflow</span>
           </div>
         </div>
 
         <!-- Spending Ratio Bar -->
         <div class="spending-ratio-box">
           <div class="ratio-header">
-            <span>Tỷ lệ chi tiêu / thu nhập</span>
+            <span>Expense-to-Income Ratio</span>
             <strong :style="{ color: spendingRatioColor }">{{ spendingRatio }}%</strong>
           </div>
           <el-progress
@@ -394,9 +394,9 @@
           <div class="card-header-row">
             <div class="header-title">
               <el-icon class="title-icon"><Histogram /></el-icon>
-              <span>Thu nhập & Chi tiêu theo ngày</span>
+              <span>Daily Income & Expenses</span>
             </div>
-            <el-tag size="small" type="info">Kỳ hiện tại</el-tag>
+            <el-tag size="small" type="info">Current period</el-tag>
           </div>
         </template>
         <IncomeExpenseChart :data="dashboardData?.incomeExpenseChart || []" />
@@ -408,10 +408,10 @@
           <div class="card-header-row">
             <div class="header-title">
               <el-icon class="title-icon"><PieChart /></el-icon>
-              <span>Cơ cấu chi tiêu theo danh mục</span>
+              <span>Expenses by Category</span>
             </div>
             <router-link to="/reports">
-              <el-button text type="primary" size="small">Chi tiết</el-button>
+              <el-button text type="primary" size="small">Details</el-button>
             </router-link>
           </div>
         </template>
@@ -427,10 +427,10 @@
           <div class="card-header-row">
             <div class="header-title">
               <el-icon class="title-icon"><Tickets /></el-icon>
-              <span>Giao dịch gần đây</span>
+              <span>Recent Transactions</span>
             </div>
             <router-link to="/transactions">
-              <el-button text type="primary" size="small">Xem tất cả →</el-button>
+              <el-button text type="primary" size="small">View all →</el-button>
             </router-link>
           </div>
         </template>
@@ -441,15 +441,15 @@
             :data="dashboardData?.recentTransactions || []"
             style="width: 100%"
             size="small"
-            empty-text="Chưa có giao dịch gần đây"
+            empty-text="No recent transactions"
           >
-            <el-table-column label="Ngày" width="105">
+            <el-table-column label="Date" width="105">
               <template #default="{ row }">
                 <span class="text-muted">{{ formatDate(row.transactionDate) }}</span>
               </template>
             </el-table-column>
 
-            <el-table-column label="Mô tả" width="180" show-overflow-tooltip>
+            <el-table-column label="Description" width="180" show-overflow-tooltip>
               <template #default="{ row }">
                 <div class="desc-col">
                   <span class="font-medium">{{ row.description || row.originalDescription }}</span>
@@ -459,13 +459,13 @@
                     type="warning"
                     effect="plain"
                   >
-                    Chưa phân loại
+                    Unclassified
                   </el-tag>
                 </div>
               </template>
             </el-table-column>
 
-            <el-table-column label="Danh mục" width="130">
+            <el-table-column label="Category" width="130">
               <template #default="{ row }">
                 <el-tag
                   v-if="row.category?.name"
@@ -482,20 +482,20 @@
               </template>
             </el-table-column>
 
-            <el-table-column label="Tài khoản" width="130">
+            <el-table-column label="Account" width="130">
               <template #default="{ row }">
-                <span class="text-xs text-muted">{{ row.account?.name || 'Tài khoản' }}</span>
+                <span class="text-xs text-muted">{{ row.account?.name || 'Account' }}</span>
               </template>
             </el-table-column>
 
-            <el-table-column label="Ghi chú thêm" min-width="150" show-overflow-tooltip>
+            <el-table-column label="Note" min-width="150" show-overflow-tooltip>
               <template #default="{ row }">
                 <span v-if="row.note" class="text-xs text-muted">{{ row.note }}</span>
                 <span v-else class="text-muted text-xs">—</span>
               </template>
             </el-table-column>
 
-            <el-table-column label="Số tiền" width="135" align="right">
+            <el-table-column label="Amount" width="135" align="right">
               <template #default="{ row }">
                 <AmountDisplay :amount="row.amount" :direction="row.direction" size="sm" />
               </template>
@@ -520,23 +520,23 @@
           <div class="card-header-row">
             <div class="header-title">
               <el-icon class="title-icon"><Calendar /></el-icon>
-              <span>Sổ nợ & Người liên quan</span>
+              <span>Debts & Contacts</span>
             </div>
             <router-link to="/debts">
-              <el-button text type="primary" size="small">Xem sổ nợ →</el-button>
+              <el-button text type="primary" size="small">View debts →</el-button>
             </router-link>
           </div>
           <div style="margin-top: 10px;">
             <el-radio-group v-model="activeDebtTab" size="small">
-              <el-radio-button label="UPCOMING">Sắp đến hạn</el-radio-button>
-              <el-radio-button label="BY_PERSON">Tổng nợ theo người ({{ debtStore.personSummaries.length }})</el-radio-button>
+              <el-radio-button label="UPCOMING">Due Soon</el-radio-button>
+              <el-radio-button label="BY_PERSON">By Person ({{ debtStore.personSummaries.length }})</el-radio-button>
             </el-radio-group>
           </div>
         </template>
 
         <div v-if="activeDebtTab === 'UPCOMING'">
           <div v-if="!dashboardData?.upcomingDebts || dashboardData.upcomingDebts.length === 0" class="empty-debts">
-            <el-empty description="Không có khoản nợ đến hạn" :image-size="70" />
+            <el-empty description="No upcoming debts due" :image-size="70" />
           </div>
 
           <div v-else class="debts-list">
@@ -545,11 +545,11 @@
                 <div class="debt-person-row">
                   <strong class="person-name">{{ debt.personName }}</strong>
                   <el-tag :type="debt.type === 'RECEIVABLE' ? 'success' : 'danger'" size="small">
-                    {{ debt.type === 'RECEIVABLE' ? 'Cần thu' : 'Cần trả' }}
+                    {{ debt.type === 'RECEIVABLE' ? 'Receivable' : 'Payable' }}
                   </el-tag>
                 </div>
                 <p class="debt-desc">{{ debt.description }}</p>
-                <span v-if="debt.dueDate" class="debt-due">Hạn: {{ formatDate(debt.dueDate) }}</span>
+                <span v-if="debt.dueDate" class="debt-due">Due: {{ formatDate(debt.dueDate) }}</span>
               </div>
 
               <div class="debt-right">
@@ -557,7 +557,7 @@
                   {{ formatCurrency(debt.remainingAmount) }}
                 </strong>
                 <el-button size="small" type="primary" plain round @click="openPaymentDialog(debt)">
-                  Thanh toán
+                  Pay
                 </el-button>
               </div>
             </div>
@@ -566,7 +566,7 @@
 
         <div v-else class="by-person-list">
           <div v-if="!debtStore.personSummaries || debtStore.personSummaries.length === 0" class="empty-debts">
-            <el-empty description="Chưa có dữ liệu nợ theo người" :image-size="70" />
+            <el-empty description="No debt data by person" :image-size="70" />
           </div>
           <div v-else class="debts-list">
             <div
@@ -579,20 +579,20 @@
               <div class="debt-left">
                 <div class="debt-person-row">
                   <strong class="person-name">{{ ps.personName }}</strong>
-                  <el-tag size="small" type="info">{{ ps.openDebtsCount ?? ps.activeDebtsCount ?? 0 }} khoản</el-tag>
+                  <el-tag size="small" type="info">{{ ps.openDebtsCount ?? ps.activeDebtsCount ?? 0 }} items</el-tag>
                 </div>
                 <div style="font-size: 12px; display: flex; gap: 12px; margin-top: 4px;">
                   <span :style="{ color: (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? 'var(--color-success)' : 'var(--app-text-muted)' }">
-                    Họ nợ: {{ (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.totalReceivable ?? ps.receivableAmount ?? 0) }}
+                    Owed to you: {{ (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.totalReceivable ?? ps.receivableAmount ?? 0) }}
                   </span>
                   <span :style="{ color: (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? 'var(--color-danger)' : 'var(--app-text-muted)' }">
-                    Mình nợ: {{ (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? '-' : '' }}{{ formatCurrency(ps.totalPayable ?? ps.payableAmount ?? 0) }}
+                    You owe: {{ (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? '-' : '' }}{{ formatCurrency(ps.totalPayable ?? ps.payableAmount ?? 0) }}
                   </span>
                 </div>
               </div>
 
               <div class="debt-right" style="text-align: right;">
-                <div style="font-size: 11px; color: var(--app-text-muted);">Chênh lệch:</div>
+                <div style="font-size: 11px; color: var(--app-text-muted);">Net:</div>
                 <strong :class="(ps.netAmount ?? 0) > 0 ? 'text-income' : (ps.netAmount ?? 0) < 0 ? 'text-expense' : ''">
                   {{ (ps.netAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.netAmount ?? 0) }}
                 </strong>
@@ -671,11 +671,11 @@ const todayPendingTasks = computed(() => {
 
 const timeRangeLabel = computed(() => {
   switch (selectedTimeRange.value) {
-    case 'today': return 'Hôm nay'
-    case 'thisWeek': return 'Tuần này'
-    case 'thisMonth': return 'Tháng này'
-    case 'lastMonth': return 'Tháng trước'
-    default: return 'Kỳ này'
+    case 'today': return 'Today'
+    case 'thisWeek': return 'This Week'
+    case 'thisMonth': return 'This Month'
+    case 'lastMonth': return 'Last Month'
+    default: return 'This Period'
   }
 })
 
@@ -764,8 +764,8 @@ const todayMoodEmoji = computed(() => {
   return MOOD_CONFIG[todayJournal.value.moodScore]?.emoji || '😐'
 })
 const todayMoodLabel = computed(() => {
-  if (!todayJournal.value?.moodScore) return 'Chưa ghi nhận'
-  return MOOD_CONFIG[todayJournal.value.moodScore]?.label || 'Bình thường'
+  if (!todayJournal.value?.moodScore) return 'Not logged'
+  return MOOD_CONFIG[todayJournal.value.moodScore]?.label || 'Neutral'
 })
 
 async function loadTodayJournal() {

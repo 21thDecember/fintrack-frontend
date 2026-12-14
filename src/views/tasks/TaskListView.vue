@@ -2,9 +2,9 @@
   <div class="task-page">
     <!-- 1. Minimal Header -->
     <header class="task-header">
-      <h1 class="page-title">Công việc</h1>
+      <h1 class="page-title">Tasks</h1>
       <div class="header-actions">
-        <div class="view-switcher" role="tablist" aria-label="Chế độ hiển thị">
+        <div class="view-switcher" role="tablist" aria-label="Display mode">
           <button
             type="button"
             class="switch-btn"
@@ -23,7 +23,7 @@
           </button>
         </div>
         <el-button type="primary" @click="openCreateModal()">
-          <el-icon class="mr-1"><Plus /></el-icon> Tạo công việc
+          <el-icon class="mr-1"><Plus /></el-icon> New Task
         </el-button>
       </div>
     </header>
@@ -31,25 +31,25 @@
     <!-- 2. Compact Inline Statistics -->
     <div v-if="taskStore.statistics" class="inline-stats">
       <button type="button" class="stat-pill" @click="filterByStat('all')">
-        <span class="stat-label">Tổng</span>
+        <span class="stat-label">Total</span>
         <span class="stat-value">{{ taskStore.statistics.totalTasks }}</span>
       </button>
       <span class="stat-sep" />
       <button type="button" class="stat-pill" @click="filterByStat('in_progress')">
         <span class="stat-dot dot-blue" />
-        <span class="stat-label">Đang thực hiện</span>
+        <span class="stat-label">In Progress</span>
         <span class="stat-value">{{ taskStore.statistics.inProgressTasks }}</span>
       </button>
       <span class="stat-sep" />
       <button type="button" class="stat-pill" @click="filterByStat('overdue')">
         <span class="stat-dot dot-red" />
-        <span class="stat-label">Quá hạn</span>
+        <span class="stat-label">Overdue</span>
         <span class="stat-value text-red-500">{{ taskStore.statistics.overdueTasks }}</span>
       </button>
       <span class="stat-sep" />
       <button type="button" class="stat-pill" @click="filterByStat('completed')">
         <span class="stat-dot dot-green" />
-        <span class="stat-label">Hoàn thành</span>
+        <span class="stat-label">Completed</span>
         <span class="stat-value text-emerald-600">{{ taskStore.statistics.completedTasks }}</span>
       </button>
     </div>
@@ -58,7 +58,7 @@
     <div class="quick-add-bar">
       <el-input
         v-model="quickNoteTitle"
-        placeholder="Thêm công việc nhanh..."
+        placeholder="Quick add task..."
         clearable
         class="quick-input"
         @keyup.enter="handleCreateQuickNote"
@@ -76,7 +76,7 @@
         </button>
       </div>
       <el-button type="primary" plain :loading="quickNoteLoading" :disabled="!quickNoteTitle.trim()" @click="handleCreateQuickNote">
-        + Thêm
+        + Add
       </el-button>
     </div>
 
@@ -98,7 +98,7 @@
       <div class="filter-row">
         <el-input
           v-model="taskStore.filters.keyword"
-          placeholder="Tìm kiếm..."
+          placeholder="Search..."
           clearable
           size="small"
           style="width: 200px"
@@ -107,22 +107,22 @@
           <template #prefix><el-icon><Search /></el-icon></template>
         </el-input>
 
-        <el-select v-model="taskStore.filters.taskType" placeholder="Loại việc" clearable size="small" style="width: 130px" @change="taskStore.fetchTasks(1)">
-          <el-option label="Công việc" value="TASK" />
-          <el-option label="Việc vặt" value="QUICK_NOTE" />
+        <el-select v-model="taskStore.filters.taskType" placeholder="Type" clearable size="small" style="width: 130px" @change="taskStore.fetchTasks(1)">
+          <el-option label="Task" value="TASK" />
+          <el-option label="Quick Note" value="QUICK_NOTE" />
         </el-select>
 
-        <el-select v-model="taskStore.filters.priority" placeholder="Ưu tiên" clearable size="small" style="width: 120px" @change="taskStore.fetchTasks(1)">
-          <el-option label="Cao" value="HIGH" />
-          <el-option label="Trung bình" value="MEDIUM" />
-          <el-option label="Thấp" value="LOW" />
+        <el-select v-model="taskStore.filters.priority" placeholder="Priority" clearable size="small" style="width: 120px" @change="taskStore.fetchTasks(1)">
+          <el-option label="High" value="HIGH" />
+          <el-option label="Medium" value="MEDIUM" />
+          <el-option label="Low" value="LOW" />
         </el-select>
 
-        <el-select v-model="taskStore.filters.status" placeholder="Trạng thái" clearable size="small" style="width: 135px" @change="taskStore.fetchTasks(1)">
-          <el-option label="Chưa làm" value="TODO" />
-          <el-option label="Đang làm" value="IN_PROGRESS" />
-          <el-option label="Hoàn thành" value="COMPLETED" />
-          <el-option label="Đã hủy" value="CANCELLED" />
+        <el-select v-model="taskStore.filters.status" placeholder="Status" clearable size="small" style="width: 135px" @change="taskStore.fetchTasks(1)">
+          <el-option label="To Do" value="TODO" />
+          <el-option label="In Progress" value="IN_PROGRESS" />
+          <el-option label="Completed" value="COMPLETED" />
+          <el-option label="Cancelled" value="CANCELLED" />
         </el-select>
 
         <el-button
@@ -132,7 +132,7 @@
           type="info"
           @click="resetFilters"
         >
-          Đặt lại
+          Reset
         </el-button>
       </div>
     </div>
@@ -140,7 +140,7 @@
     <!-- 5. List View (Default) -->
     <div v-if="displayMode === 'list'" v-loading="taskStore.loading" class="list-container">
       <div v-if="!taskStore.loading && taskStore.tasks.length === 0" class="empty-state">
-        Không có công việc nào.
+        No tasks found.
       </div>
 
       <div v-for="task in taskStore.tasks" :key="task.id" class="task-row-wrap">
@@ -153,7 +153,7 @@
           <div class="task-main" @click="openEditModal(task)">
             <span class="priority-dot" :class="`prio-${task.priority.toLowerCase()}`" :title="getPriorityLabel(task.priority)" />
             <span class="task-title">{{ task.title }}</span>
-            <span v-if="task.taskType === 'QUICK_NOTE'" class="type-pill">Việc vặt</span>
+            <span v-if="task.taskType === 'QUICK_NOTE'" class="type-pill">Quick Note</span>
             <span v-if="task.subtaskCount > 0" class="subtask-count" @click.stop="toggleExpandSubtasks(task.id)">
               {{ task.completedSubtaskCount }}/{{ task.subtaskCount }}
             </span>
@@ -165,13 +165,13 @@
             </span>
 
             <div class="row-actions">
-              <button type="button" class="icon-btn" title="Thêm việc con" @click="openAddSubtask(task)">
+              <button type="button" class="icon-btn" title="Add subtask" @click="openAddSubtask(task)">
                 <el-icon><Plus /></el-icon>
               </button>
-              <button type="button" class="icon-btn" title="Chỉnh sửa" @click="openEditModal(task)">
+              <button type="button" class="icon-btn" title="Edit" @click="openEditModal(task)">
                 <el-icon><Edit /></el-icon>
               </button>
-              <button type="button" class="icon-btn danger" title="Xóa" @click="handleDelete(task.id)">
+              <button type="button" class="icon-btn danger" title="Delete" @click="handleDelete(task.id)">
                 <el-icon><Delete /></el-icon>
               </button>
             </div>
@@ -191,10 +191,10 @@
             <el-input
               v-model="quickSubtaskTitles[task.id]"
               size="small"
-              placeholder="Thêm việc con..."
+              placeholder="Add subtask..."
               @keyup.enter="handleQuickAddSubtask(task)"
             />
-            <el-button size="small" type="primary" plain @click="handleQuickAddSubtask(task)">Thêm</el-button>
+            <el-button size="small" type="primary" plain @click="handleQuickAddSubtask(task)">Add</el-button>
           </div>
         </div>
       </div>
@@ -228,7 +228,7 @@
             <span class="col-title">{{ col.label }}</span>
             <span class="col-count">{{ tasksByStatus(col.status).length }}</span>
           </div>
-          <button type="button" class="icon-btn" title="Thêm công việc" @click="openCreateModal(col.status)">
+          <button type="button" class="icon-btn" title="Add task" @click="openCreateModal(col.status)">
             <el-icon><Plus /></el-icon>
           </button>
         </div>
@@ -249,12 +249,12 @@
               <span v-if="task.dueDate" class="due-text" :class="{ 'is-overdue': task.isOverdue && task.status !== 'COMPLETED' }">
                 {{ formatDueShort(task.dueDate) }}
               </span>
-              <span v-if="task.taskType === 'QUICK_NOTE'" class="type-pill ml-auto">Việc vặt</span>
+              <span v-if="task.taskType === 'QUICK_NOTE'" class="type-pill ml-auto">Quick Note</span>
             </div>
           </div>
 
           <div v-if="tasksByStatus(col.status).length === 0" class="kanban-empty">
-            Kéo thả hoặc bấm + để thêm
+            Drag here or click + to add
           </div>
         </div>
       </div>
@@ -263,51 +263,51 @@
     <!-- Create / Edit Modal -->
     <el-dialog
       v-model="isModalOpen"
-      :title="isEditMode ? 'Chỉnh sửa công việc' : 'Tạo công việc mới'"
+      :title="isEditMode ? 'Edit Task' : 'Create Task'"
       width="560px"
       style="max-width: 95vw"
     >
       <el-form ref="formRef" :model="formData" :rules="formRules" label-position="top">
-        <el-form-item label="Tiêu đề" prop="title">
-          <el-input v-model="formData.title" placeholder="Nhập tên công việc..." />
+        <el-form-item label="Title" prop="title">
+          <el-input v-model="formData.title" placeholder="Enter task title..." />
         </el-form-item>
 
-        <el-form-item label="Mô tả / Ghi chú">
-          <el-input v-model="formData.description" type="textarea" :rows="3" placeholder="Chi tiết công việc..." />
+        <el-form-item label="Description / Notes">
+          <el-input v-model="formData.description" type="textarea" :rows="3" placeholder="Task details..." />
         </el-form-item>
 
         <div class="modal-grid-2">
-          <el-form-item label="Độ ưu tiên">
+          <el-form-item label="Priority">
             <el-select v-model="formData.priority" style="width: 100%">
-              <el-option label="Thấp" value="LOW" />
-              <el-option label="Trung bình" value="MEDIUM" />
-              <el-option label="Cao" value="HIGH" />
+              <el-option label="Low" value="LOW" />
+              <el-option label="Medium" value="MEDIUM" />
+              <el-option label="High" value="HIGH" />
             </el-select>
           </el-form-item>
 
-          <el-form-item label="Trạng thái">
+          <el-form-item label="Status">
             <el-select v-model="formData.status" style="width: 100%">
-              <el-option label="Chưa làm" value="TODO" />
-              <el-option label="Đang làm" value="IN_PROGRESS" />
-              <el-option label="Hoàn thành" value="COMPLETED" />
-              <el-option label="Đã hủy" value="CANCELLED" />
+              <el-option label="To Do" value="TODO" />
+              <el-option label="In Progress" value="IN_PROGRESS" />
+              <el-option label="Completed" value="COMPLETED" />
+              <el-option label="Cancelled" value="CANCELLED" />
             </el-select>
           </el-form-item>
         </div>
 
         <div class="modal-grid-2">
-          <el-form-item label="Loại công việc">
+          <el-form-item label="Task Type">
             <el-select v-model="formData.taskType" style="width: 100%">
-              <el-option label="Công việc" value="TASK" />
-              <el-option label="Việc vặt" value="QUICK_NOTE" />
+              <el-option label="Task" value="TASK" />
+              <el-option label="Quick Note" value="QUICK_NOTE" />
             </el-select>
           </el-form-item>
 
-          <el-form-item label="Hạn hoàn thành">
+          <el-form-item label="Due Date">
             <el-date-picker
               v-model="formData.dueDate"
               type="datetime"
-              placeholder="Chọn ngày giờ"
+              placeholder="Select date & time"
               style="width: 100%"
             />
           </el-form-item>
@@ -317,11 +317,11 @@
       <template #footer>
         <div class="flex justify-between w-full">
           <el-button v-if="isEditMode && currentTaskId" type="danger" plain @click="handleDeleteFromModal">
-            Xóa
+            Delete
           </el-button>
           <div class="ml-auto flex gap-2">
-            <el-button @click="isModalOpen = false">Hủy</el-button>
-            <el-button type="primary" :loading="isSaving" @click="handleSaveTask">Lưu</el-button>
+            <el-button @click="isModalOpen = false">Cancel</el-button>
+            <el-button type="primary" :loading="isSaving" @click="handleSaveTask">Save</el-button>
           </div>
         </div>
       </template>
@@ -351,11 +351,11 @@ function setDisplayMode(mode: 'list' | 'kanban') {
 }
 
 const viewTabs = [
-  { id: 'today', label: 'Hôm nay' },
-  { id: 'upcoming', label: 'Sắp tới' },
-  { id: 'overdue', label: 'Quá hạn' },
-  { id: 'completed', label: 'Đã xong' },
-  { id: 'all', label: 'Tất cả' }
+  { id: 'today', label: 'Today' },
+  { id: 'upcoming', label: 'Upcoming' },
+  { id: 'overdue', label: 'Overdue' },
+  { id: 'completed', label: 'Completed' },
+  { id: 'all', label: 'All' }
 ] as const
 
 const hasActiveFilters = computed(() => {
@@ -384,9 +384,9 @@ const quickDueChoice = ref<'today' | 'tomorrow' | 'none'>('today')
 const quickNoteLoading = ref(false)
 
 const quickDueChips = [
-  { value: 'today', label: 'Hôm nay' },
-  { value: 'tomorrow', label: 'Ngày mai' },
-  { value: 'none', label: 'Không hạn' }
+  { value: 'today', label: 'Today' },
+  { value: 'tomorrow', label: 'Tomorrow' },
+  { value: 'none', label: 'No Due Date' }
 ] as const
 
 async function handleCreateQuickNote() {
@@ -497,15 +497,15 @@ function resetFilters() {
 }
 
 function getPriorityLabel(priority: TaskPriority) {
-  if (priority === 'HIGH') return 'Ưu tiên cao'
-  if (priority === 'MEDIUM') return 'Ưu tiên trung bình'
-  return 'Ưu tiên thấp'
+  if (priority === 'HIGH') return 'High priority'
+  if (priority === 'MEDIUM') return 'Medium priority'
+  return 'Low priority'
 }
 
 function formatDueShort(iso: string) {
   const d = dayjs(iso)
-  if (d.isSame(dayjs(), 'day')) return 'Hôm nay'
-  if (d.isSame(dayjs().add(1, 'day'), 'day')) return 'Ngày mai'
+  if (d.isSame(dayjs(), 'day')) return 'Today'
+  if (d.isSame(dayjs().add(1, 'day'), 'day')) return 'Tomorrow'
   return d.format('DD/MM')
 }
 
@@ -531,7 +531,7 @@ const formData = reactive<TaskRequest>({
 })
 
 const formRules: FormRules = {
-  title: [{ required: true, message: 'Vui lòng nhập tiêu đề công việc', trigger: 'blur' }]
+  title: [{ required: true, message: 'Please enter a task title', trigger: 'blur' }]
 }
 
 function openCreateModal(defaultStatus: TaskStatus = 'TODO') {
@@ -564,10 +564,10 @@ function openEditModal(task: Task) {
 
 async function handleDelete(taskId: string) {
   try {
-    await ElMessageBox.confirm('Bạn có chắc muốn xóa công việc này?', 'Xác nhận xóa', {
+    await ElMessageBox.confirm('Are you sure you want to delete this task?', 'Confirm Delete', {
       type: 'warning',
-      confirmButtonText: 'Xóa',
-      cancelButtonText: 'Hủy'
+      confirmButtonText: 'Delete',
+      cancelButtonText: 'Cancel'
     })
     await taskStore.deleteTask(taskId)
   } catch {

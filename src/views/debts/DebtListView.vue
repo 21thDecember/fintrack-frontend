@@ -3,28 +3,28 @@
     <!-- Summary Cards Row -->
     <div class="summary-cards-grid">
       <StatCard
-        title="Tổng phải thu (Người nợ mình)"
+        title="Total Receivable (Owed to me)"
         :value="debtStore.totalReceivable"
-        subtitle="Cần thu hồi sớm"
+        subtitle="To be collected"
         :icon="Money"
         icon-bg="rgba(16, 185, 129, 0.12)"
         icon-color="var(--color-success)"
       />
 
       <StatCard
-        title="Tổng phải trả (Mình nợ người)"
+        title="Total Payable (I owe)"
         :value="debtStore.totalPayable"
-        subtitle="Cần sắp xếp dòng tiền"
+        subtitle="To be paid"
         :icon="CreditCard"
         icon-bg="rgba(239, 68, 68, 0.12)"
         icon-color="var(--color-danger)"
       />
 
       <StatCard
-        title="Số khoản nợ đang mở"
-        :value="`${debtStore.openCount} khoản`"
+        title="Open Debts"
+        :value="`${debtStore.openCount} debts`"
         :is-currency="false"
-        subtitle="Chưa tất toán xong"
+        subtitle="Pending settlement"
         :icon="Document"
         icon-bg="rgba(59, 130, 246, 0.12)"
         icon-color="var(--color-primary)"
@@ -39,17 +39,17 @@
             <el-icon><User /></el-icon>
           </div>
           <div>
-            <h3 class="title">Tổng nợ theo từng người liên quan</h3>
-            <p class="subtitle">Bấm vào từng người để lọc nhanh các khoản nợ tương ứng</p>
+            <h3 class="title">Debt Summary by Contact</h3>
+            <p class="subtitle">Click a contact to filter their debts</p>
           </div>
         </div>
         <el-tag v-if="personFilter" closable type="primary" @close="personFilter = undefined">
-          Đang lọc: {{ getPersonName(personFilter) }}
+          Filtering: {{ getPersonName(personFilter) }}
         </el-tag>
       </div>
 
       <div v-if="!debtStore.personSummaries || debtStore.personSummaries.length === 0" class="empty-summary">
-        Chưa có dữ liệu công nợ theo từng người liên quan.
+        No debt summary data by contact yet.
       </div>
       <div v-else class="person-summary-grid">
         <div
@@ -61,23 +61,23 @@
         >
           <div class="badge-header">
             <span class="person-name" :title="ps.personName">{{ ps.personName }}</span>
-            <span class="debt-count">{{ ps.openDebtsCount ?? ps.activeDebtsCount ?? 0 }} khoản</span>
+            <span class="debt-count">{{ ps.openDebtsCount ?? ps.activeDebtsCount ?? 0 }} debts</span>
           </div>
           <div class="badge-body">
             <div class="row receivable">
-              <span>Họ nợ:</span>
+              <span>Owed to me:</span>
               <span class="font-bold" :class="(ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? 'text-income' : ''">
                 {{ (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.totalReceivable ?? ps.receivableAmount ?? 0) }}
               </span>
             </div>
             <div class="row payable">
-              <span>Mình nợ:</span>
+              <span>I owe:</span>
               <span class="font-bold" :class="(ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? 'text-expense' : ''">
                 {{ (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? '-' : '' }}{{ formatCurrency(ps.totalPayable ?? ps.payableAmount ?? 0) }}
               </span>
             </div>
             <div class="row net" :class="(ps.netAmount ?? 0) > 0 ? 'text-income' : (ps.netAmount ?? 0) < 0 ? 'text-expense' : ''">
-              <span>Chênh lệch:</span>
+              <span>Net:</span>
               <span>{{ (ps.netAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.netAmount ?? 0) }}</span>
             </div>
           </div>
@@ -90,17 +90,17 @@
       <div class="debts-header-row">
         <!-- Tabs -->
         <el-tabs v-model="activeTab" class="debt-tabs" @tab-change="handleTabChange">
-          <el-tab-pane label="Phải thu (RECEIVABLE)" name="RECEIVABLE" />
-          <el-tab-pane label="Phải trả (PAYABLE)" name="PAYABLE" />
+          <el-tab-pane label="Receivable" name="RECEIVABLE" />
+          <el-tab-pane label="Payable" name="PAYABLE" />
         </el-tabs>
 
         <!-- Right Action Button -->
         <div class="action-buttons">
           <el-button plain :icon="User" @click="showPersonManagement = true">
-            Danh bạ người liên hệ ({{ personStore.persons.length }})
+            Contacts ({{ personStore.persons.length }})
           </el-button>
           <el-button type="primary" :icon="Plus" @click="showCreateDialog = true">
-            Tạo khoản nợ mới
+            New Debt
           </el-button>
         </div>
       </div>
@@ -109,19 +109,19 @@
       <div class="filters-row">
         <el-select
           v-model="statusFilter"
-          placeholder="Lọc theo trạng thái"
+          placeholder="Filter by status"
           clearable
           class="filter-select-status"
         >
-          <el-option label="Chưa trả (OPEN)" value="OPEN" />
-          <el-option label="Trả một phần (PARTIAL)" value="PARTIAL" />
-          <el-option label="Đã hoàn tất (PAID)" value="PAID" />
-          <el-option label="Đã hủy (CANCELLED)" value="CANCELLED" />
+          <el-option label="Open" value="OPEN" />
+          <el-option label="Partial" value="PARTIAL" />
+          <el-option label="Paid" value="PAID" />
+          <el-option label="Cancelled" value="CANCELLED" />
         </el-select>
 
         <el-select
           v-model="personFilter"
-          placeholder="Lọc theo người liên hệ"
+          placeholder="Filter by contact"
           clearable
           filterable
           class="filter-select-person"
@@ -136,7 +136,7 @@
 
         <el-input
           v-model="searchKeyword"
-          placeholder="Tìm theo nội dung..."
+          placeholder="Search description..."
           :prefix-icon="Search"
           clearable
           class="filter-search-input"
@@ -149,9 +149,9 @@
           v-loading="debtStore.loading"
           :data="filteredDebts"
           style="width: 100%"
-          empty-text="Không có khoản nợ nào trong danh sách"
+          empty-text="No debts found"
         >
-          <el-table-column label="Đối tượng" min-width="160">
+          <el-table-column label="Contact" min-width="160">
             <template #default="{ row }">
               <div class="person-cell">
                 <router-link :to="`/debts/${row.id}`" class="person-link">
@@ -162,17 +162,17 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Số tiền gốc" width="150" align="right">
+          <el-table-column label="Principal" width="150" align="right">
             <template #default="{ row }">
               <span class="font-medium">{{ formatCurrency(row.principalAmount) }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column label="Tiến độ thanh toán" width="200">
+          <el-table-column label="Progress" width="200">
             <template #default="{ row }">
               <div class="progress-cell">
                 <div class="progress-labels">
-                  <span>Đã trả: {{ formatCurrency(row.paidAmount) }}</span>
+                  <span>Paid: {{ formatCurrency(row.paidAmount) }}</span>
                   <span class="pct">{{ calcProgress(row) }}%</span>
                 </div>
                 <el-progress
@@ -185,7 +185,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Còn lại" width="160" align="right">
+          <el-table-column label="Remaining" width="160" align="right">
             <template #default="{ row }">
               <strong :class="row.type === 'RECEIVABLE' ? 'text-income' : 'text-expense'">
                 {{ formatCurrency(row.remainingAmount) }}
@@ -193,16 +193,16 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Ngày đến hạn" width="140">
+          <el-table-column label="Due Date" width="140">
             <template #default="{ row }">
               <span v-if="row.dueDate" :class="{ 'text-danger': isOverdue(row.dueDate) && row.status !== 'PAID' }">
                 {{ formatDate(row.dueDate) }}
               </span>
-              <span v-else class="text-muted text-xs">Không có</span>
+              <span v-else class="text-muted text-xs">None</span>
             </template>
           </el-table-column>
 
-          <el-table-column label="Trạng thái" width="130" align="center">
+          <el-table-column label="Status" width="130" align="center">
             <template #default="{ row }">
               <el-tag :type="getStatusBadgeType(row.status)" effect="light">
                 {{ getDebtStatusLabel(row.status) }}
@@ -210,7 +210,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Thao tác" width="160" align="center">
+          <el-table-column label="Actions" width="160" align="center">
             <template #default="{ row }">
               <el-button
                 v-if="row.status !== 'PAID' && row.status !== 'CANCELLED'"
@@ -219,10 +219,10 @@
                 plain
                 @click="openPaymentDialog(row)"
               >
-                Trả bớt
+                Pay
               </el-button>
               <router-link :to="`/debts/${row.id}`">
-                <el-button type="info" link size="small">Chi tiết</el-button>
+                <el-button type="info" link size="small">Details</el-button>
               </router-link>
             </template>
           </el-table-column>
@@ -232,7 +232,7 @@
       <!-- Mobile Cards List -->
       <div v-else class="mobile-debts-list">
         <div v-if="filteredDebts.length === 0" class="empty-state">
-          <el-empty description="Không có khoản nợ nào" />
+          <el-empty description="No debts found" />
         </div>
         <div
           v-for="row in filteredDebts"
@@ -255,7 +255,7 @@
             />
           </div>
           <div class="card-bottom">
-            <span class="remaining-label">Còn lại:</span>
+            <span class="remaining-label">Remaining:</span>
             <strong :class="row.type === 'RECEIVABLE' ? 'text-income' : 'text-expense'">
               {{ formatCurrency(row.remainingAmount) }}
             </strong>
@@ -267,26 +267,26 @@
     <!-- Create Debt Dialog -->
     <el-dialog
       v-model="showCreateDialog"
-      title="Tạo khoản nợ mới"
+      title="Create New Debt"
       width="500px"
       append-to-body
     >
       <el-form ref="createFormRef" :model="newDebtForm" :rules="createRules" label-position="top" novalidate>
-        <el-form-item label="Loại sổ nợ" prop="type">
+        <el-form-item label="Debt Type" prop="type">
           <el-radio-group v-model="newDebtForm.type">
-            <el-radio-button label="RECEIVABLE">Phải thu (Họ nợ mình)</el-radio-button>
-            <el-radio-button label="PAYABLE">Phải trả (Mình nợ họ)</el-radio-button>
+            <el-radio-button label="RECEIVABLE">Receivable (Owed to me)</el-radio-button>
+            <el-radio-button label="PAYABLE">Payable (I owe)</el-radio-button>
           </el-radio-group>
         </el-form-item>
 
-        <el-form-item label="Người liên quan" prop="personIds">
+        <el-form-item label="Contacts" prop="personIds">
           <div style="display: flex; gap: 8px; width: 100%;">
             <el-select
               v-model="newDebtForm.personIds"
               multiple
               collapse-tags
               collapse-tags-tooltip
-              placeholder="Chọn một hoặc nhiều người liên quan..."
+              placeholder="Select one or more contacts..."
               filterable
               style="flex: 1;"
             >
@@ -301,27 +301,27 @@
               </el-option>
               <template #empty>
                 <div style="padding: 16px; text-align: center;">
-                  <p style="color: var(--app-text-muted); font-size: 13px; margin-bottom: 8px;">Chưa có người liên hệ nào</p>
+                  <p style="color: var(--app-text-muted); font-size: 13px; margin-bottom: 8px;">No contacts yet</p>
                   <el-button type="primary" size="small" :icon="Plus" @click="showCreatePersonDialog = true">
-                    Thêm người mới ngay
+                    Add Contact
                   </el-button>
                 </div>
               </template>
             </el-select>
             <el-button type="primary" plain :icon="Plus" @click="showCreatePersonDialog = true">
-              Thêm mới
+              Add New
             </el-button>
           </div>
           <div v-if="newDebtForm.personIds && newDebtForm.personIds.length > 1" class="mt-2 text-xs p-2.5 bg-blue-50/70 border border-blue-100 rounded-lg text-blue-900 w-full">
             <span>
-              Đã chọn <strong>{{ newDebtForm.personIds.length }} người</strong>. Hệ thống sẽ ghi nợ riêng cho từng người cùng số tiền 
-              <strong>{{ formatCurrency(newDebtForm.principalAmount) }}</strong> 
-              (Tổng cộng: <strong>{{ formatCurrency(newDebtForm.principalAmount * newDebtForm.personIds.length) }}</strong>).
+              Selected <strong>{{ newDebtForm.personIds.length }} contacts</strong>. A separate debt of 
+              <strong>{{ formatCurrency(newDebtForm.principalAmount) }}</strong> will be created for each 
+              (Total: <strong>{{ formatCurrency(newDebtForm.principalAmount * newDebtForm.personIds.length) }}</strong>).
             </span>
           </div>
         </el-form-item>
 
-        <el-form-item label="Số tiền gốc" prop="principalAmount">
+        <el-form-item label="Principal Amount" prop="principalAmount">
           <el-input-number
             v-model="newDebtForm.principalAmount"
             :min="1000"
@@ -332,30 +332,30 @@
           />
         </el-form-item>
 
-        <el-form-item label="Ngày đến hạn (tùy chọn)">
+        <el-form-item label="Due Date (optional)">
           <el-date-picker
             v-model="newDebtForm.dueDate"
             type="date"
-            placeholder="Chọn hạn thanh toán"
+            placeholder="Select due date"
             value-format="YYYY-MM-DD"
             style="width: 100%"
           />
         </el-form-item>
 
-        <el-form-item label="Mô tả khoản nợ" prop="description">
+        <el-form-item label="Description" prop="description">
           <el-input
             v-model="newDebtForm.description"
             type="textarea"
             :rows="2"
-            placeholder="Ví dụ: Vay mượn mua laptop, Ăn uống share tiền..."
+            placeholder="e.g., Laptop loan, Shared dinner..."
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
-        <el-button @click="showCreateDialog = false">Hủy</el-button>
+        <el-button @click="showCreateDialog = false">Cancel</el-button>
         <el-button type="primary" :loading="debtStore.loading" @click="handleCreateDebt">
-          Tạo khoản nợ
+          Create Debt
         </el-button>
       </template>
     </el-dialog>
@@ -363,25 +363,25 @@
     <!-- Quick Create Person Dialog -->
     <el-dialog
       v-model="showCreatePersonDialog"
-      title="Thêm người liên hệ mới"
+      title="Add New Contact"
       width="440px"
       append-to-body
     >
       <el-form ref="personFormRef" :model="personForm" :rules="personRules" label-position="top">
-        <el-form-item label="Họ và tên" prop="name">
-          <el-input v-model="personForm.name" placeholder="Ví dụ: Nguyễn Văn An, Bạn Nam..." />
+        <el-form-item label="Full Name" prop="name">
+          <el-input v-model="personForm.name" placeholder="e.g., John Doe, Alex..." />
         </el-form-item>
-        <el-form-item label="Số điện thoại" prop="phone">
-          <el-input v-model="personForm.phone" placeholder="Ví dụ: 0912345678 (tùy chọn)" />
+        <el-form-item label="Phone Number" prop="phone">
+          <el-input v-model="personForm.phone" placeholder="e.g., +84 912 345 678 (optional)" />
         </el-form-item>
-        <el-form-item label="Ghi chú" prop="note">
-          <el-input v-model="personForm.note" placeholder="Ví dụ: Bạn đại học, đồng nghiệp..." />
+        <el-form-item label="Note" prop="note">
+          <el-input v-model="personForm.note" placeholder="e.g., College friend, colleague..." />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showCreatePersonDialog = false">Hủy</el-button>
+        <el-button @click="showCreatePersonDialog = false">Cancel</el-button>
         <el-button type="primary" :loading="personStore.loading" @click="handleCreatePerson">
-          Lưu người liên hệ
+          Save Contact
         </el-button>
       </template>
     </el-dialog>
@@ -389,29 +389,29 @@
     <!-- Person Management Dialog -->
     <el-dialog
       v-model="showPersonManagement"
-      title="Danh bạ người liên hệ"
+      title="Contacts"
       width="620px"
       append-to-body
     >
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <span style="color: var(--app-text-muted); font-size: 14px;">Quản lý những người liên quan trong sổ nợ & chi tiêu</span>
+        <span style="color: var(--app-text-muted); font-size: 14px;">Manage contacts for debts & shared expenses</span>
         <el-button type="primary" size="small" :icon="Plus" @click="showCreatePersonDialog = true">
-          Thêm người mới
+          Add Contact
         </el-button>
       </div>
 
-      <el-table :data="personStore.persons" style="width: 100%" max-height="350" empty-text="Chưa có người liên hệ nào">
-        <el-table-column label="Họ và tên" prop="name" min-width="150">
+      <el-table :data="personStore.persons" style="width: 100%" max-height="350" empty-text="No contacts yet">
+        <el-table-column label="Full Name" prop="name" min-width="150">
           <template #default="{ row }">
             <strong>{{ row.name }}</strong>
           </template>
         </el-table-column>
-        <el-table-column label="Số điện thoại" prop="phone" width="140">
+        <el-table-column label="Phone" prop="phone" width="140">
           <template #default="{ row }">
             {{ row.phone || '—' }}
           </template>
         </el-table-column>
-        <el-table-column label="Ghi chú" prop="note" min-width="160">
+        <el-table-column label="Note" prop="note" min-width="160">
           <template #default="{ row }">
             <span style="color: var(--app-text-muted);">{{ row.note || '—' }}</span>
           </template>
@@ -419,7 +419,7 @@
       </el-table>
 
       <template #footer>
-        <el-button @click="showPersonManagement = false">Đóng</el-button>
+        <el-button @click="showPersonManagement = false">Close</el-button>
       </template>
     </el-dialog>
 
@@ -487,7 +487,7 @@ const createRules: FormRules = {
     {
       validator: (_rule, val, callback) => {
         if ((!val || val.length === 0) && !newDebtForm.personId) {
-          callback(new Error('Vui lòng chọn ít nhất một người liên quan'))
+          callback(new Error('Please select at least one contact'))
         } else {
           callback()
         }
@@ -495,8 +495,8 @@ const createRules: FormRules = {
       trigger: 'change'
     }
   ],
-  principalAmount: [{ required: true, message: 'Vui lòng nhập số tiền gốc', trigger: 'blur' }],
-  description: [{ required: true, message: 'Vui lòng nhập mô tả', trigger: 'blur' }]
+  principalAmount: [{ required: true, message: 'Please enter principal amount', trigger: 'blur' }],
+  description: [{ required: true, message: 'Please enter a description', trigger: 'blur' }]
 }
 
 const filteredDebts = computed(() => {
@@ -574,7 +574,7 @@ async function handleCreateDebt() {
       }
 
       if (targetPersonIds.length === 0) {
-        ElMessage.error('Vui lòng chọn ít nhất một người liên quan')
+        ElMessage.error('Please select at least one contact')
         return
       }
 
@@ -588,7 +588,7 @@ async function handleCreateDebt() {
             description: newDebtForm.description
           })
         }
-        ElMessage.success(`Đã tạo thành công ${targetPersonIds.length} khoản nợ`)
+        ElMessage.success(`Created ${targetPersonIds.length} debt(s) successfully`)
         showCreateDialog.value = false
         newDebtForm.personIds = []
         newDebtForm.personId = ''
@@ -611,7 +611,7 @@ const personForm = reactive({
   note: ''
 })
 const personRules: FormRules = {
-  name: [{ required: true, message: 'Vui lòng nhập họ và tên', trigger: 'blur' }]
+  name: [{ required: true, message: 'Please enter full name', trigger: 'blur' }]
 }
 
 async function handleCreatePerson() {

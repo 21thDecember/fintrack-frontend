@@ -2,26 +2,26 @@
   <div class="transaction-list-view">
     <!-- 1. Clean Header -->
     <header class="tx-header">
-      <h1 class="tx-title">Giao dịch</h1>
+      <h1 class="tx-title">Transactions</h1>
       <router-link to="/transactions/create">
-        <el-button type="primary" :icon="Plus">Ghi nhận giao dịch</el-button>
+        <el-button type="primary" :icon="Plus">Add Transaction</el-button>
       </router-link>
     </header>
 
     <!-- 2. Compact Inline Summary -->
     <div class="tx-inline-summary">
       <div class="tx-stat">
-        <span class="tx-stat-label">Thu</span>
+        <span class="tx-stat-label">Income</span>
         <strong class="tx-stat-val text-income">+{{ formatCurrency(transactionStore.totalIn) }}</strong>
       </div>
       <span class="tx-sep" />
       <div class="tx-stat">
-        <span class="tx-stat-label">Chi</span>
+        <span class="tx-stat-label">Expense</span>
         <strong class="tx-stat-val text-expense">-{{ formatCurrency(transactionStore.totalOut) }}</strong>
       </div>
       <span class="tx-sep" />
       <div class="tx-stat">
-        <span class="tx-stat-label">Chênh lệch</span>
+        <span class="tx-stat-label">Net</span>
         <strong
           class="tx-stat-val"
           :class="transactionStore.balanceDiff >= 0 ? 'text-income' : 'text-expense'"
@@ -37,7 +37,7 @@
         <div class="filter-item search-item">
           <el-input
             v-model="searchQuery"
-            placeholder="Tìm giao dịch..."
+            placeholder="Search transactions..."
             :prefix-icon="Search"
             clearable
             @input="handleSearch"
@@ -49,8 +49,8 @@
             v-model="dateRange"
             type="daterange"
             range-separator="-"
-            start-placeholder="Từ ngày"
-            end-placeholder="Đến ngày"
+            start-placeholder="Start date"
+            end-placeholder="End date"
             format="DD/MM/YYYY"
             value-format="YYYY-MM-DD"
             :shortcuts="dateShortcuts"
@@ -64,7 +64,7 @@
             plain
             @click="showAdvancedFilters = !showAdvancedFilters"
           >
-            Bộ lọc
+            Filters
             <span v-if="activeFilterCount > 0" class="ml-1">({{ activeFilterCount }})</span>
           </el-button>
           <el-button
@@ -74,7 +74,7 @@
             :icon="RefreshRight"
             @click="handleResetFilters"
           >
-            Đặt lại
+            Reset
           </el-button>
         </div>
       </div>
@@ -83,7 +83,7 @@
       <div v-if="showAdvancedFilters" class="filter-row facet-row">
         <el-select
           v-model="selectedAccount"
-          placeholder="Tài khoản"
+          placeholder="Account"
           clearable
           size="small"
           @change="handleFilterChange"
@@ -98,7 +98,7 @@
 
         <el-select
           v-model="selectedCategory"
-          placeholder="Danh mục"
+          placeholder="Category"
           clearable
           size="small"
           @change="handleFilterChange"
@@ -113,42 +113,42 @@
 
         <el-select
           v-model="selectedSource"
-          placeholder="Nguồn"
+          placeholder="Source"
           clearable
           size="small"
           @change="handleFilterChange"
         >
-          <el-option label="Ngân hàng (Bank)" value="BANK" />
-          <el-option label="Thủ công (Manual)" value="MANUAL" />
-          <el-option label="Hệ thống (System)" value="SYSTEM" />
+          <el-option label="Bank" value="BANK" />
+          <el-option label="Manual" value="MANUAL" />
+          <el-option label="System" value="SYSTEM" />
         </el-select>
 
         <el-select
           v-model="selectedStatus"
-          placeholder="Phân loại"
+          placeholder="Status"
           clearable
           size="small"
           @change="handleFilterChange"
         >
-          <el-option label="Chưa phân loại" value="UNCLASSIFIED" />
-          <el-option label="Đã phân loại" value="CLASSIFIED" />
+          <el-option label="Unclassified" value="UNCLASSIFIED" />
+          <el-option label="Classified" value="CLASSIFIED" />
         </el-select>
 
         <el-select
           v-model="selectedReasonableness"
-          placeholder="Đánh giá"
+          placeholder="Rating"
           clearable
           size="small"
           @change="handleFilterChange"
         >
-          <el-option label="Hợp lí" value="REASONABLE">
-            <span class="r-menu-item reasonable"><span class="r-dot"></span>Hợp lí</span>
+          <el-option label="Reasonable" value="REASONABLE">
+            <span class="r-menu-item reasonable"><span class="r-dot"></span>Reasonable</span>
           </el-option>
-          <el-option label="Bình thường" value="NORMAL">
-            <span class="r-menu-item normal"><span class="r-dot"></span>Bình thường</span>
+          <el-option label="Normal" value="NORMAL">
+            <span class="r-menu-item normal"><span class="r-dot"></span>Normal</span>
           </el-option>
-          <el-option label="Không hợp lí" value="UNREASONABLE">
-            <span class="r-menu-item unreasonable"><span class="r-dot"></span>Không hợp lí</span>
+          <el-option label="Unreasonable" value="UNREASONABLE">
+            <span class="r-menu-item unreasonable"><span class="r-dot"></span>Unreasonable</span>
           </el-option>
         </el-select>
       </div>
@@ -162,9 +162,9 @@
           v-loading="transactionStore.loading"
           :data="transactionStore.transactions"
           style="width: 100%"
-          empty-text="Không tìm thấy giao dịch nào phù hợp"
+          empty-text="No matching transactions found"
         >
-          <el-table-column label="Ngày & Giờ" width="160">
+          <el-table-column label="Date & Time" width="160">
             <template #default="{ row }">
               <div class="date-cell">
                 <span class="date-main">{{ formatDate(row.transactionDate) }}</span>
@@ -173,16 +173,16 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Nội dung mô tả" min-width="220">
+          <el-table-column label="Description" min-width="220">
             <template #default="{ row }">
               <div class="desc-cell">
                 <span class="desc-title font-semibold">{{ row.description || row.originalDescription }}</span>
                 <span v-if="row.originalDescription && row.description !== row.originalDescription" class="desc-original text-xs text-muted">
-                  Gốc: {{ row.originalDescription }}
+                  Original: {{ row.originalDescription }}
                 </span>
                 <div class="tag-row">
                   <el-tag size="small" :type="row.source === 'BANK' ? 'primary' : 'info'" effect="plain">
-                    {{ row.source === 'BANK' ? 'Ngân hàng' : 'Thủ công' }}
+                    {{ row.source === 'BANK' ? 'Bank' : 'Manual' }}
                   </el-tag>
                   <el-tag
                     v-if="row.type && row.type !== 'EXPENSE' && row.type !== 'INCOME'"
@@ -196,7 +196,7 @@
                     👤 {{ row.personName }}
                   </el-tag>
                   <el-tag v-if="row.allocations && row.allocations.length > 0" size="small" type="warning" effect="light">
-                    ⚡ Chia tiền ({{ row.allocations.length }} người)
+                    ⚡ Split ({{ row.allocations.length }} people)
                   </el-tag>
                   <el-tag
                     v-if="row.classificationStatus === 'UNCLASSIFIED'"
@@ -204,18 +204,18 @@
                     type="warning"
                     effect="light"
                   >
-                    Chưa phân loại
+                    Unclassified
                   </el-tag>
                 </div>
               </div>
             </template>
           </el-table-column>
 
-          <el-table-column label="Danh mục" width="165">
+          <el-table-column label="Category" width="165">
             <template #default="{ row }">
               <el-select
                 v-model="row.categoryId"
-                placeholder="Chọn danh mục"
+                placeholder="Select category"
                 size="small"
                 filterable
                 @change="(val: string) => handleQuickClassify(row.id, val)"
@@ -246,7 +246,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Đánh giá" width="135" align="center">
+          <el-table-column label="Rating" width="135" align="center">
             <template #default="{ row }">
               <el-dropdown
                 trigger="click"
@@ -260,28 +260,28 @@
                   <span class="r-text">
                     {{
                       row.reasonableness === 'REASONABLE'
-                        ? 'Hợp lí'
+                        ? 'Reasonable'
                         : row.reasonableness === 'NORMAL'
-                          ? 'Bình thường'
+                          ? 'Normal'
                           : row.reasonableness === 'UNREASONABLE'
-                            ? 'Không hợp lí'
-                            : 'Đánh giá'
+                            ? 'Unreasonable'
+                            : 'Rate'
                     }}
                   </span>
                 </span>
                 <template #dropdown>
                   <el-dropdown-menu>
                     <el-dropdown-item command="REASONABLE">
-                      <span class="r-menu-item reasonable"><span class="r-dot"></span>Hợp lí</span>
+                      <span class="r-menu-item reasonable"><span class="r-dot"></span>Reasonable</span>
                     </el-dropdown-item>
                     <el-dropdown-item command="NORMAL">
-                      <span class="r-menu-item normal"><span class="r-dot"></span>Bình thường</span>
+                      <span class="r-menu-item normal"><span class="r-dot"></span>Normal</span>
                     </el-dropdown-item>
                     <el-dropdown-item command="UNREASONABLE">
-                      <span class="r-menu-item unreasonable"><span class="r-dot"></span>Không hợp lí</span>
+                      <span class="r-menu-item unreasonable"><span class="r-dot"></span>Unreasonable</span>
                     </el-dropdown-item>
                     <el-dropdown-item v-if="row.reasonableness" divided command="CLEAR">
-                      <span class="text-xs text-gray-400">Bỏ đánh giá</span>
+                      <span class="text-xs text-gray-400">Clear rating</span>
                     </el-dropdown-item>
                   </el-dropdown-menu>
                 </template>
@@ -289,17 +289,17 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Tài khoản" width="150">
+          <el-table-column label="Account" width="150">
             <template #default="{ row }">
-              <span class="text-sm">{{ row.account?.name || row.accountName || 'Tài khoản' }}</span>
+              <span class="text-sm">{{ row.account?.name || row.accountName || 'Account' }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column label="Ghi chú thêm" min-width="190">
+          <el-table-column label="Note" min-width="190">
             <template #default="{ row }">
               <el-input
                 v-model="row.note"
-                placeholder="Thêm ghi chú..."
+                placeholder="Add note..."
                 size="small"
                 clearable
                 @focus="handleFocusNote(row)"
@@ -314,7 +314,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Số tiền" width="160" align="right">
+          <el-table-column label="Amount" width="160" align="right">
             <template #default="{ row }">
               <AmountDisplay
                 :amount="row.amount"
@@ -324,7 +324,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Thao tác" width="110" align="center">
+          <el-table-column label="Actions" width="110" align="center">
             <template #default="{ row }">
               <el-button
                 type="primary"
@@ -332,16 +332,16 @@
                 size="small"
                 @click="router.push(`/transactions/${row.id}`)"
               >
-                Sửa
+                Edit
               </el-button>
               <el-popconfirm
-                title="Bạn có chắc muốn xóa giao dịch này?"
-                confirm-button-text="Xóa"
-                cancel-button-text="Hủy"
+                title="Are you sure you want to delete this transaction?"
+                confirm-button-text="Delete"
+                cancel-button-text="Cancel"
                 @confirm="handleDelete(row.id)"
               >
                 <template #reference>
-                  <el-button type="danger" link size="small">Xóa</el-button>
+                  <el-button type="danger" link size="small">Delete</el-button>
                 </template>
               </el-popconfirm>
             </template>
@@ -352,7 +352,7 @@
       <!-- Mobile Card List -->
       <div v-else class="mobile-cards-list">
         <div v-if="transactionStore.transactions.length === 0" class="empty-state">
-          <el-empty description="Không có giao dịch nào" />
+          <el-empty description="No transactions found" />
         </div>
         <TransactionCard
           v-for="tx in transactionStore.transactions"
@@ -428,7 +428,7 @@ const showAdvancedFilters = ref(false)
 
 const dateShortcuts = [
   {
-    text: 'Hôm nay',
+    text: 'Today',
     value: () => {
       const end = new Date()
       const start = new Date()
@@ -436,7 +436,7 @@ const dateShortcuts = [
     },
   },
   {
-    text: '7 ngày qua',
+    text: 'Last 7 days',
     value: () => {
       const end = new Date()
       const start = new Date()
@@ -445,7 +445,7 @@ const dateShortcuts = [
     },
   },
   {
-    text: '30 ngày qua',
+    text: 'Last 30 days',
     value: () => {
       const end = new Date()
       const start = new Date()
@@ -454,7 +454,7 @@ const dateShortcuts = [
     },
   },
   {
-    text: 'Tháng này',
+    text: 'This month',
     value: () => {
       const now = new Date()
       const start = new Date(now.getFullYear(), now.getMonth(), 1)
@@ -463,7 +463,7 @@ const dateShortcuts = [
     },
   },
   {
-    text: 'Tháng trước',
+    text: 'Last month',
     value: () => {
       const now = new Date()
       const start = new Date(now.getFullYear(), now.getMonth() - 1, 1)

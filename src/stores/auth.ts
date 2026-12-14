@@ -47,11 +47,11 @@ export const useAuthStore = defineStore('auth', () => {
       localStorage.setItem('token', response.token)
       localStorage.setItem('user', JSON.stringify(userObj))
       
-      ElMessage.success(`Xin chào, ${userObj.fullName || userObj.username}!`)
+      ElMessage.success(`Welcome, ${userObj.fullName || userObj.username}!`)
       await router.push('/dashboard')
     } catch (err: any) {
       console.error('Login error:', err)
-      ElMessage.error(err.response?.data?.message || 'Đăng nhập không thành công, vui lòng kiểm tra lại!')
+      ElMessage.error(err.response?.data?.message || 'Sign in failed. Please check your credentials and try again.')
       throw err
     } finally {
       loading.value = false
@@ -73,7 +73,7 @@ export const useAuthStore = defineStore('auth', () => {
       token.value = null
       user.value = null
       clearAuthSession()
-      ElMessage.info('Đã đăng xuất thành công.')
+      ElMessage.info('Signed out successfully.')
       router.push('/login')
     }
   }

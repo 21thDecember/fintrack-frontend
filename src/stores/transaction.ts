@@ -94,7 +94,7 @@ export const useTransactionStore = defineStore('transaction', () => {
       const created = await transactionApi.createTransaction(data)
       transactions.value.unshift(created)
       totalElements.value++
-      ElMessage.success('Đã ghi nhận giao dịch mới!')
+      ElMessage.success('Transaction recorded!')
       return created
     } catch (err) {
       console.error('Failed to create transaction', err)
@@ -110,7 +110,7 @@ export const useTransactionStore = defineStore('transaction', () => {
       const updated = await transactionApi.updateTransaction(id, data)
       const idx = transactions.value.findIndex(t => t.id === id)
       if (idx !== -1) transactions.value[idx] = updated
-      ElMessage.success('Đã cập nhật thông tin giao dịch')
+      ElMessage.success('Transaction updated')
       return updated
     } catch (err) {
       console.error('Failed to update transaction', err)
@@ -125,7 +125,7 @@ export const useTransactionStore = defineStore('transaction', () => {
       const updated = await transactionApi.updateClassification(id, categoryId, 'CLASSIFIED')
       const idx = transactions.value.findIndex(t => t.id === id)
       if (idx !== -1) transactions.value[idx] = updated
-      ElMessage.success('Đã gắn danh mục cho giao dịch!')
+      ElMessage.success('Transaction categorized!')
       return updated
     } catch (err) {
       console.error('Failed to classify transaction', err)
@@ -143,11 +143,11 @@ export const useTransactionStore = defineStore('transaction', () => {
           note: updated.note
         }
       }
-      ElMessage.success('Đã cập nhật ghi chú!')
+      ElMessage.success('Note updated!')
       return updated
     } catch (err) {
       console.error('Failed to update note', err)
-      ElMessage.error('Không thể cập nhật ghi chú')
+      ElMessage.error('Failed to update note')
       throw err
     }
   }
@@ -162,11 +162,11 @@ export const useTransactionStore = defineStore('transaction', () => {
           reasonableness: updated.reasonableness
         }
       }
-      ElMessage.success('Đã cập nhật đánh giá!')
+      ElMessage.success('Rating updated!')
       return updated
     } catch (err) {
       console.error('Failed to update reasonableness', err)
-      ElMessage.error('Không thể cập nhật đánh giá')
+      ElMessage.error('Failed to update rating')
       throw err
     }
   }
@@ -177,7 +177,7 @@ export const useTransactionStore = defineStore('transaction', () => {
       await transactionApi.deleteTransaction(id)
       transactions.value = transactions.value.filter(t => t.id !== id)
       totalElements.value = Math.max(0, totalElements.value - 1)
-      ElMessage.success('Đã xóa giao dịch')
+      ElMessage.success('Transaction deleted')
     } catch (err) {
       console.error('Failed to delete transaction', err)
       throw err

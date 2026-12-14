@@ -1,26 +1,26 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="`Ghi nhận thanh toán: ${debt?.personName}`"
+    :title="`Record Payment: ${debt?.personName}`"
     width="480px"
     destroy-on-close
     append-to-body
   >
     <div v-if="debt" class="debt-quick-info">
       <div class="info-row">
-        <span>Loại nợ:</span>
+        <span>Debt type:</span>
         <el-tag :type="debt.type === 'RECEIVABLE' ? 'success' : 'danger'" size="small">
-          {{ debt.type === 'RECEIVABLE' ? 'Phải thu' : 'Phải trả' }}
+          {{ debt.type === 'RECEIVABLE' ? 'Receivable' : 'Payable' }}
         </el-tag>
       </div>
       <div class="info-row">
-        <span>Còn lại phải thanh toán:</span>
+        <span>Remaining balance:</span>
         <strong class="text-income">{{ formatCurrency(debt.remainingAmount) }}</strong>
       </div>
     </div>
 
     <el-form ref="formRef" :model="form" :rules="rules" label-position="top" novalidate>
-      <el-form-item label="Số tiền thanh toán" prop="amount">
+      <el-form-item label="Payment Amount" prop="amount">
         <el-input-number
           v-model="form.amount"
           :min="1000"
@@ -31,7 +31,7 @@
         />
         <div class="quick-amount-buttons">
           <el-button size="small" text @click="form.amount = debt?.remainingAmount || 0">
-            Toàn bộ còn lại ({{ formatCurrency(debt?.remainingAmount) }})
+            Full remaining ({{ formatCurrency(debt?.remainingAmount) }})
           </el-button>
           <el-button
             v-if="debt && debt.remainingAmount > 1000000"
@@ -44,8 +44,8 @@
         </div>
       </el-form-item>
 
-      <el-form-item label="Tài khoản giao dịch" prop="accountId">
-        <el-select v-model="form.accountId" placeholder="Chọn tài khoản biến động tiền" style="width: 100%">
+      <el-form-item label="Account" prop="accountId">
+        <el-select v-model="form.accountId" placeholder="Select account" style="width: 100%">
           <el-option
             v-for="acc in accountStore.activeAccounts"
             :key="acc.id"
@@ -55,30 +55,30 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="Ngày thanh toán" prop="paymentDate">
+      <el-form-item label="Payment Date" prop="paymentDate">
         <el-date-picker
           v-model="form.paymentDate"
           type="datetime"
-          placeholder="Chọn ngày giờ"
+          placeholder="Select date & time"
           style="width: 100%"
         />
       </el-form-item>
 
-      <el-form-item label="Ghi chú">
+      <el-form-item label="Note">
         <el-input
           v-model="form.note"
           type="textarea"
           :rows="2"
-          placeholder="Ghi chú thêm (ví dụ: Chuyển khoản VCB đợt 2...)"
+          placeholder="Optional note (e.g., Bank transfer installment 2...)"
         />
       </el-form-item>
     </el-form>
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">Hủy</el-button>
+        <el-button @click="visible = false">Cancel</el-button>
         <el-button type="primary" :loading="loading" @click="submitPayment">
-          Xác nhận thanh toán
+          Confirm Payment
         </el-button>
       </div>
     </template>
@@ -132,13 +132,13 @@ const form = reactive({
 
 const rules: FormRules = {
   amount: [
-    { required: true, message: 'Vui lòng nhập số tiền', trigger: 'blur' },
+    { required: true, message: 'Please enter an amount', trigger: 'blur' },
     {
       validator: (_rule, val, callback) => {
         if (!val || val <= 0) {
-          callback(new Error('Số tiền phải lớn hơn 0'))
+          callback(new Error('Amount must be greater than 0'))
         } else if (props.debt && val > props.debt.remainingAmount) {
-          callback(new Error('Số tiền không được vượt quá số còn lại'))
+          callback(new Error('Amount cannot exceed remaining balance'))
         } else {
           callback()
         }
@@ -146,8 +146,8 @@ const rules: FormRules = {
       trigger: 'blur'
     }
   ],
-  accountId: [{ required: true, message: 'Vui lòng chọn tài khoản giao dịch', trigger: 'change' }],
-  paymentDate: [{ required: true, message: 'Vui lòng chọn ngày thanh toán', trigger: 'change' }]
+  accountId: [{ required: true, message: 'Please select an account', trigger: 'change' }],
+  paymentDate: [{ required: true, message: 'Please select a payment date', trigger: 'change' }]
 }
 
 async function submitPayment() {
@@ -165,7 +165,7 @@ async function submitPayment() {
         emit('success')
         visible.value = false
       } catch (err) {
-        ElMessage.error('Có lỗi xảy ra khi ghi nhận thanh toán')
+        ElMessage.error('Failed to record payment')
       } finally {
         loading.value = false
       }

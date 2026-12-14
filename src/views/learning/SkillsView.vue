@@ -2,12 +2,12 @@
   <div class="skills-page">
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
-      title="Kỹ năng & Năng lực"
-      subtitle="Theo dõi các kỹ năng chuyên môn, ngoại ngữ và kỹ năng mềm đang phát triển theo 5 cấp độ."
+      title="Skills & Competencies"
+      subtitle="Track your technical, language, and soft skills across 5 proficiency levels."
     >
       <template #action>
         <el-button type="primary" round size="default" :icon="Plus" @click="openCreateModal">
-          Thêm kỹ năng
+          Add Skill
         </el-button>
       </template>
     </LearningSubNav>
@@ -16,19 +16,19 @@
     <div class="filter-card">
       <div class="category-tabs-wrap">
         <el-radio-group v-model="selectedCategory" size="default" @change="handleFilterChange">
-          <el-radio-button :value="''">Tất cả</el-radio-button>
-          <el-radio-button value="TECHNICAL">Kỹ thuật</el-radio-button>
-          <el-radio-button value="LANGUAGE">Ngoại ngữ</el-radio-button>
-          <el-radio-button value="SOFT_SKILL">Kỹ năng mềm</el-radio-button>
-          <el-radio-button value="PERSONAL">Cá nhân</el-radio-button>
-          <el-radio-button value="OTHER">Khác</el-radio-button>
+          <el-radio-button :value="''">All</el-radio-button>
+          <el-radio-button value="TECHNICAL">Technical</el-radio-button>
+          <el-radio-button value="LANGUAGE">Languages</el-radio-button>
+          <el-radio-button value="SOFT_SKILL">Soft Skills</el-radio-button>
+          <el-radio-button value="PERSONAL">Personal</el-radio-button>
+          <el-radio-button value="OTHER">Other</el-radio-button>
         </el-radio-group>
       </div>
 
       <div class="search-inputs">
         <el-input
           v-model="searchKeyword"
-          placeholder="Tìm kỹ năng..."
+          placeholder="Search skills..."
           clearable
           style="width: 240px"
           @input="handleFilterChange"
@@ -43,8 +43,8 @@
     <!-- Skills Grid -->
     <div v-loading="loading" class="skills-grid">
       <div v-if="!skills.length" class="empty-state">
-        <el-empty description="Chưa có kỹ năng nào trong danh mục này">
-          <el-button type="primary" round @click="openCreateModal">Thêm kỹ năng mới</el-button>
+        <el-empty description="No skills found in this category">
+          <el-button type="primary" round @click="openCreateModal">Add New Skill</el-button>
         </el-empty>
       </div>
 
@@ -66,9 +66,9 @@
             </el-button>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="edit">Chỉnh sửa</el-dropdown-item>
-                <el-dropdown-item command="history">Xem lịch sử tiến bộ</el-dropdown-item>
-                <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Xóa kỹ năng</el-dropdown-item>
+                <el-dropdown-item command="edit">Edit</el-dropdown-item>
+                <el-dropdown-item command="history">View Progress History</el-dropdown-item>
+                <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Delete Skill</el-dropdown-item>
               </el-dropdown-menu>
             </template>
           </el-dropdown>
@@ -95,7 +95,7 @@
 
           <!-- Target Progress -->
           <div v-if="s.targetLevel" class="target-prog-row">
-            <span>Mục tiêu hướng tới: <strong>Level {{ s.targetLevel }} ({{ getLevelTitle(s.targetLevel) }})</strong></span>
+            <span>Target Level: <strong>Level {{ s.targetLevel }} ({{ getLevelTitle(s.targetLevel) }})</strong></span>
             <el-progress
               :percentage="Math.min(100, Math.round((s.currentLevel / s.targetLevel) * 100))"
               :show-text="false"
@@ -109,7 +109,7 @@
         <div class="meta-row">
           <div class="meta-item">
             <el-icon><Timer /></el-icon>
-            <span>{{ formatDuration(s.totalDurationMinutes) }} thực hành</span>
+            <span>{{ formatDuration(s.totalDurationMinutes) }} practiced</span>
           </div>
           <div class="meta-item goal-badge" v-if="s.goalTitle">
             <el-tag size="small" type="warning" effect="plain" round>
@@ -121,10 +121,10 @@
         <!-- Actions -->
         <div class="card-footer-actions">
           <el-button size="small" type="warning" plain round @click="openLevelModal(s)">
-            Điều chỉnh Level
+            Adjust Level
           </el-button>
           <el-button size="small" round @click="openHistoryDrawer(s)">
-            Lịch sử
+            History
           </el-button>
         </div>
       </div>
@@ -133,44 +133,44 @@
     <!-- Create / Edit Skill Dialog -->
     <el-dialog
       v-model="showSkillDialog"
-      :title="isEditMode ? 'Chỉnh sửa kỹ năng' : 'Thêm kỹ năng mới'"
+      :title="isEditMode ? 'Edit Skill' : 'Add New Skill'"
       width="500px"
       destroy-on-close
     >
       <el-form :model="skillForm" label-position="top">
-        <el-form-item label="Tên kỹ năng" required>
-          <el-input v-model="skillForm.name" placeholder="VD: Java, Spring Boot, English Speaking, Thuyết trình..." />
+        <el-form-item label="Skill Name" required>
+          <el-input v-model="skillForm.name" placeholder="e.g. Java, Spring Boot, English Speaking, Presentation..." />
         </el-form-item>
 
         <div class="form-row-2">
-          <el-form-item label="Phân nhóm">
+          <el-form-item label="Category">
             <el-select v-model="skillForm.category" style="width: 100%">
-              <el-option label="Kỹ thuật & Công nghệ" value="TECHNICAL" />
-              <el-option label="Ngoại ngữ" value="LANGUAGE" />
-              <el-option label="Kỹ năng mềm" value="SOFT_SKILL" />
-              <el-option label="Cá nhân" value="PERSONAL" />
-              <el-option label="Khác" value="OTHER" />
+              <el-option label="Technical & Engineering" value="TECHNICAL" />
+              <el-option label="Languages" value="LANGUAGE" />
+              <el-option label="Soft Skills" value="SOFT_SKILL" />
+              <el-option label="Personal" value="PERSONAL" />
+              <el-option label="Other" value="OTHER" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Mục tiêu liên kết (Goal)">
-            <el-select v-model="skillForm.goalId" placeholder="Chọn mục tiêu (nếu có)" clearable filterable style="width: 100%">
+          <el-form-item label="Linked Goal">
+            <el-select v-model="skillForm.goalId" placeholder="Select goal (optional)" clearable filterable style="width: 100%">
               <el-option v-for="g in goalOptions" :key="g.id" :label="g.title" :value="g.id" />
             </el-select>
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Trình độ hiện tại (1 - 5)" required>
+          <el-form-item label="Current Level (1 - 5)" required>
             <el-select v-model="skillForm.currentLevel" style="width: 100%">
-              <el-option :value="1" label="1 - Beginner (Mới bắt đầu)" />
-              <el-option :value="2" label="2 - Basic (Cơ bản)" />
-              <el-option :value="3" label="3 - Intermediate (Độc lập/Khá)" />
-              <el-option :value="4" label="4 - Advanced (Thành thạo/Tốt)" />
-              <el-option :value="5" label="5 - Expert (Chuyên gia/Xuất sắc)" />
+              <el-option :value="1" label="1 - Beginner" />
+              <el-option :value="2" label="2 - Basic" />
+              <el-option :value="3" label="3 - Intermediate" />
+              <el-option :value="4" label="4 - Advanced" />
+              <el-option :value="5" label="5 - Expert" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Trình độ mục tiêu (1 - 5)">
-            <el-select v-model="skillForm.targetLevel" clearable placeholder="Chưa đặt mục tiêu" style="width: 100%">
+          <el-form-item label="Target Level (1 - 5)">
+            <el-select v-model="skillForm.targetLevel" clearable placeholder="Not set" style="width: 100%">
               <el-option :value="1" label="1 - Beginner" />
               <el-option :value="2" label="2 - Basic" />
               <el-option :value="3" label="3 - Intermediate" />
@@ -180,21 +180,21 @@
           </el-form-item>
         </div>
 
-        <el-form-item label="Mô tả kỹ năng">
+        <el-form-item label="Skill Description">
           <el-input
             v-model="skillForm.description"
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 5 }"
-            placeholder="Mục đích rèn luyện hoặc phạm vi áp dụng..."
+            placeholder="Learning purpose or scope of application..."
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showSkillDialog = false">Hủy</el-button>
+          <el-button @click="showSkillDialog = false">Cancel</el-button>
           <el-button type="primary" :loading="savingSkill" @click="saveSkill">
-            {{ isEditMode ? 'Lưu thay đổi' : 'Tạo kỹ năng' }}
+            {{ isEditMode ? 'Save Changes' : 'Create Skill' }}
           </el-button>
         </span>
       </template>
@@ -203,41 +203,41 @@
     <!-- Adjust Level Dialog -->
     <el-dialog
       v-model="showLevelDialog"
-      title="Điều chỉnh cấp độ kỹ năng"
+      title="Adjust Skill Level"
       width="440px"
       destroy-on-close
     >
       <div v-if="selectedSkillForLevel" class="level-dialog-content">
         <h4 class="dialog-skill-title">{{ selectedSkillForLevel.name }}</h4>
         <p class="current-level-p">
-          Cấp độ hiện tại: <strong>Level {{ selectedSkillForLevel.currentLevel }} - {{ getLevelTitle(selectedSkillForLevel.currentLevel) }}</strong>
+          Current level: <strong>Level {{ selectedSkillForLevel.currentLevel }} - {{ getLevelTitle(selectedSkillForLevel.currentLevel) }}</strong>
         </p>
 
         <div class="form-item">
-          <label>Cấp độ mới (1 - 5):</label>
+          <label>New Level (1 - 5):</label>
           <el-select v-model="newLevelValue" style="width: 100%">
-            <el-option :value="1" label="Level 1 - Beginner (Mới bắt đầu)" />
-            <el-option :value="2" label="Level 2 - Basic (Cơ bản)" />
-            <el-option :value="3" label="Level 3 - Intermediate (Khá / Độc lập)" />
-            <el-option :value="4" label="Level 4 - Advanced (Thành thạo / Tốt)" />
-            <el-option :value="5" label="Level 5 - Expert (Chuyên gia / Xuất sắc)" />
+            <el-option :value="1" label="Level 1 - Beginner" />
+            <el-option :value="2" label="Level 2 - Basic" />
+            <el-option :value="3" label="Level 3 - Intermediate" />
+            <el-option :value="4" label="Level 4 - Advanced" />
+            <el-option :value="5" label="Level 5 - Expert" />
           </el-select>
         </div>
 
         <div class="form-item" style="margin-top: 14px">
-          <label>Ghi chú lý do thay đổi (Tùy chọn):</label>
+          <label>Reason / Note (Optional):</label>
           <el-input
             v-model="levelChangeNote"
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 4 }"
-            placeholder="VD: Đã hoàn thành khóa học, tự làm được project thực tế..."
+            placeholder="e.g. Completed the course, built a real-world project..."
           />
         </div>
       </div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showLevelDialog = false">Hủy</el-button>
-          <el-button type="warning" :loading="savingLevel" @click="saveLevelAdjustment">Cập nhật Level</el-button>
+          <el-button @click="showLevelDialog = false">Cancel</el-button>
+          <el-button type="warning" :loading="savingLevel" @click="saveLevelAdjustment">Update Level</el-button>
         </span>
       </template>
     </el-dialog>
@@ -245,13 +245,13 @@
     <!-- Skill Evolution History Drawer -->
     <el-drawer
       v-model="showHistoryDrawer"
-      title="Lịch sử phát triển kỹ năng"
+      title="Skill Progress History"
       size="420px"
       destroy-on-close
     >
       <div v-if="selectedSkillForHistory" class="history-drawer-content">
         <h3 class="drawer-skill-name">{{ selectedSkillForHistory.name }}</h3>
-        <p class="drawer-skill-desc">{{ selectedSkillForHistory.description || 'Chưa có mô tả' }}</p>
+        <p class="drawer-skill-desc">{{ selectedSkillForHistory.description || 'No description' }}</p>
 
         <el-divider />
 
@@ -259,7 +259,7 @@
           <el-skeleton :rows="3" animated />
         </div>
         <div v-else-if="!skillHistoryList.length" class="empty-history">
-          Chưa có bản ghi lịch sử nào.
+          No history records yet.
         </div>
         <el-timeline v-else>
           <el-timeline-item
@@ -334,12 +334,12 @@ const skillForm = ref<SkillRequest>({
 })
 
 const formatDuration = (minutes: number): string => {
-  if (!minutes || minutes <= 0) return '0p'
+  if (!minutes || minutes <= 0) return '0m'
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  if (h === 0) return `${m}p`
+  if (h === 0) return `${m}m`
   if (m === 0) return `${h}h`
-  return `${h}h ${m}p`
+  return `${h}h ${m}m`
 }
 
 const formatTime = (ts: string): string => {
@@ -366,11 +366,11 @@ const getCategoryTagType = (cat: SkillCategory): 'primary' | 'success' | 'warnin
 
 const getCategoryLabel = (cat: SkillCategory): string => {
   const map: Record<string, string> = {
-    TECHNICAL: 'Kỹ thuật',
-    LANGUAGE: 'Ngoại ngữ',
-    SOFT_SKILL: 'Kỹ năng mềm',
-    PERSONAL: 'Cá nhân',
-    OTHER: 'Khác'
+    TECHNICAL: 'Technical',
+    LANGUAGE: 'Languages',
+    SOFT_SKILL: 'Soft Skills',
+    PERSONAL: 'Personal',
+    OTHER: 'Other'
   }
   return map[cat] || cat
 }
@@ -397,7 +397,7 @@ const loadSkills = async () => {
     skills.value = res.content || []
   } catch (err) {
     console.error('Failed to load skills', err)
-    ElMessage.error('Không thể tải danh sách kỹ năng')
+    ElMessage.error('Unable to load skills')
   } finally {
     loading.value = false
   }
@@ -452,7 +452,7 @@ const openEditModal = (s: Skill) => {
 
 const saveSkill = async () => {
   if (!skillForm.value.name.trim()) {
-    ElMessage.warning('Vui lòng nhập tên kỹ năng')
+    ElMessage.warning('Please enter the skill name')
     return
   }
 
@@ -460,16 +460,16 @@ const saveSkill = async () => {
   try {
     if (isEditMode.value && editingSkillId.value) {
       await learningApi.updateSkill(editingSkillId.value, skillForm.value)
-      ElMessage.success('Cập nhật kỹ năng thành công!')
+      ElMessage.success('Skill updated!')
     } else {
       await learningApi.createSkill(skillForm.value)
-      ElMessage.success('Tạo kỹ năng thành công!')
+      ElMessage.success('Skill created!')
     }
     showSkillDialog.value = false
     await loadSkills()
   } catch (err: any) {
     console.error('Failed to save skill', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu kỹ năng')
+    ElMessage.error(err.response?.data?.message || 'Failed to save skill')
   } finally {
     savingSkill.value = false
   }
@@ -492,12 +492,12 @@ const saveLevelAdjustment = async () => {
       newLevelValue.value,
       levelChangeNote.value?.trim() || undefined
     )
-    ElMessage.success('Đã cập nhật cấp độ kỹ năng!')
+    ElMessage.success('Skill level updated!')
     showLevelDialog.value = false
     await loadSkills()
   } catch (err: any) {
     console.error('Failed to adjust level', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi cập nhật level')
+    ElMessage.error(err.response?.data?.message || 'Failed to update level')
   } finally {
     savingLevel.value = false
   }
@@ -524,16 +524,16 @@ const handleCardAction = async (command: string, s: Skill) => {
   } else if (command === 'delete') {
     try {
       await ElMessageBox.confirm(
-        `Bạn có chắc chắn muốn xóa kỹ năng "${s.name}"? Lịch sử các phiên học đã ghi sẽ được bảo lưu an toàn.`,
-        'Xác nhận xóa',
+        `Are you sure you want to delete the skill "${s.name}"? Recorded study session history will be preserved.`,
+        'Confirm Delete',
         {
-          confirmButtonText: 'Xóa',
-          cancelButtonText: 'Hủy',
+          confirmButtonText: 'Delete',
+          cancelButtonText: 'Cancel',
           type: 'warning'
         }
       )
       await learningApi.deleteSkill(s.id)
-      ElMessage.success('Đã xóa kỹ năng')
+      ElMessage.success('Skill deleted')
       await loadSkills()
     } catch {
       // User cancelled

@@ -31,7 +31,7 @@ export const useCategoryStore = defineStore('category', () => {
     try {
       const created = await categoryApi.createCategory(data)
       categories.value.push(created)
-      ElMessage.success('Đã thêm danh mục thành công')
+      ElMessage.success('Category added successfully')
       return created
     } catch (err) {
       console.error('Failed to create category', err)
@@ -47,7 +47,7 @@ export const useCategoryStore = defineStore('category', () => {
       const updated = await categoryApi.updateCategory(id, data)
       const idx = categories.value.findIndex(c => c.id === id)
       if (idx !== -1) categories.value[idx] = updated
-      ElMessage.success('Đã cập nhật danh mục')
+      ElMessage.success('Category updated')
       return updated
     } catch (err) {
       console.error('Failed to update category', err)
@@ -62,7 +62,7 @@ export const useCategoryStore = defineStore('category', () => {
       const updated = await categoryApi.toggleActive(id, isActive)
       const idx = categories.value.findIndex(c => c.id === id)
       if (idx !== -1) categories.value[idx] = updated
-      ElMessage.success(isActive ? 'Đã kích hoạt danh mục' : 'Đã ẩn danh mục')
+      ElMessage.success(isActive ? 'Category activated' : 'Category hidden')
     } catch (err) {
       console.error('Failed to toggle category active status', err)
       throw err

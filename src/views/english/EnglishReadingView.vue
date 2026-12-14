@@ -11,26 +11,26 @@
       <!-- Left: Input & History -->
       <el-card shadow="never">
         <template #header>
-          <span class="font-bold">Dán bài đọc mới</span>
+          <span class="font-bold">Add New Reading Passage</span>
         </template>
         <el-form :model="form" label-position="top">
-          <el-form-item label="Tiêu đề">
-            <el-input v-model="form.title" placeholder="VD: Microservices vs Monolith..." />
+          <el-form-item label="Title">
+            <el-input v-model="form.title" placeholder="e.g. Microservices vs Monolith..." />
           </el-form-item>
-          <el-form-item label="Mục đích đọc">
+          <el-form-item label="Reading Purpose">
             <el-select v-model="form.readingPurpose" style="width: 100%">
-              <el-option label="Đọc tổng quát (General)" value="GENERAL" />
-              <el-option label="Đọc kỹ thuật (Technical)" value="TECHNICAL" />
-              <el-option label="Đọc sâu (Intensive)" value="INTENSIVE" />
-              <el-option label="Đọc mở rộng (Extensive)" value="EXTENSIVE" />
+              <el-option label="General" value="GENERAL" />
+              <el-option label="Technical" value="TECHNICAL" />
+              <el-option label="Intensive" value="INTENSIVE" />
+              <el-option label="Extensive" value="EXTENSIVE" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Nội dung tiếng Anh">
-            <el-input v-model="form.sourceText" type="textarea" :rows="7" placeholder="Dán đoạn văn tiếng Anh vào đây..." />
+          <el-form-item label="English Text">
+            <el-input v-model="form.sourceText" type="textarea" :rows="7" placeholder="Paste the English passage here..." />
           </el-form-item>
           <div class="btn-row">
-            <el-button :loading="saving" @click="submitReading(false)">Chỉ lưu bài đọc</el-button>
-            <el-button type="primary" :loading="saving" @click="submitReading(true)">Lưu & AI Phân tích + Tạo Quiz</el-button>
+            <el-button :loading="saving" @click="submitReading(false)">Save Only</el-button>
+            <el-button type="primary" :loading="saving" @click="submitReading(true)">Save & AI Analyze + Quiz</el-button>
           </div>
         </el-form>
       </el-card>
@@ -38,29 +38,29 @@
       <!-- Right: AI Summary & Quiz -->
       <el-card shadow="never">
         <template #header>
-          <span class="font-bold">{{ selectedRecord ? selectedRecord.title : 'Kết quả phân tích & Trắc nghiệm' }}</span>
+          <span class="font-bold">{{ selectedRecord ? selectedRecord.title : 'Analysis & Quiz' }}</span>
         </template>
         <div v-if="!selectedRecord" class="text-sm text-gray-400 py-10 text-center">
-          Chọn một bài đọc bên dưới hoặc dán bài mới để AI tóm tắt & tạo câu hỏi kiểm tra đọc hiểu.
+          Select a reading below or paste a new passage for AI summary and comprehension quiz.
         </div>
         <div v-else class="analysis-box">
           <div v-if="selectedRecord.summary" class="summary-box">
-            <div class="text-xs font-bold text-blue-600 uppercase mb-1">Tóm tắt (AI Summary)</div>
+            <div class="text-xs font-bold text-blue-600 uppercase mb-1">AI Summary</div>
             <p class="text-sm leading-relaxed">{{ selectedRecord.summary }}</p>
           </div>
 
           <div v-if="parsedQuestions.length > 0" class="quiz-box mt-4">
-            <div class="text-xs font-bold text-emerald-600 uppercase mb-2">Câu hỏi đọc hiểu</div>
+            <div class="text-xs font-bold text-emerald-600 uppercase mb-2">Comprehension Questions</div>
             <div v-for="(q, idx) in parsedQuestions" :key="idx" class="q-item">
               <div class="font-semibold text-sm mb-2">{{ idx + 1 }}. {{ q.question }}</div>
               <el-radio-group v-model="userAnswers[idx]" class="q-options">
                 <el-radio v-for="(opt, oIdx) in q.options" :key="oIdx" :label="oIdx">{{ opt }}</el-radio>
               </el-radio-group>
               <div v-if="quizChecked" class="text-xs mt-1" :class="userAnswers[idx] === q.correctIndex ? 'text-emerald-600' : 'text-red-500'">
-                {{ userAnswers[idx] === q.correctIndex ? '✅ Chính xác!' : `❌ Đáp án đúng: ${q.options[q.correctIndex]}` }} — {{ q.explanation }}
+                {{ userAnswers[idx] === q.correctIndex ? '✅ Correct!' : `❌ Correct answer: ${q.options[q.correctIndex]}` }} — {{ q.explanation }}
               </div>
             </div>
-            <el-button type="success" class="mt-3" @click="quizChecked = true">Kiểm tra đáp án</el-button>
+            <el-button type="success" class="mt-3" @click="quizChecked = true">Check Answers</el-button>
           </div>
         </div>
       </el-card>
@@ -68,14 +68,14 @@
 
     <!-- Saved Reading List -->
     <el-card shadow="never">
-      <template #header><span class="font-bold">Bài đọc đã lưu</span></template>
+      <template #header><span class="font-bold">Saved Readings</span></template>
       <el-table :data="records" style="width: 100%" @row-click="selectRecord">
-        <el-table-column prop="title" label="Tiêu đề" min-width="220" />
-        <el-table-column prop="readingPurpose" label="Mục đích" width="130" />
-        <el-table-column label="Trạng thái AI" width="140">
+        <el-table-column prop="title" label="Title" min-width="220" />
+        <el-table-column prop="readingPurpose" label="Purpose" width="130" />
+        <el-table-column label="AI Status" width="140">
           <template #default="{ row }">
             <el-tag :type="row.summary ? 'success' : 'info'" size="small">
-              {{ row.summary ? 'Đã phân tích' : 'Chưa phân tích' }}
+              {{ row.summary ? 'Analyzed' : 'Not Analyzed' }}
             </el-tag>
           </template>
         </el-table-column>
@@ -125,7 +125,7 @@ function selectRecord(row: any) {
 
 async function submitReading(runAi: boolean) {
   if (!form.sourceText.trim()) {
-    ElMessage.warning('Vui lòng nhập nội dung bài đọc')
+    ElMessage.warning('Please enter the reading passage')
     return
   }
   saving.value = true
@@ -133,12 +133,12 @@ async function submitReading(runAi: boolean) {
     const res = await englishApi.analyzeReading({ ...form, runAi })
     selectedRecord.value = res
     quizChecked.value = false
-    ElMessage.success(runAi ? 'Đã lưu & phân tích bài đọc!' : 'Đã lưu bài đọc!')
+    ElMessage.success(runAi ? 'Reading saved & analyzed!' : 'Reading saved!')
     form.title = ''
     form.sourceText = ''
     loadRecords()
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Có lỗi xảy ra')
+    ElMessage.error(err.response?.data?.message || 'An error occurred')
   } finally {
     saving.value = false
   }

@@ -9,20 +9,20 @@
               <el-icon><ArrowLeft /></el-icon>
             </el-button>
           </router-link>
-          <h1 class="page-title">Lịch theo dõi Tâm trạng</h1>
+          <h1 class="page-title">Mood Calendar</h1>
         </div>
-        <p class="page-desc">Quan sát xu hướng cảm xúc, năng lượng và thấu hiểu bản thân qua từng ngày.</p>
+        <p class="page-desc">Track emotional trends, energy levels, and gain daily self-awareness.</p>
       </div>
 
       <div class="month-controls">
         <el-button circle size="small" @click="changeMonth(-1)">
           <el-icon><ArrowLeft /></el-icon>
         </el-button>
-        <span class="month-label">Tháng {{ selectedMonthYear }}</span>
+        <span class="month-label">{{ selectedMonthYear }}</span>
         <el-button circle size="small" @click="changeMonth(1)">
           <el-icon><ArrowRight /></el-icon>
         </el-button>
-        <el-button size="small" plain @click="goToCurrentMonth">Hôm nay</el-button>
+        <el-button size="small" plain @click="goToCurrentMonth">Today</el-button>
       </div>
     </div>
 
@@ -30,60 +30,60 @@
     <div class="stats-row">
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Tâm trạng trung bình</span>
+          <span class="stat-title">Average Mood</span>
           <div class="stat-icon-wrapper mood-icon">
             <span class="emoji-icon">😊</span>
           </div>
         </div>
         <div class="stat-value-group">
           <span class="stat-value">{{ moodStats?.averageMood ? moodStats.averageMood + ' / 5' : '--' }}</span>
-          <span class="stat-subtext">Thang điểm 1 - 5</span>
+          <span class="stat-subtext">Scale 1 - 5</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Năng lượng trung bình</span>
+          <span class="stat-title">Average Energy</span>
           <div class="stat-icon-wrapper energy-icon">
             <span class="emoji-icon">⚡</span>
           </div>
         </div>
         <div class="stat-value-group">
           <span class="stat-value">{{ moodStats?.averageEnergy ? moodStats.averageEnergy + ' / 5' : '--' }}</span>
-          <span class="stat-subtext">Thang điểm 1 - 5</span>
+          <span class="stat-subtext">Scale 1 - 5</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Ngày đã ghi nhận</span>
+          <span class="stat-title">Recorded Days</span>
           <div class="stat-icon-wrapper record-icon">
             <el-icon><Calendar /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ moodStats?.totalRecordedDays ?? 0 }} <small>ngày</small></span>
-          <span class="stat-subtext">Trong tháng {{ selectedMonthYear }}</span>
+          <span class="stat-value">{{ moodStats?.totalRecordedDays ?? 0 }} <small>days</small></span>
+          <span class="stat-subtext">In {{ selectedMonthYear }}</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Tâm trạng chủ đạo</span>
+          <span class="stat-title">Top Mood</span>
           <div class="stat-icon-wrapper main-mood-icon">
             <span class="emoji-icon">🎯</span>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ moodStats?.predominantMood || 'Chưa đủ' }}</span>
-          <span class="stat-subtext">Phổ biến nhất</span>
+          <span class="stat-value">{{ moodStats?.predominantMood || 'Insufficient' }}</span>
+          <span class="stat-subtext">Most frequent</span>
         </div>
       </div>
     </div>
 
     <!-- Mood Distribution Card -->
     <div class="distribution-card">
-      <h2 class="dist-title">Phân bổ tâm trạng trong tháng</h2>
+      <h2 class="dist-title">Monthly Mood Distribution</h2>
       <div class="dist-bars-grid">
         <div
           v-for="(cfg, score) in MOOD_CONFIG"
@@ -93,7 +93,7 @@
           <div class="dist-label-row">
             <span class="dist-emoji">{{ cfg.emoji }}</span>
             <span class="dist-name">{{ cfg.label }}</span>
-            <span class="dist-count">{{ getMoodCount(Number(score)) }} ngày</span>
+            <span class="dist-count">{{ getMoodCount(Number(score)) }} days</span>
           </div>
           <el-progress
             :percentage="getMoodPercentage(Number(score))"
@@ -108,7 +108,7 @@
     <!-- Calendar View -->
     <div class="calendar-card">
       <div class="calendar-week-header">
-        <span v-for="d in ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']" :key="d" class="col-head">
+        <span v-for="d in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']" :key="d" class="col-head">
           {{ d }}
         </span>
       </div>
@@ -129,14 +129,14 @@
           <template v-if="cell.date">
             <div class="cell-top">
               <span class="day-num">{{ cell.dayNum }}</span>
-              <span v-if="cell.hasJournal" class="journal-indicator" title="Có viết nhật ký">✍️</span>
+              <span v-if="cell.hasJournal" class="journal-indicator" title="Has journal entry">✍️</span>
             </div>
 
             <div class="cell-body">
-              <span v-if="cell.moodScore" class="mood-face" :title="'Tâm trạng: ' + cell.moodLabel">
+              <span v-if="cell.moodScore" class="mood-face" :title="'Mood: ' + cell.moodLabel">
                 {{ cell.moodEmoji }}
               </span>
-              <span v-if="cell.energyScore" class="energy-indicator" :title="'Năng lượng: ' + cell.energyLabel">
+              <span v-if="cell.energyScore" class="energy-indicator" :title="'Energy: ' + cell.energyLabel">
                 {{ cell.energyIcon }}
               </span>
             </div>
@@ -148,21 +148,21 @@
     <!-- Day Quick Detail Dialog -->
     <el-dialog
       v-model="detailDialogVisible"
-      :title="'Chi tiết ngày ' + selectedDayFormatted"
+      :title="'Day Details: ' + selectedDayFormatted"
       width="92%"
       class="day-detail-dialog"
     >
       <div v-if="activeCell" class="dialog-body">
         <div class="detail-section">
-          <label class="section-label">Tâm trạng:</label>
+          <label class="section-label">Mood:</label>
           <div class="current-state-badge">
-            <span class="emoji">{{ activeCell.moodEmoji || 'Chưa ghi nhận' }}</span>
-            <span class="text">{{ activeCell.moodLabel || 'Chưa chọn tâm trạng' }}</span>
+            <span class="emoji">{{ activeCell.moodEmoji || 'Not logged' }}</span>
+            <span class="text">{{ activeCell.moodLabel || 'No mood selected' }}</span>
           </div>
         </div>
 
         <div v-if="activeCell.energyScore" class="detail-section">
-          <label class="section-label">Mức năng lượng:</label>
+          <label class="section-label">Energy Level:</label>
           <div class="current-state-badge">
             <span class="emoji">{{ activeCell.energyIcon }}</span>
             <span class="text">{{ activeCell.energyLabel }}</span>
@@ -170,23 +170,23 @@
         </div>
 
         <div v-if="activeCell.note" class="detail-section">
-          <label class="section-label">Ghi chú cảm xúc:</label>
+          <label class="section-label">Mood Note:</label>
           <p class="note-box">{{ activeCell.note }}</p>
         </div>
 
         <div class="detail-section">
-          <label class="section-label">Nhật ký ngày:</label>
+          <label class="section-label">Daily Journal:</label>
           <div class="journal-status-box">
-            <span>{{ activeCell.hasJournal ? 'Đã viết nhật ký' : 'Chưa viết nhật ký cho ngày này' }}</span>
+            <span>{{ activeCell.hasJournal ? 'Journal entry written' : 'No journal entry for this day' }}</span>
           </div>
         </div>
       </div>
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="detailDialogVisible = false">Đóng</el-button>
+          <el-button @click="detailDialogVisible = false">Close</el-button>
           <el-button type="primary" @click="goToDailyJournal(activeCell?.date)">
-            {{ activeCell?.hasJournal ? 'Xem & Sửa nhật ký' : 'Viết nhật ký & Điểm danh' }}
+            {{ activeCell?.hasJournal ? 'View & Edit Journal' : 'Write Journal & Check In' }}
           </el-button>
         </div>
       </template>

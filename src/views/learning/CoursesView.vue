@@ -2,12 +2,12 @@
   <div class="courses-page">
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
-      title="Khóa học"
-      subtitle="Quản lý các khóa học đang theo đuổi, theo dõi tiến độ bài học và thời gian học tập."
+      title="Courses"
+      subtitle="Manage active courses, track lesson progress, and monitor study time."
     >
       <template #action>
         <el-button type="primary" round size="default" :icon="Plus" @click="openCreateModal">
-          Thêm khóa học
+          Add Course
         </el-button>
       </template>
     </LearningSubNav>
@@ -16,19 +16,19 @@
     <div class="filter-card">
       <div class="status-tabs-wrap">
         <el-radio-group v-model="selectedStatus" size="default" @change="handleFilterChange">
-          <el-radio-button :value="''">Tất cả</el-radio-button>
-          <el-radio-button value="IN_PROGRESS">Đang học</el-radio-button>
-          <el-radio-button value="PLANNED">Dự định</el-radio-button>
-          <el-radio-button value="COMPLETED">Đã xong</el-radio-button>
-          <el-radio-button value="PAUSED">Tạm dừng</el-radio-button>
-          <el-radio-button value="CANCELLED">Đã hủy</el-radio-button>
+          <el-radio-button :value="''">All</el-radio-button>
+          <el-radio-button value="IN_PROGRESS">In Progress</el-radio-button>
+          <el-radio-button value="PLANNED">Planned</el-radio-button>
+          <el-radio-button value="COMPLETED">Completed</el-radio-button>
+          <el-radio-button value="PAUSED">Paused</el-radio-button>
+          <el-radio-button value="CANCELLED">Cancelled</el-radio-button>
         </el-radio-group>
       </div>
 
       <div class="search-inputs">
         <el-input
           v-model="searchKeyword"
-          placeholder="Tìm theo tên khóa học, nhà cung cấp..."
+          placeholder="Search by course title, provider..."
           clearable
           style="width: 260px"
           @input="handleFilterChange"
@@ -40,7 +40,7 @@
 
         <el-input
           v-model="searchCategory"
-          placeholder="Danh mục..."
+          placeholder="Category..."
           clearable
           style="width: 150px"
           @input="handleFilterChange"
@@ -51,8 +51,8 @@
     <!-- Courses Grid -->
     <div v-loading="loading" class="courses-grid">
       <div v-if="!courses.length" class="empty-state">
-        <el-empty description="Không tìm thấy khóa học nào phù hợp">
-          <el-button type="primary" round @click="openCreateModal">Thêm khóa học mới</el-button>
+        <el-empty description="No matching courses found">
+          <el-button type="primary" round @click="openCreateModal">Add New Course</el-button>
         </el-empty>
       </div>
 
@@ -78,13 +78,13 @@
         <div class="progress-section">
           <div v-if="c.totalLessons && c.totalLessons > 0" class="progress-details">
             <div class="prog-labels">
-              <span>Tiến độ bài học: <strong>{{ c.completedLessons }}/{{ c.totalLessons }} bài</strong></span>
+              <span>Lessons: <strong>{{ c.completedLessons }}/{{ c.totalLessons }}</strong></span>
               <span class="prog-percent">{{ c.progressPercent }}%</span>
             </div>
             <el-progress :percentage="c.progressPercent || 0" :show-text="false" :stroke-width="8" />
           </div>
           <div v-else class="no-lessons-info">
-            <span class="text-muted">Chưa cấu hình số bài học</span>
+            <span class="text-muted">Total lessons not configured</span>
           </div>
         </div>
 
@@ -96,15 +96,15 @@
           </div>
           <div class="meta-item">
             <el-icon><Timer /></el-icon>
-            <span>{{ formatDuration(c.totalDurationMinutes) }} đã học</span>
+            <span>{{ formatDuration(c.totalDurationMinutes) }} studied</span>
           </div>
           <div class="meta-item" v-if="c.estimatedHours">
             <el-icon><Clock /></el-icon>
-            <span>Dự kiến: {{ c.estimatedHours }}h</span>
+            <span>Est: {{ c.estimatedHours }}h</span>
           </div>
           <div class="meta-item" v-if="c.targetDate">
             <el-icon><Calendar /></el-icon>
-            <span>Hạn: {{ c.targetDate }}</span>
+            <span>Due: {{ c.targetDate }}</span>
           </div>
           <div class="meta-item goal-badge" v-if="c.goalTitle">
             <el-tag size="small" type="warning" effect="plain" round>
@@ -114,10 +114,10 @@
         </div>
 
         <!-- Course Theory Notes Preview -->
-        <div v-if="c.notes" class="course-notes-preview" @click="openNotesModal(c)" title="Bấm để xem và sửa ghi chú lý thuyết">
+        <div v-if="c.notes" class="course-notes-preview" @click="openNotesModal(c)" title="Click to view and edit theory notes">
           <div class="notes-preview-head">
             <el-icon><Notebook /></el-icon>
-            <span>Ghi chú lý thuyết</span>
+            <span>Theory Notes</span>
           </div>
           <p class="notes-preview-text">{{ c.notes }}</p>
         </div>
@@ -127,11 +127,11 @@
           <div class="left-actions">
             <a v-if="c.url" :href="c.url" target="_blank" rel="noopener noreferrer" class="link-btn">
               <el-button size="small" round plain>
-                <el-icon><Link /></el-icon> Học ngay
+                <el-icon><Link /></el-icon> Open Course
               </el-button>
             </a>
             <el-button size="small" type="primary" plain round @click="openProgressModal(c)">
-              Cập nhật bài
+              Update Lessons
             </el-button>
             <el-button
               size="small"
@@ -141,7 +141,7 @@
               @click="openNotesModal(c)"
             >
               <el-icon><Notebook /></el-icon>
-              {{ c.notes ? 'Lý thuyết' : '+ Note' }}
+              {{ c.notes ? 'Theory' : '+ Note' }}
             </el-button>
           </div>
 
@@ -152,12 +152,12 @@
               </el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="notes">📝 Ghi chú lý thuyết</el-dropdown-item>
-                  <el-dropdown-item command="edit">Chỉnh sửa</el-dropdown-item>
-                  <el-dropdown-item command="status_in_progress" v-if="c.status !== 'IN_PROGRESS'">Chuyển sang: Đang học</el-dropdown-item>
-                  <el-dropdown-item command="status_completed" v-if="c.status !== 'COMPLETED'">Đánh dấu hoàn thành</el-dropdown-item>
-                  <el-dropdown-item command="status_paused" v-if="c.status !== 'PAUSED'">Tạm dừng</el-dropdown-item>
-                  <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Xóa khóa học</el-dropdown-item>
+                  <el-dropdown-item command="notes">📝 Theory Notes</el-dropdown-item>
+                  <el-dropdown-item command="edit">Edit</el-dropdown-item>
+                  <el-dropdown-item command="status_in_progress" v-if="c.status !== 'IN_PROGRESS'">Mark as: In Progress</el-dropdown-item>
+                  <el-dropdown-item command="status_completed" v-if="c.status !== 'COMPLETED'">Mark as: Completed</el-dropdown-item>
+                  <el-dropdown-item command="status_paused" v-if="c.status !== 'PAUSED'">Pause</el-dropdown-item>
+                  <el-dropdown-item command="delete" divided style="color: var(--color-danger)">Delete Course</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -169,89 +169,89 @@
     <!-- Create / Edit Course Dialog -->
     <el-dialog
       v-model="showCourseDialog"
-      :title="isEditMode ? 'Chỉnh sửa khóa học' : 'Thêm khóa học mới'"
+      :title="isEditMode ? 'Edit Course' : 'Add New Course'"
       width="560px"
       destroy-on-close
     >
       <el-form :model="courseForm" label-position="top">
-        <el-form-item label="Tên khóa học" required>
-          <el-input v-model="courseForm.title" placeholder="VD: Fullstack Java & Vue.js Mastery" />
+        <el-form-item label="Course Title" required>
+          <el-input v-model="courseForm.title" placeholder="e.g. Fullstack Java & Vue.js Mastery" />
         </el-form-item>
 
         <div class="form-row-2">
-          <el-form-item label="Nền tảng / Giảng viên">
-            <el-input v-model="courseForm.provider" placeholder="VD: Udemy, Coursera, YouTube..." />
+          <el-form-item label="Platform / Instructor">
+            <el-input v-model="courseForm.provider" placeholder="e.g. Udemy, Coursera, YouTube..." />
           </el-form-item>
-          <el-form-item label="Danh mục">
-            <el-input v-model="courseForm.category" placeholder="VD: Backend, Frontend, DevOps..." />
+          <el-form-item label="Category">
+            <el-input v-model="courseForm.category" placeholder="e.g. Backend, Frontend, DevOps..." />
           </el-form-item>
         </div>
 
-        <el-form-item label="Đường dẫn khóa học (URL)">
+        <el-form-item label="Course URL">
           <el-input v-model="courseForm.url" placeholder="https://..." />
         </el-form-item>
 
         <div class="form-row-2">
-          <el-form-item label="Trạng thái">
+          <el-form-item label="Status">
             <el-select v-model="courseForm.status" style="width: 100%">
-              <el-option label="Dự định (Planned)" value="PLANNED" />
-              <el-option label="Đang học (In Progress)" value="IN_PROGRESS" />
-              <el-option label="Đã hoàn thành (Completed)" value="COMPLETED" />
-              <el-option label="Tạm dừng (Paused)" value="PAUSED" />
-              <el-option label="Đã hủy (Cancelled)" value="CANCELLED" />
+              <el-option label="Planned" value="PLANNED" />
+              <el-option label="In Progress" value="IN_PROGRESS" />
+              <el-option label="Completed" value="COMPLETED" />
+              <el-option label="Paused" value="PAUSED" />
+              <el-option label="Cancelled" value="CANCELLED" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Độ ưu tiên">
+          <el-form-item label="Priority">
             <el-select v-model="courseForm.priority" style="width: 100%">
-              <el-option label="Thấp (Low)" value="LOW" />
-              <el-option label="Vừa (Medium)" value="MEDIUM" />
-              <el-option label="Cao (High)" value="HIGH" />
+              <el-option label="Low" value="LOW" />
+              <el-option label="Medium" value="MEDIUM" />
+              <el-option label="High" value="HIGH" />
             </el-select>
           </el-form-item>
         </div>
 
         <div class="form-row-2">
-          <el-form-item label="Số bài đã xong">
+          <el-form-item label="Completed Lessons">
             <el-input-number v-model="courseForm.completedLessons" :min="0" style="width: 100%" />
           </el-form-item>
-          <el-form-item label="Tổng số bài học">
+          <el-form-item label="Total Lessons">
             <el-input-number v-model="courseForm.totalLessons" :min="0" style="width: 100%" />
           </el-form-item>
         </div>
 
         <div class="form-row-3">
-          <el-form-item label="Thời lượng dự kiến (giờ)">
+          <el-form-item label="Estimated Hours">
             <el-input-number v-model="courseForm.estimatedHours" :min="0" :precision="1" style="width: 100%" />
           </el-form-item>
-          <el-form-item label="Ngày bắt đầu">
+          <el-form-item label="Start Date">
             <el-date-picker v-model="courseForm.startDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
           </el-form-item>
-          <el-form-item label="Hạn dự kiến">
+          <el-form-item label="Target Date">
             <el-date-picker v-model="courseForm.targetDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
           </el-form-item>
         </div>
 
-        <el-form-item label="Mục tiêu liên kết (Goal)">
-          <el-select v-model="courseForm.goalId" placeholder="Chọn mục tiêu (nếu có)" clearable filterable style="width: 100%">
+        <el-form-item label="Linked Goal">
+          <el-select v-model="courseForm.goalId" placeholder="Select goal (optional)" clearable filterable style="width: 100%">
             <el-option v-for="g in goalOptions" :key="g.id" :label="g.title" :value="g.id" />
           </el-select>
         </el-form-item>
 
-        <el-form-item label="Ghi chú cá nhân">
+        <el-form-item label="Personal Notes">
           <el-input
             v-model="courseForm.notes"
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 6 }"
-            placeholder="Ghi chú kiến thức hoặc tài liệu liên quan..."
+            placeholder="Notes or related resources..."
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showCourseDialog = false">Hủy</el-button>
+          <el-button @click="showCourseDialog = false">Cancel</el-button>
           <el-button type="primary" :loading="savingCourse" @click="saveCourse">
-            {{ isEditMode ? 'Lưu thay đổi' : 'Tạo khóa học' }}
+            {{ isEditMode ? 'Save Changes' : 'Create Course' }}
           </el-button>
         </span>
       </template>
@@ -260,7 +260,7 @@
     <!-- Quick Update Progress Dialog -->
     <el-dialog
       v-model="showProgressDialog"
-      title="Cập nhật tiến độ bài học"
+      title="Update Lesson Progress"
       width="420px"
       destroy-on-close
     >
@@ -268,7 +268,7 @@
         <h4 class="dialog-course-title">{{ selectedCourseForProgress.title }}</h4>
         <div class="counter-inputs">
           <div class="form-item">
-            <label>Số bài học đã xong:</label>
+            <label>Completed Lessons:</label>
             <el-input-number
               v-model="progressCompletedLessons"
               :min="0"
@@ -277,7 +277,7 @@
             />
           </div>
           <div class="form-item">
-            <label>Tổng số bài học:</label>
+            <label>Total Lessons:</label>
             <el-input-number
               v-model="progressTotalLessons"
               :min="0"
@@ -288,8 +288,8 @@
       </div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showProgressDialog = false">Hủy</el-button>
-          <el-button type="primary" :loading="savingProgress" @click="saveProgress">Lưu tiến độ</el-button>
+          <el-button @click="showProgressDialog = false">Cancel</el-button>
+          <el-button type="primary" :loading="savingProgress" @click="saveProgress">Save Progress</el-button>
         </span>
       </template>
     </el-dialog>
@@ -297,7 +297,7 @@
     <!-- Course Theory & Detailed Notes Dialog -->
     <el-dialog
       v-model="showNotesDialog"
-      :title="`📝 Ghi chú & Lý thuyết: ${selectedCourseForNotes?.title || ''}`"
+      :title="`📝 Theory & Notes: ${selectedCourseForNotes?.title || ''}`"
       width="720px"
       destroy-on-close
       class="theory-notes-dialog"
@@ -309,15 +309,15 @@
               <el-icon><School /></el-icon> {{ selectedCourseForNotes.provider }}
             </span>
             <span class="lessons-pill">
-              <el-icon><VideoPlay /></el-icon> Tiến độ: {{ selectedCourseForNotes.completedLessons || 0 }}/{{ selectedCourseForNotes.totalLessons || '?' }} bài ({{ selectedCourseForNotes.progressPercent || 0 }}%)
+              <el-icon><VideoPlay /></el-icon> Progress: {{ selectedCourseForNotes.completedLessons || 0 }}/{{ selectedCourseForNotes.totalLessons || '?' }} lessons ({{ selectedCourseForNotes.progressPercent || 0 }}%)
             </span>
           </div>
           <div class="template-actions">
             <el-button size="small" text type="primary" @click="insertCourseTemplate">
-              💡 Chèn mẫu dàn ý
+              💡 Insert Outline Template
             </el-button>
             <el-button size="small" text @click="copyNotesToClipboard">
-              📋 Sao chép
+              📋 Copy
             </el-button>
           </div>
         </div>
@@ -327,21 +327,21 @@
             v-model="courseNotesText"
             type="textarea"
             :autosize="{ minRows: 10, maxRows: 26 }"
-            placeholder="Ghi chép lý thuyết quan trọng, bài học rút ra, mã code mẫu, phím tắt hoặc kiến thức cần nhớ..."
+            placeholder="Write down key concepts, takeaways, code snippets, shortcuts, or important details..."
             class="notes-textarea"
           />
         </div>
         <div class="notes-char-count">
-          <span>{{ courseNotesText ? courseNotesText.length : 0 }} ký tự</span>
-          <span>Tự động co giãn theo nội dung ghi chép</span>
+          <span>{{ courseNotesText ? courseNotesText.length : 0 }} characters</span>
+          <span>Auto-resizes as you type</span>
         </div>
       </div>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="showNotesDialog = false">Đóng</el-button>
+          <el-button @click="showNotesDialog = false">Close</el-button>
           <el-button type="primary" :loading="savingNotes" @click="saveCourseNotes">
-            Lưu ghi chú lý thuyết
+            Save Theory Notes
           </el-button>
         </span>
       </template>
@@ -413,12 +413,12 @@ const courseForm = ref<CourseRequest>({
 })
 
 const formatDuration = (minutes: number): string => {
-  if (!minutes || minutes <= 0) return '0p'
+  if (!minutes || minutes <= 0) return '0m'
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  if (h === 0) return `${m}p`
+  if (h === 0) return `${m}m`
   if (m === 0) return `${h}h`
-  return `${h}h ${m}p`
+  return `${h}h ${m}m`
 }
 
 const getStatusTagType = (status: CourseStatus): 'primary' | 'success' | 'warning' | 'info' | 'danger' => {
@@ -434,11 +434,11 @@ const getStatusTagType = (status: CourseStatus): 'primary' | 'success' | 'warnin
 
 const getStatusLabel = (status: CourseStatus): string => {
   switch (status) {
-    case 'IN_PROGRESS': return 'Đang học'
-    case 'COMPLETED': return 'Hoàn thành'
-    case 'PLANNED': return 'Dự định'
-    case 'PAUSED': return 'Tạm dừng'
-    case 'CANCELLED': return 'Đã hủy'
+    case 'IN_PROGRESS': return 'In Progress'
+    case 'COMPLETED': return 'Completed'
+    case 'PLANNED': return 'Planned'
+    case 'PAUSED': return 'Paused'
+    case 'CANCELLED': return 'Cancelled'
     default: return status
   }
 }
@@ -455,7 +455,7 @@ const loadCourses = async () => {
     courses.value = res.content || []
   } catch (err) {
     console.error('Failed to load courses', err)
-    ElMessage.error('Không thể tải danh sách khóa học')
+    ElMessage.error('Unable to load courses')
   } finally {
     loading.value = false
   }
@@ -524,7 +524,7 @@ const openEditModal = (c: Course) => {
 
 const saveCourse = async () => {
   if (!courseForm.value.title.trim()) {
-    ElMessage.warning('Vui lòng nhập tên khóa học')
+    ElMessage.warning('Please enter the course title')
     return
   }
   if (
@@ -532,7 +532,7 @@ const saveCourse = async () => {
     courseForm.value.completedLessons != null &&
     courseForm.value.completedLessons > courseForm.value.totalLessons
   ) {
-    ElMessage.warning('Số bài đã hoàn thành không được vượt quá tổng số bài')
+    ElMessage.warning('Completed lessons cannot exceed total lessons')
     return
   }
 
@@ -540,16 +540,16 @@ const saveCourse = async () => {
   try {
     if (isEditMode.value && editingCourseId.value) {
       await learningApi.updateCourse(editingCourseId.value, courseForm.value)
-      ElMessage.success('Cập nhật khóa học thành công!')
+      ElMessage.success('Course updated!')
     } else {
       await learningApi.createCourse(courseForm.value)
-      ElMessage.success('Tạo khóa học thành công!')
+      ElMessage.success('Course created!')
     }
     showCourseDialog.value = false
     await loadCourses()
   } catch (err: any) {
     console.error('Failed to save course', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu khóa học')
+    ElMessage.error(err.response?.data?.message || 'Failed to save course')
   } finally {
     savingCourse.value = false
   }
@@ -568,7 +568,7 @@ const saveProgress = async () => {
     progressTotalLessons.value != null &&
     progressCompletedLessons.value > progressTotalLessons.value
   ) {
-    ElMessage.warning('Số bài hoàn thành không được vượt quá tổng số bài')
+    ElMessage.warning('Completed lessons cannot exceed total lessons')
     return
   }
 
@@ -579,12 +579,12 @@ const saveProgress = async () => {
       progressCompletedLessons.value,
       progressTotalLessons.value
     )
-    ElMessage.success('Đã cập nhật tiến độ bài học!')
+    ElMessage.success('Lesson progress updated!')
     showProgressDialog.value = false
     await loadCourses()
   } catch (err: any) {
     console.error('Failed to update progress', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi cập nhật tiến độ')
+    ElMessage.error(err.response?.data?.message || 'Failed to update progress')
   } finally {
     savingProgress.value = false
   }
@@ -597,16 +597,16 @@ const openNotesModal = (c: Course) => {
 }
 
 const insertCourseTemplate = () => {
-  const template = `💡 KIẾN THỨC TRỌNG TÂM:
+  const template = `💡 KEY TAKEAWAYS:
 - 
 
-📖 LÝ THUYẾT & KHÁI NIỆM QUAN TRỌNG:
+📖 THEORY & CORE CONCEPTS:
 - 
 
-⚙️ VÍ DỤ / CÔNG THỨC / CODE MẪU:
+⚙️ EXAMPLES / FORMULAS / CODE SNIPPETS:
 - 
 
-⚠️ LƯU Ý / CÂU HỎI CẦN ÔN LẠI:
+⚠️ NOTES / QUESTIONS TO REVIEW:
 - `
   if (!courseNotesText.value.trim()) {
     courseNotesText.value = template
@@ -617,14 +617,14 @@ const insertCourseTemplate = () => {
 
 const copyNotesToClipboard = async () => {
   if (!courseNotesText.value) {
-    ElMessage.info('Chưa có nội dung ghi chú để sao chép')
+    ElMessage.info('No notes to copy')
     return
   }
   try {
     await navigator.clipboard.writeText(courseNotesText.value)
-    ElMessage.success('Đã sao chép ghi chú vào bộ nhớ tạm!')
+    ElMessage.success('Notes copied to clipboard!')
   } catch {
-    ElMessage.error('Không thể tự động sao chép')
+    ElMessage.error('Failed to copy notes')
   }
 }
 
@@ -639,11 +639,11 @@ const saveCourseNotes = async () => {
     selectedCourseForNotes.value.notes = updated.notes
     const found = courses.value.find(c => c.id === updated.id)
     if (found) found.notes = updated.notes
-    ElMessage.success('Đã lưu ghi chú lý thuyết thành công!')
+    ElMessage.success('Theory notes saved!')
     showNotesDialog.value = false
   } catch (err: any) {
     console.error('Failed to save course notes', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu ghi chú')
+    ElMessage.error(err.response?.data?.message || 'Failed to save notes')
   } finally {
     savingNotes.value = false
   }
@@ -658,24 +658,24 @@ const handleCardAction = async (command: string, c: Course) => {
     const newStatus = command.replace('status_', '').toUpperCase() as CourseStatus
     try {
       await learningApi.updateCourseStatus(c.id, newStatus)
-      ElMessage.success('Đã thay đổi trạng thái khóa học')
+      ElMessage.success('Course status updated')
       await loadCourses()
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Lỗi khi thay đổi trạng thái')
+      ElMessage.error(err.response?.data?.message || 'Failed to update status')
     }
   } else if (command === 'delete') {
     try {
       await ElMessageBox.confirm(
-        `Bạn có chắc chắn muốn xóa khóa học "${c.title}"? Lịch sử các phiên học đã ghi sẽ được bảo lưu.`,
-        'Xác nhận xóa',
+        `Are you sure you want to delete "${c.title}"? Recorded study session history will be preserved.`,
+        'Confirm Delete',
         {
-          confirmButtonText: 'Xóa',
-          cancelButtonText: 'Hủy',
+          confirmButtonText: 'Delete',
+          cancelButtonText: 'Cancel',
           type: 'warning'
         }
       )
       await learningApi.deleteCourse(c.id)
-      ElMessage.success('Đã xóa khóa học')
+      ElMessage.success('Course deleted')
       await loadCourses()
     } catch {
       // User cancelled

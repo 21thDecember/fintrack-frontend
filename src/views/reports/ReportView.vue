@@ -2,8 +2,8 @@
   <div class="report-view">
     <div class="report-header">
       <el-tabs v-model="activeTab" class="report-type-tabs" @tab-change="loadReports">
-        <el-tab-pane label="Báo cáo Tuần" name="weekly" />
-        <el-tab-pane label="Báo cáo Tháng" name="monthly" />
+        <el-tab-pane label="Weekly Report" name="weekly" />
+        <el-tab-pane label="Monthly Report" name="monthly" />
       </el-tabs>
 
       <!-- Date Period Navigation Controls -->
@@ -16,7 +16,7 @@
               size="small"
               :icon="ArrowLeft"
               @click="changeWeek(-1)"
-              title="Tuần trước"
+              title="Previous week"
             />
             <el-button
               circle
@@ -24,16 +24,16 @@
               :icon="ArrowRight"
               :disabled="isCurrentWeek"
               @click="changeWeek(1)"
-              title="Tuần sau"
+              title="Next week"
             />
           </div>
 
           <el-date-picker
             v-model="selectedWeekDate"
             type="week"
-            format="[Tuần] ww/YYYY"
+            format="[Week] ww/YYYY"
             value-format="YYYY-MM-DD"
-            placeholder="Chọn tuần"
+            placeholder="Select week"
             :disabled-date="disabledFutureWeeks"
             :clearable="false"
             class="report-picker"
@@ -53,7 +53,7 @@
             round
             @click="goToCurrentWeek"
           >
-            Tuần này
+            This Week
           </el-button>
         </div>
 
@@ -65,7 +65,7 @@
               size="small"
               :icon="ArrowLeft"
               @click="changeMonth(-1)"
-              title="Tháng trước"
+              title="Previous month"
             />
             <el-button
               circle
@@ -73,16 +73,16 @@
               :icon="ArrowRight"
               :disabled="isCurrentMonth"
               @click="changeMonth(1)"
-              title="Tháng sau"
+              title="Next month"
             />
           </div>
 
           <el-date-picker
             v-model="selectedMonthDate"
             type="month"
-            format="[Tháng] MM/YYYY"
+            format="[Month] MM/YYYY"
             value-format="YYYY-MM"
-            placeholder="Chọn tháng"
+            placeholder="Select month"
             :disabled-date="disabledFutureMonths"
             :clearable="false"
             class="report-picker"
@@ -102,7 +102,7 @@
             round
             @click="goToCurrentMonth"
           >
-            Tháng này
+            This Month
           </el-button>
         </div>
       </div>
@@ -114,34 +114,34 @@
         <!-- 4 Summary Cards -->
         <div class="cards-grid">
           <StatCard
-            title="Thu nhập tuần"
+            title="Weekly Income"
             :value="weeklyData.totalIncome"
-            subtitle="Từ công việc & thưởng"
+            subtitle="Salary & bonuses"
             :icon="Bottom"
             icon-bg="rgba(16, 185, 129, 0.12)"
             icon-color="var(--color-success)"
           />
 
           <StatCard
-            title="Chi phí cá nhân thực tế"
+            title="Net Personal Expense"
             :value="weeklyData.personalExpense"
-            subtitle="Đã trừ phần bạn bè trả"
+            subtitle="Excluding shared splits"
             :icon="Top"
             icon-bg="rgba(239, 68, 68, 0.12)"
             icon-color="var(--color-danger)"
           />
 
           <StatCard
-            title="Tổng dòng tiền vào (Cash-in)"
+            title="Total Cash In"
             :value="weeklyData.cashFlowIn"
-            subtitle="Thu nhập + Thu hồi nợ"
+            subtitle="Income + Debt collection"
             :icon="Download"
             icon-bg="rgba(59, 130, 246, 0.12)"
             icon-color="var(--color-primary)"
           />
 
           <StatCard
-            title="Dòng tiền ròng (Net Cash)"
+            title="Net Cash Flow"
             :value="weeklyData.netCashFlow"
             subtitle="Cash in - Cash out"
             :icon="TrendCharts"
@@ -155,13 +155,13 @@
           <el-card class="section-card" shadow="never">
             <template #header>
               <div class="card-title-row">
-                <span class="font-bold">Chi tiết chi tiêu theo danh mục</span>
-                <el-tag size="small" type="info">{{ weeklyData.categories.length }} danh mục</el-tag>
+                <span class="font-bold">Expense Breakdown by Category</span>
+                <el-tag size="small" type="info">{{ weeklyData.categories.length }} categories</el-tag>
               </div>
             </template>
 
             <el-table :data="weeklyData.categories" style="width: 100%" size="small">
-              <el-table-column label="Danh mục" min-width="160">
+              <el-table-column label="Category" min-width="160">
                 <template #default="{ row }">
                   <div class="cat-name-cell">
                     <span class="color-dot" :style="{ backgroundColor: row.color }"></span>
@@ -170,13 +170,13 @@
                 </template>
               </el-table-column>
 
-              <el-table-column label="Số giao dịch" width="100" align="center">
+              <el-table-column label="Transactions" width="100" align="center">
                 <template #default="{ row }">
                   <span>{{ row.count }}</span>
                 </template>
               </el-table-column>
 
-              <el-table-column label="Tỷ trọng" width="160">
+              <el-table-column label="Share" width="160">
                 <template #default="{ row }">
                   <div class="pct-cell">
                     <el-progress :percentage="row.percentage" :color="row.color" :stroke-width="6" />
@@ -184,7 +184,7 @@
                 </template>
               </el-table-column>
 
-              <el-table-column label="Số tiền" width="130" align="right">
+              <el-table-column label="Amount" width="130" align="right">
                 <template #default="{ row }">
                   <span class="font-semibold text-expense">{{ formatCurrency(row.amount) }}</span>
                 </template>
@@ -196,7 +196,7 @@
           <el-card class="section-card" shadow="never">
             <template #header>
               <div class="card-title-row">
-                <span class="font-bold">Biến động công nợ trong tuần</span>
+                <span class="font-bold">Weekly Debt Activity</span>
               </div>
             </template>
 
@@ -204,7 +204,7 @@
               <div class="activity-row">
                 <div class="activity-info">
                   <span class="dot in"></span>
-                  <span>Đã thu hồi nợ (Người trả mình):</span>
+                  <span>Debt Collected (Paid to me):</span>
                 </div>
                 <strong class="text-income">{{ (weeklyData.debtActivity.receivablesCollected || 0) > 0 ? '+' : '' }}{{ formatCurrency(weeklyData.debtActivity.receivablesCollected) }}</strong>
               </div>
@@ -212,7 +212,7 @@
               <div class="activity-row">
                 <div class="activity-info">
                   <span class="dot out"></span>
-                  <span>Đã thanh toán nợ (Mình trả người):</span>
+                  <span>Debt Repaid (Paid by me):</span>
                 </div>
                 <strong class="text-expense">{{ (weeklyData.debtActivity.payablesPaid || 0) > 0 ? '-' : '' }}{{ formatCurrency(weeklyData.debtActivity.payablesPaid) }}</strong>
               </div>
@@ -220,7 +220,7 @@
               <div class="activity-row">
                 <div class="activity-info">
                   <span class="dot new-in"></span>
-                  <span>Phát sinh người nợ mới:</span>
+                  <span>New Receivables:</span>
                 </div>
                 <strong>{{ formatCurrency(weeklyData.debtActivity.newReceivables) }}</strong>
               </div>
@@ -228,7 +228,7 @@
               <div class="activity-row">
                 <div class="activity-info">
                   <span class="dot new-out"></span>
-                  <span>Phát sinh vay mới:</span>
+                  <span>New Payables:</span>
                 </div>
                 <strong>{{ formatCurrency(weeklyData.debtActivity.newPayables) }}</strong>
               </div>
@@ -242,9 +242,9 @@
         <!-- Monthly Comparison Cards -->
         <div class="cards-grid">
           <StatCard
-            :title="`Thu nhập tháng ${monthlyData.month}`"
+            :title="`Month ${monthlyData.month} Income`"
             :value="monthlyData.totalIncome"
-            :subtitle="`So với tháng ${previousMonthName}`"
+            :subtitle="`vs. Month ${previousMonthName}`"
             :trend="monthlyData.comparison.incomeChangePercentage"
             :icon="Bottom"
             icon-bg="rgba(16, 185, 129, 0.12)"
@@ -252,9 +252,9 @@
           />
 
           <StatCard
-            :title="`Chi tiêu tháng ${monthlyData.month}`"
+            :title="`Month ${monthlyData.month} Expense`"
             :value="monthlyData.totalExpense"
-            :subtitle="`So với tháng ${previousMonthName}`"
+            :subtitle="`vs. Month ${previousMonthName}`"
             :trend="monthlyData.comparison.expenseChangePercentage"
             :icon="Top"
             icon-bg="rgba(239, 68, 68, 0.12)"
@@ -262,10 +262,10 @@
           />
 
           <StatCard
-            title="Tỷ lệ tiết kiệm tháng"
+            title="Monthly Savings Rate"
             :value="`${monthlyData.savingsRate}%`"
             :is-currency="false"
-            subtitle="Mục tiêu tối thiểu 20%"
+            subtitle="Target: at least 20%"
             :trend="monthlyData.savingsRate - monthlyData.comparison.previousMonthSavingsRate"
             :icon="Coin"
             icon-bg="rgba(59, 130, 246, 0.12)"
@@ -273,10 +273,10 @@
           />
 
           <StatCard
-            title="Tăng trưởng tài sản ròng"
+            title="Net Worth Growth"
             :value="`${monthlyData.comparison.netWorthChangePercentage}%`"
             :is-currency="false"
-            subtitle="Tích lũy tài sản dài hạn"
+            subtitle="Long-term wealth accumulation"
             :trend="monthlyData.comparison.netWorthChangePercentage"
             :icon="TrendCharts"
             icon-bg="rgba(139, 92, 246, 0.12)"
@@ -288,11 +288,11 @@
           <!-- Top Expense Ranking -->
           <el-card class="section-card" shadow="never">
             <template #header>
-              <span class="font-bold">Top danh mục chi tiêu nhiều nhất</span>
+              <span class="font-bold">Top Expense Categories</span>
             </template>
 
             <div v-if="!monthlyData.topExpenseCategories || monthlyData.topExpenseCategories.length === 0" class="empty-state">
-              <el-empty description="Không có chi tiêu nào trong tháng này" :image-size="80" />
+              <el-empty description="No expenses this month" :image-size="80" />
             </div>
             <div v-else class="top-categories-list">
               <div
@@ -315,11 +315,11 @@
           <!-- Reasonableness Breakdown -->
           <el-card class="section-card" shadow="never">
             <template #header>
-              <span class="font-bold">Đánh giá mức độ hợp lí chi tiêu</span>
+              <span class="font-bold">Expense Reasonableness Breakdown</span>
             </template>
 
             <div v-if="!monthlyData.reasonablenessBreakdown || monthlyData.reasonablenessBreakdown.length === 0" class="empty-state">
-              <el-empty description="Chưa có dữ liệu chi tiêu trong tháng này" :image-size="80" />
+              <el-empty description="No expense data this month" :image-size="80" />
             </div>
             <div v-else class="top-categories-list">
               <div
@@ -344,7 +344,7 @@
                         }"
                       ></span>
                       {{ item.label }}
-                      <span class="text-xs text-gray-400 font-normal">({{ item.transactionCount }} giao dịch)</span>
+                      <span class="text-xs text-gray-400 font-normal">({{ item.transactionCount }} txns)</span>
                     </span>
                     <strong class="cat-amt">{{ formatCurrency(item.totalAmount) }}</strong>
                   </div>
@@ -371,7 +371,7 @@
             <!-- Gauge Card -->
             <el-card class="section-card" shadow="never">
               <template #header>
-                <span class="font-bold">Thước đo Tỷ lệ Tiết kiệm</span>
+                <span class="font-bold">Savings Rate Gauge</span>
               </template>
               <SavingsGauge :rate="monthlyData.savingsRate" />
             </el-card>
@@ -379,7 +379,7 @@
             <!-- Net Worth Trend Summary Card -->
             <el-card class="section-card" shadow="never">
               <template #header>
-                <span class="font-bold">Xu hướng tích lũy 6 tháng gần nhất</span>
+                <span class="font-bold">6-Month Net Worth Trend</span>
               </template>
 
               <div class="trend-bars">

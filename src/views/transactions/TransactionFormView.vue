@@ -2,8 +2,8 @@
   <div class="transaction-form-view">
     <div class="form-container">
       <div class="form-header">
-        <el-button link :icon="ArrowLeft" @click="router.back()">Quay lại</el-button>
-        <h2 class="form-title">{{ isEdit ? 'Chỉnh sửa giao dịch' : 'Thêm mới giao dịch' }}</h2>
+        <el-button link :icon="ArrowLeft" @click="router.back()">Back</el-button>
+        <h2 class="form-title">{{ isEdit ? 'Edit Transaction' : 'New Transaction' }}</h2>
         <span class="spacer"></span>
       </div>
 
@@ -16,7 +16,7 @@
         class="bank-notice-alert"
       >
         <template #title>
-          <span>Giao dịch đồng bộ từ sao kê Ngân hàng. Số tiền, tài khoản và thời gian được cố định. Bạn có thể thay đổi loại giao dịch ({{ bankDirection === 'IN' ? 'Thu nhập, Thu hồi nợ, Đi vay' : 'Chi tiêu, Trả nợ, Cho vay' }}), gắn khoản nợ hoặc cập nhật nội dung.</span>
+          <span>Synced from bank statement. Amount, account, and date are locked. You can change the transaction type ({{ bankDirection === 'IN' ? 'Income, Debt Collection, Borrowed' : 'Expense, Debt Repayment, Loan Given' }}), link a debt, or update the description.</span>
         </template>
       </el-alert>
 
@@ -31,41 +31,41 @@
           @submit.prevent="handleSubmit"
         >
           <!-- 1. Transaction Type Selector -->
-          <el-form-item label="Loại giao dịch" prop="type">
+          <el-form-item label="Transaction Type" prop="type">
             <el-radio-group
               v-model="form.type"
               class="type-radio-group"
               @change="handleTypeChange"
             >
               <div class="type-section-group">
-                <span class="type-group-label">Thu chi thường ngày:</span>
+                <span class="type-group-label">Daily Cash Flow:</span>
                 <div class="type-btn-row">
                   <el-radio-button label="EXPENSE" :disabled="isTypeDisabled('EXPENSE')">
-                    <el-icon class="mr-1"><Top /></el-icon> Chi tiêu
+                    <el-icon class="mr-1"><Top /></el-icon> Expense
                   </el-radio-button>
                   <el-radio-button label="INCOME" :disabled="isTypeDisabled('INCOME')">
-                    <el-icon class="mr-1"><Bottom /></el-icon> Thu nhập
+                    <el-icon class="mr-1"><Bottom /></el-icon> Income
                   </el-radio-button>
                   <el-radio-button label="TRANSFER" :disabled="isTypeDisabled('TRANSFER')">
-                    <el-icon class="mr-1"><Switch /></el-icon> Chuyển khoản
+                    <el-icon class="mr-1"><Switch /></el-icon> Transfer
                   </el-radio-button>
                 </div>
               </div>
 
               <div class="type-section-group mt-3">
-                <span class="type-group-label">Nghiệp vụ công nợ:</span>
+                <span class="type-group-label">Debt Operations:</span>
                 <div class="type-btn-row">
                   <el-radio-button label="LOAN_GIVEN" :disabled="isTypeDisabled('LOAN_GIVEN')">
-                    <el-icon class="mr-1"><Promotion /></el-icon> Cho vay
+                    <el-icon class="mr-1"><Promotion /></el-icon> Loan Given
                   </el-radio-button>
                   <el-radio-button label="BORROW_RECEIVED" :disabled="isTypeDisabled('BORROW_RECEIVED')">
-                    <el-icon class="mr-1"><Download /></el-icon> Đi vay
+                    <el-icon class="mr-1"><Download /></el-icon> Borrowed
                   </el-radio-button>
                   <el-radio-button label="DEBT_COLLECTION" :disabled="isTypeDisabled('DEBT_COLLECTION')">
-                    <el-icon class="mr-1"><CircleCheck /></el-icon> Thu hồi nợ
+                    <el-icon class="mr-1"><CircleCheck /></el-icon> Debt Collection
                   </el-radio-button>
                   <el-radio-button label="DEBT_REPAYMENT" :disabled="isTypeDisabled('DEBT_REPAYMENT')">
-                    <el-icon class="mr-1"><CreditCard /></el-icon> Trả nợ
+                    <el-icon class="mr-1"><CreditCard /></el-icon> Debt Repayment
                   </el-radio-button>
                 </div>
               </div>
@@ -74,7 +74,7 @@
 
           <!-- 2. Large Amount Input -->
           <div class="amount-input-section">
-            <el-form-item label="Số tiền giao dịch (VND)" prop="amount">
+            <el-form-item label="Transaction Amount (VND)" prop="amount">
               <div class="amount-wrapper">
                 <el-input-number
                   v-model="form.amount"
@@ -100,12 +100,12 @@
           <div class="row-2-cols">
             <!-- Account (From Account) -->
             <el-form-item
-              :label="form.type === 'TRANSFER' ? 'Tài khoản nguồn (Chuyển đi)' : 'Tài khoản thanh toán'"
+              :label="form.type === 'TRANSFER' ? 'Source Account (From)' : 'Payment Account'"
               prop="accountId"
             >
               <el-select
                 v-model="form.accountId"
-                placeholder="Chọn tài khoản"
+                placeholder="Select account"
                 :disabled="isBankTransaction"
                 style="width: 100%"
               >
@@ -121,12 +121,12 @@
             <!-- Destination Account (Only for TRANSFER) -->
             <el-form-item
               v-if="form.type === 'TRANSFER'"
-              label="Tài khoản đích (Nhận tiền)"
+              label="Destination Account (To)"
               prop="toAccountId"
             >
               <el-select
                 v-model="form.toAccountId"
-                placeholder="Chọn tài khoản nhận"
+                placeholder="Select destination account"
                 style="width: 100%"
               >
                 <el-option
@@ -141,12 +141,12 @@
             <!-- Category (Only for INCOME or EXPENSE) -->
             <el-form-item
               v-else-if="form.type === 'INCOME' || form.type === 'EXPENSE'"
-              label="Danh mục thu chi"
+              label="Category"
               prop="categoryId"
             >
               <el-select
                 v-model="form.categoryId"
-                placeholder="Chọn danh mục"
+                placeholder="Select category"
                 clearable
                 filterable
                 style="width: 100%"
@@ -166,23 +166,23 @@
               </el-select>
             </el-form-item>
 
-            <!-- Reasonableness Evaluation (Hợp lí / Bình thường / Không hợp lí) -->
+            <!-- Reasonableness Evaluation -->
             <el-form-item
               v-if="form.type === 'EXPENSE' || form.type === 'INCOME'"
-              label="Đánh giá mức độ hợp lí"
+              label="Reasonableness"
               prop="reasonableness"
             >
               <el-radio-group v-model="form.reasonableness" size="default" class="w-full flex">
-                <el-radio-button label="REASONABLE" class="flex-1">✅ Hợp lí</el-radio-button>
-                <el-radio-button label="NORMAL" class="flex-1">➖ Bình thường</el-radio-button>
-                <el-radio-button label="UNREASONABLE" class="flex-1">⚠️ Không hợp lí</el-radio-button>
+                <el-radio-button label="REASONABLE" class="flex-1">✅ Reasonable</el-radio-button>
+                <el-radio-button label="NORMAL" class="flex-1">➖ Normal</el-radio-button>
+                <el-radio-button label="UNREASONABLE" class="flex-1">⚠️ Unreasonable</el-radio-button>
               </el-radio-group>
             </el-form-item>
 
             <!-- Related Debt Selector (For debt repayment / collection) -->
             <el-form-item
               v-else-if="isDebtSettlementType"
-              label="Khoản nợ liên quan trong Sổ nợ"
+              label="Related Debts"
               prop="debtIds"
             >
               <el-select
@@ -190,14 +190,14 @@
                 multiple
                 collapse-tags
                 collapse-tags-tooltip
-                placeholder="Chọn một hoặc nhiều khoản nợ cần thanh toán/thu hồi"
+                placeholder="Select one or more debts to settle"
                 clearable
                 style="width: 100%"
               >
                 <el-option
                   v-for="d in availableDebts"
                   :key="d.id"
-                  :label="`${d.personName} (${d.type === 'RECEIVABLE' ? 'Họ nợ mình' : 'Mình nợ họ'}) - Còn: ${formatCurrency(d.remainingAmount)}`"
+                  :label="`${d.personName} (${d.type === 'RECEIVABLE' ? 'Owed to me' : 'I owe'}) - Rem: ${formatCurrency(d.remainingAmount)}`"
                   :value="d.id"
                 >
                   <div class="flex justify-between items-center w-full gap-2">
@@ -206,12 +206,12 @@
                         class="text-[11px] font-semibold px-1.5 py-0.5 rounded mr-1.5"
                         :class="d.type === 'RECEIVABLE' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'"
                       >
-                        {{ d.type === 'RECEIVABLE' ? 'Họ nợ mình' : 'Mình nợ họ' }}
+                        {{ d.type === 'RECEIVABLE' ? 'Owed to me' : 'I owe' }}
                       </span>
                       <strong class="text-gray-900">{{ d.personName }}</strong>: {{ d.description }}
                     </span>
                     <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 shrink-0">
-                      Còn: {{ formatCurrency(d.remainingAmount) }}
+                      Remaining: {{ formatCurrency(d.remainingAmount) }}
                     </span>
                   </div>
                 </el-option>
@@ -219,32 +219,32 @@
               <div v-if="form.debtIds && form.debtIds.length > 0" class="mt-2 text-xs flex flex-wrap gap-2 items-center justify-between p-2.5 bg-blue-50/70 border border-blue-100 rounded-lg text-blue-900">
                 <div>
                   <span>
-                    {{ selectedDebtsSummary.hasBoth ? 'Tổng cần thanh toán sau bù trừ:' : 'Tổng nợ còn lại của các khoản đã chọn:' }}
+                    {{ selectedDebtsSummary.hasBoth ? 'Net settlement amount:' : 'Total remaining of selected debts:' }}
                     <strong>{{ formatCurrency(selectedDebtsTotalRemaining) }}</strong>
                   </span>
                   <div v-if="selectedDebtsSummary.hasBoth" class="text-[11px] text-blue-700 mt-0.5">
-                    (Họ nợ mình: {{ formatCurrency(selectedDebtsSummary.receivable) }} · Mình nợ họ: {{ formatCurrency(selectedDebtsSummary.payable) }})
+                    (Owed to me: {{ formatCurrency(selectedDebtsSummary.receivable) }} · I owe: {{ formatCurrency(selectedDebtsSummary.payable) }})
                   </div>
                 </div>
                 <span v-if="form.amount < selectedDebtsTotalRemaining" class="text-amber-700 font-medium">
-                  (Giao dịch sẽ thanh toán tuần tự một phần)
+                  (Will be settled sequentially in part)
                 </span>
                 <span v-else-if="form.amount === selectedDebtsTotalRemaining" class="text-emerald-700 font-medium">
-                  (Đủ thanh toán trọn gói các khoản nợ đã chọn)
+                  (Covers all selected debts in full)
                 </span>
               </div>
             </el-form-item>
 
-            <!-- Person Selector for LOAN_GIVEN (Cho vay) or BORROW_RECEIVED (Đi vay) -->
+            <!-- Person Selector for LOAN_GIVEN or BORROW_RECEIVED -->
             <el-form-item
               v-else-if="isLoanOrBorrowType"
-              :label="form.type === 'LOAN_GIVEN' ? 'Người vay tiền (Ghi nợ phải thu)' : 'Người cho vay (Ghi nợ phải trả)'"
+              :label="form.type === 'LOAN_GIVEN' ? 'Borrower (Receivable)' : 'Lender (Payable)'"
               prop="personId"
             >
               <div style="display: flex; gap: 8px; width: 100%;">
                 <el-select
                   v-model="form.personId"
-                  :placeholder="form.type === 'LOAN_GIVEN' ? 'Chọn người vay tiền...' : 'Chọn người cho vay...'"
+                  :placeholder="form.type === 'LOAN_GIVEN' ? 'Select borrower...' : 'Select lender...'"
                   filterable
                   clearable
                   style="flex: 1;"
@@ -260,43 +260,43 @@
                   </el-option>
                   <template #empty>
                     <div style="padding: 12px; text-align: center;">
-                      <p style="color: var(--app-text-muted); font-size: 13px; margin-bottom: 6px;">Chưa có người liên hệ nào</p>
-                      <el-button type="primary" size="small" :icon="Plus" @click="showQuickCreatePerson = true">Thêm người mới</el-button>
+                      <p style="color: var(--app-text-muted); font-size: 13px; margin-bottom: 6px;">No contacts yet</p>
+                      <el-button type="primary" size="small" :icon="Plus" @click="showQuickCreatePerson = true">Add Contact</el-button>
                     </div>
                   </template>
                 </el-select>
                 <el-button type="primary" plain :icon="Plus" @click="showQuickCreatePerson = true">
-                  Thêm mới
+                  Add New
                 </el-button>
               </div>
               <div class="mt-2 text-xs p-2.5 rounded-lg" :class="form.type === 'LOAN_GIVEN' ? 'bg-emerald-50/70 border border-emerald-100 text-emerald-900' : 'bg-rose-50/70 border border-rose-100 text-rose-900'">
                 <span v-if="form.type === 'LOAN_GIVEN'">
-                  💡 Hệ thống sẽ tự động tạo khoản nợ <strong>Phải thu (Họ nợ mình)</strong> với số tiền <strong>{{ formatCurrency(form.amount) }}</strong> trong Sổ nợ.
+                  💡 A <strong>Receivable (Owed to me)</strong> debt of <strong>{{ formatCurrency(form.amount) }}</strong> will be automatically created in Debts.
                 </span>
                 <span v-else>
-                  💡 Hệ thống sẽ tự động tạo khoản nợ <strong>Phải trả (Mình nợ họ)</strong> với số tiền <strong>{{ formatCurrency(form.amount) }}</strong> trong Sổ nợ.
+                  💡 A <strong>Payable (I owe)</strong> debt of <strong>{{ formatCurrency(form.amount) }}</strong> will be automatically created in Debts.
                 </span>
               </div>
             </el-form-item>
           </div>
 
           <!-- Loan Due Date (If Loan or Borrow) -->
-          <el-form-item v-if="isLoanOrBorrowType" label="Hạn trả nợ (tùy chọn)">
+          <el-form-item v-if="isLoanOrBorrowType" label="Due Date (optional)">
             <el-date-picker
               v-model="form.dueDate"
               type="date"
-              placeholder="Chọn ngày hẹn trả nợ"
+              placeholder="Select due date"
               value-format="YYYY-MM-DD"
               style="width: 100%"
             />
           </el-form-item>
 
           <!-- 4. Date & Time Picker -->
-          <el-form-item label="Thời gian giao dịch" prop="transactionDate">
+          <el-form-item label="Transaction Date & Time" prop="transactionDate">
             <el-date-picker
               v-model="form.transactionDate"
               type="datetime"
-              placeholder="Chọn ngày và giờ"
+              placeholder="Select date and time"
               :disabled="isBankTransaction"
               value-format="YYYY-MM-DDTHH:mm:ss"
               style="width: 100%"
@@ -304,17 +304,17 @@
           </el-form-item>
 
           <!-- 5. Description -->
-          <el-form-item label="Nội dung mô tả" prop="description">
+          <el-form-item label="Description" prop="description">
             <el-input
               v-model="form.description"
-              placeholder="Ví dụ: Mua sắm siêu thị, Ăn tối cùng bạn..."
+              placeholder="e.g., Grocery shopping, Dinner with friends..."
             />
           </el-form-item>
 
           <!-- Original Bank Description (Readonly if Bank) -->
           <el-form-item
             v-if="isBankTransaction && form.originalDescription"
-            label="Mô tả gốc ngân hàng (Sao kê)"
+            label="Original Bank Description (Statement)"
           >
             <el-input
               :model-value="form.originalDescription"
@@ -332,18 +332,18 @@
           />
 
           <!-- 7. Note -->
-          <el-form-item label="Ghi chú thêm">
+          <el-form-item label="Additional Note">
             <el-input
               v-model="form.note"
               type="textarea"
               :rows="3"
-              placeholder="Ghi chú chi tiết, số hóa đơn hoặc lưu ý thêm..."
+              placeholder="Detailed notes, receipt number, or reminders..."
             />
           </el-form-item>
 
           <!-- Form Submit Actions -->
           <div class="form-actions">
-            <el-button size="large" @click="router.back()">Hủy bỏ</el-button>
+            <el-button size="large" @click="router.back()">Cancel</el-button>
             <el-button
               type="primary"
               size="large"
@@ -351,7 +351,7 @@
               native-type="submit"
               class="submit-button"
             >
-              {{ isEdit ? 'Lưu thay đổi' : 'Ghi nhận giao dịch' }}
+              {{ isEdit ? 'Save Changes' : 'Save Transaction' }}
             </el-button>
           </div>
         </el-form>
@@ -361,41 +361,41 @@
     <!-- Quick Create Person Dialog -->
     <el-dialog
       v-model="showQuickCreatePerson"
-      title="Thêm người liên hệ mới"
+      title="Add New Contact"
       width="420px"
       append-to-body
       destroy-on-close
     >
       <el-form :model="newPersonForm" label-position="top">
-        <el-form-item label="Họ và tên" required>
+        <el-form-item label="Full Name" required>
           <el-input
             v-model="newPersonForm.name"
-            placeholder="Ví dụ: Nguyễn Văn A, Anh Minh..."
+            placeholder="e.g., John Doe, Alex..."
             autofocus
             @keyup.enter="handleQuickCreatePerson"
           />
         </el-form-item>
-        <el-form-item label="Số điện thoại">
+        <el-form-item label="Phone Number">
           <el-input
             v-model="newPersonForm.phone"
-            placeholder="Ví dụ: 0912345678"
+            placeholder="e.g., +84 912 345 678"
             @keyup.enter="handleQuickCreatePerson"
           />
         </el-form-item>
-        <el-form-item label="Ghi chú">
+        <el-form-item label="Note">
           <el-input
             v-model="newPersonForm.note"
             type="textarea"
             :rows="2"
-            placeholder="Ví dụ: Bạn đại học, đồng nghiệp công ty..."
+            placeholder="e.g., College friend, colleague..."
           />
         </el-form-item>
       </el-form>
       <template #footer>
         <div style="display: flex; justify-content: flex-end; gap: 8px;">
-          <el-button @click="showQuickCreatePerson = false">Hủy</el-button>
+          <el-button @click="showQuickCreatePerson = false">Cancel</el-button>
           <el-button type="primary" :loading="creatingPerson" @click="handleQuickCreatePerson">
-            Lưu người này
+            Save Contact
           </el-button>
         </div>
       </template>
@@ -450,7 +450,7 @@ const newPersonForm = reactive({
 
 async function handleQuickCreatePerson() {
   if (!newPersonForm.name.trim()) {
-    ElMessage.warning('Vui lòng nhập họ và tên người liên hệ')
+    ElMessage.warning('Please enter the contact name')
     return
   }
   creatingPerson.value = true
@@ -466,7 +466,7 @@ async function handleQuickCreatePerson() {
     newPersonForm.phone = ''
     newPersonForm.note = ''
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Không thể tạo người liên hệ')
+    ElMessage.error(err.response?.data?.message || 'Failed to create contact')
   } finally {
     creatingPerson.value = false
   }
@@ -508,25 +508,25 @@ const form = reactive<FormState>({
 })
 
 const rules: FormRules = {
-  type: [{ required: true, message: 'Vui lòng chọn loại giao dịch', trigger: 'change' }],
+  type: [{ required: true, message: 'Please select a transaction type', trigger: 'change' }],
   amount: [
-    { required: true, message: 'Vui lòng nhập số tiền', trigger: 'blur' },
+    { required: true, message: 'Please enter an amount', trigger: 'blur' },
     {
       validator: (_rule, val, callback) => {
-        if (!val || val <= 0) callback(new Error('Số tiền phải lớn hơn 0'))
+        if (!val || val <= 0) callback(new Error('Amount must be greater than 0'))
         else callback()
       },
       trigger: 'blur'
     }
   ],
-  accountId: [{ required: true, message: 'Vui lòng chọn tài khoản', trigger: 'change' }],
+  accountId: [{ required: true, message: 'Please select an account', trigger: 'change' }],
   toAccountId: [
     {
       validator: (_rule, val, callback) => {
         if (form.type === 'TRANSFER' && !val) {
-          callback(new Error('Vui lòng chọn tài khoản nhận'))
+          callback(new Error('Please select a destination account'))
         } else if (form.type === 'TRANSFER' && val === form.accountId) {
-          callback(new Error('Tài khoản nhận phải khác tài khoản nguồn'))
+          callback(new Error('Destination account must be different from source account'))
         } else {
           callback()
         }
@@ -538,7 +538,7 @@ const rules: FormRules = {
     {
       validator: (_rule, val, callback) => {
         if (isLoanOrBorrowType.value && !val) {
-          callback(new Error(form.type === 'LOAN_GIVEN' ? 'Vui lòng chọn người vay tiền' : 'Vui lòng chọn người cho vay'))
+          callback(new Error(form.type === 'LOAN_GIVEN' ? 'Please select a borrower' : 'Please select a lender'))
         } else {
           callback()
         }
@@ -546,8 +546,8 @@ const rules: FormRules = {
       trigger: 'change'
     }
   ],
-  transactionDate: [{ required: true, message: 'Vui lòng chọn ngày giờ', trigger: 'change' }],
-  description: [{ required: true, message: 'Vui lòng nhập nội dung mô tả', trigger: 'blur' }]
+  transactionDate: [{ required: true, message: 'Please select date and time', trigger: 'change' }],
+  description: [{ required: true, message: 'Please enter a description', trigger: 'blur' }]
 }
 
 const availableCategories = computed(() => {
@@ -683,7 +683,7 @@ async function handleSubmit() {
         const validAllocations = form.allocations.filter(a => a.personId && (a.allocatedAmount || 0) > 0)
         const totalAlloc = validAllocations.reduce((sum, a) => sum + (a.allocatedAmount || 0), 0)
         if (totalAlloc > form.amount) {
-          ElMessage.error('Tổng số tiền phân chia người khác nợ không được vượt quá số tiền chi tiêu!')
+          ElMessage.error('Total split debt amount cannot exceed the expense amount!')
           return
         }
         form.debtAllocations = validAllocations.map(a => ({

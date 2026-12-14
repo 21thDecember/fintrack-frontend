@@ -21,7 +21,7 @@
       </div>
     </div>
     <div class="gauge-target">
-      <span>Mục tiêu an toàn: &gt; 20%</span>
+      <span>Safe target: &gt; 20%</span>
     </div>
   </div>
 </template>
@@ -49,10 +49,10 @@ const gaugeColor = computed(() => {
 })
 
 const statusText = computed(() => {
-  if (props.rate >= 50) return 'Tuyệt vời'
-  if (props.rate >= 20) return 'Đạt mục tiêu'
-  if (props.rate >= 0) return 'Cần cải thiện'
-  return 'Thâm hụt ngân sách'
+  if (props.rate >= 50) return 'Excellent'
+  if (props.rate >= 20) return 'On Target'
+  if (props.rate >= 0) return 'Needs Improvement'
+  return 'Budget Deficit'
 })
 </script>
 

@@ -66,10 +66,10 @@
           to="/settings"
           class="nav-link"
           :class="{ 'router-link-active': isRouteActive('/settings') }"
-          :title="isCollapsed ? 'Cài đặt' : undefined"
+          :title="isCollapsed ? 'Settings' : undefined"
         >
           <el-icon :size="18" class="nav-icon"><Setting /></el-icon>
-          <span v-if="!isCollapsed" class="nav-label">Cài đặt</span>
+          <span v-if="!isCollapsed" class="nav-label">Settings</span>
         </router-link>
       </nav>
 
@@ -80,7 +80,7 @@
             {{ (authStore.user?.fullName || authStore.user?.username || 'U')[0].toUpperCase() }}
           </el-avatar>
           <div class="user-text">
-            <span class="user-name">{{ authStore.user?.fullName || 'Người dùng' }}</span>
+            <span class="user-name">{{ authStore.user?.fullName || 'User' }}</span>
             <span class="user-role">{{ authStore.user?.username }}</span>
           </div>
         </div>
@@ -88,7 +88,7 @@
           <el-button
             circle
             size="small"
-            :title="isDark ? 'Chuyển sang Giao diện sáng' : 'Chuyển sang Giao diện tối'"
+            :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
             @click="toggleDark"
           >
             <el-icon><Moon v-if="!isDark" /><Sunny v-else /></el-icon>
@@ -98,7 +98,7 @@
             size="small"
             type="danger"
             plain
-            title="Đăng xuất"
+            title="Sign Out"
             @click="handleLogout"
           >
             <el-icon><SwitchButton /></el-icon>
@@ -137,7 +137,7 @@
             <el-badge :value="unclassifiedCount" type="warning">
               <el-button size="small" type="warning" plain round>
                 <el-icon><Bell /></el-icon>
-                <span v-if="!isMobile">Chưa phân loại</span>
+                <span v-if="!isMobile">Unclassified</span>
               </el-button>
             </el-badge>
           </router-link>
@@ -224,7 +224,7 @@
             <div class="drawer-section-title">
               <span class="sec-left">
                 <el-icon :size="16"><Wallet /></el-icon>
-                <span>Tài chính</span>
+                <span>Finance</span>
               </span>
             </div>
             <div class="drawer-sub-links">
@@ -256,7 +256,7 @@
             @click="isMobileDrawerOpen = false"
           >
             <el-icon :size="18"><Setting /></el-icon>
-            <span>Cài đặt</span>
+            <span>Settings</span>
           </router-link>
         </div>
 
@@ -266,7 +266,7 @@
               {{ (authStore.user?.fullName || authStore.user?.username || 'U')[0].toUpperCase() }}
             </el-avatar>
             <div class="user-text">
-              <span class="user-name">{{ authStore.user?.fullName || 'Người dùng' }}</span>
+              <span class="user-name">{{ authStore.user?.fullName || 'User' }}</span>
               <span class="user-role">{{ authStore.user?.username }}</span>
             </div>
           </div>
@@ -281,12 +281,12 @@
     <nav v-if="isMobile" class="mobile-bottom-nav">
       <router-link to="/dashboard" class="bottom-nav-item">
         <el-icon :size="22"><Odometer /></el-icon>
-        <span>Tổng quan</span>
+        <span>Dashboard</span>
       </router-link>
 
       <router-link to="/tasks" class="bottom-nav-item">
         <el-icon :size="22"><Checked /></el-icon>
-        <span>Công việc</span>
+        <span>Tasks</span>
       </router-link>
 
       <!-- Center Floating Plus -->
@@ -300,12 +300,12 @@
         <el-badge :value="unclassifiedCount" :hidden="unclassifiedCount === 0" type="warning">
           <el-icon :size="22"><Tickets /></el-icon>
         </el-badge>
-        <span>Giao dịch</span>
+        <span>Transactions</span>
       </router-link>
 
       <router-link to="/goals" class="bottom-nav-item">
         <el-icon :size="22"><Trophy /></el-icon>
-        <span>Mục tiêu</span>
+        <span>Goals</span>
       </router-link>
     </nav>
   </div>
@@ -360,21 +360,21 @@ const openGroups = ref<Record<string, boolean>>({
 
 // Submenu Items for LifeOS Module
 const lifeosItems = [
-  { path: '/tasks', label: 'Công việc', icon: Checked },
-  { path: '/habits', label: 'Thói quen', icon: Timer },
-  { path: '/goals', label: 'Mục tiêu', icon: Trophy },
-  { path: '/journals', label: 'Nhật ký & Review', icon: EditPen },
-  { path: '/learning', label: 'Học tập & Kỹ năng', icon: Reading },
+  { path: '/tasks', label: 'Tasks', icon: Checked },
+  { path: '/habits', label: 'Habits', icon: Timer },
+  { path: '/goals', label: 'Goals', icon: Trophy },
+  { path: '/journals', label: 'Journal & Review', icon: EditPen },
+  { path: '/learning', label: 'Learning & Skills', icon: Reading },
   { path: '/english', label: 'English OS', icon: Reading }
 ]
 
 // Submenu Items for Finance Module
 const financeItems = [
-  { path: '/transactions', label: 'Giao dịch', icon: Tickets },
-  { path: '/debts', label: 'Sổ nợ / Công nợ', icon: Money },
-  { path: '/reports', label: 'Báo cáo', icon: DataAnalysis },
-  { path: '/accounts', label: 'Tài khoản', icon: CreditCard },
-  { path: '/categories', label: 'Danh mục', icon: Folder }
+  { path: '/transactions', label: 'Transactions', icon: Tickets },
+  { path: '/debts', label: 'Debts', icon: Money },
+  { path: '/reports', label: 'Reports', icon: DataAnalysis },
+  { path: '/accounts', label: 'Accounts', icon: CreditCard },
+  { path: '/categories', label: 'Categories', icon: Folder }
 ]
 
 const currentRouteTitle = computed(() => {

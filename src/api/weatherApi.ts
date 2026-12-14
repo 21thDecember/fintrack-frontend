@@ -31,58 +31,58 @@ export interface WeatherCondition {
 export function getWeatherCondition(code: number, isDay = 1): WeatherCondition {
   switch (code) {
     case 0:
-      return isDay ? { label: 'Trời quang đãng', emoji: '☀️' } : { label: 'Trời trong đêm', emoji: '🌙' }
+      return isDay ? { label: 'Clear sky', emoji: '☀️' } : { label: 'Clear night', emoji: '🌙' }
     case 1:
-      return isDay ? { label: 'Ít mây, nắng nhẹ', emoji: '🌤️' } : { label: 'Ít mây về đêm', emoji: '🌕' }
+      return isDay ? { label: 'Mostly clear', emoji: '🌤️' } : { label: 'Partly clear night', emoji: '🌕' }
     case 2:
-      return { label: 'Mây rải rác', emoji: '⛅' }
+      return { label: 'Partly cloudy', emoji: '⛅' }
     case 3:
-      return { label: 'Nhiều mây', emoji: '☁️' }
+      return { label: 'Overcast', emoji: '☁️' }
     case 45:
     case 48:
-      return { label: 'Có sương mù', emoji: '🌫️' }
+      return { label: 'Foggy', emoji: '🌫️' }
     case 51:
     case 53:
     case 55:
-      return { label: 'Mưa phùn nhẹ', emoji: '🌦️' }
+      return { label: 'Light drizzle', emoji: '🌦️' }
     case 56:
     case 57:
-      return { label: 'Mưa phùn lạnh', emoji: '🌨️' }
+      return { label: 'Freezing drizzle', emoji: '🌨️' }
     case 61:
-      return { label: 'Mưa rào nhẹ', emoji: '🌦️' }
+      return { label: 'Light rain', emoji: '🌦️' }
     case 63:
-      return { label: 'Mưa vừa', emoji: '🌧️' }
+      return { label: 'Moderate rain', emoji: '🌧️' }
     case 65:
-      return { label: 'Mưa to', emoji: '🌧️' }
+      return { label: 'Heavy rain', emoji: '🌧️' }
     case 66:
     case 67:
-      return { label: 'Mưa lạnh buốt', emoji: '🌨️' }
+      return { label: 'Freezing rain', emoji: '🌨️' }
     case 71:
     case 73:
     case 75:
     case 77:
-      return { label: 'Tuyết rơi', emoji: '❄️' }
+      return { label: 'Snowfall', emoji: '❄️' }
     case 80:
-      return { label: 'Mưa rào rải rác', emoji: '🌦️' }
+      return { label: 'Light showers', emoji: '🌦️' }
     case 81:
-      return { label: 'Mưa rào', emoji: '🌧️' }
+      return { label: 'Rain showers', emoji: '🌧️' }
     case 82:
-      return { label: 'Mưa rào rất to', emoji: '⛈️' }
+      return { label: 'Violent showers', emoji: '⛈️' }
     case 85:
     case 86:
-      return { label: 'Mưa tuyết', emoji: '🌨️' }
+      return { label: 'Snow showers', emoji: '🌨️' }
     case 95:
-      return { label: 'Có dông sét', emoji: '⛈️' }
+      return { label: 'Thunderstorm', emoji: '⛈️' }
     case 96:
     case 99:
-      return { label: 'Dông sét mạnh, mưa đá', emoji: '⛈️' }
+      return { label: 'Thunderstorm with hail', emoji: '⛈️' }
     default:
-      return { label: 'Nhiều mây', emoji: '⛅' }
+      return { label: 'Cloudy', emoji: '⛅' }
   }
 }
 
 const CACHE_KEY = 'fintrack_weather_danang'
-const CACHE_TTL_MS = 15 * 60 * 1000 // 15 phút
+const CACHE_TTL_MS = 15 * 60 * 1000 // 15 minutes
 
 export const weatherApi = {
   getDaNangWeather: async (forceRefresh = false): Promise<WeatherData> => {
@@ -100,7 +100,7 @@ export const weatherApi = {
       }
     }
 
-    // Tọa độ thành phố Đà Nẵng
+    // Da Nang city coordinates
     const latitude = 16.0544
     const longitude = 108.2022
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok`
@@ -131,7 +131,7 @@ export const weatherApi = {
     }))
 
     const result: WeatherData = {
-      city: 'Đà Nẵng',
+      city: 'Da Nang',
       current,
       daily,
       fetchedAt: Date.now()

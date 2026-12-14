@@ -9,7 +9,7 @@
           </el-button>
         </router-link>
         <div class="date-info">
-          <h1 class="page-title">Nhật ký ngày</h1>
+          <h1 class="page-title">Daily Journal</h1>
           <span class="day-of-week">{{ dayOfWeekText }}</span>
         </div>
       </div>
@@ -31,7 +31,7 @@
         <el-button circle size="small" @click="changeDay(1)">
           <el-icon><ArrowRight /></el-icon>
         </el-button>
-        <el-button size="small" plain @click="goToToday">Hôm nay</el-button>
+        <el-button size="small" plain @click="goToToday">Today</el-button>
       </div>
     </div>
 
@@ -42,13 +42,13 @@
         <div class="section-head">
           <div class="head-title">
             <span class="section-icon">✨</span>
-            <span class="section-heading">Tâm trạng & Năng lượng hôm nay</span>
+            <span class="section-heading">Today's Mood & Energy</span>
           </div>
-          <span v-if="moodSavedNotice" class="saved-tag">Đã lưu cảm xúc</span>
+          <span v-if="moodSavedNotice" class="saved-tag">Mood saved</span>
         </div>
 
         <div class="mood-selector-group">
-          <span class="sub-label">Tâm trạng của bạn thế nào?</span>
+          <span class="sub-label">How are you feeling?</span>
           <div class="mood-buttons-grid">
             <button
               v-for="(cfg, score) in MOOD_CONFIG"
@@ -65,7 +65,7 @@
         </div>
 
         <div class="energy-selector-group">
-          <span class="sub-label">Mức năng lượng:</span>
+          <span class="sub-label">Energy Level:</span>
           <div class="energy-buttons-grid">
             <button
               v-for="(cfg, lvl) in ENERGY_CONFIG"
@@ -84,7 +84,7 @@
         <div class="mood-note-group">
           <el-input
             v-model="moodNote"
-            placeholder="Ghi chú thêm về cảm xúc hôm nay (tùy chọn)..."
+            placeholder="Add a note about your mood today (optional)..."
             size="small"
             clearable
           />
@@ -96,28 +96,28 @@
         <div class="section-head">
           <div class="head-title">
             <span class="section-icon">📖</span>
-            <span class="section-heading">Nội dung nhật ký</span>
+            <span class="section-heading">Journal Entry</span>
           </div>
-          <span v-if="journalSaved" class="saved-tag">Đã lưu nhật ký</span>
+          <span v-if="journalSaved" class="saved-tag">Journal saved</span>
         </div>
 
         <div class="form-body">
           <div class="form-item">
-            <label class="form-label">Tiêu đề (Tùy chọn)</label>
+            <label class="form-label">Title (Optional)</label>
             <el-input
               v-model="journalForm.title"
-              placeholder="VD: Một ngày hiệu quả với những bước tiến mới..."
+              placeholder="e.g. A productive day with steady progress..."
               size="large"
             />
           </div>
 
           <div class="form-item">
-            <label class="form-label">Nội dung chi tiết</label>
+            <label class="form-label">Details</label>
             <el-input
               v-model="journalForm.content"
               type="textarea"
               :autosize="{ minRows: 6, maxRows: 12 }"
-              placeholder="Hôm nay của bạn diễn ra như thế nào? Bạn đã gặp gỡ ai, học được gì hay có điều gì muốn ghi lại?..."
+              placeholder="How did your day go? Who did you meet, what did you learn, or what's on your mind?..."
             />
           </div>
         </div>
@@ -127,15 +127,15 @@
           <div class="footer-left">
             <el-popconfirm
               v-if="existingJournalId"
-              title="Bạn có chắc muốn xóa nhật ký ngày này không?"
-              confirm-button-text="Xóa"
-              cancel-button-text="Hủy"
+              title="Are you sure you want to delete this journal entry?"
+              confirm-button-text="Delete"
+              cancel-button-text="Cancel"
               confirm-button-type="danger"
               @confirm="deleteCurrentJournal"
             >
               <template #reference>
                 <el-button type="danger" plain round :loading="saving">
-                  Xóa bài viết
+                  Delete Entry
                 </el-button>
               </template>
             </el-popconfirm>
@@ -143,7 +143,7 @@
 
           <div class="footer-right">
             <router-link to="/journals">
-              <el-button round>Quay lại</el-button>
+              <el-button round>Back</el-button>
             </router-link>
             <el-button
               type="primary"
@@ -152,7 +152,7 @@
               :loading="saving"
               @click="saveAll"
             >
-              Lưu nhật ký & Tâm trạng
+              Save Journal & Mood
             </el-button>
           </div>
         </div>
@@ -202,7 +202,7 @@ const journalForm = reactive<DailyJournalRequest>({
 const dayOfWeekText = computed(() => {
   if (!selectedDateStr.value) return ''
   const d = new Date(selectedDateStr.value)
-  const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy']
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   return days[d.getDay()]
 })
 
@@ -323,10 +323,10 @@ async function saveAll() {
 
     existingJournalId.value = journalRes.id
     journalSaved.value = true
-    ElMessage.success('Đã lưu nhật ký và tâm trạng thành công!')
+    ElMessage.success('Journal and mood saved!')
     router.push('/journals')
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Có lỗi khi lưu nhật ký')
+    ElMessage.error(err.response?.data?.message || 'Failed to save journal')
   } finally {
     saving.value = false
   }
@@ -345,10 +345,10 @@ async function deleteCurrentJournal() {
     journalForm.improvement = ''
     journalForm.tomorrowPlan = ''
     journalSaved.value = false
-    ElMessage.success('Đã xóa nhật ký thành công')
+    ElMessage.success('Journal deleted!')
     router.push('/journals')
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Có lỗi khi xóa nhật ký')
+    ElMessage.error(err.response?.data?.message || 'Failed to delete journal')
   } finally {
     saving.value = false
   }

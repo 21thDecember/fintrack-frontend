@@ -8,7 +8,7 @@
         <button
           v-if="deployStore.allowOfflineMode"
           class="close-btn"
-          title="Đóng / Bỏ qua"
+          title="Close / Dismiss"
           @click="deployStore.dismissDeploy()"
         >
           ✕
@@ -40,30 +40,30 @@
           <div class="status-item">
             <div class="item-left">
               <span class="item-icon">🌐</span>
-              <span class="item-label">Giao diện (Frontend)</span>
+              <span class="item-label">Frontend (UI)</span>
             </div>
-            <span class="item-status green">● Đang hoạt động</span>
+            <span class="item-status green">● Running</span>
           </div>
 
           <div class="status-item">
             <div class="item-left">
               <span class="item-icon">⚙️</span>
-              <span class="item-label">Máy chủ API (Backend)</span>
+              <span class="item-label">API Server (Backend)</span>
             </div>
             <span
               class="item-status"
               :class="deployStore.isBackendAlive ? 'green' : 'amber'"
             >
-              {{ deployStore.isBackendAlive ? '● Sẵn sàng' : '● Đang triển khai...' }}
+              {{ deployStore.isBackendAlive ? '● Ready' : '● Deploying...' }}
             </span>
           </div>
 
           <div class="status-item">
             <div class="item-left">
               <span class="item-icon">⏱️</span>
-              <span class="item-label">Tự động thử lại</span>
+              <span class="item-label">Auto-retry</span>
             </div>
-            <span class="item-status">sau {{ deployStore.retrySeconds }}s</span>
+            <span class="item-status">in {{ deployStore.retrySeconds }}s</span>
           </div>
 
           <!-- Progress Bar -->
@@ -84,7 +84,7 @@
             @click="deployStore.checkHealth()"
           >
             <el-icon v-if="!deployStore.isChecking" style="margin-right: 6px;"><Refresh /></el-icon>
-            Kiểm tra kết nối lại ngay
+            Check Connection Now
           </el-button>
 
           <el-button
@@ -92,12 +92,12 @@
             class="action-btn-secondary"
             @click="deployStore.enableOfflineFallback()"
           >
-            Tiếp tục với Dữ liệu tạm thời (Offline)
+            Continue in Offline Mode
           </el-button>
         </div>
 
         <div class="card-footer-note">
-          Hệ thống FinTrack VN sẽ tự động khôi phục ngay khi máy chủ phản hồi.
+          FinTrack VN will automatically recover once the server responds.
         </div>
       </div>
     </div>
@@ -112,10 +112,10 @@ import { useDeployStore } from '@/stores/deploy'
 const deployStore = useDeployStore()
 
 const badgeText = computed(() => {
-  if (deployStore.isBackendAlive) return 'Hệ thống đã sẵn sàng'
-  if (deployStore.deployType === 'frontend') return 'Đang cập nhật giao diện'
-  if (deployStore.deployType === 'backend') return 'Máy chủ đang triển khai'
-  return 'Bảo trì hệ thống'
+  if (deployStore.isBackendAlive) return 'System Ready'
+  if (deployStore.deployType === 'frontend') return 'Updating Frontend'
+  if (deployStore.deployType === 'backend') return 'Backend Deploying'
+  return 'System Maintenance'
 })
 
 function handleBackdropClick() {

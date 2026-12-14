@@ -1,6 +1,6 @@
 /**
- * Định dạng tiền tệ theo tiêu chuẩn Việt Nam Đồng (VND)
- * Ví dụ: 1000000 -> "1.000.000 ₫"
+ * Format currency in Vietnamese Dong (VND)
+ * Example: 1000000 -> "1.000.000 ₫"
  */
 export function formatCurrency(amount: number | null | undefined): string {
   if (amount === null || amount === undefined || isNaN(amount) || amount === 0 || Object.is(amount, -0)) {
@@ -14,8 +14,8 @@ export function formatCurrency(amount: number | null | undefined): string {
 }
 
 /**
- * Định dạng tiền tệ có kèm dấu + hoặc -
- * Khi giá trị bằng 0 sẽ trả về "0 ₫" thay vì "-0 ₫" hoặc "+0 ₫"
+ * Format currency with + or - sign
+ * Returns "0 ₫" when value is 0 instead of "-0 ₫" or "+0 ₫"
  */
 export function formatSignedCurrency(amount: number | null | undefined, isPositive = true): string {
   if (!amount || isNaN(amount) || amount === 0) {
@@ -26,8 +26,8 @@ export function formatSignedCurrency(amount: number | null | undefined, isPositi
 }
 
 /**
- * Định dạng số với dấu chấm phân cách hàng nghìn (không kèm ký hiệu ₫)
- * Ví dụ: 1000000 -> "1.000.000"
+ * Format number with thousand separators (without currency symbol)
+ * Example: 1000000 -> "1.000.000"
  */
 export function formatNumber(num: number | null | undefined): string {
   if (num === null || num === undefined || isNaN(num)) {
@@ -39,8 +39,8 @@ export function formatNumber(num: number | null | undefined): string {
 }
 
 /**
- * Phân tích chuỗi tiền tệ nhập từ người dùng thành số nguyên
- * Ví dụ: "1.000.000 ₫" hoặc "1000000" -> 1000000
+ * Parse currency input string into an integer
+ * Example: "1.000.000 ₫" or "1000000" -> 1000000
  */
 export function parseCurrency(input: string | number): number {
   if (typeof input === 'number') return Math.round(input)
@@ -51,18 +51,18 @@ export function parseCurrency(input: string | number): number {
 }
 
 /**
- * Rút gọn số tiền hiển thị trên biểu đồ hoặc màn hình hẹp
- * Ví dụ: 1.500.000 -> "1.5 Tr", 10.000.000.000 -> "10 Tỷ"
+ * Format compact currency for charts and narrow screens
+ * Example: 1,500,000 -> "1.5M", 10,000,000,000 -> "10B"
  */
 export function formatCompactCurrency(amount: number): string {
   if (!amount || isNaN(amount)) return '0 ₫'
   const abs = Math.abs(amount)
   const sign = amount < 0 ? '-' : ''
   if (abs >= 1_000_000_000) {
-    return `${sign}${(abs / 1_000_000_000).toFixed(1).replace('.0', '')} Tỷ`
+    return `${sign}${(abs / 1_000_000_000).toFixed(1).replace('.0', '')}B`
   }
   if (abs >= 1_000_000) {
-    return `${sign}${(abs / 1_000_000).toFixed(1).replace('.0', '')} Tr`
+    return `${sign}${(abs / 1_000_000).toFixed(1).replace('.0', '')}M`
   }
   if (abs >= 1_000) {
     return `${sign}${(abs / 1_000).toFixed(0)}k`

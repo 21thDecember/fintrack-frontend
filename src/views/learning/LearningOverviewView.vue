@@ -2,12 +2,12 @@
   <div class="learning-overview-page">
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
-      title="Tổng quan Học tập"
-      subtitle="Theo dõi tiến độ học tập, tủ sách, phát triển kỹ năng và thời gian học thực tế."
+      title="Learning Overview"
+      subtitle="Track your learning progress, library, skill development, and study hours."
     >
       <template #action>
         <el-button type="primary" round size="default" :icon="Plus" @click="openQuickSessionModal">
-          Ghi phiên học
+          Log Session
         </el-button>
       </template>
     </LearningSubNav>
@@ -17,60 +17,60 @@
       <!-- Card 1: Learning Time (Hero Week + Today/Month pill) -->
       <div class="stat-card time-card">
         <div class="stat-header">
-          <span class="stat-title">Thời gian học tập</span>
+          <span class="stat-title">Study Time</span>
           <div class="stat-icon-wrapper week-icon">
             <el-icon><Timer /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
           <span class="stat-value">{{ formatDuration(dashboard?.learningTimeThisWeekMinutes || 0) }}</span>
-          <span class="stat-subtext">Tuần này</span>
+          <span class="stat-subtext">This week</span>
         </div>
         <div class="stat-sub-pills">
-          <span class="sub-pill">Hôm nay: <strong>{{ formatDuration(dashboard?.learningTimeTodayMinutes || 0) }}</strong></span>
-          <span class="sub-pill">Tháng này: <strong>{{ formatDuration(dashboard?.learningTimeThisMonthMinutes || 0) }}</strong></span>
+          <span class="sub-pill">Today: <strong>{{ formatDuration(dashboard?.learningTimeTodayMinutes || 0) }}</strong></span>
+          <span class="sub-pill">This month: <strong>{{ formatDuration(dashboard?.learningTimeThisMonthMinutes || 0) }}</strong></span>
         </div>
       </div>
 
       <!-- Card 2: Courses in Progress -->
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Khóa học đang học</span>
+          <span class="stat-title">Active Courses</span>
           <div class="stat-icon-wrapper course-icon">
             <el-icon><VideoPlay /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ dashboard?.activeCoursesCount || 0 }} <small>khóa</small></span>
-          <span class="stat-subtext">Đang trong tiến trình học tập</span>
+          <span class="stat-value">{{ dashboard?.activeCoursesCount || 0 }} <small>courses</small></span>
+          <span class="stat-subtext">Currently in progress</span>
         </div>
       </div>
 
       <!-- Card 3: Books Reading -->
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Sách đang đọc</span>
+          <span class="stat-title">Books Reading</span>
           <div class="stat-icon-wrapper book-icon">
             <el-icon><Reading /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ dashboard?.readingBooksCount || 0 }} <small>cuốn</small></span>
-          <span class="stat-subtext">Đang tích cực nghiền ngẫm</span>
+          <span class="stat-value">{{ dashboard?.readingBooksCount || 0 }} <small>books</small></span>
+          <span class="stat-subtext">Currently reading</span>
         </div>
       </div>
 
       <!-- Card 4: Skills Practice -->
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Kỹ năng rèn luyện</span>
+          <span class="stat-title">Skills in Practice</span>
           <div class="stat-icon-wrapper skill-icon">
             <el-icon><Aim /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ dashboard?.activeSkillsCount || 0 }} <small>kỹ năng</small></span>
-          <span class="stat-subtext">Đang chủ động phát triển</span>
+          <span class="stat-value">{{ dashboard?.activeSkillsCount || 0 }} <small>skills</small></span>
+          <span class="stat-subtext">Actively developing</span>
         </div>
       </div>
     </div>
@@ -82,13 +82,13 @@
         <div class="card-head">
           <div class="head-title">
             <el-icon class="head-icon"><Histogram /></el-icon>
-            <h3>Hoạt động học 7 ngày qua</h3>
+            <h3>Last 7 Days Activity</h3>
           </div>
-          <span class="head-note">Tính theo phút học thực tế</span>
+          <span class="head-note">Actual study minutes</span>
         </div>
         <div class="chart-container">
           <div v-if="!dashboard?.weeklyActivity?.length" class="empty-chart">
-            Chưa có phiên học nào trong 7 ngày qua
+            No study sessions recorded in the last 7 days
           </div>
           <div v-else class="bar-chart">
             <div
@@ -102,7 +102,7 @@
                   :style="{ height: getBarHeightPercent(item.durationMinutes) + '%' }"
                   :class="{ 'has-activity': item.durationMinutes > 0 }"
                 >
-                  <span v-if="item.durationMinutes > 0" class="bar-tooltip">{{ item.durationMinutes }}p</span>
+                  <span v-if="item.durationMinutes > 0" class="bar-tooltip">{{ item.durationMinutes }}m</span>
                 </div>
               </div>
               <span class="bar-date">{{ formatShortDate(item.date) }}</span>
@@ -116,48 +116,48 @@
         <div class="card-head">
           <div class="head-title">
             <el-icon class="head-icon"><Lightning /></el-icon>
-            <h3>Ghi nhanh phiên học</h3>
+            <h3>Quick Log Session</h3>
           </div>
         </div>
         <el-form :model="quickForm" label-position="top" class="quick-log-form">
-          <el-form-item label="Nội dung học" required>
-            <el-input v-model="quickForm.title" placeholder="VD: Luyện nghe tiếng Anh, Học Spring Security..." />
+          <el-form-item label="Study Topic" required>
+            <el-input v-model="quickForm.title" placeholder="e.g. English listening, Spring Security..." />
           </el-form-item>
           <div class="form-row-2">
-            <el-form-item label="Thời lượng (phút)" required>
+            <el-form-item label="Duration (minutes)" required>
               <el-input-number v-model="quickForm.durationMinutes" :min="1" :max="1440" :step="5" style="width: 100%" />
             </el-form-item>
-            <el-form-item label="Ngày học" required>
+            <el-form-item label="Study Date" required>
               <el-date-picker v-model="quickForm.learningDate" type="date" value-format="YYYY-MM-DD" style="width: 100%" />
             </el-form-item>
           </div>
           <div class="form-row-2">
-            <el-form-item label="Khóa học liên quan">
-              <el-select v-model="quickForm.courseId" placeholder="Chọn khóa học" clearable filterable style="width: 100%">
+            <el-form-item label="Linked Course">
+              <el-select v-model="quickForm.courseId" placeholder="Select course" clearable filterable style="width: 100%">
                 <el-option v-for="c in courseOptions" :key="c.id" :label="c.title" :value="c.id" />
               </el-select>
             </el-form-item>
-            <el-form-item label="Sách liên quan">
-              <el-select v-model="quickForm.bookId" placeholder="Chọn sách" clearable filterable style="width: 100%">
+            <el-form-item label="Linked Book">
+              <el-select v-model="quickForm.bookId" placeholder="Select book" clearable filterable style="width: 100%">
                 <el-option v-for="b in bookOptions" :key="b.id" :label="b.title" :value="b.id" />
               </el-select>
             </el-form-item>
           </div>
-          <el-form-item label="Kỹ năng liên quan">
-            <el-select v-model="quickForm.skillId" placeholder="Chọn kỹ năng" clearable filterable style="width: 100%">
+          <el-form-item label="Linked Skill">
+            <el-select v-model="quickForm.skillId" placeholder="Select skill" clearable filterable style="width: 100%">
               <el-option v-for="s in skillOptions" :key="s.id" :label="s.name" :value="s.id" />
             </el-select>
           </el-form-item>
-          <el-form-item label="Ghi chú chi tiết phiên học">
+          <el-form-item label="Session Notes">
             <el-input
               v-model="quickForm.notes"
               type="textarea"
               :autosize="{ minRows: 2, maxRows: 6 }"
-              placeholder="Kiến thức rút ra, bài học cần nhớ hoặc thắc mắc từ buổi học..."
+              placeholder="Key takeaways, lessons learned, or questions from this session..."
             />
           </el-form-item>
           <el-button type="primary" round :loading="savingQuick" class="submit-btn" @click="submitQuickSession">
-            Lưu phiên học ngay
+            Save Session Now
           </el-button>
         </el-form>
       </div>
@@ -167,7 +167,7 @@
     <div class="currently-learning-section">
       <div class="section-header">
         <h2 class="section-title">
-          <span>Đang học & Rèn luyện</span>
+          <span>Currently Learning & Practicing</span>
         </h2>
       </div>
 
@@ -177,13 +177,13 @@
           <div class="card-head">
             <div class="head-title">
               <el-icon class="head-icon course-color"><VideoPlay /></el-icon>
-              <h3>Khóa học đang theo ({{ dashboard?.inProgressCourses?.length || 0 }})</h3>
+              <h3>Active Courses ({{ dashboard?.inProgressCourses?.length || 0 }})</h3>
             </div>
-            <router-link to="/learning/courses" class="see-more">Xem tất cả</router-link>
+            <router-link to="/learning/courses" class="see-more">View All</router-link>
           </div>
           <div class="items-list">
             <div v-if="!dashboard?.inProgressCourses?.length" class="empty-list">
-              Chưa có khóa học nào đang học.
+              No active courses yet.
             </div>
             <div
               v-for="c in dashboard?.inProgressCourses"
@@ -196,14 +196,14 @@
               </div>
               <div v-if="c.totalLessons" class="progress-wrap">
                 <div class="progress-info">
-                  <span>{{ c.completedLessons }}/{{ c.totalLessons }} bài</span>
+                  <span>{{ c.completedLessons }}/{{ c.totalLessons }} lessons</span>
                   <span>{{ c.progressPercent }}%</span>
                 </div>
                 <el-progress :percentage="c.progressPercent || 0" :show-text="false" :stroke-width="6" />
               </div>
               <div class="item-meta">
-                <el-tag size="small" type="primary" effect="light">{{ c.category || 'Chung' }}</el-tag>
-                <span class="time-spent">{{ formatDuration(c.totalDurationMinutes) }} đã học</span>
+                <el-tag size="small" type="primary" effect="light">{{ c.category || 'General' }}</el-tag>
+                <span class="time-spent">{{ formatDuration(c.totalDurationMinutes) }} studied</span>
               </div>
             </div>
           </div>
@@ -214,13 +214,13 @@
           <div class="card-head">
             <div class="head-title">
               <el-icon class="head-icon book-color"><Reading /></el-icon>
-              <h3>Sách đang đọc ({{ dashboard?.readingBooks?.length || 0 }})</h3>
+              <h3>Books Reading ({{ dashboard?.readingBooks?.length || 0 }})</h3>
             </div>
-            <router-link to="/learning/books" class="see-more">Xem tất cả</router-link>
+            <router-link to="/learning/books" class="see-more">View All</router-link>
           </div>
           <div class="items-list">
             <div v-if="!dashboard?.readingBooks?.length" class="empty-list">
-              Chưa có sách nào đang đọc.
+              No books currently being read.
             </div>
             <div
               v-for="b in dashboard?.readingBooks"
@@ -233,14 +233,14 @@
               </div>
               <div v-if="b.totalPages" class="progress-wrap">
                 <div class="progress-info">
-                  <span>Trang {{ b.currentPage }}/{{ b.totalPages }}</span>
+                  <span>Page {{ b.currentPage }}/{{ b.totalPages }}</span>
                   <span>{{ b.progressPercent }}%</span>
                 </div>
                 <el-progress :percentage="b.progressPercent || 0" :show-text="false" :stroke-width="6" color="#67c23a" />
               </div>
               <div class="item-meta">
-                <el-tag size="small" type="success" effect="light">{{ b.category || 'Sách' }}</el-tag>
-                <span class="time-spent">{{ formatDuration(b.totalDurationMinutes) }} đã đọc</span>
+                <el-tag size="small" type="success" effect="light">{{ b.category || 'Book' }}</el-tag>
+                <span class="time-spent">{{ formatDuration(b.totalDurationMinutes) }} read</span>
               </div>
             </div>
           </div>
@@ -251,13 +251,13 @@
           <div class="card-head">
             <div class="head-title">
               <el-icon class="head-icon skill-color"><Aim /></el-icon>
-              <h3>Kỹ năng rèn luyện ({{ dashboard?.activeSkills?.length || 0 }})</h3>
+              <h3>Skills in Practice ({{ dashboard?.activeSkills?.length || 0 }})</h3>
             </div>
-            <router-link to="/learning/skills" class="see-more">Xem tất cả</router-link>
+            <router-link to="/learning/skills" class="see-more">View All</router-link>
           </div>
           <div class="items-list">
             <div v-if="!dashboard?.activeSkills?.length" class="empty-list">
-              Chưa có kỹ năng nào đang kích hoạt.
+              No active skills yet.
             </div>
             <div
               v-for="s in dashboard?.activeSkills"
@@ -280,10 +280,10 @@
                     >★</span>
                   </div>
                 </div>
-                <span v-if="s.targetLevel" class="target-text">Mục tiêu: Lv.{{ s.targetLevel }}</span>
+                <span v-if="s.targetLevel" class="target-text">Target: Lv.{{ s.targetLevel }}</span>
               </div>
               <div class="item-meta">
-                <span class="time-spent">{{ formatDuration(s.totalDurationMinutes) }} thực hành</span>
+                <span class="time-spent">{{ formatDuration(s.totalDurationMinutes) }} practiced</span>
               </div>
             </div>
           </div>
@@ -296,14 +296,14 @@
       <div class="card-head">
         <div class="head-title">
           <el-icon class="head-icon"><List /></el-icon>
-          <h3>Phiên học gần đây</h3>
+          <h3>Recent Study Sessions</h3>
         </div>
-        <router-link to="/learning/sessions" class="see-more">Xem tất cả</router-link>
+        <router-link to="/learning/sessions" class="see-more">View All</router-link>
       </div>
 
       <div class="sessions-list">
         <div v-if="!dashboard?.recentSessions?.length" class="empty-list">
-          Chưa có phiên học nào được ghi nhận. Hãy bấm "Ghi phiên học" để bắt đầu!
+          No study sessions recorded yet. Click "Log Session" to get started!
         </div>
         <div
           v-for="item in dashboard?.recentSessions"
@@ -313,7 +313,7 @@
           <div class="session-left">
             <div class="duration-badge">
               <span class="dur-num">{{ item.durationMinutes }}</span>
-              <span class="dur-unit">phút</span>
+              <span class="dur-unit">min</span>
             </div>
             <div class="session-details">
               <span class="session-title">{{ item.title }}</span>
@@ -384,12 +384,12 @@ const quickForm = ref<LearningSessionRequest>({
 })
 
 const formatDuration = (minutes: number): string => {
-  if (!minutes || minutes <= 0) return '0 phút'
+  if (!minutes || minutes <= 0) return '0 min'
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  if (h === 0) return `${m}p`
+  if (h === 0) return `${m}m`
   if (m === 0) return `${h}h`
-  return `${h}h ${m}p`
+  return `${h}h ${m}m`
 }
 
 const formatShortDate = (dateStr: string): string => {
@@ -409,11 +409,11 @@ const getBarHeightPercent = (minutes: number): number => {
 
 const getSkillCategoryLabel = (category: string): string => {
   const map: Record<string, string> = {
-    TECHNICAL: 'Kỹ thuật & Công nghệ',
-    LANGUAGE: 'Ngoại ngữ',
-    SOFT_SKILL: 'Kỹ năng mềm',
-    PERSONAL: 'Cá nhân',
-    OTHER: 'Khác'
+    TECHNICAL: 'Technical & Engineering',
+    LANGUAGE: 'Languages',
+    SOFT_SKILL: 'Soft Skills',
+    PERSONAL: 'Personal',
+    OTHER: 'Other'
   }
   return map[category] || category
 }
@@ -442,7 +442,7 @@ const loadDashboard = async () => {
     dashboard.value = await learningApi.getDashboard()
   } catch (err: any) {
     console.error('Failed to load learning dashboard', err)
-    ElMessage.error('Không thể tải dữ liệu học tập')
+    ElMessage.error('Unable to load learning data')
   } finally {
     loading.value = false
   }
@@ -465,11 +465,11 @@ const loadOptions = async () => {
 
 const submitQuickSession = async () => {
   if (!quickForm.value.title.trim()) {
-    ElMessage.warning('Vui lòng nhập nội dung phiên học')
+    ElMessage.warning('Please enter a study topic')
     return
   }
   if (!quickForm.value.durationMinutes || quickForm.value.durationMinutes <= 0) {
-    ElMessage.warning('Thời lượng học phải lớn hơn 0')
+    ElMessage.warning('Duration must be greater than 0')
     return
   }
 
@@ -484,13 +484,13 @@ const submitQuickSession = async () => {
       skillId: quickForm.value.skillId || undefined,
       notes: quickForm.value.notes?.trim() || undefined
     })
-    ElMessage.success('Đã lưu phiên học thành công!')
+    ElMessage.success('Study session saved!')
     quickForm.value.title = ''
     quickForm.value.notes = ''
     await loadDashboard()
   } catch (err: any) {
     console.error('Failed to save session', err)
-    ElMessage.error(err.response?.data?.message || 'Lỗi khi lưu phiên học')
+    ElMessage.error(err.response?.data?.message || 'Failed to save study session')
   } finally {
     savingQuick.value = false
   }

@@ -2,11 +2,11 @@
   <div class="categories-view">
     <div class="categories-header">
       <div class="title-info">
-        <p class="sub-heading">Phân loại các khoản chi tiêu và nguồn thu để theo dõi báo cáo và quản lý tài chính chuẩn xác</p>
+        <p class="sub-heading">Categorize expenses and income sources for accurate financial tracking and reporting</p>
       </div>
 
       <el-button type="primary" :icon="Plus" @click="openCreateDialog">
-        Thêm danh mục mới
+        Add Category
       </el-button>
     </div>
 
@@ -14,7 +14,7 @@
     <el-card class="categories-card" shadow="never">
       <el-tabs v-model="activeTab" class="category-tabs">
         <!-- Tab 1: Expense -->
-        <el-tab-pane label="Danh mục Chi tiêu (EXPENSE)" name="EXPENSE">
+        <el-tab-pane label="Expense Categories" name="EXPENSE">
           <div class="category-grid" v-loading="categoryStore.loading">
             <div
               v-for="cat in categoryStore.expenseCategories"
@@ -26,7 +26,7 @@
                 <div class="cat-dot" :style="{ backgroundColor: cat.color }"></div>
                 <div class="cat-info">
                   <span class="cat-name">{{ cat.name }}</span>
-                  <span class="cat-type-tag">Chi tiêu</span>
+                  <span class="cat-type-tag">Expense</span>
                 </div>
               </div>
 
@@ -36,7 +36,7 @@
                   @change="(val: boolean | string | number) => handleToggleStatus(cat.id, Boolean(val))"
                 />
                 <el-button link type="primary" size="small" @click="openEditDialog(cat)">
-                  Sửa
+                  Edit
                 </el-button>
               </div>
             </div>
@@ -44,7 +44,7 @@
         </el-tab-pane>
 
         <!-- Tab 2: Income -->
-        <el-tab-pane label="Danh mục Thu nhập (INCOME)" name="INCOME">
+        <el-tab-pane label="Income Categories" name="INCOME">
           <div class="category-grid" v-loading="categoryStore.loading">
             <div
               v-for="cat in categoryStore.incomeCategories"
@@ -56,7 +56,7 @@
                 <div class="cat-dot" :style="{ backgroundColor: cat.color }"></div>
                 <div class="cat-info">
                   <span class="cat-name">{{ cat.name }}</span>
-                  <span class="cat-type-tag">Thu nhập</span>
+                  <span class="cat-type-tag">Income</span>
                 </div>
               </div>
 
@@ -66,7 +66,7 @@
                   @change="(val: boolean | string | number) => handleToggleStatus(cat.id, Boolean(val))"
                 />
                 <el-button link type="primary" size="small" @click="openEditDialog(cat)">
-                  Sửa
+                  Edit
                 </el-button>
               </div>
             </div>
@@ -78,23 +78,23 @@
     <!-- Create / Edit Category Dialog -->
     <el-dialog
       v-model="dialogVisible"
-      :title="editingId ? 'Chỉnh sửa danh mục' : 'Thêm danh mục mới'"
+      :title="editingId ? 'Edit Category' : 'Add New Category'"
       width="460px"
       append-to-body
     >
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
-        <el-form-item label="Loại danh mục" prop="type">
+        <el-form-item label="Category Type" prop="type">
           <el-radio-group v-model="form.type">
-            <el-radio-button label="EXPENSE">Chi tiêu</el-radio-button>
-            <el-radio-button label="INCOME">Thu nhập</el-radio-button>
+            <el-radio-button label="EXPENSE">Expense</el-radio-button>
+            <el-radio-button label="INCOME">Income</el-radio-button>
           </el-radio-group>
         </el-form-item>
 
-        <el-form-item label="Tên danh mục" prop="name">
-          <el-input v-model="form.name" placeholder="Ví dụ: Ăn uống, Mua sắm, Lương..." />
+        <el-form-item label="Category Name" prop="name">
+          <el-input v-model="form.name" placeholder="e.g., Food & Dining, Shopping, Salary..." />
         </el-form-item>
 
-        <el-form-item label="Màu sắc đại diện">
+        <el-form-item label="Color">
           <div class="color-picker-row">
             <div
               v-for="color in PRESET_COLORS"
@@ -107,8 +107,8 @@
           </div>
         </el-form-item>
 
-        <el-form-item label="Biểu tượng">
-          <el-select v-model="form.icon" placeholder="Chọn biểu tượng" style="width: 100%">
+        <el-form-item label="Icon">
+          <el-select v-model="form.icon" placeholder="Select icon" style="width: 100%">
             <el-option
               v-for="icon in PRESET_ICONS"
               :key="icon.name"
@@ -120,9 +120,9 @@
       </el-form>
 
       <template #footer>
-        <el-button @click="dialogVisible = false">Hủy</el-button>
+        <el-button @click="dialogVisible = false">Cancel</el-button>
         <el-button type="primary" :loading="categoryStore.loading" @click="handleSubmit">
-          Lưu danh mục
+          Save Category
         </el-button>
       </template>
     </el-dialog>
@@ -152,8 +152,8 @@ const form = reactive<CreateCategoryDto>({
 })
 
 const rules: FormRules = {
-  name: [{ required: true, message: 'Vui lòng nhập tên danh mục', trigger: 'blur' }],
-  type: [{ required: true, message: 'Vui lòng chọn loại danh mục', trigger: 'change' }]
+  name: [{ required: true, message: 'Please enter a category name', trigger: 'blur' }],
+  type: [{ required: true, message: 'Please select a category type', trigger: 'change' }]
 }
 
 function openCreateDialog() {

@@ -47,7 +47,7 @@ export const useTaskStore = defineStore('task', () => {
       totalElements.value = res.totalElements || 0
       totalPages.value = res.totalPages || 1
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Không thể tải danh sách công việc')
+      ElMessage.error(err.response?.data?.message || 'Failed to load tasks')
     } finally {
       loading.value = false
     }
@@ -67,11 +67,11 @@ export const useTaskStore = defineStore('task', () => {
   async function createTask(data: TaskRequest): Promise<Task> {
     try {
       const created = await taskApi.createTask(data)
-      ElMessage.success('Tạo công việc mới thành công')
+      ElMessage.success('Task created successfully')
       await Promise.all([fetchTasks(), fetchStatistics()])
       return created
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Không thể tạo công việc')
+      ElMessage.error(err.response?.data?.message || 'Failed to create task')
       throw err
     }
   }
@@ -79,11 +79,11 @@ export const useTaskStore = defineStore('task', () => {
   async function updateTask(id: string, data: TaskRequest): Promise<Task> {
     try {
       const updated = await taskApi.updateTask(id, data)
-      ElMessage.success('Cập nhật công việc thành công')
+      ElMessage.success('Task updated successfully')
       await Promise.all([fetchTasks(), fetchStatistics()])
       return updated
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Không thể cập nhật công việc')
+      ElMessage.error(err.response?.data?.message || 'Failed to update task')
       throw err
     }
   }
@@ -106,7 +106,7 @@ export const useTaskStore = defineStore('task', () => {
       fetchStatistics()
       return updated
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Không thể cập nhật trạng thái')
+      ElMessage.error(err.response?.data?.message || 'Failed to update status')
       throw err
     }
   }
@@ -114,10 +114,10 @@ export const useTaskStore = defineStore('task', () => {
   async function deleteTask(id: string): Promise<void> {
     try {
       await taskApi.deleteTask(id)
-      ElMessage.success('Xóa công việc thành công')
+      ElMessage.success('Task deleted successfully')
       await Promise.all([fetchTasks(), fetchStatistics()])
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Không thể xóa công việc')
+      ElMessage.error(err.response?.data?.message || 'Failed to delete task')
       throw err
     }
   }
@@ -135,7 +135,7 @@ export const useTaskStore = defineStore('task', () => {
       }
       fetchStatistics()
     } catch (err: any) {
-      ElMessage.error(err.response?.data?.message || 'Không thể cập nhật công việc phụ')
+      ElMessage.error(err.response?.data?.message || 'Failed to update subtask')
     }
   }
 

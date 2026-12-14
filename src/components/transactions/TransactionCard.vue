@@ -13,27 +13,27 @@
 
       <div class="details">
         <div class="title-row">
-          <span class="description">{{ transaction.description || transaction.originalDescription || 'Giao dịch' }}</span>
+          <span class="description">{{ transaction.description || transaction.originalDescription || 'Transaction' }}</span>
           <el-tag
             v-if="transaction.classificationStatus === 'UNCLASSIFIED'"
             size="small"
             type="warning"
             effect="plain"
           >
-            Chưa phân loại
+            Unclassified
           </el-tag>
         </div>
 
         <div class="sub-info">
           <span class="date">{{ formatDateTime(transaction.transactionDate) }}</span>
           <span class="bullet">•</span>
-          <span class="account-name">{{ transaction.account?.name || transaction.accountName || 'Tài khoản' }}</span>
+          <span class="account-name">{{ transaction.account?.name || transaction.accountName || 'Account' }}</span>
           <span v-if="transaction.category?.name || transaction.categoryName" class="bullet">•</span>
           <span v-if="transaction.category?.name || transaction.categoryName" class="cat-name">{{ transaction.category?.name || transaction.categoryName }}</span>
           <span v-if="transaction.personName" class="bullet">•</span>
           <span v-if="transaction.personName" class="person-tag">👤 {{ transaction.personName }}</span>
           <span v-if="transaction.allocations && transaction.allocations.length > 0" class="bullet">•</span>
-          <span v-if="transaction.allocations && transaction.allocations.length > 0" class="split-tag">⚡ Chia {{ transaction.allocations.length }} người</span>
+          <span v-if="transaction.allocations && transaction.allocations.length > 0" class="split-tag">⚡ Split {{ transaction.allocations.length }}</span>
         </div>
       </div>
     </div>

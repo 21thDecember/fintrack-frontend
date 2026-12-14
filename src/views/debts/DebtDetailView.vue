@@ -1,7 +1,7 @@
 <template>
   <div class="debt-detail-view">
     <div class="header-nav">
-      <el-button link :icon="ArrowLeft" @click="router.back()">Quay lại danh sách</el-button>
+      <el-button link :icon="ArrowLeft" @click="router.back()">Back to Debts</el-button>
     </div>
 
     <div v-if="loading" class="loading-state">
@@ -19,7 +19,7 @@
 
           <div class="badges-section">
             <el-tag :type="debt.type === 'RECEIVABLE' ? 'success' : 'danger'" size="large" effect="dark">
-              {{ debt.type === 'RECEIVABLE' ? 'Phải thu (Họ nợ mình)' : 'Phải trả (Mình nợ họ)' }}
+              {{ debt.type === 'RECEIVABLE' ? 'Receivable (Owed to me)' : 'Payable (I owe)' }}
             </el-tag>
             <el-tag :type="getStatusBadgeType(debt.status)" size="large" effect="light">
               {{ getDebtStatusLabel(debt.status) }}
@@ -32,30 +32,30 @@
         <!-- Numbers Grid -->
         <div class="numbers-grid">
           <div class="number-item">
-            <span class="label">Số tiền gốc ban đầu</span>
+            <span class="label">Principal Amount</span>
             <strong class="value">{{ formatCurrency(debt.principalAmount) }}</strong>
           </div>
 
           <div class="number-item">
-            <span class="label">Đã thanh toán</span>
+            <span class="label">Paid</span>
             <strong class="value text-income">{{ formatCurrency(debt.paidAmount) }}</strong>
           </div>
 
           <div class="number-item">
-            <span class="label">Còn lại cần tất toán</span>
+            <span class="label">Remaining Balance</span>
             <strong class="value text-expense prominent">{{ formatCurrency(debt.remainingAmount) }}</strong>
           </div>
 
           <div class="number-item">
-            <span class="label">Hạn thanh toán</span>
-            <strong class="value">{{ debt.dueDate ? formatDate(debt.dueDate) : 'Không có' }}</strong>
+            <span class="label">Due Date</span>
+            <strong class="value">{{ debt.dueDate ? formatDate(debt.dueDate) : 'None' }}</strong>
           </div>
         </div>
 
         <!-- Progress Bar -->
         <div class="progress-section">
           <div class="progress-labels">
-            <span>Tiến độ thanh toán:</span>
+            <span>Repayment Progress:</span>
             <strong>{{ calcProgress(debt) }}%</strong>
           </div>
           <el-progress
@@ -74,19 +74,19 @@
             :icon="Plus"
             @click="showPaymentDialog = true"
           >
-            Ghi nhận thanh toán
+            Record Payment
           </el-button>
 
           <el-popconfirm
             v-if="debt.status !== 'PAID' && debt.status !== 'CANCELLED'"
-            title="Bạn có chắc chắn muốn hủy bỏ khoản nợ này không?"
-            confirm-button-text="Xác nhận hủy"
-            cancel-button-text="Đóng"
+            title="Are you sure you want to cancel this debt?"
+            confirm-button-text="Confirm"
+            cancel-button-text="Close"
             @confirm="handleCancelDebt"
           >
             <template #reference>
               <el-button type="danger" plain size="large">
-                Hủy khoản nợ
+                Cancel Debt
               </el-button>
             </template>
           </el-popconfirm>
@@ -99,14 +99,14 @@
           <div class="card-header-row">
             <div class="header-title">
               <el-icon><Calendar /></el-icon>
-              <span>Lịch sử thanh toán & Trả góp</span>
+              <span>Payment History</span>
             </div>
-            <el-tag size="small" type="info">{{ debt.payments?.length || 0 }} lần giao dịch</el-tag>
+            <el-tag size="small" type="info">{{ debt.payments?.length || 0 }} payments</el-tag>
           </div>
         </template>
 
         <div v-if="!debt.payments || debt.payments.length === 0" class="empty-history">
-          <el-empty description="Chưa có lượt thanh toán nào được ghi nhận" :image-size="80" />
+          <el-empty description="No payments recorded yet" :image-size="80" />
         </div>
 
         <div v-else class="timeline-container">

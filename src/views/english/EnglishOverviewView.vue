@@ -13,8 +13,8 @@
     <el-card class="quick-plan-card" shadow="never">
       <div class="quick-plan-row">
         <div>
-          <h3 class="font-bold text-base">Kế hoạch hôm nay</h3>
-          <p class="text-xs text-gray-500 mt-0.5">Chọn quỹ thời gian bạn có để bắt đầu một phiên học tập trung</p>
+          <h3 class="font-bold text-base">Today's Plan</h3>
+          <p class="text-xs text-gray-500 mt-0.5">Choose your available time to start a focused study session</p>
         </div>
         <div class="time-chips">
           <button
@@ -25,10 +25,10 @@
             :class="{ active: selectedMinutes === mins }"
             @click="selectedMinutes = mins"
           >
-            {{ mins }} phút
+            {{ mins }} min
           </button>
           <el-button type="primary" @click="goStartSession">
-            + Bắt đầu phiên {{ selectedMinutes }}p
+            + Start {{ selectedMinutes }}m Session
           </el-button>
         </div>
       </div>
@@ -37,31 +37,31 @@
     <!-- Stats Cards -->
     <div class="stats-row" v-loading="loading">
       <div class="stat-box">
-        <span class="stat-label">Phiên học tuần này</span>
+        <span class="stat-label">Sessions This Week</span>
         <div class="stat-main">
           <span class="stat-num">{{ dashboard?.sessionsCompletedThisWeek || 0 }}</span>
-          <span class="stat-unit">phiên</span>
+          <span class="stat-unit">sessions</span>
         </div>
       </div>
       <div class="stat-box">
-        <span class="stat-label">Thời lượng tuần này</span>
+        <span class="stat-label">Time This Week</span>
         <div class="stat-main">
           <span class="stat-num blue">{{ dashboard?.minutesThisWeek || 0 }}</span>
-          <span class="stat-unit">phút</span>
+          <span class="stat-unit">min</span>
         </div>
       </div>
       <div class="stat-box clickable" @click="$router.push('/english/vocabulary')">
-        <span class="stat-label">Từ vựng đến hạn ôn</span>
+        <span class="stat-label">Vocabulary Due</span>
         <div class="stat-main">
           <span class="stat-num amber">{{ dashboard?.dueReviewCount || 0 }}</span>
-          <span class="stat-unit">thẻ →</span>
+          <span class="stat-unit">cards →</span>
         </div>
       </div>
       <div class="stat-box">
-        <span class="stat-label">Mục tiêu đang chạy</span>
+        <span class="stat-label">Active Goals</span>
         <div class="stat-main">
           <span class="stat-num green">{{ dashboard?.activeGoals?.length || 0 }}</span>
-          <span class="stat-unit">mục tiêu</span>
+          <span class="stat-unit">goals</span>
         </div>
       </div>
     </div>
@@ -70,13 +70,13 @@
     <div class="two-col-grid">
       <el-card shadow="never" class="section-card">
         <template #header>
-          <span class="font-bold">Thời lượng theo kỹ năng (Tuần này)</span>
+          <span class="font-bold">Time by Skill (This Week)</span>
         </template>
         <div class="skill-bars">
           <div v-for="s in skillList" :key="s.key" class="skill-row">
             <div class="skill-head">
               <span>{{ s.emoji }} {{ s.label }}</span>
-              <strong>{{ dashboard?.minutesBySkill?.[s.key] || 0 }} phút</strong>
+              <strong>{{ dashboard?.minutesBySkill?.[s.key] || 0 }} min</strong>
             </div>
             <el-progress
               :percentage="Math.min(100, Math.round(((dashboard?.minutesBySkill?.[s.key] || 0) / 60) * 100))"
@@ -91,18 +91,18 @@
       <el-card shadow="never" class="section-card">
         <template #header>
           <div class="card-header-row">
-            <span class="font-bold">Mục tiêu học tập</span>
-            <el-button size="small" type="primary" plain @click="goalModalOpen = true">+ Thêm mục tiêu</el-button>
+            <span class="font-bold">Study Goals</span>
+            <el-button size="small" type="primary" plain @click="goalModalOpen = true">+ Add Goal</el-button>
           </div>
         </template>
         <div v-if="!dashboard?.activeGoals?.length" class="text-sm text-gray-400 py-6 text-center">
-          Chưa có mục tiêu nào. Hãy tạo mục tiêu đầu tiên!
+          No goals yet. Create your first goal!
         </div>
         <div v-else class="goal-list">
           <div v-for="g in dashboard.activeGoals" :key="g.id" class="goal-item">
             <div class="font-semibold text-sm">{{ g.title }}</div>
             <div class="text-xs text-gray-500 mt-0.5">
-              Mục tiêu: {{ g.targetValue }} {{ g.targetUnit === 'MINUTES' ? 'phút/tuần' : 'phiên/tuần' }}
+              Target: {{ g.targetValue }} {{ g.targetUnit === 'MINUTES' ? 'min/week' : 'sessions/week' }}
             </div>
           </div>
         </div>
@@ -110,18 +110,18 @@
     </div>
 
     <!-- Create Goal Dialog -->
-    <el-dialog v-model="goalModalOpen" title="Tạo mục tiêu English" width="440px">
+    <el-dialog v-model="goalModalOpen" title="Create English Goal" width="440px">
       <el-form :model="goalForm" label-position="top">
-        <el-form-item label="Tên mục tiêu">
-          <el-input v-model="goalForm.title" placeholder="VD: Luyện nghe & nói 120 phút/tuần" />
+        <el-form-item label="Goal Title">
+          <el-input v-model="goalForm.title" placeholder="e.g. Listening & speaking 120 min/week" />
         </el-form-item>
-        <el-form-item label="Mục tiêu (phút/tuần)">
+        <el-form-item label="Target (min/week)">
           <el-input-number v-model="goalForm.targetValue" :min="15" :step="15" style="width: 100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="goalModalOpen = false">Hủy</el-button>
-        <el-button type="primary" @click="saveGoal">Lưu</el-button>
+        <el-button @click="goalModalOpen = false">Cancel</el-button>
+        <el-button type="primary" @click="saveGoal">Save</el-button>
       </template>
     </el-dialog>
   </div>
@@ -173,7 +173,7 @@ function goStartSession() {
 async function saveGoal() {
   if (!goalForm.title.trim()) return
   await englishApi.createGoal(goalForm)
-  ElMessage.success('Đã tạo mục tiêu')
+  ElMessage.success('Goal created!')
   goalModalOpen.value = false
   goalForm.title = ''
   loadDashboard()

@@ -2,56 +2,56 @@
   <div class="english-page">
     <div class="page-top-bar">
       <div class="title-group">
-        <h1 class="page-title">Kho Tài liệu English</h1>
+        <h1 class="page-title">English Resources</h1>
       </div>
       <EnglishSubNav />
     </div>
 
     <el-card shadow="never">
       <div class="toolbar-row">
-        <el-input v-model="keyword" placeholder="Tìm tài liệu..." clearable style="width: 260px" @input="loadResources" />
-        <el-button type="primary" @click="modalOpen = true">+ Thêm tài liệu</el-button>
+        <el-input v-model="keyword" placeholder="Search resources..." clearable style="width: 260px" @input="loadResources" />
+        <el-button type="primary" @click="modalOpen = true">+ Add Resource</el-button>
       </div>
 
       <el-table :data="resources" v-loading="loading" style="width: 100%">
-        <el-table-column label="Loại" width="110">
+        <el-table-column label="Type" width="110">
           <template #default="{ row }">
             <el-tag size="small" effect="plain">{{ row.resourceType }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="title" label="Tiêu đề" min-width="220">
+        <el-table-column prop="title" label="Title" min-width="220">
           <template #default="{ row }">
             <a v-if="row.url" :href="row.url" target="_blank" class="text-blue-600 font-semibold hover:underline">{{ row.title }}</a>
             <strong v-else>{{ row.title }}</strong>
           </template>
         </el-table-column>
         <el-table-column prop="tags" label="Tags" width="160" />
-        <el-table-column label="Thao tác" width="100" align="center">
+        <el-table-column label="Actions" width="100" align="center">
           <template #default="{ row }">
-            <el-button size="small" type="danger" text @click="removeResource(row.id)">Xóa</el-button>
+            <el-button size="small" type="danger" text @click="removeResource(row.id)">Delete</el-button>
           </template>
         </el-table-column>
       </el-table>
     </el-card>
 
-    <el-dialog v-model="modalOpen" title="Thêm tài liệu học tiếng Anh" width="500px">
+    <el-dialog v-model="modalOpen" title="Add English Resource" width="500px">
       <el-form :model="form" label-position="top">
-        <el-form-item label="Loại tài liệu">
+        <el-form-item label="Resource Type">
           <el-select v-model="form.resourceType" style="width: 100%">
-            <el-option label="Bài viết / Article" value="ARTICLE" />
+            <el-option label="Article" value="ARTICLE" />
             <el-option label="Video" value="VIDEO" />
             <el-option label="Audio / Podcast" value="AUDIO" />
-            <el-option label="Sách / Book" value="BOOK" />
-            <el-option label="Đoạn văn bản / Text" value="TEXT" />
+            <el-option label="Book" value="BOOK" />
+            <el-option label="Text" value="TEXT" />
           </el-select>
         </el-form-item>
-        <el-form-item label="Tiêu đề">
-          <el-input v-model="form.title" placeholder="VD: Designing Data-Intensive Applications Ch.1" />
+        <el-form-item label="Title">
+          <el-input v-model="form.title" placeholder="e.g. Designing Data-Intensive Applications Ch.1" />
         </el-form-item>
-        <el-form-item label="Đường dẫn (URL)">
+        <el-form-item label="URL">
           <el-input v-model="form.url" placeholder="https://..." />
         </el-form-item>
-        <el-form-item label="Nội dung văn bản (nếu có)">
+        <el-form-item label="Text Content (optional)">
           <el-input v-model="form.contentText" type="textarea" :rows="3" />
         </el-form-item>
         <el-form-item label="Tags">
@@ -59,8 +59,8 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="modalOpen = false">Hủy</el-button>
-        <el-button type="primary" @click="saveResource">Lưu tài liệu</el-button>
+        <el-button @click="modalOpen = false">Cancel</el-button>
+        <el-button type="primary" @click="saveResource">Save Resource</el-button>
       </template>
     </el-dialog>
   </div>
@@ -99,7 +99,7 @@ async function loadResources() {
 async function saveResource() {
   if (!form.title.trim()) return
   await englishApi.createResource(form)
-  ElMessage.success('Đã thêm tài liệu!')
+  ElMessage.success('Resource added!')
   modalOpen.value = false
   Object.assign(form, { title: '', url: '', contentText: '', tags: '' })
   loadResources()
@@ -107,7 +107,7 @@ async function saveResource() {
 
 async function removeResource(id: string) {
   await englishApi.deleteResource(id)
-  ElMessage.success('Đã xóa tài liệu')
+  ElMessage.success('Resource deleted')
   loadResources()
 }
 

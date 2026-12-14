@@ -25,7 +25,7 @@ export const usePersonStore = defineStore('person', () => {
     try {
       const created = await personApi.createPerson(data)
       persons.value.push(created)
-      ElMessage.success(`Đã thêm người liên hệ: ${created.name}`)
+      ElMessage.success(`Contact added: ${created.name}`)
       return created
     } catch (err) {
       console.error('Failed to create person', err)

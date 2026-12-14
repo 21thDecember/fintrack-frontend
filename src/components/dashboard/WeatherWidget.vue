@@ -11,14 +11,14 @@
           <!-- Loading skeleton/spinner -->
           <template v-if="isLoading && !weather">
             <span class="weather-loading-icon">⏳</span>
-            <span class="weather-city">Đà Nẵng...</span>
+            <span class="weather-city">Da Nang...</span>
           </template>
 
           <!-- Normal display -->
           <template v-else-if="weather">
             <span class="weather-loc">
               <span class="pin-dot"></span>
-              Đà Nẵng
+              Da Nang
             </span>
             <span class="weather-divider">|</span>
             <span class="weather-emoji">{{ currentCondition.emoji }}</span>
@@ -32,7 +32,7 @@
           <!-- Error fallback -->
           <template v-else>
             <span class="weather-emoji">⛅</span>
-            <span class="weather-city">Đà Nẵng</span>
+            <span class="weather-city">Da Nang</span>
           </template>
         </button>
       </template>
@@ -44,17 +44,17 @@
           <div class="header-left">
             <div class="city-name">
               <span class="city-pin">📍</span>
-              <strong>Đà Nẵng, Việt Nam</strong>
+              <strong>Da Nang, Vietnam</strong>
             </div>
             <span class="update-time">
-              Cập nhật: {{ lastUpdatedText }}
+              Updated: {{ lastUpdatedText }}
             </span>
           </div>
 
           <button
             class="refresh-icon-btn"
             :class="{ spinning: isLoading }"
-            title="Làm mới thời tiết"
+            title="Refresh weather"
             :disabled="isLoading"
             @click="fetchWeather(true)"
           >
@@ -73,7 +73,7 @@
               </div>
             </div>
             <div class="feels-like">
-              Cảm giác như: <strong>{{ weather.current.apparentTemperature }}°C</strong>
+              Feels like: <strong>{{ weather.current.apparentTemperature }}°C</strong>
             </div>
           </div>
 
@@ -82,7 +82,7 @@
             <div class="indicator-item">
               <span class="ind-icon">💧</span>
               <div class="ind-meta">
-                <span class="ind-label">Độ ẩm</span>
+                <span class="ind-label">Humidity</span>
                 <strong class="ind-val">{{ weather.current.humidity }}%</strong>
               </div>
             </div>
@@ -90,7 +90,7 @@
             <div class="indicator-item">
               <span class="ind-icon">💨</span>
               <div class="ind-meta">
-                <span class="ind-label">Gió</span>
+                <span class="ind-label">Wind</span>
                 <strong class="ind-val">{{ weather.current.windSpeed }} km/h</strong>
               </div>
             </div>
@@ -98,7 +98,7 @@
             <div class="indicator-item">
               <span class="ind-icon">🌧️</span>
               <div class="ind-meta">
-                <span class="ind-label">Xác suất mưa</span>
+                <span class="ind-label">Rain chance</span>
                 <strong class="ind-val">{{ todayForecast?.precipitationProbability || 0 }}%</strong>
               </div>
             </div>
@@ -107,7 +107,7 @@
 
         <!-- Daily Forecast (Next 5 Days) -->
         <div v-if="weather && weather.daily.length > 0" class="forecast-section">
-          <div class="forecast-title">Dự báo những ngày tới</div>
+          <div class="forecast-title">Upcoming Forecast</div>
           <div class="forecast-list">
             <div
               v-for="(day, idx) in weather.daily.slice(0, 5)"
@@ -139,11 +139,11 @@
         <!-- Error Alert if failed -->
         <div v-if="errorMsg && !weather" class="error-box">
           <p>{{ errorMsg }}</p>
-          <el-button size="small" type="primary" @click="fetchWeather(true)">Thử lại</el-button>
+          <el-button size="small" type="primary" @click="fetchWeather(true)">Retry</el-button>
         </div>
 
         <div class="popover-footer">
-          <span>Dữ liệu khí tượng từ Open-Meteo</span>
+          <span>Weather data by Open-Meteo</span>
         </div>
       </div>
     </el-popover>
@@ -166,7 +166,7 @@ const isLoading = ref(false)
 const errorMsg = ref<string | null>(null)
 
 const currentCondition = computed<WeatherCondition>(() => {
-  if (!weather.value) return { label: 'Đang tải...', emoji: '⛅' }
+  if (!weather.value) return { label: 'Loading...', emoji: '⛅' }
   return getWeatherCondition(weather.value.current.weatherCode, weather.value.current.isDay)
 })
 
@@ -185,10 +185,10 @@ function getCondition(code: number): WeatherCondition {
 }
 
 function formatDayLabel(dateStr: string, idx: number): string {
-  if (idx === 0) return 'Hôm nay'
-  if (idx === 1) return 'Ngày mai'
+  if (idx === 0) return 'Today'
+  if (idx === 1) return 'Tomorrow'
   const d = dayjs(dateStr)
-  return d.format('dddd, DD/MM')
+  return d.format('ddd, DD/MM')
 }
 
 async function fetchWeather(forceRefresh = false) {
@@ -199,7 +199,7 @@ async function fetchWeather(forceRefresh = false) {
     weather.value = data
   } catch (err: any) {
     console.error('Weather load error:', err)
-    errorMsg.value = 'Không thể tải dữ liệu thời tiết.'
+    errorMsg.value = 'Failed to load weather data.'
   } finally {
     isLoading.value = false
   }

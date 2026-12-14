@@ -9,17 +9,17 @@
               <el-icon><ArrowLeft /></el-icon>
             </el-button>
           </router-link>
-          <h1 class="page-title">Tổng kết & Đánh giá Tuần</h1>
+          <h1 class="page-title">Weekly Review & Reflection</h1>
           <el-tag
             :type="currentReview?.status === 'COMPLETED' ? 'success' : 'info'"
             round
             effect="dark"
             class="status-tag"
           >
-            {{ currentReview?.status === 'COMPLETED' ? 'Đã hoàn thành' : 'Bản nháp (Draft)' }}
+            {{ currentReview?.status === 'COMPLETED' ? 'Completed' : 'Draft' }}
           </el-tag>
         </div>
-        <p class="page-desc">Dừng lại để nhìn nhận những gì đã làm tốt, rút ra bài học và định hình tuần tiếp theo.</p>
+        <p class="page-desc">Pause to reflect on what went well, capture lessons learned, and plan for next week.</p>
       </div>
 
       <div class="top-controls">
@@ -30,10 +30,10 @@
         <el-button circle size="small" @click="changeWeek(1)">
           <el-icon><ArrowRight /></el-icon>
         </el-button>
-        <el-button size="small" plain @click="goToCurrentWeek">Tuần này</el-button>
+        <el-button size="small" plain @click="goToCurrentWeek">This Week</el-button>
         <el-button size="small" @click="historyDrawerVisible = true">
           <el-icon><Clock /></el-icon>
-          Lịch sử
+          History
         </el-button>
       </div>
     </div>
@@ -42,20 +42,20 @@
     <div v-loading="loadingSummary" class="stats-row">
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Nhật ký trong tuần</span>
+          <span class="stat-title">Journals This Week</span>
           <div class="stat-icon-wrapper journal-icon">
             <el-icon><EditPen /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ weeklySummary?.journalDaysCount ?? 0 }} / 7 <small>ngày</small></span>
-          <span class="stat-subtext">Đã ghi lại hoạt động</span>
+          <span class="stat-value">{{ weeklySummary?.journalDaysCount ?? 0 }} / 7 <small>days</small></span>
+          <span class="stat-subtext">Activities logged</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Tâm trạng & Năng lượng</span>
+          <span class="stat-title">Mood & Energy</span>
           <div class="stat-icon-wrapper mood-icon">
             <span class="emoji-icon">😊</span>
           </div>
@@ -65,40 +65,40 @@
             {{ weeklySummary?.averageMood ? weeklySummary.averageMood + ' / 5' : '--' }}
           </span>
           <span class="stat-subtext">
-            Năng lượng: {{ weeklySummary?.averageEnergy ? weeklySummary.averageEnergy + ' / 5' : '--' }}
+            Energy: {{ weeklySummary?.averageEnergy ? weeklySummary.averageEnergy + ' / 5' : '--' }}
           </span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Công việc hoàn thành</span>
+          <span class="stat-title">Completed Tasks</span>
           <div class="stat-icon-wrapper task-icon">
             <el-icon><CircleCheck /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
           <span class="stat-value">{{ weeklySummary?.completedTasksCount ?? 0 }} <small>tasks</small></span>
-          <span class="stat-subtext">Tổng hạn tuần: {{ weeklySummary?.totalTasksCount ?? 0 }} tasks</span>
+          <span class="stat-subtext">Weekly due: {{ weeklySummary?.totalTasksCount ?? 0 }} tasks</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Điểm danh thói quen</span>
+          <span class="stat-title">Habit Check-ins</span>
           <div class="stat-icon-wrapper habit-icon">
             <el-icon><Timer /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ weeklySummary?.habitCheckinsCount ?? 0 }} <small>lượt</small></span>
-          <span class="stat-subtext">Duy trì sự nhất quán</span>
+          <span class="stat-value">{{ weeklySummary?.habitCheckinsCount ?? 0 }} <small>check-ins</small></span>
+          <span class="stat-subtext">Stay consistent</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Tài chính trong tuần</span>
+          <span class="stat-title">Weekly Finances</span>
           <div class="stat-icon-wrapper finance-icon">
             <span class="emoji-icon">💰</span>
           </div>
@@ -108,7 +108,7 @@
             -{{ formatCurrency(weeklySummary?.totalExpense ?? 0) }}
           </span>
           <span class="stat-subtext income-text">
-            Thu: +{{ formatCurrency(weeklySummary?.totalIncome ?? 0) }}
+            Income: +{{ formatCurrency(weeklySummary?.totalIncome ?? 0) }}
           </span>
         </div>
       </div>
@@ -119,33 +119,33 @@
       <!-- Toolbar Header -->
       <div class="form-header-bar">
         <div class="header-left">
-          <span class="header-badge">Tuần {{ currentWeekNumber }}</span>
-          <h2 class="form-heading">Phiếu phản tư tuần (Weekly Review)</h2>
+          <span class="header-badge">Week {{ currentWeekNumber }}</span>
+          <h2 class="form-heading">Weekly Review Sheet</h2>
           <span v-if="currentReview?.completedAt" class="completed-time-str">
             <el-icon><Check /></el-icon>
-            Hoàn thành lúc {{ formatCompletedTime(currentReview.completedAt) }}
+            Completed at {{ formatCompletedTime(currentReview.completedAt) }}
           </span>
         </div>
 
         <div class="header-actions">
-          <el-tooltip content="Tự động điền số liệu tài chính, thói quen, tâm trạng đã ghi nhận trong tuần" placement="top">
+          <el-tooltip content="Auto-fill recorded finance, habit, and mood stats for this week" placement="top">
             <el-button size="small" type="primary" plain @click="autoPopulateStats">
               <el-icon><MagicStick /></el-icon>
-              Tự động điền số liệu
+              Auto-fill Stats
             </el-button>
           </el-tooltip>
 
-          <el-tooltip content="Xuất và sao chép toàn bộ nội dung thành file Markdown chuẩn" placement="top">
+          <el-tooltip content="Export and copy the entire review as Markdown" placement="top">
             <el-button size="small" plain @click="copyMarkdown">
               <el-icon><CopyDocument /></el-icon>
-              Sao chép Markdown
+              Copy Markdown
             </el-button>
           </el-tooltip>
 
-          <el-tooltip content="Xóa trắng các ô nhập để viết lại từ đầu" placement="top">
+          <el-tooltip content="Clear all input fields to start fresh" placement="top">
             <el-button size="small" plain @click="handleClearForm">
               <el-icon><RefreshRight /></el-icon>
-              Làm mới ô nhập
+              Clear Form
             </el-button>
           </el-tooltip>
         </div>
@@ -158,39 +158,39 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🌟</span>
-              <span class="sec-title">Weekly Summary (Tổng kết tuần)</span>
+              <span class="sec-title">Weekly Summary</span>
             </div>
-            <span class="sec-hint">Bức tranh toàn cảnh 7 ngày qua</span>
+            <span class="sec-hint">Big picture of the past 7 days</span>
           </div>
 
           <div class="section-card-body">
             <div class="field-item">
-              <label class="field-label">Tuần này của tôi diễn ra như thế nào?</label>
+              <label class="field-label">How did my week go?</label>
               <el-input
                 v-model="formData.summaryOverview"
                 type="textarea"
                 :autosize="{ minRows: 3, maxRows: 12 }"
-                placeholder="Tóm tắt ngắn gọn nhịp sống, cảm nhận chung và diễn biến chính của tuần vừa qua..."
+                placeholder="Briefly summarize your pace, overall feelings, and key events of the past week..."
               />
             </div>
 
             <div class="fields-grid-2">
               <div class="field-item">
-                <label class="field-label">3 từ mô tả tuần này:</label>
+                <label class="field-label">3 words to describe this week:</label>
                 <el-input
                   v-model="formData.threeWords"
                   type="textarea"
                   :autosize="{ minRows: 1, maxRows: 4 }"
-                  placeholder="VD: Bận rộn, Năng suất, Bình yên..."
+                  placeholder="e.g. Busy, Productive, Peaceful..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label">Sự kiện đáng nhớ nhất:</label>
+                <label class="field-label">Most memorable event:</label>
                 <el-input
                   v-model="formData.memorableEvent"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Khoảnh khắc, cuộc gặp gỡ hoặc sự kiện nổi bật nhất trong tuần..."
+                  placeholder="The standout moment, meeting, or event of the week..."
                 />
               </div>
             </div>
@@ -202,39 +202,39 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🏆</span>
-              <span class="sec-title">Wins (Điểm sáng & Thành tựu)</span>
+              <span class="sec-title">Wins & Achievements</span>
             </div>
-            <span class="sec-hint">Những kết quả tích cực đã đạt được</span>
+            <span class="sec-hint">Positive outcomes achieved</span>
           </div>
 
           <div class="section-card-body">
             <div class="field-item">
-              <label class="field-label">Những điều tôi đã hoàn thành:</label>
+              <label class="field-label">Things I completed:</label>
               <el-input
                 v-model="formData.completedThings"
                 type="textarea"
                 :autosize="{ minRows: 3, maxRows: 12 }"
-                placeholder="Những dự án, công việc lớn nhỏ hoặc mục tiêu bạn đã giải quyết dứt điểm..."
+                placeholder="Projects, tasks, or goals you finished this week..."
               />
             </div>
 
             <div class="fields-grid-2">
               <div class="field-item">
-                <label class="field-label">Điều khiến tôi tự hào:</label>
+                <label class="field-label">What I'm proud of:</label>
                 <el-input
                   v-model="formData.proudOf"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Một quyết định đúng đắn, nỗ lực vượt qua khó khăn hoặc sự kiên trì..."
+                  placeholder="A good decision, overcoming a challenge, or staying persistent..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label">Thói quen tôi đã duy trì:</label>
+                <label class="field-label">Habits I maintained:</label>
                 <el-input
                   v-model="formData.habitsMaintained"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Thói quen tốt bạn đã giữ vững và thực hiện đều đặn trong tuần..."
+                  placeholder="Good habits you stayed consistent with this week..."
                 />
               </div>
             </div>
@@ -249,50 +249,50 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">💡</span>
-              <span class="sec-title">Lessons Learned (Bài học kinh nghiệm)</span>
+              <span class="sec-title">Lessons Learned</span>
             </div>
-            <span class="sec-hint">Thành thật nhìn nhận thiếu sót để rút kinh nghiệm sâu sắc</span>
+            <span class="sec-hint">Reflect honestly on gaps to grow</span>
           </div>
 
           <div class="section-card-body">
             <div class="fields-grid-2">
               <div class="field-item">
-                <label class="field-label">Những điều tôi chưa làm tốt:</label>
+                <label class="field-label">What I didn't do well:</label>
                 <el-input
                   v-model="formData.notDoneWell"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 8 }"
-                  placeholder="Kế hoạch bị chậm trễ, sai sót hoặc điều bạn cảm thấy chưa hài lòng..."
+                  placeholder="Delayed plans, mistakes, or things you weren't satisfied with..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label">Tôi đã trì hoãn điều gì?</label>
+                <label class="field-label">What did I procrastinate on?</label>
                 <el-input
                   v-model="formData.procrastinatedOn"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 8 }"
-                  placeholder="Công việc nào bạn chần chừ, ngại bắt đầu hoặc bị hoãn lại nhiều lần..."
+                  placeholder="Tasks you hesitated to start or postponed repeatedly..."
                 />
               </div>
             </div>
 
             <div class="fields-grid-2">
               <div class="field-item">
-                <label class="field-label">Nguyên nhân:</label>
+                <label class="field-label">Root cause:</label>
                 <el-input
                   v-model="formData.rootCause"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Do thiếu kế hoạch, phân tâm bởi mạng xã hội, mệt mỏi hay áp lực..."
+                  placeholder="Lack of planning, social media distractions, fatigue, or stress..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label">Bài học rút ra:</label>
+                <label class="field-label">Lesson learned:</label>
                 <el-input
                   v-model="formData.lessonLearned"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Kinh nghiệm quý báu để cải thiện và không lặp lại ở tuần tiếp theo..."
+                  placeholder="Key takeaways to improve and avoid repeating next week..."
                 />
               </div>
             </div>
@@ -304,106 +304,106 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">💰</span>
-              <span class="sec-title">Financial Review (Đánh giá tài chính)</span>
+              <span class="sec-title">Financial Review</span>
             </div>
-            <span class="sec-hint">Kiểm soát dòng tiền & bài học tài chính</span>
+            <span class="sec-hint">Cash flow control & financial lessons</span>
           </div>
 
           <div class="section-card-body">
             <div class="fields-grid-2">
               <div class="field-item">
-                <label class="field-label">Total income (Tổng thu nhập):</label>
+                <label class="field-label">Total income:</label>
                 <el-input
                   v-model="formData.totalIncome"
                   type="textarea"
                   :autosize="{ minRows: 1, maxRows: 4 }"
-                  placeholder="VD: 15.000.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
+                  placeholder="e.g. 15,000,000 ₫ (click 'Auto-fill Stats' for actuals)"
                 />
               </div>
               <div class="field-item">
-                <label class="field-label">Total expenses (Tổng chi tiêu):</label>
+                <label class="field-label">Total expenses:</label>
                 <el-input
                   v-model="formData.totalExpenses"
                   type="textarea"
                   :autosize="{ minRows: 1, maxRows: 4 }"
-                  placeholder="VD: 3.500.000 ₫ (bấm 'Tự động điền' để lấy số liệu thực)"
+                  placeholder="e.g. 3,500,000 ₫ (click 'Auto-fill Stats' for actuals)"
                 />
               </div>
             </div>
 
             <div class="fields-grid-2">
               <div class="field-item">
-                <label class="field-label">Biggest expense (Khoản chi lớn nhất):</label>
+                <label class="field-label">Biggest expense:</label>
                 <el-input
                   v-model="formData.biggestExpense"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Khoản chi tiêu chiếm nhiều ngân sách nhất trong tuần..."
+                  placeholder="The expense that took up the largest share of your weekly budget..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label">Unnecessary expenses (Khoản chi lãng phí):</label>
+                <label class="field-label">Unnecessary expenses:</label>
                 <el-input
                   v-model="formData.unnecessaryExpenses"
                   type="textarea"
                   :autosize="{ minRows: 2, maxRows: 6 }"
-                  placeholder="Những khoản chi bốc đồng hoặc không thực sự cần thiết..."
+                  placeholder="Impulse purchases or non-essential spending..."
                 />
               </div>
             </div>
 
             <div class="field-item">
-              <label class="field-label">Financial lesson (Bài học tài chính):</label>
+              <label class="field-label">Financial lesson:</label>
               <el-input
                 v-model="formData.financialLesson"
                 type="textarea"
                 :autosize="{ minRows: 2, maxRows: 6 }"
-                placeholder="Bài học về quản lý ngân sách, mua sắm hoặc kỷ luật tài chính..."
+                placeholder="Takeaways on budgeting, spending habits, or financial discipline..."
               />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Row 3: Section 7 & Section 8 (3 phần : 1 phần) -->
+      <!-- Row 3: Section 7 & Section 8 -->
       <div class="sections-grid-row-3-1">
         <!-- Section 6: Self-Improvement -->
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🚀</span>
-              <span class="sec-title">Self-Improvement (Hoàn thiện bản thân)</span>
+              <span class="sec-title">Self-Improvement</span>
             </div>
-            <span class="sec-hint">Mô hình Keep - Stop - Start để liên tục nâng cấp bản thân</span>
+            <span class="sec-hint">Keep - Stop - Start framework for continuous growth</span>
           </div>
 
           <div class="section-card-body">
             <div class="fields-grid-3">
               <div class="field-item">
-                <label class="field-label text-keep">Keep (Tiếp tục duy trì):</label>
+                <label class="field-label text-keep">Keep:</label>
                 <el-input
                   v-model="formData.keep"
                   type="textarea"
                   :autosize="{ minRows: 3, maxRows: 10 }"
-                  placeholder="Những hành vi, thói quen đang làm tốt và mang lại giá trị cao..."
+                  placeholder="Habits and behaviors working well and creating high value..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label text-stop">Stop (Dừng lại / Cần bỏ):</label>
+                <label class="field-label text-stop">Stop:</label>
                 <el-input
                   v-model="formData.stop"
                   type="textarea"
                   :autosize="{ minRows: 3, maxRows: 10 }"
-                  placeholder="Thói quen xấu, điều lãng phí thời gian hoặc làm hao mòn năng lượng..."
+                  placeholder="Bad habits, time-wasters, or things draining your energy..."
                 />
               </div>
               <div class="field-item">
-                <label class="field-label text-start">Start (Bắt đầu làm):</label>
+                <label class="field-label text-start">Start:</label>
                 <el-input
                   v-model="formData.start"
                   type="textarea"
                   :autosize="{ minRows: 3, maxRows: 10 }"
-                  placeholder="Hành động mới hoặc thử nghiệm mới bạn sẽ bắt đầu ngay tuần tới..."
+                  placeholder="New actions or experiments to begin next week..."
                 />
               </div>
             </div>
@@ -415,9 +415,9 @@
           <div class="section-card-head">
             <div class="sec-title-group">
               <span class="sec-icon">🎯</span>
-              <span class="sec-title">Next Week (3 Ưu tiên)</span>
+              <span class="sec-title">Next Week (Top 3 Priorities)</span>
             </div>
-            <span class="sec-hint">Mục tiêu trọng tâm</span>
+            <span class="sec-hint">Core focus</span>
           </div>
 
           <div class="section-card-body">
@@ -426,21 +426,21 @@
                 <span class="priority-badge p1">1</span>
                 <el-input
                   v-model="formData.priority1"
-                  placeholder="Ưu tiên quan trọng số 1..."
+                  placeholder="Top priority #1..."
                 />
               </div>
               <div class="priority-item">
                 <span class="priority-badge p2">2</span>
                 <el-input
                   v-model="formData.priority2"
-                  placeholder="Ưu tiên quan trọng số 2..."
+                  placeholder="Top priority #2..."
                 />
               </div>
               <div class="priority-item">
                 <span class="priority-badge p3">3</span>
                 <el-input
                   v-model="formData.priority3"
-                  placeholder="Ưu tiên quan trọng số 3..."
+                  placeholder="Top priority #3..."
                 />
               </div>
             </div>
@@ -453,39 +453,39 @@
         <div class="section-card-head">
           <div class="sec-title-group">
             <span class="sec-icon">🧘</span>
-            <span class="sec-title">Reflection (Phản tư & Định hướng)</span>
+            <span class="sec-title">Reflection & Alignment</span>
           </div>
-          <span class="sec-hint">Kết nối sâu sắc với giá trị cốt lõi và con người bạn muốn trở thành</span>
+          <span class="sec-hint">Reconnect with your core values and who you want to become</span>
         </div>
 
         <div class="section-card-body">
           <div class="field-item">
-            <label class="field-label">Tôi đang trở thành người như thế nào?</label>
+            <label class="field-label">Who am I becoming?</label>
             <el-input
               v-model="formData.becomingWho"
               type="textarea"
               :autosize="{ minRows: 2, maxRows: 8 }"
-              placeholder="Cảm nhận về sự tiến bộ, tính cách và phẩm chất bạn đang xây dựng từng ngày..."
+              placeholder="Reflect on the growth, character, and qualities you are building daily..."
             />
           </div>
 
           <div class="field-item">
-            <label class="field-label">Tôi có đang sống đúng với những giá trị của mình?</label>
+            <label class="field-label">Am I living true to my values?</label>
             <el-input
               v-model="formData.livingTrueValues"
               type="textarea"
               :autosize="{ minRows: 2, maxRows: 8 }"
-              placeholder="Những quyết định và hành vi trong tuần qua có phản ánh đúng nguyên tắc sống của bạn..."
+              placeholder="Did your decisions and actions this week align with your principles..."
             />
           </div>
 
           <div class="field-item">
-            <label class="field-label">Điều gì tôi cần nhắc nhở bản thân trong tuần tới?</label>
+            <label class="field-label">What do I need to remind myself of next week?</label>
             <el-input
               v-model="formData.reminderForNextWeek"
               type="textarea"
               :autosize="{ minRows: 2, maxRows: 6 }"
-              placeholder="Một thông điệp, câu châm ngôn hoặc lời nhắc nhở quan trọng nhất gửi đến chính bạn..."
+              placeholder="An important message, motto, or reminder for yourself..."
             />
           </div>
         </div>
@@ -496,15 +496,15 @@
         <div class="footer-left">
           <el-popconfirm
             v-if="currentReview?.id"
-            title="Bạn có chắc muốn xóa bản review tuần này không?"
-            confirm-button-text="Xóa"
-            cancel-button-text="Hủy"
+            title="Are you sure you want to delete this weekly review?"
+            confirm-button-text="Delete"
+            cancel-button-text="Cancel"
             confirm-button-type="danger"
             @confirm="deleteReview"
           >
             <template #reference>
               <el-button type="danger" plain round :loading="saving">
-                Xóa review
+                Delete Review
               </el-button>
             </template>
           </el-popconfirm>
@@ -512,7 +512,7 @@
 
         <div class="footer-right">
           <el-button round :loading="saving" @click="saveReview('DRAFT')">
-            Lưu nháp
+            Save Draft
           </el-button>
           <el-button
             type="success"
@@ -521,7 +521,7 @@
             :loading="saving"
             @click="saveReview('COMPLETED')"
           >
-            Hoàn thành Review
+            Complete Review
           </el-button>
         </div>
       </div>
@@ -530,13 +530,13 @@
     <!-- History Drawer -->
     <el-drawer
       v-model="historyDrawerVisible"
-      title="Lịch sử các tuần đã review"
+      title="Weekly Review History"
       direction="rtl"
       size="380px"
     >
       <div v-loading="loadingHistory" class="history-list">
         <div v-if="historyList.length === 0" class="empty-history">
-          <el-empty description="Chưa có bản review nào trong lịch sử" />
+          <el-empty description="No review history yet" />
         </div>
         <div
           v-for="item in historyList"
@@ -548,11 +548,11 @@
           <div class="hist-head">
             <span class="hist-dates">{{ formatWeekRange(item.weekStartDate, item.weekEndDate) }}</span>
             <el-tag size="small" :type="item.status === 'COMPLETED' ? 'success' : 'info'" round>
-              {{ item.status === 'COMPLETED' ? 'Đã xong' : 'Nháp' }}
+              {{ item.status === 'COMPLETED' ? 'Completed' : 'Draft' }}
             </el-tag>
           </div>
           <p v-if="item.summary" class="hist-summary">{{ truncateText(item.summary, 100) }}</p>
-          <p v-else class="hist-summary empty-sum">Chưa có tóm tắt</p>
+          <p v-else class="hist-summary empty-sum">No summary</p>
         </div>
       </div>
     </el-drawer>
@@ -688,7 +688,7 @@ function formatCompletedTime(timeStr?: string | null): string {
   if (!timeStr) return ''
   try {
     const d = new Date(timeStr)
-    return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} ngày ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`
+    return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} on ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`
   } catch {
     return timeStr
   }
@@ -808,16 +808,16 @@ async function loadHistory() {
 async function handleClearForm() {
   try {
     await ElMessageBox.confirm(
-      'Bạn có chắc muốn xóa trắng nội dung các ô nhập trong tuần này?',
-      'Xác nhận làm mới',
+      'Are you sure you want to clear all fields for this week?',
+      'Confirm Clear',
       {
-        confirmButtonText: 'Đồng ý',
-        cancelButtonText: 'Hủy',
+        confirmButtonText: 'Clear',
+        cancelButtonText: 'Cancel',
         type: 'warning'
       }
     )
     resetFormFields()
-    ElMessage.success('Đã làm mới các ô nhập!')
+    ElMessage.success('Form cleared!')
   } catch {
     // cancelled
   }
@@ -827,7 +827,7 @@ async function handleClearForm() {
 function autoPopulateStats() {
   const s = weeklySummary.value
   if (!s) {
-    ElMessage.info('Không có dữ liệu tổng hợp cho tuần này.')
+    ElMessage.info('No summary data available for this week.')
     return
   }
 
@@ -843,18 +843,18 @@ function autoPopulateStats() {
   if (s.completedTasksCount !== undefined && s.completedTasksCount > 0) {
     const taskRatio = s.totalTasksCount ? `${s.completedTasksCount}/${s.totalTasksCount}` : `${s.completedTasksCount}`
     if (!formData.completedThings) {
-      formData.completedThings = `Hoàn thành ${taskRatio} công việc mục tiêu trong tuần`
+      formData.completedThings = `Completed ${taskRatio} weekly goal tasks`
     }
   }
 
   // Habits maintained
   if (s.habitCheckinsCount !== undefined && s.habitCheckinsCount > 0) {
     if (!formData.habitsMaintained) {
-      formData.habitsMaintained = `Duy trì ${s.habitCheckinsCount} lượt check-in thói quen`
+      formData.habitsMaintained = `Maintained ${s.habitCheckinsCount} habit check-ins`
     }
   }
 
-  ElMessage.success('Đã tự động điền các số liệu ghi nhận trong tuần vào ô tương ứng!')
+  ElMessage.success('Weekly stats auto-filled!')
 }
 
 // Generate Markdown from form fields
@@ -864,24 +864,24 @@ function generateMarkdownFromForm(): string {
 
   return `# Weekly Review
 
-**Week:** Tuần ${weekNum}
+**Week:** Week ${weekNum}
 **Date:** ${dateStr}
 
 ## Weekly Summary
-- Tuần này của tôi diễn ra như thế nào? ${formData.summaryOverview || ''}
-- 3 từ mô tả tuần này: ${formData.threeWords || ''}
-- Sự kiện đáng nhớ nhất: ${formData.memorableEvent || ''}
+- How did my week go? ${formData.summaryOverview || ''}
+- 3 words to describe this week: ${formData.threeWords || ''}
+- Most memorable event: ${formData.memorableEvent || ''}
 
 ## Wins
-- Những điều tôi đã hoàn thành: ${formData.completedThings || ''}
-- Điều khiến tôi tự hào: ${formData.proudOf || ''}
-- Thói quen tôi đã duy trì: ${formData.habitsMaintained || ''}
+- Things I completed: ${formData.completedThings || ''}
+- What I'm proud of: ${formData.proudOf || ''}
+- Habits I maintained: ${formData.habitsMaintained || ''}
 
 ## Lessons Learned
-- Những điều tôi chưa làm tốt: ${formData.notDoneWell || ''}
-- Tôi đã trì hoãn điều gì? ${formData.procrastinatedOn || ''}
-- Nguyên nhân: ${formData.rootCause || ''}
-- Bài học rút ra: ${formData.lessonLearned || ''}
+- What I didn't do well: ${formData.notDoneWell || ''}
+- What did I procrastinate on? ${formData.procrastinatedOn || ''}
+- Root cause: ${formData.rootCause || ''}
+- Lesson learned: ${formData.lessonLearned || ''}
 
 ## Financial Review
 - Total income: ${formData.totalIncome || ''}
@@ -902,9 +902,9 @@ function generateMarkdownFromForm(): string {
 3. ${formData.priority3 || ''}
 
 ## Reflection
-- Tôi đang trở thành người như thế nào? ${formData.becomingWho || ''}
-- Tôi có đang sống đúng với những giá trị của mình? ${formData.livingTrueValues || ''}
-- Điều gì tôi cần nhắc nhở bản thân trong tuần tới? ${formData.reminderForNextWeek || ''}`
+- Who am I becoming? ${formData.becomingWho || ''}
+- Am I living true to my values? ${formData.livingTrueValues || ''}
+- What do I need to remind myself of next week? ${formData.reminderForNextWeek || ''}`
 }
 
 // Copy Markdown
@@ -921,9 +921,9 @@ async function copyMarkdown() {
       document.execCommand('copy')
       document.body.removeChild(ta)
     }
-    ElMessage.success('Đã sao chép nội dung Markdown hoàn chỉnh vào clipboard!')
+    ElMessage.success('Markdown copied to clipboard!')
   } catch {
-    ElMessage.error('Không thể sao chép vào clipboard')
+    ElMessage.error('Failed to copy to clipboard')
   }
 }
 
@@ -932,7 +932,7 @@ async function saveReview(targetStatus: 'DRAFT' | 'COMPLETED') {
   saving.value = true
   try {
     const contentJson = JSON.stringify(formData)
-    const summaryText = formData.summaryOverview || formData.threeWords || 'Tổng kết tuần'
+    const summaryText = formData.summaryOverview || formData.threeWords || 'Weekly summary'
     const prioritiesText = [formData.priority1, formData.priority2, formData.priority3]
       .filter(Boolean)
       .map((p, idx) => `${idx + 1}. ${p}`)
@@ -949,10 +949,10 @@ async function saveReview(targetStatus: 'DRAFT' | 'COMPLETED') {
     })
 
     currentReview.value = res
-    ElMessage.success(targetStatus === 'COMPLETED' ? 'Đã hoàn thành đánh giá tuần!' : 'Đã lưu bản nháp thành công!')
+    ElMessage.success(targetStatus === 'COMPLETED' ? 'Weekly review completed!' : 'Draft saved!')
     loadHistory()
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Có lỗi khi lưu review')
+    ElMessage.error(err.response?.data?.message || 'Failed to save review')
   } finally {
     saving.value = false
   }
@@ -965,10 +965,10 @@ async function deleteReview() {
     await reviewApi.deleteReview(currentReview.value.id)
     currentReview.value = null
     resetFormFields()
-    ElMessage.success('Đã xóa review tuần thành công')
+    ElMessage.success('Weekly review deleted!')
     loadHistory()
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Có lỗi khi xóa review')
+    ElMessage.error(err.response?.data?.message || 'Failed to delete review')
   } finally {
     saving.value = false
   }

@@ -4,13 +4,13 @@
     <el-card class="total-balance-card" shadow="never">
       <div class="balance-card-inner">
         <div class="info">
-          <span class="card-subtitle">Tổng tài sản thanh khoản</span>
+          <span class="card-subtitle">Total Liquid Assets</span>
           <h1 class="total-balance-text">{{ formatCurrency(accountStore.totalBalance) }}</h1>
-          <p class="account-count-desc">Đang quản lý {{ accountStore.activeAccounts.length }} tài khoản đang hoạt động</p>
+          <p class="account-count-desc">Managing {{ accountStore.activeAccounts.length }} active accounts</p>
         </div>
         <div class="actions">
           <el-button type="primary" :icon="Plus" class="add-account-btn" @click="openCreateDialog">
-            Thêm tài khoản mới
+            Add Account
           </el-button>
         </div>
       </div>
@@ -48,16 +48,16 @@
         </div>
 
         <div class="account-card-body">
-          <span class="balance-label">Số dư hiện tại</span>
+          <span class="balance-label">Current Balance</span>
           <strong class="balance-value" :class="account.currentBalance >= 0 ? 'text-income' : 'text-expense'">
             {{ formatCurrency(account.currentBalance) }}
           </strong>
         </div>
 
         <div class="account-card-footer">
-          <span class="opening-balance">Số dư ban đầu: {{ formatCurrency(account.openingBalance) }}</span>
+          <span class="opening-balance">Opening balance: {{ formatCurrency(account.openingBalance) }}</span>
           <el-button link type="primary" size="small" @click="openEditDialog(account)">
-            Chỉnh sửa
+            Edit
           </el-button>
         </div>
       </el-card>
@@ -66,33 +66,33 @@
     <!-- Create / Edit Dialog -->
     <el-dialog
       v-model="dialogVisible"
-      :title="editingId ? 'Chỉnh sửa tài khoản' : 'Thêm tài khoản mới'"
+      :title="editingId ? 'Edit Account' : 'Add New Account'"
       width="480px"
       append-to-body
     >
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top" novalidate>
-        <el-form-item label="Tên tài khoản / Ví" prop="name">
-          <el-input v-model="form.name" placeholder="Ví dụ: Vietcombank Lương, Ví tiền mặt..." />
+        <el-form-item label="Account / Wallet Name" prop="name">
+          <el-input v-model="form.name" placeholder="e.g., Vietcombank Salary, Cash Wallet..." />
         </el-form-item>
 
-        <el-form-item label="Loại tài khoản" prop="accountType">
+        <el-form-item label="Account Type" prop="accountType">
           <el-select v-model="form.accountType" style="width: 100%">
-            <el-option label="Tài khoản Ngân hàng" value="BANK" />
-            <el-option label="Tiền mặt" value="CASH" />
-            <el-option label="Khác / Thẻ tín dụng" value="OTHER" />
+            <el-option label="Bank Account" value="BANK" />
+            <el-option label="Cash" value="CASH" />
+            <el-option label="Other / Credit Card" value="OTHER" />
           </el-select>
         </el-form-item>
 
         <div v-if="form.accountType === 'BANK'" class="bank-fields">
-          <el-form-item label="Mã ngân hàng (VietinBank, VCB, MB, TCB...)">
-            <el-input v-model="form.bankCode" placeholder="Ví dụ: VCB, MB, TCB..." />
+          <el-form-item label="Bank Code (VietinBank, VCB, MB, TCB...)">
+            <el-input v-model="form.bankCode" placeholder="e.g., VCB, MB, TCB..." />
           </el-form-item>
-          <el-form-item label="Số tài khoản">
-            <el-input v-model="form.accountNumber" placeholder="Số tài khoản ngân hàng" />
+          <el-form-item label="Account Number">
+            <el-input v-model="form.accountNumber" placeholder="Bank account number" />
           </el-form-item>
         </div>
 
-        <el-form-item label="Số dư ban đầu (VND)" prop="openingBalance">
+        <el-form-item label="Opening Balance (VND)" prop="openingBalance">
           <el-input-number
             v-model="form.openingBalance"
             :min="0"
@@ -103,15 +103,15 @@
             style="width: 100%"
           />
           <span v-if="editingId" class="text-xs text-muted mt-1">
-            Số dư ban đầu chỉ có thể cài đặt khi tạo mới tài khoản.
+            Opening balance can only be set when creating an account.
           </span>
         </el-form-item>
       </el-form>
 
       <template #footer>
-        <el-button @click="dialogVisible = false">Hủy</el-button>
+        <el-button @click="dialogVisible = false">Cancel</el-button>
         <el-button type="primary" :loading="accountStore.loading" @click="handleSubmit">
-          Lưu tài khoản
+          Save Account
         </el-button>
       </template>
     </el-dialog>
@@ -141,9 +141,9 @@ const form = reactive<CreateAccountDto>({
 })
 
 const rules: FormRules = {
-  name: [{ required: true, message: 'Vui lòng nhập tên tài khoản', trigger: 'blur' }],
-  accountType: [{ required: true, message: 'Vui lòng chọn loại tài khoản', trigger: 'change' }],
-  openingBalance: [{ required: true, message: 'Vui lòng nhập số dư ban đầu', trigger: 'blur' }]
+  name: [{ required: true, message: 'Please enter an account name', trigger: 'blur' }],
+  accountType: [{ required: true, message: 'Please select an account type', trigger: 'change' }],
+  openingBalance: [{ required: true, message: 'Please enter an opening balance', trigger: 'blur' }]
 }
 
 function getAccountTypeLabel(type: AccountType) {

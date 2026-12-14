@@ -7,8 +7,8 @@ export type DeployType = 'backend' | 'frontend' | 'maintenance'
 export const useDeployStore = defineStore('deploy', () => {
   const isDeploying = ref(false)
   const deployType = ref<DeployType>('backend')
-  const title = ref('Hệ thống đang được triển khai')
-  const message = ref('Máy chủ Backend đang cập nhật phiên bản mới. Trang sẽ tự động kết nối lại khi hoàn tất.')
+  const title = ref('System is deploying')
+  const message = ref('The backend server is updating to a new version. This page will reconnect automatically once ready.')
   const retrySeconds = ref(5)
   const isChecking = ref(false)
   const isBackendAlive = ref(false)
@@ -31,19 +31,19 @@ export const useDeployStore = defineStore('deploy', () => {
     allowOfflineMode.value = canOffline
 
     if (type === 'backend') {
-      title.value = customTitle || 'Máy chủ Backend đang triển khai'
+      title.value = customTitle || 'Backend server is deploying'
       message.value =
         customMessage ||
-        'Hệ thống đang cập nhật dịch vụ Backend hoặc đang khởi động lại. Quá trình thường mất khoảng 30 - 60 giây.'
+        'Updating backend services or restarting. This usually takes 30–60 seconds.'
     } else if (type === 'frontend') {
-      title.value = customTitle || 'Giao diện đang cập nhật phiên bản mới'
+      title.value = customTitle || 'Updating frontend'
       message.value =
         customMessage ||
-        'Đã có bản cập nhật giao diện mới. Hệ thống đang đồng bộ và nạp lại mã nguồn mới nhất...'
+        'A new frontend version is available. Syncing and reloading the latest assets...'
     } else {
-      title.value = customTitle || 'Hệ thống đang bảo trì'
+      title.value = customTitle || 'System maintenance'
       message.value =
-        customMessage || 'Hệ thống đang được nâng cấp định kỳ. Vui lòng quay lại sau ít phút.'
+        customMessage || 'Scheduled system maintenance is in progress. Please check back in a few minutes.'
     }
 
     startAutoRetry()
@@ -85,7 +85,7 @@ export const useDeployStore = defineStore('deploy', () => {
 
   function onSystemOnline() {
     stopAutoRetry()
-    ElMessage.success('Hệ thống đã hoạt động trở lại bình thường!')
+    ElMessage.success('System is back online!')
     setTimeout(() => {
       dismissDeploy()
       // If triggered by frontend update, reload to get fresh assets
@@ -121,7 +121,7 @@ export const useDeployStore = defineStore('deploy', () => {
 
   function enableOfflineFallback() {
     dismissDeploy()
-    ElMessage.info('Đang sử dụng dữ liệu tạm thời (Offline Mode).')
+    ElMessage.info('Switched to Offline Mode with cached data.')
   }
 
   return {

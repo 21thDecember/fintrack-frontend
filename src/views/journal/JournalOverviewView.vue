@@ -4,28 +4,28 @@
     <div class="page-top-bar">
       <div class="title-col">
         <h1 class="page-title">
-          <span>Nhật ký & Đánh giá</span>
+          <span>Journal & Review</span>
           <el-tag size="small" effect="plain" type="primary" round class="module-badge">LifeOS</el-tag>
         </h1>
-        <p class="page-desc">Ghi lại suy nghĩ, theo dõi tâm trạng mỗi ngày và nhìn nhận sự tiến bộ qua từng tuần.</p>
+        <p class="page-desc">Capture your thoughts, track your daily mood, and reflect on your weekly progress.</p>
       </div>
 
       <div class="top-actions">
         <router-link to="/journals/daily">
           <el-button type="primary" :icon="EditPen" round class="action-btn">
-            Viết nhật ký hôm nay
+            Write Today's Journal
           </el-button>
         </router-link>
         <router-link to="/journals/mood">
           <el-button round class="action-btn">
             <el-icon><Sunny /></el-icon>
-            Lịch tâm trạng
+            Mood Calendar
           </el-button>
         </router-link>
         <router-link to="/journals/reviews">
           <el-button round class="action-btn">
             <el-icon><Memo /></el-icon>
-            Review tuần
+            Weekly Review
           </el-button>
         </router-link>
       </div>
@@ -35,20 +35,20 @@
     <div class="stats-row">
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Nhật ký hôm nay</span>
+          <span class="stat-title">Today's Journal</span>
           <div class="stat-icon-wrapper journal-icon">
             <el-icon><EditPen /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ todayJournal ? 'Đã viết' : 'Chưa viết' }}</span>
+          <span class="stat-value">{{ todayJournal ? 'Written' : 'Not Written' }}</span>
           <span class="stat-subtext">{{ todayFormatted }}</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Tâm trạng hôm nay</span>
+          <span class="stat-title">Today's Mood</span>
           <div class="stat-icon-wrapper mood-icon">
             <span class="emoji-icon">{{ todayMoodEmoji }}</span>
           </div>
@@ -61,27 +61,27 @@
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Nhật ký tháng này</span>
+          <span class="stat-title">Entries This Month</span>
           <div class="stat-icon-wrapper count-icon">
             <el-icon><Calendar /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
-          <span class="stat-value">{{ monthJournalCount }} <small>ngày</small></span>
-          <span class="stat-subtext">Trong tháng {{ currentMonth }}</span>
+          <span class="stat-value">{{ monthJournalCount }} <small>days</small></span>
+          <span class="stat-subtext">In {{ currentMonth }}</span>
         </div>
       </div>
 
       <div class="stat-card">
         <div class="stat-header">
-          <span class="stat-title">Tâm trạng TB tháng</span>
+          <span class="stat-title">Monthly Avg Mood</span>
           <div class="stat-icon-wrapper avg-icon">
             <el-icon><TrendCharts /></el-icon>
           </div>
         </div>
         <div class="stat-value-group">
           <span class="stat-value">{{ monthAvgMood ? monthAvgMood + ' / 5' : '--' }}</span>
-          <span class="stat-subtext">Chủ đạo: {{ monthPredominantMood }}</span>
+          <span class="stat-subtext">Top mood: {{ monthPredominantMood }}</span>
         </div>
       </div>
     </div>
@@ -92,14 +92,14 @@
       <div class="calendar-card">
         <div class="card-head">
           <div class="card-title-group">
-            <h2 class="card-title">Lịch nhật ký & Tâm trạng</h2>
-            <span class="card-subtitle">Tháng {{ selectedMonthYear }}</span>
+            <h2 class="card-title">Journal & Mood Calendar</h2>
+            <span class="card-subtitle">{{ selectedMonthYear }}</span>
           </div>
           <div class="month-nav">
             <el-button circle size="small" @click="changeMonth(-1)">
               <el-icon><ArrowLeft /></el-icon>
             </el-button>
-            <el-button size="small" plain @click="goToCurrentMonth">Hôm nay</el-button>
+            <el-button size="small" plain @click="goToCurrentMonth">Today</el-button>
             <el-button circle size="small" @click="changeMonth(1)">
               <el-icon><ArrowRight /></el-icon>
             </el-button>
@@ -109,7 +109,7 @@
         <!-- Custom Month Grid -->
         <div class="calendar-table-wrap">
           <div class="calendar-week-header">
-            <span v-for="d in ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']" :key="d" class="col-head">
+            <span v-for="d in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']" :key="d" class="col-head">
               {{ d }}
             </span>
           </div>
@@ -131,10 +131,10 @@
               <template v-if="cell.date">
                 <div class="cell-top">
                   <span class="day-num">{{ cell.dayNum }}</span>
-                  <span v-if="cell.hasJournal" class="journal-dot" title="Có nhật ký">✍️</span>
+                  <span v-if="cell.hasJournal" class="journal-dot" title="Has journal entry">✍️</span>
                 </div>
                 <div class="cell-content">
-                  <span v-if="cell.moodScore" class="cell-mood" :title="'Tâm trạng: ' + cell.moodLabel">
+                  <span v-if="cell.moodScore" class="cell-mood" :title="'Mood: ' + cell.moodLabel">
                     {{ cell.moodEmoji }}
                   </span>
                 </div>
@@ -147,10 +147,10 @@
       <!-- Recent Journals List -->
       <div class="recent-list-card">
         <div class="card-head">
-          <h2 class="card-title">Nhật ký gần đây</h2>
+          <h2 class="card-title">Recent Journals</h2>
           <el-input
             v-model="searchKeyword"
-            placeholder="Tìm nhật ký..."
+            placeholder="Search journals..."
             clearable
             size="small"
             class="search-input"
@@ -164,9 +164,9 @@
 
         <div v-loading="loadingList" class="journals-list">
           <div v-if="recentJournals.length === 0" class="empty-list">
-            <el-empty description="Chưa có nhật ký nào">
+            <el-empty description="No journal entries yet">
               <router-link to="/journals/daily">
-                <el-button type="primary" size="small" round>Viết bài đầu tiên</el-button>
+                <el-button type="primary" size="small" round>Write Your First Entry</el-button>
               </router-link>
             </el-empty>
           </div>
@@ -187,17 +187,17 @@
               </div>
             </div>
 
-            <h3 class="item-title">{{ item.title || 'Nhật ký không tiêu đề' }}</h3>
+            <h3 class="item-title">{{ item.title || 'Untitled Journal' }}</h3>
 
             <p v-if="item.content" class="item-snippet">
               {{ truncateText(item.content, 90) }}
             </p>
             <p v-else-if="item.highlight" class="item-highlight">
-              <strong>⭐ Điểm sáng:</strong> {{ item.highlight }}
+              <strong>⭐ Highlight:</strong> {{ item.highlight }}
             </p>
 
             <div class="item-footer">
-              <span class="read-more">Chi tiết & Sửa &rarr;</span>
+              <span class="read-more">Details & Edit &rarr;</span>
             </div>
           </div>
         </div>
@@ -259,14 +259,14 @@ const todayMoodEmoji = computed(() => {
 })
 
 const todayMoodLabel = computed(() => {
-  if (!todayJournal.value?.moodScore) return 'Chưa ghi nhận'
-  return MOOD_CONFIG[todayJournal.value.moodScore]?.label || 'Bình thường'
+  if (!todayJournal.value?.moodScore) return 'Not logged'
+  return MOOD_CONFIG[todayJournal.value.moodScore]?.label || 'Neutral'
 })
 
 const todayEnergyLabel = computed(() => {
-  if (!todayJournal.value?.energyScore) return 'Chưa chọn năng lượng'
+  if (!todayJournal.value?.energyScore) return 'Energy not set'
   const e = ENERGY_CONFIG[todayJournal.value.energyScore]
-  return `Năng lượng: ${e?.icon || ''} ${e?.label || ''}`
+  return `Energy: ${e?.icon || ''} ${e?.label || ''}`
 })
 
 const monthJournalCount = computed(() => {
@@ -278,7 +278,7 @@ const monthAvgMood = computed(() => {
 })
 
 const monthPredominantMood = computed(() => {
-  return moodStats.value?.predominantMood || 'Chưa đủ dữ liệu'
+  return moodStats.value?.predominantMood || 'Not enough data'
 })
 
 // Build Calendar Matrix (Monday start)

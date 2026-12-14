@@ -8,12 +8,12 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { ElConfigProvider, ElMessage } from 'element-plus'
-import vi from 'element-plus/es/locale/lang/vi'
+import en from 'element-plus/es/locale/lang/en'
 import { useTheme } from '@/composables/useTheme'
 import DeployingOverlay from '@/components/common/DeployingOverlay.vue'
 import { useDeployStore } from '@/stores/deploy'
 
-const locale = ref(vi)
+const locale = ref(en)
 useTheme() // initialize theme preference
 
 const deployStore = useDeployStore()
@@ -33,8 +33,8 @@ async function checkFrontendVersion() {
         currentBuildTime = data.buildTime
         deployStore.triggerDeploy(
           'frontend',
-          'Đã có phiên bản giao diện mới',
-          'Hệ thống vừa cập nhật phiên bản mới nhất. Đang tự động nạp lại ứng dụng...'
+          'New frontend version available',
+          'A new version has been deployed. Reloading the application...'
         )
       }
     }
@@ -48,7 +48,7 @@ onMounted(() => {
   const notice = sessionStorage.getItem('deploy_notice')
   if (notice === 'frontend') {
     sessionStorage.removeItem('deploy_notice')
-    ElMessage.success('Ứng dụng đã được cập nhật lên phiên bản mới nhất!')
+    ElMessage.success('Application updated to the latest version!')
   }
 
   // Initial version fetch

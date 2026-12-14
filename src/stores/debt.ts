@@ -80,7 +80,7 @@ export const useDebtStore = defineStore('debt', () => {
       const updated = await debtApi.recordPayment(debtId, data)
       const idx = debts.value.findIndex(d => d.id === debtId)
       if (idx !== -1) debts.value[idx] = updated
-      ElMessage.success('Đã ghi nhận thanh toán nợ thành công!')
+      ElMessage.success('Debt payment recorded successfully!')
       return updated
     } catch (err) {
       console.error('Failed to record debt payment', err)
@@ -96,7 +96,7 @@ export const useDebtStore = defineStore('debt', () => {
       const updated = await debtApi.cancelDebt(debtId)
       const idx = debts.value.findIndex(d => d.id === debtId)
       if (idx !== -1) debts.value[idx] = updated
-      ElMessage.success('Đã hủy khoản nợ')
+      ElMessage.success('Debt cancelled')
       return updated
     } catch (err) {
       console.error('Failed to cancel debt', err)

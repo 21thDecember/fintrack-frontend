@@ -1,7 +1,7 @@
 <template>
   <div class="settings-view">
     <div class="settings-header">
-      <p class="page-desc">Tùy chỉnh kết nối SePay, quy tắc tự động phân loại giao dịch ngân hàng và giao diện hệ thống</p>
+      <p class="page-desc">Configure SePay integration, auto-classification rules for bank transactions, and system preferences</p>
     </div>
 
     <!-- 0. SePay Bank Integration Card -->
@@ -11,18 +11,18 @@
           <div class="sepay-header-left">
             <span class="sepay-logo-badge">⚡ SePay Webhook</span>
             <div>
-              <h3 class="section-title">Kết nối Ngân hàng tự động qua SePay (BIDV, MB Bank...)</h3>
-              <p class="section-desc">Tự động nhận biến động số dư theo thời gian thực mỗi khi có chuyển khoản</p>
+              <h3 class="section-title">Automatic Bank Sync via SePay (BIDV, MB Bank...)</h3>
+              <p class="section-desc">Receive real-time balance updates automatically on every bank transfer</p>
             </div>
           </div>
-          <el-tag type="success" effect="dark" round>🟢 Sẵn sàng nhận Webhook</el-tag>
+          <el-tag type="success" effect="dark" round>🟢 Ready for Webhook</el-tag>
         </div>
       </template>
 
       <div class="sepay-content">
         <el-alert
-          title="Cơ chế hoạt động"
-          description="SePay sẽ gửi dữ liệu Webhook đến FinTrack ngay khi tài khoản ngân hàng của bạn có tiền vào hoặc ra. Hệ thống sẽ tự động tạo giao dịch, nhận diện danh mục (Lương, Ăn uống...) và cập nhật số dư tài khoản tương ứng tức thì."
+          title="How it works"
+          description="SePay sends webhook events to FinTrack whenever money enters or leaves your bank account. The system automatically creates transactions, detects categories (Salary, Dining...), and updates your account balance in real time."
           type="info"
           show-icon
           :closable="false"
@@ -30,38 +30,38 @@
         />
 
         <div class="sepay-field-group">
-          <label class="field-label">Địa chỉ Webhook URL của bạn (Dán vào mục Webhook trên SePay):</label>
+          <label class="field-label">Your Webhook URL (paste into SePay Webhook settings):</label>
           <div class="copy-url-row">
             <el-input :model-value="webhookUrl" readonly size="large">
               <template #prepend>POST</template>
             </el-input>
             <el-button type="primary" size="large" :icon="DocumentCopy" @click="copyWebhookUrl">
-              Sao chép URL
+              Copy URL
             </el-button>
           </div>
-          <span class="field-hint">Khi chạy local cần công khai cổng bằng ngrok hoặc cloudflare tunnel; khi deploy production chỉ cần điền domain của bạn.</span>
+          <span class="field-hint">When running locally, expose your port with ngrok or Cloudflare Tunnel; in production, simply use your domain.</span>
         </div>
 
         <el-divider />
 
         <!-- 4 Steps Setup Guide -->
-        <h4 style="margin-bottom: 12px; font-weight: 700; color: var(--app-text);">4 Bước kết nối tài khoản ngân hàng thực tế:</h4>
+        <h4 style="margin-bottom: 12px; font-weight: 700; color: var(--app-text);">4 Steps to Connect Your Bank Account:</h4>
         <div class="steps-box">
           <div class="step-item">
             <div class="step-num">1</div>
-            <div class="step-text">Đăng ký tài khoản tại <el-link type="primary" href="https://my.sepay.vn" target="_blank">my.sepay.vn</el-link> và liên kết tài khoản ngân hàng (BIDV, MB Bank...).</div>
+            <div class="step-text">Sign up at <el-link type="primary" href="https://my.sepay.vn" target="_blank">my.sepay.vn</el-link> and link your bank account (BIDV, MB Bank...).</div>
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
-            <div class="step-text">Vào menu <strong>Tích hợp Webhook</strong> trên SePay → Bấm <strong>Thêm Webhook mới</strong>.</div>
+            <div class="step-text">Go to <strong>Webhook Integration</strong> on SePay → Click <strong>Add New Webhook</strong>.</div>
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
-            <div class="step-text">Dán địa chỉ <strong>Webhook URL</strong> ở trên vào ô URL trên SePay và chọn các tài khoản ngân hàng cần đồng bộ.</div>
+            <div class="step-text">Paste the <strong>Webhook URL</strong> above into the URL field on SePay and select the bank accounts to sync.</div>
           </div>
           <div class="step-item">
             <div class="step-num">4</div>
-            <div class="step-text">Tại FinTrack vào mục <strong>Tài khoản</strong>, thêm tài khoản có <strong>Số tài khoản</strong> trùng với số tài khoản trên SePay để tiền tự động vào đúng ví.</div>
+            <div class="step-text">In FinTrack, go to <strong>Accounts</strong> and add an account whose <strong>Account Number</strong> matches SePay so transfers route to the right wallet.</div>
           </div>
         </div>
 
@@ -70,11 +70,11 @@
         <!-- Test Webhook Simulation -->
         <div class="simulate-box">
           <div>
-            <h4 style="font-weight: 700; margin-bottom: 4px; color: var(--app-text);">Kiểm tra thử nghiệm Webhook (Simulation):</h4>
-            <p style="font-size: 13px; color: var(--app-text-muted);">Bấm nút dưới đây để gửi 1 giao dịch mẫu (+2.000.000đ từ MB Bank) tới backend để kiểm tra kết nối ngay.</p>
+            <h4 style="font-weight: 700; margin-bottom: 4px; color: var(--app-text);">Test Webhook Simulation:</h4>
+            <p style="font-size: 13px; color: var(--app-text-muted);">Click below to send a sample transaction (+2,000,000 VND from MB Bank) to the backend to verify your connection.</p>
           </div>
           <el-button type="success" :loading="isTestingWebhook" :icon="Position" @click="handleSimulateWebhook">
-            Gửi giao dịch thử nghiệm SePay
+            Send Test SePay Transaction
           </el-button>
         </div>
       </div>
@@ -85,17 +85,17 @@
       <template #header>
         <div class="card-header-flex">
           <div>
-            <h3 class="section-title">Quy tắc tự động phân loại (Classification Rules)</h3>
-            <p class="section-desc">Khi sao kê ngân hàng có từ khóa tương ứng, giao dịch sẽ tự động gắn danh mục</p>
+            <h3 class="section-title">Auto-Classification Rules</h3>
+            <p class="section-desc">Transactions matching these keywords in bank statements are automatically assigned a category</p>
           </div>
           <el-button type="primary" :icon="Plus" size="small" @click="showAddRuleDialog = true">
-            Thêm quy tắc mới
+            Add Rule
           </el-button>
         </div>
       </template>
 
-      <el-table :data="rules" style="width: 100%" empty-text="Chưa có quy tắc phân loại nào">
-        <el-table-column label="Từ khóa (Keywords)" min-width="180">
+      <el-table :data="rules" style="width: 100%" empty-text="No classification rules yet">
+        <el-table-column label="Keywords" min-width="180">
           <template #default="{ row }">
             <el-tag size="small" type="primary" effect="plain" class="keyword-tag">
               {{ row.keyword }}
@@ -103,30 +103,30 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="Tự động gán vào danh mục" min-width="200">
+        <el-table-column label="Auto-Assigned Category" min-width="200">
           <template #default="{ row }">
             <el-tag size="small" effect="light">
-              {{ row.categoryName || 'Danh mục' }}
+              {{ row.categoryName || 'Category' }}
             </el-tag>
           </template>
         </el-table-column>
 
-        <el-table-column label="Độ ưu tiên" width="120" align="center">
+        <el-table-column label="Priority" width="120" align="center">
           <template #default="{ row }">
             <span>{{ row.priority }}</span>
           </template>
         </el-table-column>
 
-        <el-table-column label="Thao tác" width="100" align="center">
+        <el-table-column label="Actions" width="100" align="center">
           <template #default="{ row }">
             <el-popconfirm
-              title="Xóa quy tắc này?"
-              confirm-button-text="Xóa"
-              cancel-button-text="Hủy"
+              title="Delete this rule?"
+              confirm-button-text="Delete"
+              cancel-button-text="Cancel"
               @confirm="handleDeleteRule(row.id)"
             >
               <template #reference>
-                <el-button type="danger" link size="small">Xóa</el-button>
+                <el-button type="danger" link size="small">Delete</el-button>
               </template>
             </el-popconfirm>
           </template>
@@ -137,31 +137,31 @@
     <!-- 2. Application Preferences -->
     <el-card class="settings-card" shadow="never">
       <template #header>
-        <h3 class="section-title">Tùy chọn hiển thị & Khu vực</h3>
+        <h3 class="section-title">Display & Regional Preferences</h3>
       </template>
 
       <el-form label-position="left" label-width="240px">
-        <el-form-item label="Đơn vị tiền tệ mặc định">
+        <el-form-item label="Default Currency">
           <el-select v-model="currency" style="width: 220px">
-            <el-option label="Việt Nam Đồng (VND - ₫)" value="VND" />
-            <el-option label="Đô la Mỹ (USD - $)" value="USD" disabled />
+            <el-option label="Vietnamese Dong (VND - ₫)" value="VND" />
+            <el-option label="US Dollar (USD - $)" value="USD" disabled />
           </el-select>
         </el-form-item>
 
-        <el-form-item label="Chế độ giao diện (Theme)">
+        <el-form-item label="Theme">
           <div class="theme-toggle-row">
             <el-switch
               v-model="isDark"
-              active-text="Tối (Dark Mode)"
-              inactive-text="Sáng (Light Mode)"
+              active-text="Dark"
+              inactive-text="Light"
               @change="toggleDark"
             />
           </div>
         </el-form-item>
 
-        <el-form-item label="Ngôn ngữ giao diện">
+        <el-form-item label="Interface Language">
           <el-select v-model="language" style="width: 220px">
-            <el-option label="Tiếng Việt (vi-VN)" value="vi" />
+            <el-option label="Vietnamese (vi-VN)" value="vi" />
             <el-option label="English (en-US)" value="en" disabled />
           </el-select>
         </el-form-item>
@@ -171,15 +171,15 @@
     <!-- 3. Backup and Export Actions -->
     <el-card class="settings-card" shadow="never">
       <template #header>
-        <h3 class="section-title">Sao lưu & Xuất dữ liệu</h3>
+        <h3 class="section-title">Backup & Export</h3>
       </template>
 
       <div class="backup-actions">
         <el-button type="success" plain :icon="Download" @click="handleExportData">
-          Xuất toàn bộ dữ liệu ra JSON
+          Export All Data to JSON
         </el-button>
         <el-button type="info" plain :icon="Upload" @click="handleBackupData">
-          Tạo bản sao lưu hệ thống (Backup)
+          Create System Backup
         </el-button>
       </div>
     </el-card>
@@ -187,37 +187,37 @@
     <!-- 4. System & Deployment Notice -->
     <el-card class="settings-card" shadow="never">
       <template #header>
-        <h3 class="section-title">Trạng thái Hệ thống & Trang Triển khai (Deploy Notice)</h3>
+        <h3 class="section-title">System Status & Deployment Notice</h3>
       </template>
 
       <div class="deploy-settings-content">
         <p class="section-desc">
-          Trang báo trạng thái khi Backend hoặc Frontend đang deploy / bảo trì. Trang có sẵn tính năng tự động đếm lùi, kiểm tra kết nối API và đưa người dùng quay lại ứng dụng ngay khi triển khai xong.
+          Status page shown while the Backend or Frontend is deploying or under maintenance. Includes automatic countdown, API health checks, and redirects users back once deployment completes.
         </p>
 
         <div class="deploy-preview-actions">
           <el-button type="primary" plain @click="testDeployOverlay">
-            🚀 Xem trước Thông báo Deploy (Overlay)
+            🚀 Preview Deploy Overlay
           </el-button>
           <el-button @click="openStandaloneDeployPage">
-            🌐 Mở trang Deploying riêng (/deploying)
+            🌐 Open Deploying Page (/deploying)
           </el-button>
           <el-button @click="openStaticMaintenancePage">
-            📄 Xem trang Tĩnh Độc lập (deploying.html)
+            📄 Open Static Maintenance Page (deploying.html)
           </el-button>
         </div>
       </div>
     </el-card>
 
     <!-- Add Rule Dialog -->
-    <el-dialog v-model="showAddRuleDialog" title="Thêm quy tắc phân loại mới" width="460px" append-to-body>
+    <el-dialog v-model="showAddRuleDialog" title="Add Classification Rule" width="460px" append-to-body>
       <el-form ref="ruleFormRef" :model="newRule" :rules="ruleRules" label-position="top">
-        <el-form-item label="Từ khóa trong sao kê ngân hàng" prop="keyword">
-          <el-input v-model="newRule.keyword" placeholder="Ví dụ: SHOPEE, GRAB, HIGHLANDS..." />
+        <el-form-item label="Bank Statement Keyword" prop="keyword">
+          <el-input v-model="newRule.keyword" placeholder="e.g., SHOPEE, GRAB, HIGHLANDS..." />
         </el-form-item>
 
-        <el-form-item label="Danh mục gán tương ứng" prop="categoryId">
-          <el-select v-model="newRule.categoryId" placeholder="Chọn danh mục" style="width: 100%">
+        <el-form-item label="Assigned Category" prop="categoryId">
+          <el-select v-model="newRule.categoryId" placeholder="Select category" style="width: 100%">
             <el-option
               v-for="cat in categoryStore.categories"
               :key="cat.id"
@@ -227,14 +227,14 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="Độ ưu tiên xử lý">
+        <el-form-item label="Priority">
           <el-input-number v-model="newRule.priority" :min="1" :max="100" style="width: 100%" />
         </el-form-item>
       </el-form>
 
       <template #footer>
-        <el-button @click="showAddRuleDialog = false">Hủy</el-button>
-        <el-button type="primary" @click="handleAddRule">Lưu quy tắc</el-button>
+        <el-button @click="showAddRuleDialog = false">Cancel</el-button>
+        <el-button type="primary" @click="handleAddRule">Save Rule</el-button>
       </template>
     </el-dialog>
   </div>
@@ -270,7 +270,7 @@ const isTestingWebhook = ref(false)
 async function copyWebhookUrl() {
   try {
     await navigator.clipboard.writeText(webhookUrl.value)
-    ElMessage.success('Đã sao chép Webhook URL vào bộ nhớ tạm')
+    ElMessage.success('Webhook URL copied to clipboard')
   } catch {
     ElMessage.info(`Webhook URL: ${webhookUrl.value}`)
   }
@@ -294,9 +294,9 @@ async function handleSimulateWebhook() {
       referenceCode: `MB${testId}`,
       description: 'Giao dịch thử nghiệm SePay Webhook'
     })
-    ElMessage.success('Bắn Webhook SePay thành công! Giao dịch đã được ghi nhận vào hệ thống.')
+    ElMessage.success('SePay test webhook sent successfully! Transaction recorded.')
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Không thể gửi Webhook thử nghiệm')
+    ElMessage.error(err.response?.data?.message || 'Failed to send test webhook')
   } finally {
     isTestingWebhook.value = false
   }
@@ -315,8 +315,8 @@ const newRule = reactive({
 })
 
 const ruleRules: FormRules = {
-  keyword: [{ required: true, message: 'Vui lòng nhập từ khóa', trigger: 'blur' }],
-  categoryId: [{ required: true, message: 'Vui lòng chọn danh mục', trigger: 'change' }]
+  keyword: [{ required: true, message: 'Please enter a keyword', trigger: 'blur' }],
+  categoryId: [{ required: true, message: 'Please select a category', trigger: 'change' }]
 }
 
 async function loadRules() {
@@ -334,7 +334,7 @@ async function handleAddRule() {
         categoryName: cat?.name,
         priority: newRule.priority
       })
-      ElMessage.success('Đã lưu quy tắc phân loại mới')
+      ElMessage.success('Classification rule saved')
       showAddRuleDialog.value = false
       newRule.keyword = ''
       loadRules()
@@ -345,7 +345,7 @@ async function handleAddRule() {
 async function handleDeleteRule(id: string) {
   await settingsApi.deleteRule(id)
   rules.value = rules.value.filter(r => r.id !== id)
-  ElMessage.success('Đã xóa quy tắc')
+  ElMessage.success('Rule deleted')
 }
 
 function handleExportData() {
@@ -356,18 +356,18 @@ function handleExportData() {
   document.body.appendChild(downloadAnchor)
   downloadAnchor.click()
   downloadAnchor.remove()
-  ElMessage.success('Đã xuất file dữ liệu sao lưu thành công')
+  ElMessage.success('Backup data exported successfully')
 }
 
 function handleBackupData() {
-  ElMessage.success('Đã tạo bản sao lưu snapshot hệ thống thành công')
+  ElMessage.success('System backup snapshot created successfully')
 }
 
 function testDeployOverlay() {
   deployStore.triggerDeploy(
     'backend',
-    'Máy chủ Backend đang triển khai (Chế độ xem trước)',
-    'Hệ thống đang mô phỏng thông báo cập nhật phiên bản mới. Bạn có thể kiểm tra cơ chế đếm lùi, kiểm tra API hoặc bấm dấu X để đóng.',
+    'Backend Server Deploying (Preview Mode)',
+    'Simulating a deployment update notice. You can test the countdown, API health check, or click X to close.',
     true
   )
 }

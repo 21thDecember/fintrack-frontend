@@ -15,7 +15,7 @@ export const reportApi = {
 
     const categories: CategoryBreakdownItem[] = (d.categoryBreakdown || []).map((c: any) => ({
       categoryId: c.categoryId || String(Math.random()),
-      categoryName: c.categoryName || 'Khác',
+      categoryName: c.categoryName || 'Other',
       icon: c.icon || 'more-horizontal',
       color: c.color || '#6B7280',
       amount: c.amount || 0,
@@ -61,7 +61,7 @@ export const reportApi = {
 
     const categories: CategoryBreakdownItem[] = (d.categoryBreakdown || []).map((c: any) => ({
       categoryId: c.categoryId || String(Math.random()),
-      categoryName: c.categoryName || 'Khác',
+      categoryName: c.categoryName || 'Other',
       icon: c.icon || 'more-horizontal',
       color: c.color || '#6B7280',
       amount: c.amount || 0,
@@ -74,6 +74,9 @@ export const reportApi = {
     const savingsRate = totalIncome > 0
       ? Math.max(0, Math.min(100, Math.round(((totalIncome - grossExpense) / totalIncome) * 100)))
       : 0
+
+    const monthShortNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    const getMonthLabel = (monthNum: number) => monthShortNames[((monthNum - 1 + 12) % 12)]
 
     return {
       month: m,
@@ -93,9 +96,9 @@ export const reportApi = {
       reasonablenessBreakdown: d.reasonablenessBreakdown || [],
       savingsRate,
       netWorthTrend: [
-        { period: `T${m - 2 <= 0 ? m - 2 + 12 : m - 2}`, income: 0, expense: 0, netWorth: 0 },
-        { period: `T${m - 1 <= 0 ? m - 1 + 12 : m - 1}`, income: d.previousMonthIncome || 0, expense: d.previousMonthExpense || 0, netWorth: 0 },
-        { period: `T${m}`, income: totalIncome, expense: grossExpense, netWorth: 0 }
+        { period: getMonthLabel(m - 2), income: 0, expense: 0, netWorth: 0 },
+        { period: getMonthLabel(m - 1), income: d.previousMonthIncome || 0, expense: d.previousMonthExpense || 0, netWorth: 0 },
+        { period: getMonthLabel(m), income: totalIncome, expense: grossExpense, netWorth: 0 }
       ]
     }
   }

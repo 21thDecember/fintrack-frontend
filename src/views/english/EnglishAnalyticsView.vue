@@ -10,23 +10,23 @@
     <el-card shadow="never">
       <div class="toolbar-row">
         <div>
-          <h3 class="font-bold text-base">Tổng kết tuần học tập</h3>
-          <p class="text-xs text-gray-500">AI tổng hợp dựa trên số liệu phiên học, từ vựng và mục tiêu thực tế của bạn</p>
+          <h3 class="font-bold text-base">Weekly Study Summary</h3>
+          <p class="text-xs text-gray-500">AI summary based on your study sessions, vocabulary, and goals</p>
         </div>
-        <el-button type="primary" :loading="generating" @click="generateReview">+ Tạo AI Weekly Review tuần này</el-button>
+        <el-button type="primary" :loading="generating" @click="generateReview">+ Generate AI Weekly Review</el-button>
       </div>
 
       <div v-if="!currentReview" class="text-sm text-gray-400 py-8 text-center">
-        Chưa có Weekly Review nào. Bấm nút bên trên để tạo bản tổng kết tuần!
+        No weekly review yet. Click the button above to generate a weekly summary!
       </div>
       <div v-else class="review-content">
-        <div class="text-xs text-gray-500 mb-3">Tuần: {{ currentReview.weekStart }} → {{ currentReview.weekEnd }}</div>
+        <div class="text-xs text-gray-500 mb-3">Week: {{ currentReview.weekStart }} → {{ currentReview.weekEnd }}</div>
         <div v-if="parsedReview?.recap" class="p-3 rounded-lg bg-blue-50/70 text-sm mb-4">
-          <strong class="text-blue-700 block mb-1">Tóm tắt tuần:</strong>
+          <strong class="text-blue-700 block mb-1">Weekly Recap:</strong>
           {{ parsedReview.recap }}
         </div>
         <div v-if="parsedReview?.actionItems?.length" class="mb-4">
-          <div class="text-xs font-bold text-emerald-600 uppercase mb-2">3 Việc cần làm tuần tới</div>
+          <div class="text-xs font-bold text-emerald-600 uppercase mb-2">3 Action Items for Next Week</div>
           <ul class="list-disc pl-5 text-sm space-y-1">
             <li v-for="(act, idx) in parsedReview.actionItems" :key="idx">{{ act }}</li>
           </ul>
@@ -59,7 +59,7 @@ async function generateReview() {
   generating.value = true
   try {
     await englishApi.generateWeeklyReview(true)
-    ElMessage.success('Đã tạo Weekly Review!')
+    ElMessage.success('Weekly review generated!')
     loadReviews()
   } finally {
     generating.value = false

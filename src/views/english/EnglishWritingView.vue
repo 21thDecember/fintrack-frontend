@@ -8,50 +8,50 @@
     </div>
 
     <el-tabs v-model="activeTab">
-      <el-tab-pane label="Viết & Chấm bài AI" name="editor">
+      <el-tab-pane label="Write & AI Review" name="editor">
         <div class="writing-grid">
           <el-card shadow="never">
-            <template #header><span class="font-bold">Bản nháp của bạn</span></template>
+            <template #header><span class="font-bold">Your Draft</span></template>
             <el-form :model="form" label-position="top">
-              <el-form-item label="Loại bài viết">
+              <el-form-item label="Writing Type">
                 <el-select v-model="form.writingType" style="width: 100%">
-                  <el-option label="Journal / Nhật ký" value="JOURNAL" />
-                  <el-option label="Email công việc" value="EMAIL" />
+                  <el-option label="Journal" value="JOURNAL" />
+                  <el-option label="Work Email" value="EMAIL" />
                   <el-option label="Workplace Chat (Slack/Teams)" value="WORKPLACE_CHAT" />
-                  <el-option label="Giải thích kỹ thuật (Technical)" value="TECHNICAL_EXPLANATION" />
-                  <el-option label="Trả lời phỏng vấn (Interview)" value="INTERVIEW_ANSWER" />
+                  <el-option label="Technical Explanation" value="TECHNICAL_EXPLANATION" />
+                  <el-option label="Interview Answer" value="INTERVIEW_ANSWER" />
                   <el-option label="Bug Report / Meeting Notes" value="BUG_REPORT" />
                 </el-select>
               </el-form-item>
-              <el-form-item label="Ngữ cảnh / Đề bài (tùy chọn)">
-                <el-input v-model="form.prompt" placeholder="VD: Explain why we use Redis for JWT blacklist..." />
+              <el-form-item label="Context / Prompt (optional)">
+                <el-input v-model="form.prompt" placeholder="e.g. Explain why we use Redis for JWT blacklist..." />
               </el-form-item>
-              <el-form-item label="Nội dung bài viết (Original Draft)">
-                <el-input v-model="form.originalDraft" type="textarea" :rows="8" placeholder="Viết đoạn tiếng Anh của bạn vào đây..." />
+              <el-form-item label="Original Draft">
+                <el-input v-model="form.originalDraft" type="textarea" :rows="8" placeholder="Write your English draft here..." />
               </el-form-item>
               <div class="btn-row">
-                <el-button :loading="saving" @click="submitWriting(false)">Lưu bản nháp</el-button>
-                <el-button type="primary" :loading="saving" @click="submitWriting(true)">Lưu & AI Chấm bài</el-button>
+                <el-button :loading="saving" @click="submitWriting(false)">Save Draft</el-button>
+                <el-button type="primary" :loading="saving" @click="submitWriting(true)">Save & AI Review</el-button>
               </div>
             </el-form>
           </el-card>
 
           <el-card shadow="never">
-            <template #header><span class="font-bold">Phản hồi & Bản sửa</span></template>
+            <template #header><span class="font-bold">Feedback & Corrections</span></template>
             <div v-if="!selectedRecord" class="text-sm text-gray-400 py-10 text-center">
-              Viết bài và bấm "AI Chấm bài" để nhận bản sửa lỗi, gợi ý từ vựng và lưu lỗi vào Error Bank.
+              Write your draft and click "Save & AI Review" to get corrections, vocabulary suggestions, and save errors to your Error Bank.
             </div>
             <div v-else class="feedback-box">
               <div v-if="parsedFeedback?.overallFeedback" class="mb-4 p-3 rounded-lg bg-blue-50/70 text-sm">
-                <strong class="text-blue-700 block mb-1">Nhận xét chung:</strong>
+                <strong class="text-blue-700 block mb-1">Overall Feedback:</strong>
                 {{ parsedFeedback.overallFeedback }}
               </div>
               <div v-if="selectedRecord.correctedDraft" class="mb-4">
-                <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Bản đã sửa lỗi (Corrected Draft)</div>
+                <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Corrected Draft</div>
                 <div class="p-3 rounded-lg bg-emerald-50/60 text-sm whitespace-pre-line">{{ selectedRecord.correctedDraft }}</div>
               </div>
               <div v-if="parsedFeedback?.issues?.length" class="mb-4">
-                <div class="text-xs font-bold text-amber-600 uppercase mb-2">Chi tiết lỗi ({{ parsedFeedback.issues.length }})</div>
+                <div class="text-xs font-bold text-amber-600 uppercase mb-2">Issue Details ({{ parsedFeedback.issues.length }})</div>
                 <div v-for="(issue, idx) in parsedFeedback.issues" :key="idx" class="issue-item">
                   <div class="flex items-center gap-2 mb-1 flex-wrap">
                     <el-tag size="small" :type="categoryTagType(issue.category)">{{ categoryLabel(issue.category) }}</el-tag>
@@ -62,13 +62,13 @@
                   </div>
                   <div class="text-xs text-gray-500 mt-1">{{ issue.explanation }}</div>
                   <div v-if="issue.practiceExamples?.length" class="mt-2 p-2 rounded bg-slate-50 text-xs text-slate-700">
-                    <div class="font-semibold text-slate-600 mb-1">💡 Ví dụ áp dụng cấu trúc đúng:</div>
+                    <div class="font-semibold text-slate-600 mb-1">💡 Practice Examples:</div>
                     <ul class="list-disc pl-4 space-y-0.5">
                       <li v-for="(ex, eIdx) in issue.practiceExamples" :key="eIdx">{{ ex }}</li>
                     </ul>
                   </div>
                   <el-button size="small" text type="primary" class="mt-1" @click="saveToErrorBank(issue)">
-                    + Lưu vào Error Bank
+                    + Save to Error Bank
                   </el-button>
                 </div>
               </div>
@@ -80,25 +80,25 @@
       <el-tab-pane :label="`Error Bank (${errors.length})`" name="errors">
         <el-card shadow="never">
           <el-table :data="errors" style="width: 100%">
-            <el-table-column prop="category" label="Loại" width="120" />
-            <el-table-column label="Lỗi → Sửa" min-width="250">
+            <el-table-column prop="category" label="Category" width="120" />
+            <el-table-column label="Error → Correction" min-width="250">
               <template #default="{ row }">
                 <span class="line-through text-red-500">{{ row.originalText }}</span> →
                 <strong class="text-emerald-600">{{ row.correctedText }}</strong>
               </template>
             </el-table-column>
-            <el-table-column prop="explanation" label="Giải thích" min-width="220" />
-            <el-table-column label="Trạng thái" width="140" align="center">
+            <el-table-column prop="explanation" label="Explanation" min-width="220" />
+            <el-table-column label="Status" width="140" align="center">
               <template #default="{ row }">
                 <el-tag :type="row.status === 'RESOLVED' ? 'success' : 'warning'" size="small">
-                  {{ row.status === 'RESOLVED' ? 'Đã khắc phục' : 'Cần luyện tập' }}
+                  {{ row.status === 'RESOLVED' ? 'Resolved' : 'Needs Practice' }}
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="Thao tác" width="130" align="center">
+            <el-table-column label="Actions" width="130" align="center">
               <template #default="{ row }">
                 <el-button v-if="row.status !== 'RESOLVED'" size="small" type="success" plain @click="resolveError(row.id)">
-                  Đã sửa được
+                  Mark Resolved
                 </el-button>
               </template>
             </el-table-column>
@@ -122,12 +122,12 @@ const errors = ref<any[]>([])
 
 function categoryLabel(cat?: string) {
   const map: Record<string, string> = {
-    GRAMMAR: 'Grammar (Ngữ pháp)',
-    VOCABULARY: 'Vocabulary (Từ vựng)',
-    SPELLING: 'Spelling (Chính tả)',
-    COLLOCATION: 'Collocation (Kết hợp từ)',
-    COHERENCE: 'Coherence (Mạch lạc)',
-    NATURALNESS: 'Naturalness (Tự nhiên)',
+    GRAMMAR: 'Grammar',
+    VOCABULARY: 'Vocabulary',
+    SPELLING: 'Spelling',
+    COLLOCATION: 'Collocation',
+    COHERENCE: 'Coherence',
+    NATURALNESS: 'Naturalness',
   }
   return map[(cat || '').toUpperCase()] || cat || 'Grammar'
 }
@@ -168,17 +168,17 @@ async function loadData() {
 
 async function submitWriting(runAi: boolean) {
   if (!form.originalDraft.trim()) {
-    ElMessage.warning('Vui lòng nhập nội dung bài viết')
+    ElMessage.warning('Please enter your writing draft')
     return
   }
   saving.value = true
   try {
     const res = await englishApi.reviewWriting({ ...form, runAi })
     selectedRecord.value = res
-    ElMessage.success(runAi ? 'Đã chấm bài xong!' : 'Đã lưu bản nháp!')
+    ElMessage.success(runAi ? 'Review completed!' : 'Draft saved!')
     loadData()
   } catch (err: any) {
-    ElMessage.error(err.response?.data?.message || 'Có lỗi xảy ra')
+    ElMessage.error(err.response?.data?.message || 'An error occurred')
   } finally {
     saving.value = false
   }
@@ -193,13 +193,13 @@ async function saveToErrorBank(issue: any) {
     explanation: issue.explanation,
     practiceTopic: issue.practiceTopic
   })
-  ElMessage.success('Đã lưu vào Error Bank!')
+  ElMessage.success('Saved to Error Bank!')
   loadData()
 }
 
 async function resolveError(id: string) {
   await englishApi.updateErrorStatus(id, 'RESOLVED')
-  ElMessage.success('Đã đánh dấu khắc phục!')
+  ElMessage.success('Marked as resolved!')
   loadData()
 }
 

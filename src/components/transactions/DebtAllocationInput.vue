@@ -3,12 +3,12 @@
     <div class="section-header" @click="isExpanded = !isExpanded">
       <div class="header-title">
         <el-icon :size="18" class="header-icon"><Share /></el-icon>
-        <span class="font-semibold">Chia sẻ chi phí / Ghi nợ bạn bè (Split Bill)</span>
+        <span class="font-semibold">Split Bill / Friend Debts</span>
         <el-tag v-if="allocations.length > 0" size="small" type="success" effect="plain" round>
-          {{ allocations.length }} người nợ ({{ formatCurrency(totalAllocated) }})
+          {{ allocations.length }} debtor(s) ({{ formatCurrency(totalAllocated) }})
         </el-tag>
         <span v-if="allocations.length > 0 && yourShare >= 0" class="your-share-badge">
-          • Thực chi của bạn: <strong>{{ formatCurrency(yourShare) }}</strong>
+          • Your share: <strong>{{ formatCurrency(yourShare) }}</strong>
         </span>
       </div>
       <el-icon class="toggle-icon" :class="{ 'is-active': isExpanded }">
@@ -18,13 +18,13 @@
 
     <div v-show="isExpanded" class="section-body">
       <p class="description-text">
-        Khi bạn thanh toán giùm cả nhóm (ví dụ ăn uống, mua sắm...), hệ thống sẽ tự động ghi nhận các khoản nợ <strong>Phải thu (RECEIVABLE)</strong> tương ứng cho bạn bè trong Sổ nợ.
+        When you pay on behalf of a group (e.g., dining, shopping...), the system automatically records <strong>Receivable (RECEIVABLE)</strong> debts for each friend in your Debt Ledger.
       </p>
 
       <!-- Allocation Rows -->
       <div class="allocation-list">
         <div v-if="allocations.length === 0" class="empty-allocation-notice">
-          <span>Chưa có người nào được phân bổ chia tiền. Bấm nút <strong>"⚡ Chia đều hóa đơn"</strong> hoặc <strong>"Thêm người chia"</strong> bên dưới.</span>
+          <span>No split allocations yet. Click <strong>"⚡ Split Evenly"</strong> or <strong>"Add Person"</strong> below.</span>
         </div>
         <div v-for="(item, index) in allocations" :key="index" class="allocation-item">
           <div class="item-grid">
@@ -32,7 +32,7 @@
             <div class="person-col">
               <el-select
                 v-model="item.personId"
-                placeholder="Chọn người nợ..."
+                placeholder="Select person..."
                 filterable
                 style="width: 100%"
                 @change="handlePersonChange(item)"
@@ -57,7 +57,7 @@
                 :max="transactionAmount"
                 :step="1"
                 controls-position="right"
-                placeholder="Số tiền chia"
+                placeholder="Split amount"
                 style="width: 100%"
               />
             </div>
@@ -66,7 +66,7 @@
             <div class="note-col">
               <el-input
                 v-model="item.note"
-                placeholder="Ghi chú (tùy chọn)"
+                placeholder="Note (optional)"
                 maxlength="100"
               />
             </div>
@@ -87,28 +87,28 @@
       <!-- Actions & Quick Add -->
       <div class="allocation-actions">
         <el-button type="success" plain size="small" :icon="Operation" @click="openSplitDialog">
-          ⚡ Chia đều hóa đơn
+          ⚡ Split Evenly
         </el-button>
         <el-button type="primary" plain size="small" :icon="Plus" @click="addAllocation">
-          Thêm người chia
+          Add Person
         </el-button>
         <el-button text size="small" :icon="User" @click="showQuickCreatePerson = true">
-          Tạo nhanh người mới
+          Quick Add Contact
         </el-button>
       </div>
 
       <!-- Summary Balance Bar -->
       <div class="allocation-summary" :class="{ 'is-overflow': totalAllocated > transactionAmount }">
         <div class="summary-item">
-          <span>Tổng hóa đơn:</span>
+          <span>Total bill:</span>
           <strong>{{ formatCurrency(transactionAmount) }}</strong>
         </div>
         <div class="summary-item">
-          <span>Bạn bè nợ lại:</span>
+          <span>Owed by friends:</span>
           <strong style="color: var(--color-primary);">+{{ formatCurrency(totalAllocated) }}</strong>
         </div>
         <div class="summary-item your-share">
-          <span>Thực tế bạn chi:</span>
+          <span>Your actual share:</span>
           <strong :class="yourShare >= 0 ? 'text-income' : 'text-expense'">
             {{ formatCurrency(yourShare) }}
           </strong>
@@ -117,30 +117,30 @@
 
       <div v-if="totalAllocated > transactionAmount" class="error-warning">
         <el-icon><Warning /></el-icon>
-        <span>Tổng số tiền phân bổ vượt quá tổng hóa đơn!</span>
+        <span>Total allocated amount exceeds the bill total!</span>
       </div>
     </div>
 
     <!-- Quick Split Equal Dialog -->
     <el-dialog
       v-model="showSplitDialog"
-      title="⚡ Chia đều hóa đơn (Split Bill)"
+      title="⚡ Split Bill Evenly"
       width="460px"
       append-to-body
     >
       <div style="font-size: 13px; color: var(--app-text-muted); margin-bottom: 16px;">
-        Chọn danh sách bạn bè cùng ăn uống / chi tiêu. Hệ thống sẽ tự động tính phần tiền đều nhau cho mỗi người.
+        Select friends to split the bill with. The amount will be divided equally for each person.
       </div>
 
       <el-form label-position="top">
-        <el-form-item label="Chọn bạn bè cùng chia tiền">
+        <el-form-item label="Select friends to split with">
           <el-select
             v-model="splitSelectedPersonIds"
             multiple
             filterable
             collapse-tags
             collapse-tags-tooltip
-            placeholder="Chọn những người bạn cùng chia..."
+            placeholder="Choose friends..."
             style="width: 100%"
           >
             <el-option
@@ -154,43 +154,43 @@
 
         <el-form-item>
           <el-checkbox v-model="splitIncludeMyself">
-            <strong>Bao gồm cả tôi (Người thanh toán hóa đơn)</strong>
+            <strong>Include myself (bill payer)</strong>
           </el-checkbox>
         </el-form-item>
 
         <!-- Preview Calculation -->
         <div v-if="splitTotalPeople > 0" class="split-preview-box">
           <div class="preview-row">
-            <span>Tổng hóa đơn:</span>
+            <span>Total bill:</span>
             <strong>{{ formatCurrency(transactionAmount) }}</strong>
           </div>
           <div class="preview-row">
-            <span>Số người chia:</span>
-            <strong>{{ splitTotalPeople }} người {{ splitIncludeMyself ? '(Bạn + ' + splitSelectedPersonIds.length + ' bạn)' : '' }}</strong>
+            <span>Split between:</span>
+            <strong>{{ splitTotalPeople }} people {{ splitIncludeMyself ? '(You + ' + splitSelectedPersonIds.length + ' friends)' : '' }}</strong>
           </div>
           <div class="preview-row highlight">
-            <span>Mỗi người chịu:</span>
+            <span>Per person:</span>
             <span class="text-primary font-bold">{{ formatCurrency(splitAmountPerPerson) }}</span>
           </div>
           <div v-if="splitIncludeMyself" class="preview-row text-success">
-            <span>Thực tế bạn chi:</span>
+            <span>Your actual share:</span>
             <strong>{{ formatCurrency(splitAmountPerPerson) }}</strong>
           </div>
           <div class="preview-row text-danger">
-            <span>Ghi nợ bạn bè ({{ splitSelectedPersonIds.length }} người):</span>
+            <span>Owed by friends ({{ splitSelectedPersonIds.length }}):</span>
             <strong>+{{ formatCurrency(splitAmountPerPerson * splitSelectedPersonIds.length) }}</strong>
           </div>
         </div>
       </el-form>
 
       <template #footer>
-        <el-button @click="showSplitDialog = false">Hủy</el-button>
+        <el-button @click="showSplitDialog = false">Cancel</el-button>
         <el-button
           type="primary"
           :disabled="splitSelectedPersonIds.length === 0"
           @click="applySplitEqual"
         >
-          Áp dụng chia đều
+          Apply Equal Split
         </el-button>
       </template>
     </el-dialog>
@@ -198,25 +198,25 @@
     <!-- Quick Create Person Dialog -->
     <el-dialog
       v-model="showQuickCreatePerson"
-      title="Thêm nhanh người liên hệ"
+      title="Quick Add Contact"
       width="400px"
       append-to-body
     >
       <el-form :model="newPersonForm" label-position="top">
-        <el-form-item label="Họ và tên" required>
-          <el-input v-model="newPersonForm.name" placeholder="Ví dụ: Nguyễn Văn An" />
+        <el-form-item label="Full Name" required>
+          <el-input v-model="newPersonForm.name" placeholder="e.g., Nguyen Van An" />
         </el-form-item>
-        <el-form-item label="Số điện thoại">
-          <el-input v-model="newPersonForm.phone" placeholder="Ví dụ: 0901234567" />
+        <el-form-item label="Phone Number">
+          <el-input v-model="newPersonForm.phone" placeholder="e.g., 0901234567" />
         </el-form-item>
-        <el-form-item label="Ghi chú">
-          <el-input v-model="newPersonForm.note" placeholder="Bạn bè, đồng nghiệp..." />
+        <el-form-item label="Note">
+          <el-input v-model="newPersonForm.note" placeholder="Friend, colleague..." />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showQuickCreatePerson = false">Hủy</el-button>
+        <el-button @click="showQuickCreatePerson = false">Cancel</el-button>
         <el-button type="primary" :loading="personStore.loading" @click="handleCreatePerson">
-          Lưu liên hệ
+          Save Contact
         </el-button>
       </template>
     </el-dialog>
@@ -292,14 +292,14 @@ function applySplitEqual() {
       personId: pId,
       personName: p?.name || '',
       allocatedAmount: perPerson,
-      note: 'Chia đều hóa đơn'
+      note: 'Split bill evenly'
     }
   })
 
   allocations.value = newAllocations
   isExpanded.value = true
   showSplitDialog.value = false
-  ElMessage.success(`Đã chia đều cho ${newAllocations.length} người (${formatCurrency(perPerson)}/người)`)
+  ElMessage.success(`Split evenly among ${newAllocations.length} people (${formatCurrency(perPerson)}/person)`)
 }
 
 function addAllocation() {
@@ -329,7 +329,7 @@ function handlePersonChange(item: DebtAllocation) {
 
 async function handleCreatePerson() {
   if (!newPersonForm.name.trim()) {
-    ElMessage.warning('Vui lòng nhập họ và tên')
+    ElMessage.warning('Please enter a full name')
     return
   }
   try {
