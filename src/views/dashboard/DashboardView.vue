@@ -6,40 +6,12 @@
         <h1 class="welcome-title">Welcome back, {{ authStore.user?.fullName || 'there' }}</h1>
       </div>
 
-      <!-- Header Right Group: Weather & Time Filter -->
+      <!-- Header Right Group: Weather -->
       <div class="header-right-tools">
         <!-- Weather Widget Đà Nẵng -->
         <WeatherWidget />
-
-        <!-- Time Filter Tabs -->
-        <div class="time-filter">
-          <el-radio-group v-model="selectedTimeRange" size="default" @change="handleTimeRangeChange">
-            <el-radio-button label="today">Today</el-radio-button>
-            <el-radio-button label="thisWeek">This Week</el-radio-button>
-            <el-radio-button label="thisMonth">This Month</el-radio-button>
-            <el-radio-button label="lastMonth">Last Month</el-radio-button>
-          </el-radio-group>
-        </div>
       </div>
     </div>
-
-    <!-- Alert for Unclassified Transactions -->
-    <el-alert
-      v-if="dashboardData?.summary?.unclassifiedCount && dashboardData.summary.unclassifiedCount > 0"
-      class="unclassified-alert"
-      type="warning"
-      show-icon
-      :closable="false"
-    >
-      <template #title>
-        <div class="alert-content">
-          <span>You have <strong>{{ dashboardData.summary.unclassifiedCount }}</strong> new unclassified bank transactions.</span>
-          <router-link to="/transactions?status=UNCLASSIFIED">
-            <el-button type="warning" size="small" plain round>Classify now →</el-button>
-          </router-link>
-        </div>
-      </template>
-    </el-alert>
 
     <!-- Top 3 Weekly Priorities (from Weekly Review) -->
     <div class="weekly-priorities-card">
@@ -284,383 +256,16 @@
       </div>
     </div>
 
-    <!-- Consolidated Financial Overview (Merged from 7 cards into 2 comprehensive cards) -->
-    <div class="finance-overview-grid">
-      <!-- Card 1: Assets & Net Worth -->
-      <div class="finance-card assets-card">
-        <div class="finance-card-head">
-          <div class="head-left">
-            <div class="icon-bubble purple">
-              <el-icon :size="20"><Coin /></el-icon>
-            </div>
-            <div class="head-info">
-              <h3 class="finance-title">Assets & Debts</h3>
-              <span class="finance-sub">Current overall balance</span>
-            </div>
-          </div>
-          <router-link to="/accounts" class="quick-link">
-            Manage accounts →
-          </router-link>
-        </div>
-
-        <!-- Net Worth Spotlight -->
-        <div class="hero-spotlight">
-          <span class="hero-label">Net Worth</span>
-          <div class="hero-value-wrap">
-            <span class="hero-value purple">{{ formatCurrency(dashboardData?.summary?.netWorth || 0) }}</span>
-          </div>
-          <span class="hero-formula">Available Balance + Receivable - Payable</span>
-        </div>
-
-        <!-- Sub metrics breakdown: Balance, Receivable, Payable -->
-        <div class="sub-metrics-row assets-breakdown">
-          <div class="metric-pill">
-            <div class="pill-head">
-              <span class="dot-indicator green"></span>
-              <span class="pill-label">Available Balance</span>
-            </div>
-            <span class="pill-value green">{{ formatCurrency(dashboardData?.summary?.totalBalance || 0) }}</span>
-            <span class="pill-caption">Across all accounts</span>
-          </div>
-
-          <div class="metric-pill">
-            <div class="pill-head">
-              <span class="dot-indicator blue"></span>
-              <span class="pill-label">Total Receivable</span>
-            </div>
-            <span class="pill-value blue">+{{ formatCurrency(dashboardData?.summary?.totalReceivable || 0) }}</span>
-            <span class="pill-caption">Owed to you</span>
-          </div>
-
-          <div class="metric-pill">
-            <div class="pill-head">
-              <span class="dot-indicator red"></span>
-              <span class="pill-label">Total Payable</span>
-            </div>
-            <span class="pill-value red">{{ formatCurrency(dashboardData?.summary?.totalPayable || 0) }}</span>
-            <span class="pill-caption">Unpaid debts</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 2: Cash Flow & Surplus -->
-      <div class="finance-card cashflow-card">
-        <div class="finance-card-head">
-          <div class="head-left">
-            <div class="icon-bubble emerald">
-              <el-icon :size="20"><TrendCharts /></el-icon>
-            </div>
-            <div class="head-info">
-              <div class="title-with-badge">
-                <h3 class="finance-title">Cash Flow & Surplus</h3>
-                <span class="time-range-badge">{{ timeRangeLabel }}</span>
-              </div>
-              <span class="finance-sub">Income and expenses for selected period</span>
-            </div>
-          </div>
-          <router-link to="/transactions" class="quick-link">
-            Transactions →
-          </router-link>
-        </div>
-
-        <!-- Surplus Spotlight -->
-        <div class="hero-spotlight">
-          <span class="hero-label">Period Surplus / Net</span>
-          <div class="hero-value-wrap">
-            <span
-              class="hero-value"
-              :class="(dashboardData?.summary?.balanceDiff || 0) > 0 ? 'green' : (dashboardData?.summary?.balanceDiff || 0) < 0 ? 'red' : ''"
-            >
-              {{ (dashboardData?.summary?.balanceDiff || 0) > 0 ? '+' : '' }}{{ formatCurrency(dashboardData?.summary?.balanceDiff || 0) }}
-            </span>
-          </div>
-          <span class="hero-formula">Income minus expenses in period</span>
-        </div>
-
-        <!-- Sub metrics breakdown: Income & Expense -->
-        <div class="sub-metrics-row cashflow-breakdown">
-          <div class="metric-pill">
-            <div class="pill-head">
-              <el-icon :size="14" class="arrow-icon green"><Bottom /></el-icon>
-              <span class="pill-label">Total Income</span>
-            </div>
-            <span class="pill-value green">+{{ formatCurrency(dashboardData?.summary?.totalIncome || 0) }}</span>
-            <span class="pill-caption">Cash inflow</span>
-          </div>
-
-          <div class="metric-pill">
-            <div class="pill-head">
-              <el-icon :size="14" class="arrow-icon red"><Top /></el-icon>
-              <span class="pill-label">Total Expenses</span>
-            </div>
-            <span class="pill-value red">-{{ formatCurrency(dashboardData?.summary?.totalExpense || 0) }}</span>
-            <span class="pill-caption">Cash outflow</span>
-          </div>
-        </div>
-
-        <!-- Spending Ratio Bar -->
-        <div class="spending-ratio-box">
-          <div class="ratio-header">
-            <span>Expense-to-Income Ratio</span>
-            <strong :style="{ color: spendingRatioColor }">{{ spendingRatio }}%</strong>
-          </div>
-          <el-progress
-            :percentage="spendingRatio"
-            :show-text="false"
-            :stroke-width="6"
-            :color="spendingRatioColor"
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- Row 3: Charts (Income vs Expense & Category Pie) -->
-    <div class="charts-grid">
-      <!-- Income vs Expense Bar Chart -->
-      <el-card class="chart-card">
-        <template #header>
-          <div class="card-header-row">
-            <div class="header-title">
-              <el-icon class="title-icon"><Histogram /></el-icon>
-              <span>Daily Income & Expenses</span>
-            </div>
-            <el-tag size="small" type="info">Current period</el-tag>
-          </div>
-        </template>
-        <IncomeExpenseChart :data="dashboardData?.incomeExpenseChart || []" />
-      </el-card>
-
-      <!-- Category Pie Chart -->
-      <el-card class="chart-card">
-        <template #header>
-          <div class="card-header-row">
-            <div class="header-title">
-              <el-icon class="title-icon"><PieChart /></el-icon>
-              <span>Expenses by Category</span>
-            </div>
-            <router-link to="/reports">
-              <el-button text type="primary" size="small">Details</el-button>
-            </router-link>
-          </div>
-        </template>
-        <CategoryPieChart :data="dashboardData?.categoryExpenseChart || []" />
-      </el-card>
-    </div>
-
-    <!-- Row 4: Recent Transactions & Upcoming Debts -->
-    <div class="tables-grid">
-      <!-- Recent Transactions -->
-      <el-card class="recent-transactions-card">
-        <template #header>
-          <div class="card-header-row">
-            <div class="header-title">
-              <el-icon class="title-icon"><Tickets /></el-icon>
-              <span>Recent Transactions</span>
-            </div>
-            <router-link to="/transactions">
-              <el-button text type="primary" size="small">View all →</el-button>
-            </router-link>
-          </div>
-        </template>
-
-        <!-- Desktop View Table -->
-        <div v-if="!isMobile" class="table-responsive">
-          <el-table
-            :data="dashboardData?.recentTransactions || []"
-            style="width: 100%"
-            size="small"
-            empty-text="No recent transactions"
-          >
-            <el-table-column label="Date" width="105">
-              <template #default="{ row }">
-                <span class="text-muted">{{ formatDate(row.transactionDate) }}</span>
-              </template>
-            </el-table-column>
-
-            <el-table-column label="Description" width="180" show-overflow-tooltip>
-              <template #default="{ row }">
-                <div class="desc-col">
-                  <span class="font-medium">{{ row.description || row.originalDescription }}</span>
-                  <el-tag
-                    v-if="row.classificationStatus === 'UNCLASSIFIED'"
-                    size="small"
-                    type="warning"
-                    effect="plain"
-                  >
-                    Unclassified
-                  </el-tag>
-                </div>
-              </template>
-            </el-table-column>
-
-            <el-table-column label="Category" width="130">
-              <template #default="{ row }">
-                <el-tag
-                  v-if="row.category?.name"
-                  size="small"
-                  :style="{
-                    backgroundColor: row.category?.color ? `${row.category.color}15` : undefined,
-                    borderColor: row.category?.color || undefined,
-                    color: row.category?.color || undefined
-                  }"
-                >
-                  {{ row.category.name }}
-                </el-tag>
-                <span v-else class="text-muted text-xs">—</span>
-              </template>
-            </el-table-column>
-
-            <el-table-column label="Account" width="130">
-              <template #default="{ row }">
-                <span class="text-xs text-muted">{{ row.account?.name || 'Account' }}</span>
-              </template>
-            </el-table-column>
-
-            <el-table-column label="Note" min-width="150" show-overflow-tooltip>
-              <template #default="{ row }">
-                <span v-if="row.note" class="text-xs text-muted">{{ row.note }}</span>
-                <span v-else class="text-muted text-xs">—</span>
-              </template>
-            </el-table-column>
-
-            <el-table-column label="Amount" width="135" align="right">
-              <template #default="{ row }">
-                <AmountDisplay :amount="row.amount" :direction="row.direction" size="sm" />
-              </template>
-            </el-table-column>
-          </el-table>
-        </div>
-
-        <!-- Mobile Card List -->
-        <div v-else class="mobile-tx-list">
-          <TransactionCard
-            v-for="tx in dashboardData?.recentTransactions || []"
-            :key="tx.id"
-            :transaction="tx"
-            @click="navigateToTransaction(tx.id)"
-          />
-        </div>
-      </el-card>
-
-      <!-- Upcoming Debts / Debts Due Soon -->
-      <el-card class="upcoming-debts-card">
-        <template #header>
-          <div class="card-header-row">
-            <div class="header-title">
-              <el-icon class="title-icon"><Calendar /></el-icon>
-              <span>Debts & Contacts</span>
-            </div>
-            <router-link to="/debts">
-              <el-button text type="primary" size="small">View debts →</el-button>
-            </router-link>
-          </div>
-          <div style="margin-top: 10px;">
-            <el-radio-group v-model="activeDebtTab" size="small">
-              <el-radio-button label="UPCOMING">Due Soon</el-radio-button>
-              <el-radio-button label="BY_PERSON">By Person ({{ debtStore.personSummaries.length }})</el-radio-button>
-            </el-radio-group>
-          </div>
-        </template>
-
-        <div v-if="activeDebtTab === 'UPCOMING'">
-          <div v-if="!dashboardData?.upcomingDebts || dashboardData.upcomingDebts.length === 0" class="empty-debts">
-            <el-empty description="No upcoming debts due" :image-size="70" />
-          </div>
-
-          <div v-else class="debts-list">
-            <div v-for="debt in dashboardData.upcomingDebts" :key="debt.id" class="debt-item-card">
-              <div class="debt-left">
-                <div class="debt-person-row">
-                  <strong class="person-name">{{ debt.personName }}</strong>
-                  <el-tag :type="debt.type === 'RECEIVABLE' ? 'success' : 'danger'" size="small">
-                    {{ debt.type === 'RECEIVABLE' ? 'Receivable' : 'Payable' }}
-                  </el-tag>
-                </div>
-                <p class="debt-desc">{{ debt.description }}</p>
-                <span v-if="debt.dueDate" class="debt-due">Due: {{ formatDate(debt.dueDate) }}</span>
-              </div>
-
-              <div class="debt-right">
-                <strong :class="debt.type === 'RECEIVABLE' ? 'text-income' : 'text-expense'">
-                  {{ formatCurrency(debt.remainingAmount) }}
-                </strong>
-                <el-button size="small" type="primary" plain round @click="openPaymentDialog(debt)">
-                  Pay
-                </el-button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div v-else class="by-person-list">
-          <div v-if="!debtStore.personSummaries || debtStore.personSummaries.length === 0" class="empty-debts">
-            <el-empty description="No debt data by person" :image-size="70" />
-          </div>
-          <div v-else class="debts-list">
-            <div
-              v-for="ps in debtStore.personSummaries"
-              :key="ps.personId"
-              class="debt-item-card"
-              style="cursor: pointer;"
-              @click="router.push(`/debts?personId=${ps.personId}`)"
-            >
-              <div class="debt-left">
-                <div class="debt-person-row">
-                  <strong class="person-name">{{ ps.personName }}</strong>
-                  <el-tag size="small" type="info">{{ ps.openDebtsCount ?? ps.activeDebtsCount ?? 0 }} items</el-tag>
-                </div>
-                <div style="font-size: 12px; display: flex; gap: 12px; margin-top: 4px;">
-                  <span :style="{ color: (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? 'var(--color-success)' : 'var(--app-text-muted)' }">
-                    Owed to you: {{ (ps.totalReceivable ?? ps.receivableAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.totalReceivable ?? ps.receivableAmount ?? 0) }}
-                  </span>
-                  <span :style="{ color: (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? 'var(--color-danger)' : 'var(--app-text-muted)' }">
-                    You owe: {{ (ps.totalPayable ?? ps.payableAmount ?? 0) > 0 ? '-' : '' }}{{ formatCurrency(ps.totalPayable ?? ps.payableAmount ?? 0) }}
-                  </span>
-                </div>
-              </div>
-
-              <div class="debt-right" style="text-align: right;">
-                <div style="font-size: 11px; color: var(--app-text-muted);">Net:</div>
-                <strong :class="(ps.netAmount ?? 0) > 0 ? 'text-income' : (ps.netAmount ?? 0) < 0 ? 'text-expense' : ''">
-                  {{ (ps.netAmount ?? 0) > 0 ? '+' : '' }}{{ formatCurrency(ps.netAmount ?? 0) }}
-                </strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </el-card>
-    </div>
-
-    <!-- Payment Dialog -->
-    <DebtPaymentDialog
-      v-model="showPaymentDialog"
-      :debt="selectedDebt"
-      @success="handlePaymentSuccess"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import {
-  Coin,
-  Top,
-  Bottom,
-  TrendCharts,
-  Histogram,
-  PieChart,
-  Tickets,
-  Calendar,
-  Check
-} from '@element-plus/icons-vue'
+import { Check } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
-import { useDebtStore } from '@/stores/debt'
 import { useTaskStore } from '@/stores/task'
 import { useHabitStore } from '@/stores/habit'
 import { useGoalStore } from '@/stores/goal'
-import { useResponsive } from '@/composables/useResponsive'
-import { dashboardApi } from '@/api/dashboardApi'
 import { journalApi } from '@/api/journalApi'
 import { learningApi } from '@/api/learningApi'
 import { reviewApi } from '@/api/reviewApi'
@@ -668,100 +273,16 @@ import type { DailyJournal } from '@/types/journal'
 import type { LearningDashboard } from '@/types/learning'
 import type { WeeklyReview } from '@/types/review'
 import { MOOD_CONFIG } from '@/types/mood'
-import type { DashboardData } from '@/types/dashboard'
-import type { Debt } from '@/types/debt'
-import { formatCurrency } from '@/utils/currency'
-import { formatDate } from '@/utils/date'
-import AmountDisplay from '@/components/common/AmountDisplay.vue'
-import IncomeExpenseChart from '@/components/charts/IncomeExpenseChart.vue'
-import CategoryPieChart from '@/components/charts/CategoryPieChart.vue'
-import TransactionCard from '@/components/transactions/TransactionCard.vue'
-import DebtPaymentDialog from '@/components/debts/DebtPaymentDialog.vue'
 import WeatherWidget from '@/components/dashboard/WeatherWidget.vue'
 
-const router = useRouter()
 const authStore = useAuthStore()
-const debtStore = useDebtStore()
 const taskStore = useTaskStore()
 const habitStore = useHabitStore()
 const goalStore = useGoalStore()
-const { isMobile } = useResponsive()
-
-const selectedTimeRange = ref('thisMonth')
-const dashboardData = ref<DashboardData | null>(null)
-const loading = ref(false)
-
-const activeDebtTab = ref<'UPCOMING' | 'BY_PERSON'>('UPCOMING')
-const showPaymentDialog = ref(false)
-const selectedDebt = ref<Debt | null>(null)
 
 const todayPendingTasks = computed(() => {
   return taskStore.tasks.filter(t => t.status !== 'COMPLETED' && t.status !== 'CANCELLED')
 })
-
-const timeRangeLabel = computed(() => {
-  switch (selectedTimeRange.value) {
-    case 'today': return 'Today'
-    case 'thisWeek': return 'This Week'
-    case 'thisMonth': return 'This Month'
-    case 'lastMonth': return 'Last Month'
-    default: return 'This Period'
-  }
-})
-
-const spendingRatio = computed(() => {
-  const inc = dashboardData.value?.summary?.totalIncome || 0
-  const exp = dashboardData.value?.summary?.totalExpense || 0
-  if (inc <= 0) return exp > 0 ? 100 : 0
-  return Math.min(Math.round((exp / inc) * 1000) / 10, 100)
-})
-
-const spendingRatioColor = computed(() => {
-  const ratio = spendingRatio.value
-  if (ratio <= 70) return 'var(--color-success)'
-  if (ratio <= 90) return 'var(--color-warning)'
-  return 'var(--color-danger)'
-})
-
-async function fetchDashboard() {
-  loading.value = true
-  try {
-    const data = await dashboardApi.getDashboardData(selectedTimeRange.value)
-    if (data?.recentTransactions) {
-      data.recentTransactions.forEach((t: any) => {
-        if (!t.categoryId && t.category?.id) {
-          t.categoryId = t.category.id
-        }
-        if (t.note && t.note.startsWith('Cổng:') && t.note.includes('Tích lũy:')) {
-          t.note = ''
-        }
-      })
-    }
-    dashboardData.value = data
-  } catch (err) {
-    console.error('Failed to load dashboard data', err)
-  } finally {
-    loading.value = false
-  }
-}
-
-function handleTimeRangeChange() {
-  fetchDashboard()
-}
-
-function navigateToTransaction(id: string) {
-  router.push(`/transactions/${id}`)
-}
-
-function openPaymentDialog(debt: Debt) {
-  selectedDebt.value = debt
-  showPaymentDialog.value = true
-}
-
-function handlePaymentSuccess() {
-  fetchDashboard()
-  debtStore.fetchPersonSummaries()
-}
 
 function isHabitDone(habit: any): boolean {
   if (!habit) return false
@@ -871,8 +392,6 @@ async function loadLearningDashboard() {
 }
 
 onMounted(() => {
-  fetchDashboard()
-  debtStore.fetchPersonSummaries()
   taskStore.fetchTasks()
   taskStore.fetchStatistics()
   habitStore.fetchTodayHabits()
