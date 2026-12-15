@@ -151,7 +151,7 @@
           </div>
           <div v-else class="goal-list">
             <div
-              v-for="goal in goalStore.goals.slice(0, 2)"
+              v-for="goal in goalStore.goals.slice(0, 5)"
               :key="goal.id"
               class="mini-goal-item"
             >
@@ -227,20 +227,20 @@
             </router-link>
           </div>
 
-          <div v-if="!learningDashboard || learningDashboard.learningTimeTodayMinutes === 0" class="empty-note">
-            💡 No study time logged today.
-            <div style="margin-top: 8px;">
-              <router-link to="/learning/sessions">
-                <el-button type="success" size="small" round>Log Session</el-button>
-              </router-link>
-            </div>
-          </div>
-          <div v-else class="learning-preview-box">
-            <div class="today-mood-row">
+          <div class="learning-preview-box">
+            <div v-if="learningDashboard && learningDashboard.learningTimeTodayMinutes > 0" class="today-mood-row">
               <span class="mood-em">⏱️</span>
               <span class="mood-lb">Today: <strong>{{ learningDashboard.learningTimeTodayMinutes }} min</strong></span>
             </div>
-            <div class="learning-pills-row">
+            <div v-else class="empty-note" style="padding: 8px 0;">
+              💡 No study time logged today.
+              <div style="margin-top: 8px;">
+                <router-link to="/learning/sessions">
+                  <el-button type="success" size="small" round>Log Session</el-button>
+                </router-link>
+              </div>
+            </div>
+            <div v-if="learningDashboard" class="learning-pills-row">
               <span class="learn-badge courses">🎓 {{ learningDashboard.activeCoursesCount }} courses</span>
               <span class="learn-badge books">📖 {{ learningDashboard.readingBooksCount }} books</span>
             </div>
@@ -762,7 +762,7 @@ onMounted(() => {
 
       &.medium {
         grid-column: span 2;
-        min-height: 200px;
+        min-height: 280px;
 
         @media (max-width: 1100px) {
           grid-column: span 1;
@@ -844,7 +844,7 @@ onMounted(() => {
             margin: 0;
             line-height: 1.5;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 6;
             -webkit-box-orient: vertical;
             overflow: hidden;
           }
