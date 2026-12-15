@@ -41,6 +41,34 @@
       </template>
     </el-alert>
 
+    <!-- Top 3 Weekly Priorities (from Weekly Review) -->
+    <div class="weekly-priorities-card">
+      <div class="wp-header">
+        <div class="wp-title-group">
+          <span class="wp-icon">🎯</span>
+          <span class="wp-title">Top 3 Priorities</span>
+          <span v-if="prioritiesSourceLabel" class="wp-source-badge">{{ prioritiesSourceLabel }}</span>
+        </div>
+        <router-link to="/journal/weekly-review" class="wp-edit-link">
+          {{ weeklyPriorities.length > 0 ? 'Update in Review →' : 'Set Priorities →' }}
+        </router-link>
+      </div>
+
+      <div v-if="weeklyPriorities.length === 0" class="wp-empty">
+        No priorities set yet. Add your Top 3 Priorities in Weekly Review to keep them top of mind here.
+      </div>
+      <div v-else class="wp-list">
+        <div
+          v-for="(item, idx) in weeklyPriorities"
+          :key="idx"
+          class="wp-item"
+        >
+          <span class="wp-badge" :class="`p${idx + 1}`">{{ idx + 1 }}</span>
+          <span class="wp-text" :title="item">{{ item }}</span>
+        </div>
+      </div>
+    </div>
+
     <!-- LifeOS Daily Focus: Tasks, Habits & Goals -->
     <div class="lifeos-daily-grid">
       <!-- Card 1: Today's Tasks (Large - 50% width on desktop) -->
@@ -635,8 +663,10 @@ import { useResponsive } from '@/composables/useResponsive'
 import { dashboardApi } from '@/api/dashboardApi'
 import { journalApi } from '@/api/journalApi'
 import { learningApi } from '@/api/learningApi'
+import { reviewApi } from '@/api/reviewApi'
 import type { DailyJournal } from '@/types/journal'
 import type { LearningDashboard } from '@/types/learning'
+import type { WeeklyReview } from '@/types/review'
 import { MOOD_CONFIG } from '@/types/mood'
 import type { DashboardData } from '@/types/dashboard'
 import type { Debt } from '@/types/debt'
@@ -777,6 +807,60 @@ async function loadTodayJournal() {
 }
 
 const learningDashboard = ref<LearningDashboard | null>(null)
+const weeklyPriorities = ref<string[]>([])
+const prioritiesSourceLabel = ref<string>('')
+
+function extractPrioritiesFromReview(rev: WeeklyReview): string[] {
+  if (rev.content) {
+    try {
+      const parsed = JSON.parse(rev.content)
+      const list = [parsed.priority1, parsed.priority2, parsed.priority3]
+        .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+        .map(p => p.trim())
+      if (list.length > 0) return list
+    } catch {
+      // ignore non-JSON content
+    }
+  }
+  if (rev.nextWeekPriorities) {
+    return rev.nextWeekPriorities
+      .split('\n')
+      .map(line => line.replace(/^\d+\.\s*/, '').trim())
+      .filter(Boolean)
+      .slice(0, 3)
+  }
+  return []
+}
+
+function getIsoWeekNumber(dateStr: string): number {
+  const d = new Date(dateStr)
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
+  const dayNum = date.getUTCDay() || 7
+  date.setUTCDate(date.getUTCDate() + 4 - dayNum)
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1))
+  return Math.ceil((((date.getTime() - yearStart.getTime()) / 86400000) + 1) / 7)
+}
+
+async function loadWeeklyPriorities() {
+  try {
+    const res = await reviewApi.getReviews({ page: 0, size: 5 })
+    const list = res?.content || []
+    for (const rev of list) {
+      const items = extractPrioritiesFromReview(rev)
+      if (items.length > 0) {
+        weeklyPriorities.value = items
+        if (rev.weekStartDate) {
+          prioritiesSourceLabel.value = `From Week ${getIsoWeekNumber(rev.weekStartDate)} Review`
+        }
+        return
+      }
+    }
+    weeklyPriorities.value = []
+    prioritiesSourceLabel.value = ''
+  } catch (err) {
+    console.error('Failed to load weekly priorities', err)
+  }
+}
 
 async function loadLearningDashboard() {
   try {
@@ -797,6 +881,7 @@ onMounted(() => {
   goalStore.fetchStatistics()
   loadTodayJournal()
   loadLearningDashboard()
+  loadWeeklyPriorities()
 })
 </script>
 
@@ -1636,5 +1721,110 @@ onMounted(() => {
       color: #FFFFFF !important;
     }
   }
+}
+
+.weekly-priorities-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wp-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.wp-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.wp-source-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.wp-edit-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.wp-empty {
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+}
+
+.wp-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wp-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.wp-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+
+  &.p1 { background: #FBEAEA; color: #C25E5A; }
+  &.p2 { background: #FAF0E1; color: #B88035; }
+  &.p3 { background: #E9F1FA; color: #4A7AB5; }
+}
+
+.wp-text {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>
