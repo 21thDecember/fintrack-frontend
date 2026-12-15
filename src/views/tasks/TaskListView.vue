@@ -153,7 +153,6 @@
           <div class="task-main" @click="openEditModal(task)">
             <span class="priority-dot" :class="`prio-${task.priority.toLowerCase()}`" :title="getPriorityLabel(task.priority)" />
             <span class="task-title">{{ task.title }}</span>
-            <span v-if="task.taskType === 'QUICK_NOTE'" class="type-pill">Quick Note</span>
             <span v-if="task.subtaskCount > 0" class="subtask-count" @click.stop="toggleExpandSubtasks(task.id)">
               {{ task.completedSubtaskCount }}/{{ task.subtaskCount }}
             </span>
@@ -249,7 +248,6 @@
               <span v-if="task.dueDate" class="due-text" :class="{ 'is-overdue': task.isOverdue && task.status !== 'COMPLETED' }">
                 {{ formatDueShort(task.dueDate) }}
               </span>
-              <span v-if="task.taskType === 'QUICK_NOTE'" class="type-pill ml-auto">Quick Note</span>
             </div>
           </div>
 
