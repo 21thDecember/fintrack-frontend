@@ -315,11 +315,11 @@
       </el-form>
 
       <template #footer>
-        <div class="flex justify-between w-full">
+        <div class="task-dialog-footer">
           <el-button v-if="isEditMode && currentTaskId" type="danger" plain @click="handleDeleteFromModal">
             Delete
           </el-button>
-          <div class="ml-auto flex gap-2">
+          <div class="task-dialog-actions">
             <el-button @click="isModalOpen = false">Cancel</el-button>
             <el-button type="primary" :loading="isSaving" @click="handleSaveTask">Save</el-button>
           </div>
@@ -995,6 +995,21 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.task-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.task-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
 }
 
 @media (max-width: 768px) {
