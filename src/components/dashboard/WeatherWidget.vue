@@ -472,7 +472,8 @@ onMounted(() => {
 
       .forecast-day-row {
         display: grid;
-        grid-template-columns: 80px 1fr 45px 65px;
+        grid-template-columns: 80px 1fr 48px 96px;
+        gap: 8px;
         align-items: center;
         font-size: 0.78125rem;
         padding: 5px 8px;
