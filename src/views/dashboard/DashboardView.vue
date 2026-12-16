@@ -16,7 +16,7 @@
       <div class="overview-metric-card metric-tasks">
         <span class="metric-label">Tasks Completed</span>
         <span class="metric-value">
-          {{ taskStore.statistics?.completedTasks || 0 }}<span class="metric-total">/{{ taskStore.statistics?.totalTasks || 0 }}</span>
+          {{ todayCompletedTasksCount }}<span class="metric-total">/{{ todayTotalTasksCount }}</span>
         </span>
       </div>
       <div class="overview-metric-card metric-habits">
@@ -365,6 +365,19 @@ const mainFocusTaskId = ref<string>(localStorage.getItem(MAIN_FOCUS_KEY) || '')
 
 const todayPendingTasks = computed(() => {
   return taskStore.tasks.filter(t => t.status !== 'COMPLETED' && t.status !== 'CANCELLED')
+})
+
+const todayAllTasks = computed(() => {
+  const todayStr = getTodayDateString()
+  return taskStore.tasks.filter(t => t.dueDate && t.dueDate.startsWith(todayStr))
+})
+
+const todayCompletedTasksCount = computed(() => {
+  return todayAllTasks.value.filter(t => t.status === 'COMPLETED').length
+})
+
+const todayTotalTasksCount = computed(() => {
+  return todayAllTasks.value.length
 })
 
 const mainFocusTask = computed(() => {
