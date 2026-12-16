@@ -6,9 +6,29 @@
       subtitle="Manage active courses, track lesson progress, and monitor study time."
     >
       <template #action>
-        <el-button type="primary" round size="default" :icon="Plus" @click="openCreateModal">
-          Add Course
-        </el-button>
+        <div class="action-group">
+          <div class="view-switcher" role="tablist" aria-label="Display mode">
+            <button
+              type="button"
+              class="switch-btn"
+              :class="{ active: displayMode === 'grid' }"
+              @click="setDisplayMode('grid')"
+            >
+              ☷ Grid
+            </button>
+            <button
+              type="button"
+              class="switch-btn"
+              :class="{ active: displayMode === 'kanban' }"
+              @click="setDisplayMode('kanban')"
+            >
+              ▦ Kanban
+            </button>
+          </div>
+          <el-button type="primary" round size="default" :icon="Plus" @click="openCreateModal">
+            Add Course
+          </el-button>
+        </div>
       </template>
     </LearningSubNav>
 
@@ -48,8 +68,73 @@
       </div>
     </div>
 
+    <!-- Kanban View -->
+    <div v-if="displayMode === 'kanban'" v-loading="loading" class="kanban-board">
+      <div
+        v-for="col in kanbanColumns"
+        :key="col.status"
+        class="kanban-col"
+        :class="[`col-${col.status.toLowerCase()}`, { 'is-drag-over': dragOverStatus === col.status }]"
+        @dragover.prevent="dragOverStatus = col.status"
+        @dragleave="dragOverStatus = null"
+        @drop="onDropCourse($event, col.status)"
+      >
+        <div class="kanban-col-header">
+          <div class="col-title-group">
+            <span class="col-dot" :class="col.dotClass" />
+            <span class="col-title">{{ col.label }}</span>
+            <span class="col-count">{{ coursesByStatus(col.status).length }}</span>
+          </div>
+          <button type="button" class="col-add-btn" title="Add Course" @click="openCreateModal()">
+            <el-icon><Plus /></el-icon>
+          </button>
+        </div>
+
+        <div class="kanban-cards">
+          <div
+            v-for="c in coursesByStatus(col.status)"
+            :key="c.id"
+            class="kanban-card"
+            draggable="true"
+            @dragstart="onDragStart($event, c)"
+          >
+            <div class="kanban-card-title">{{ c.title }}</div>
+            <div v-if="c.provider || c.category" class="kanban-card-sub">
+              <span v-if="c.provider">{{ c.provider }}</span>
+              <span v-if="c.category" class="kanban-cat-pill">{{ c.category }}</span>
+            </div>
+
+            <div class="kanban-progress">
+              <div class="kanban-progress-row">
+                <span class="kanban-metric">{{ c.completedLessons || 0 }}/{{ c.totalLessons || 0 }} lessons</span>
+                <span class="kanban-pct">{{ c.progressPercent || 0 }}%</span>
+              </div>
+              <el-progress
+                :percentage="c.progressPercent || 0"
+                :show-text="false"
+                :stroke-width="6"
+              />
+            </div>
+
+            <div class="kanban-card-footer">
+              <span v-if="c.targetDate" class="kanban-due">Due: {{ c.targetDate }}</span>
+              <span v-else class="kanban-due-empty" />
+              <div class="kanban-card-actions">
+                <el-button size="small" text type="primary" @click.stop="openProgressModal(c)">Lessons</el-button>
+                <el-button size="small" text @click.stop="openEditModal(c)">Edit</el-button>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="coursesByStatus(col.status).length === 0" class="kanban-empty">
+            Drag here or click + to add
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Courses Grid -->
-    <div v-loading="loading" class="courses-grid">
+    <div v-else v-loading="loading" class="courses-grid">
       <div v-if="!courses.length" class="empty-state">
         <el-empty description="No matching courses found">
           <el-button type="primary" round @click="openCreateModal">Add New Course</el-button>
@@ -368,6 +453,54 @@ import {
 } from '@element-plus/icons-vue'
 import { learningApi } from '@/api/learningApi'
 import { goalApi } from '@/api/goalApi'
+
+const STORAGE_KEY = 'lifeos_courses_display_mode'
+const displayMode = ref<'grid' | 'kanban'>(
+  (localStorage.getItem(STORAGE_KEY) as 'grid' | 'kanban') || 'grid'
+)
+
+function setDisplayMode(mode: 'grid' | 'kanban') {
+  displayMode.value = mode
+  localStorage.setItem(STORAGE_KEY, mode)
+}
+
+const kanbanColumns: { status: CourseStatus; label: string; dotClass: string }[] = [
+  { status: 'PLANNED', label: 'Planned', dotClass: 'dot-slate' },
+  { status: 'IN_PROGRESS', label: 'In Progress', dotClass: 'dot-blue' },
+  { status: 'PAUSED', label: 'Paused', dotClass: 'dot-amber' },
+  { status: 'COMPLETED', label: 'Completed', dotClass: 'dot-green' }
+]
+
+const dragOverStatus = ref<CourseStatus | null>(null)
+const draggedCourseId = ref<string | null>(null)
+
+function coursesByStatus(status: CourseStatus) {
+  return courses.value.filter(c => c.status === status)
+}
+
+function onDragStart(e: DragEvent, course: Course) {
+  draggedCourseId.value = course.id
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = 'move'
+    e.dataTransfer.setData('text/plain', course.id)
+  }
+}
+
+async function onDropCourse(e: DragEvent, targetStatus: CourseStatus) {
+  dragOverStatus.value = null
+  const courseId = draggedCourseId.value || e.dataTransfer?.getData('text/plain')
+  draggedCourseId.value = null
+  if (!courseId) return
+  const course = courses.value.find(c => c.id === courseId)
+  if (!course || course.status === targetStatus) return
+  try {
+    await learningApi.updateCourseStatus(courseId, targetStatus)
+    ElMessage.success('Course status updated')
+    await loadCourses()
+  } catch (err: any) {
+    ElMessage.error(err.response?.data?.message || 'Failed to update status')
+  }
+}
 import type { Course, CourseRequest, CourseStatus } from '@/types/learning'
 import type { Goal } from '@/types/goal'
 
@@ -998,5 +1131,208 @@ onMounted(() => {
       }
     }
   }
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.view-switcher {
+  display: inline-flex;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.switch-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  &.active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  &:hover:not(.active) {
+    color: var(--color-text-primary);
+  }
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(230px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.kanban-col {
+  background: #F6F6F3;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &.col-in_progress {
+    background: #F3F6F8;
+    border-color: #DCE6EE;
+    .col-count { background: #E3ECF3; color: #4A739B; }
+  }
+  &.col-paused {
+    background: #F8F6F2;
+    border-color: #EAE3D5;
+    .col-count { background: #F1E6D2; color: #9E6B24; }
+  }
+  &.col-completed {
+    background: #F2F6F2;
+    border-color: #DDE8DD;
+    .col-count { background: #E2EEE3; color: #3D6B44; }
+  }
+  &.is-drag-over {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+  }
+}
+
+.kanban-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px;
+  .col-title-group { display: flex; align-items: center; gap: 8px; }
+  .col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    display: inline-block;
+    &.dot-slate { background: var(--color-text-muted); }
+    &.dot-blue { background: var(--color-info); }
+    &.dot-amber { background: var(--color-warning); }
+    &.dot-green { background: var(--color-success); }
+  }
+  .col-title { font-size: 0.86rem; font-weight: 700; color: var(--color-text-primary); }
+  .col-count {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-border);
+    padding: 2px 8px;
+    border-radius: 9999px;
+  }
+}
+
+.col-add-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  &:hover {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+  }
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.kanban-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  &:active { cursor: grabbing; }
+}
+
+.kanban-card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.kanban-card-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+}
+
+.kanban-cat-pill {
+  background: var(--color-surface-secondary);
+  padding: 1px 7px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.kanban-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kanban-progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  .kanban-metric { color: var(--color-text-secondary); }
+  .kanban-pct { font-weight: 700; color: var(--color-text-primary); }
+}
+
+.kanban-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.kanban-due { font-size: 0.72rem; color: var(--color-text-secondary); }
+.kanban-due-empty { flex: 1; }
+.kanban-card-actions { display: flex; align-items: center; gap: 2px; }
+
+.kanban-empty {
+  text-align: center;
+  padding: 28px 12px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
 }
 </style>
