@@ -13,19 +13,19 @@
 
     <!-- B. Daily Overview (3 Compact Metrics) -->
     <section class="daily-overview-grid" aria-label="Daily Overview">
-      <div class="overview-metric-card">
+      <div class="overview-metric-card metric-tasks">
         <span class="metric-label">Tasks Completed</span>
         <span class="metric-value">
           {{ taskStore.statistics?.completedTasks || 0 }}<span class="metric-total">/{{ taskStore.statistics?.totalTasks || 0 }}</span>
         </span>
       </div>
-      <div class="overview-metric-card">
+      <div class="overview-metric-card metric-habits">
         <span class="metric-label">Habits Completed</span>
         <span class="metric-value">
           {{ habitStore.statistics?.completedTodayCount || 0 }}<span class="metric-total">/{{ habitStore.statistics?.todayScheduledCount || 0 }}</span>
         </span>
       </div>
-      <div class="overview-metric-card">
+      <div class="overview-metric-card metric-learning">
         <span class="metric-label">Learning Time</span>
         <span class="metric-value">
           {{ learningDashboard?.learningTimeTodayMinutes || 0 }}<span class="metric-total"> min</span>
@@ -232,7 +232,7 @@
         <div v-for="goal in activeGoals" :key="goal.id" class="goal-item">
           <div class="goal-top">
             <div class="goal-title-wrap">
-              <span class="goal-cat-tag">{{ formatCategory(goal.category) }}</span>
+              <span class="goal-cat-tag" :class="`cat-${goal.category.toLowerCase()}`">{{ formatCategory(goal.category) }}</span>
               <router-link :to="'/goals/' + goal.id" class="goal-title" :title="goal.title">
                 {{ goal.title }}
               </router-link>
@@ -589,11 +589,25 @@ onMounted(() => {
 .overview-metric-card {
   background: #FFFFFF;
   border: 1px solid #E8EBE7;
+  border-top: 3px solid #E8EBE7;
   border-radius: 12px;
   padding: 14px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  &.metric-tasks {
+    border-top-color: #6E9B79;
+    .metric-value { color: #3D6B44; }
+  }
+  &.metric-habits {
+    border-top-color: #D6A45D;
+    .metric-value { color: #9E6B24; }
+  }
+  &.metric-learning {
+    border-top-color: #5685B7;
+    .metric-value { color: #3B638F; }
+  }
 
   .metric-label {
     font-size: 0.8125rem;
@@ -719,7 +733,8 @@ onMounted(() => {
 
 /* Today's Main Focus */
 .main-focus-card {
-  border-left: 3px solid #7C927D;
+  border-left: 4px solid #6E9B79;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F7F4 100%);
 }
 
 .focus-indicator {
@@ -946,6 +961,12 @@ onMounted(() => {
   border: 1px solid #E8EBE7;
   color: #858C85;
   flex-shrink: 0;
+
+  &.cat-career { background: #E9F1FA; border-color: #D2E2F5; color: #4A7AB5; }
+  &.cat-finance { background: #EEF4EF; border-color: #D6E4D8; color: #4B7450; }
+  &.cat-health { background: #FBEAEA; border-color: #F5D2D2; color: #C25E5A; }
+  &.cat-learning { background: #F3EFFA; border-color: #E2D9F3; color: #745AB5; }
+  &.cat-personal { background: #FAF0E1; border-color: #F2DEC0; color: #B88035; }
 }
 
 .goal-title {
