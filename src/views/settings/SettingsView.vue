@@ -1,34 +1,20 @@
 <template>
   <div class="settings-view">
-    <div class="settings-header">
-      <p class="page-desc">Configure SePay integration, auto-classification rules for bank transactions, and system preferences</p>
-    </div>
-
     <!-- 0. SePay Bank Integration Card -->
     <el-card class="settings-card sepay-card" shadow="never">
       <template #header>
         <div class="card-header-flex">
           <div class="sepay-header-left">
-            <span class="sepay-logo-badge">⚡ SePay Webhook</span>
+            <span class="sepay-logo-badge">SePay Webhook</span>
             <div>
               <h3 class="section-title">Automatic Bank Sync via SePay (BIDV, MB Bank...)</h3>
-              <p class="section-desc">Receive real-time balance updates automatically on every bank transfer</p>
             </div>
           </div>
-          <el-tag type="success" effect="dark" round>🟢 Ready for Webhook</el-tag>
+          <el-tag type="success" effect="dark" round>Ready</el-tag>
         </div>
       </template>
 
       <div class="sepay-content">
-        <el-alert
-          title="How it works"
-          description="SePay sends webhook events to FinTrack whenever money enters or leaves your bank account. The system automatically creates transactions, detects categories (Salary, Dining...), and updates your account balance in real time."
-          type="info"
-          show-icon
-          :closable="false"
-          style="margin-bottom: 20px"
-        />
-
         <div class="sepay-field-group">
           <label class="field-label">Your Webhook URL (paste into SePay Webhook settings):</label>
           <div class="copy-url-row">
@@ -39,7 +25,6 @@
               Copy URL
             </el-button>
           </div>
-          <span class="field-hint">When running locally, expose your port with ngrok or Cloudflare Tunnel; in production, simply use your domain.</span>
         </div>
 
         <el-divider />
@@ -70,11 +55,10 @@
         <!-- Test Webhook Simulation -->
         <div class="simulate-box">
           <div>
-            <h4 style="font-weight: 700; margin-bottom: 4px; color: var(--app-text);">Test Webhook Simulation:</h4>
-            <p style="font-size: 13px; color: var(--app-text-muted);">Click below to send a sample transaction (+2,000,000 VND from MB Bank) to the backend to verify your connection.</p>
+            <h4 style="font-weight: 700; margin-bottom: 4px; color: var(--app-text);">Test webhook</h4>
           </div>
           <el-button type="success" :loading="isTestingWebhook" :icon="Position" @click="handleSimulateWebhook">
-            Send Test SePay Transaction
+            Send test
           </el-button>
         </div>
       </div>
@@ -86,7 +70,6 @@
         <div class="card-header-flex">
           <div>
             <h3 class="section-title">Auto-Classification Rules</h3>
-            <p class="section-desc">Transactions matching these keywords in bank statements are automatically assigned a category</p>
           </div>
           <el-button type="primary" :icon="Plus" size="small" @click="showAddRuleDialog = true">
             Add Rule
@@ -187,23 +170,19 @@
     <!-- 4. System & Deployment Notice -->
     <el-card class="settings-card" shadow="never">
       <template #header>
-        <h3 class="section-title">System Status & Deployment Notice</h3>
+        <h3 class="section-title">Deploy</h3>
       </template>
 
       <div class="deploy-settings-content">
-        <p class="section-desc">
-          Status page shown while the Backend or Frontend is deploying or under maintenance. Includes automatic countdown, API health checks, and redirects users back once deployment completes.
-        </p>
-
         <div class="deploy-preview-actions">
           <el-button type="primary" plain @click="testDeployOverlay">
-            🚀 Preview Deploy Overlay
+            Preview overlay
           </el-button>
           <el-button @click="openStandaloneDeployPage">
-            🌐 Open Deploying Page (/deploying)
+            Open /deploying
           </el-button>
           <el-button @click="openStaticMaintenancePage">
-            📄 Open Static Maintenance Page (deploying.html)
+            Open deploying.html
           </el-button>
         </div>
       </div>
@@ -394,24 +373,11 @@ onMounted(() => {
   max-width: 960px;
   margin: 0 auto;
 
-  .settings-header {
-    .page-title {
-      font-size: 1.375rem;
-      font-weight: 800;
-      color: var(--app-text);
-    }
-    .page-desc {
-      font-size: 0.875rem;
-      color: var(--app-text-muted);
-      margin-top: 4px;
-    }
-  }
-
   .settings-card {
     border-radius: 12px;
     border: 1px solid var(--app-card-border);
     box-shadow: none;
-    transition: border-color 0.15s ease;
+    transition: border-color var(--dur-fast) var(--ease-out);
 
     &:hover {
       border-color: rgba(16, 185, 129, 0.4);
@@ -429,12 +395,6 @@ onMounted(() => {
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--app-text);
-    }
-
-    .section-desc {
-      font-size: 0.8125rem;
-      color: var(--app-text-muted);
-      margin-top: 2px;
     }
   }
 
@@ -483,11 +443,6 @@ onMounted(() => {
       .copy-url-row {
         display: flex;
         gap: 10px;
-      }
-
-      .field-hint {
-        font-size: 0.75rem;
-        color: var(--app-text-muted);
       }
     }
 
@@ -539,12 +494,6 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     gap: 16px;
-
-    .section-desc {
-      font-size: 0.875rem;
-      color: var(--app-text-muted);
-      line-height: 1.5;
-    }
 
     .deploy-preview-actions {
       display: flex;

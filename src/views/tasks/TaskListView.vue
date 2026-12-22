@@ -11,7 +11,7 @@
             :class="{ active: displayMode === 'list' }"
             @click="setDisplayMode('list')"
           >
-            ☰ List
+            List
           </button>
           <button
             type="button"
@@ -138,7 +138,7 @@
     </div>
 
     <!-- 5. List View (Default) -->
-    <div v-if="displayMode === 'list'" v-loading="taskStore.loading" class="list-container">
+    <div v-if="displayMode === 'list'" v-loading="taskStore.loading" class="list-container stagger">
       <div v-if="!taskStore.loading && taskStore.tasks.length === 0" class="empty-state">
         No tasks found.
       </div>
@@ -623,12 +623,6 @@ onMounted(() => {
   gap: 12px;
   flex-wrap: wrap;
 }
-.page-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-  margin: 0;
-}
 .header-actions {
   display: flex;
   align-items: center;
@@ -636,7 +630,7 @@ onMounted(() => {
 }
 .view-switcher {
   display: inline-flex;
-  background: #F1F5F9;
+  background: var(--color-surface-secondary);
   padding: 3px;
   border-radius: 10px;
   .switch-btn {
@@ -648,9 +642,9 @@ onMounted(() => {
     font-weight: 600;
     color: var(--color-text-secondary);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0var(--dur-fast) ease;
     &.active {
-      background: #ffffff;
+      background: var(--color-surface);
       color: var(--color-text-primary);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
@@ -663,7 +657,7 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 8px;
   padding: 8px 14px;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
 }
@@ -676,8 +670,8 @@ onMounted(() => {
   padding: 4px 8px;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s ease;
-  &:hover { background: #F8FAFC; }
+  transition: background 0var(--dur-fast) ease;
+  &:hover { background: var(--color-surface-secondary); }
   .stat-label { font-size: 0.8rem; color: var(--color-text-secondary); }
   .stat-value { font-size: 0.95rem; font-weight: 700; color: var(--color-text-primary); }
 }
@@ -686,13 +680,13 @@ onMounted(() => {
 .dot-blue { background: var(--color-primary); }
 .dot-red { background: var(--color-danger); }
 .dot-green { background: var(--color-success); }
-.dot-slate { background: #94A3B8; }
+.dot-slate { background: var(--color-text-muted); }
 
 .quick-add-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 6px 10px;
@@ -702,7 +696,7 @@ onMounted(() => {
 }
 .quick-due-group {
   display: inline-flex;
-  background: #F8FAFC;
+  background: var(--color-surface-secondary);
   padding: 2px;
   border-radius: 8px;
   .due-chip {
@@ -714,7 +708,7 @@ onMounted(() => {
     font-weight: 500;
     color: var(--color-text-secondary);
     cursor: pointer;
-    &.active { background: #ffffff; color: var(--color-primary); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+    &.active { background: var(--color-surface); color: var(--color-primary); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
   }
 }
 
@@ -738,7 +732,7 @@ onMounted(() => {
     font-weight: 600;
     color: var(--color-text-secondary);
     cursor: pointer;
-    &:hover { background: #F1F5F9; color: #334155; }
+    &:hover { background: var(--color-surface-secondary); color: var(--color-text-primary); }
     &.active { background: var(--color-primary-soft); color: var(--color-primary); }
   }
 }
@@ -750,7 +744,7 @@ onMounted(() => {
 }
 
 .list-container {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 14px;
   overflow: hidden;
@@ -758,25 +752,25 @@ onMounted(() => {
 .empty-state {
   padding: 40px 16px;
   text-align: center;
-  color: #94A3B8;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 .task-row-wrap + .task-row-wrap {
-  border-top: 1px solid #F1F5F9;
+  border-top: 1px solid var(--color-border);
 }
 .task-row {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  transition: background 0.15s ease;
+  transition: background 0var(--dur-fast) ease;
   &:hover {
-    background: #F8FAFC;
+    background: var(--color-surface-secondary);
     .row-actions { opacity: 1; }
   }
   &.is-completed .task-title {
     text-decoration: line-through;
-    color: #94A3B8;
+    color: var(--color-text-secondary);
   }
 }
 .task-main {
@@ -802,21 +796,21 @@ onMounted(() => {
   flex-shrink: 0;
   &.prio-high { background: var(--color-danger); }
   &.prio-medium { background: var(--color-warning); }
-  &.prio-low { background: #CBD5E1; }
+  &.prio-low { background: var(--el-border-color); }
 }
 .type-pill {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 9999px;
-  background: #F3E8FF;
-  color: #7E22CE;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 .subtask-count {
   font-size: 0.75rem;
   color: var(--color-text-secondary);
-  background: #F1F5F9;
+  background: var(--color-surface-secondary);
   padding: 1px 7px;
   border-radius: 9999px;
   flex-shrink: 0;
@@ -837,7 +831,7 @@ onMounted(() => {
   align-items: center;
   gap: 4px;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity 0var(--dur-fast) ease;
 }
 .icon-btn {
   width: 28px;
@@ -851,13 +845,13 @@ onMounted(() => {
   justify-content: center;
   cursor: pointer;
   &:hover { background: var(--color-border); color: var(--color-text-primary); }
-  &.danger:hover { background: #FEE2E2; color: #DC2626; }
+  &.danger:hover { background: color-mix(in srgb, var(--color-danger) 15%, transparent); color: var(--color-danger); }
 }
 
 .subtasks-panel {
   padding: 8px 16px 12px 44px;
-  background: #F8FAFC;
-  border-top: 1px solid #F1F5F9;
+  background: var(--color-surface-secondary);
+  border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -878,7 +872,7 @@ onMounted(() => {
   padding: 12px 16px;
   display: flex;
   justify-content: center;
-  border-top: 1px solid #F1F5F9;
+  border-top: 1px solid var(--color-border);
 }
 
 /* Kanban */
@@ -890,7 +884,7 @@ onMounted(() => {
   padding-bottom: 8px;
 }
 .kanban-col {
-  background: #F6F6F3;
+  background: var(--color-surface-secondary);
   border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 12px;
@@ -898,16 +892,16 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0var(--dur-fast) ease, border-color 0var(--dur-fast) ease;
   &.col-in_progress {
-    background: #F3F6F8;
-    border-color: #DCE6EE;
-    .col-count { background: #E3ECF3; color: #4A739B; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-primary-soft); color: var(--color-text-secondary); }
   }
   &.col-completed {
-    background: #F2F6F2;
-    border-color: #DDE8DD;
-    .col-count { background: #E2EEE3; color: #4B7450; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-primary-soft); color: var(--color-text-secondary); }
   }
   &.is-drag-over {
     background: var(--color-primary-soft);
@@ -941,13 +935,13 @@ onMounted(() => {
   flex: 1;
 }
 .kanban-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-border);
   border-radius: 10px;
   padding: 12px;
   cursor: grab;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0var(--dur-fast) ease, box-shadow 0var(--dur-fast) ease;
   &:hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
@@ -964,9 +958,9 @@ onMounted(() => {
   padding: 1px 7px;
   border-radius: 9999px;
   text-transform: uppercase;
-  &.prio-high { background: #FBEAEA; color: #B85C56; }
-  &.prio-medium { background: #FAF0E1; color: #A97635; }
-  &.prio-low { background: #EEF1EC; color: #5D7055; }
+  &.prio-high { background: color-mix(in srgb, var(--color-danger) 15%, transparent); color: var(--color-danger); }
+  &.prio-medium { background: color-mix(in srgb, var(--color-warning) 15%, transparent); color: var(--color-warning); }
+  &.prio-low { background: var(--color-primary-soft); color: var(--color-primary); }
 }
 .kanban-card-title {
   font-size: 0.88rem;
@@ -984,8 +978,8 @@ onMounted(() => {
   text-align: center;
   padding: 24px 8px;
   font-size: 0.8rem;
-  color: #94A3B8;
-  border: 1px dashed #CBD5E1;
+  color: var(--color-text-secondary);
+  border: 1px dashed var(--el-border-color);
   border-radius: 10px;
 }
 

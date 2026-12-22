@@ -49,9 +49,12 @@
   --app-text-muted: #85877F;
   --app-sidebar-bg: #FFFFFF;
   --app-sidebar-border: #EAEAE5;
+  --app-bg-secondary: #F2F2EE;
 }
 
 html.dark {
+  // Element Plus dark vars reset primary to blue; keep the brand accent.
+  --el-color-primary: #82947A;
   --app-bg: #0B0F19;
   --app-card-bg: #111827;
   --app-card-border: #1F2937;
@@ -65,6 +68,32 @@ html.dark {
   --el-text-color-primary: #F9FAFB;
   --el-text-color-regular: #D1D5DB;
   --el-border-color: #1F2937;
+  --el-border-color-light: #1F2937;
+  --el-border-color-lighter: #1A2230;
+  --el-fill-color-blank: #111827;
+  --el-fill-color-light: #172033;
+  --el-fill-color-lighter: #141C2B;
+  --el-text-color-secondary: #9CA3AF;
+  --el-mask-color: rgba(0, 0, 0, 0.6);
+
+  // Primary tints mixed toward the dark bg (light values above would glow white).
+  --el-color-primary-light-3: #6A7A63;
+  --el-color-primary-light-5: #4F5B4B;
+  --el-color-primary-light-7: #353D34;
+  --el-color-primary-light-8: #2A3129;
+  --el-color-primary-light-9: #1E2420;
+  --el-color-primary-dark-2: #9BAE94;
+
+  --color-background: var(--app-bg);
+  --color-surface: var(--app-card-bg);
+  --color-surface-secondary: #172033;
+  --color-primary-soft: #1E2420;
+  --color-text-primary: var(--app-text);
+  --color-text-secondary: var(--app-text-muted);
+  --color-text-muted: #6B7280;
+  --color-border: var(--app-card-border);
+  --app-bg-secondary: #172033;
+  color-scheme: dark;
 }
 
 * {
@@ -364,6 +393,13 @@ body,
 }
 
 /* QUIET FOCUS – Unified Page & Stat Strip Rules */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
 .page-top-bar .page-title,
 .dashboard-header .welcome-title {
   font-size: 24px !important;
@@ -383,4 +419,46 @@ body,
 .stats-row .stat-box:hover {
   box-shadow: none !important;
   border-color: var(--color-accent) !important;
+}
+
+// ---------------------------------------------------------------------------
+// Motion system: reuse these instead of ad-hoc transitions/keyframes.
+// ---------------------------------------------------------------------------
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.15s;
+  --dur-base: 0.25s;
+  --dur-slow: 0.4s;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+// Entrance for cards/sections; add .stagger on the parent to cascade children.
+.animate-in { animation: fadeUp var(--dur-slow) var(--ease-out) both; }
+.stagger > * { animation: fadeUp var(--dur-slow) var(--ease-out) both; }
+@for $i from 1 through 12 {
+  .stagger > *:nth-child(#{$i}) { animation-delay: #{($i - 1) * 40ms}; }
+}
+
+// Subtle lift for clickable cards.
+.hover-lift {
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  &:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+}
+
+// <transition-group name="list"> for lists that add/remove items.
+.list-enter-active, .list-leave-active { transition: all var(--dur-base) var(--ease-out); }
+.list-enter-from, .list-leave-to { opacity: 0; transform: translateY(6px); }
+.list-move { transition: transform var(--dur-base) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

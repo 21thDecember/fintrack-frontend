@@ -41,7 +41,6 @@
       <div class="section-card mood-card">
         <div class="section-head">
           <div class="head-title">
-            <span class="section-icon">✨</span>
             <span class="section-heading">Today's Mood & Energy</span>
           </div>
           <span v-if="moodSavedNotice" class="saved-tag">Mood saved</span>
@@ -58,7 +57,7 @@
               :class="{ 'is-selected': currentMoodScore === Number(score) }"
               @click="selectMood(Number(score))"
             >
-              <span class="mood-emoji">{{ cfg.emoji }}</span>
+              <span class="mood-emoji"><component :is="cfg.icon" size="1em" :color="cfg.color" /></span>
               <span class="mood-label">{{ cfg.label }}</span>
             </button>
           </div>
@@ -75,7 +74,7 @@
               :class="{ 'is-selected': currentEnergyScore === Number(lvl) }"
               @click="selectEnergy(Number(lvl))"
             >
-              <span class="energy-icon">{{ cfg.icon }}</span>
+              <span class="energy-icon"><component :is="cfg.icon" size="1em" /></span>
               <span class="energy-label">{{ cfg.label }}</span>
             </button>
           </div>
@@ -95,7 +94,6 @@
       <div class="section-card journal-form-card">
         <div class="section-head">
           <div class="head-title">
-            <span class="section-icon">📖</span>
             <span class="section-heading">Journal Entry</span>
           </div>
           <span v-if="journalSaved" class="saved-tag">Journal saved</span>
@@ -386,8 +384,8 @@ watch(() => route.query.date, (newDate) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 12px 18px;
   flex-wrap: wrap;
@@ -403,11 +401,11 @@ watch(() => route.query.date, (newDate) => {
         font-size: 18px;
         font-weight: 700;
         margin: 0;
-        color: var(--app-text, #1e293b);
+        color: var(--app-text);
       }
       .day-of-week {
         font-size: 13px;
-        color: var(--app-text-muted, #64748b);
+        color: var(--app-text-muted);
       }
     }
   }
@@ -446,11 +444,10 @@ watch(() => route.query.date, (newDate) => {
       display: flex;
       align-items: center;
       gap: 8px;
-      .section-icon { font-size: 18px; }
       .section-heading {
         font-size: 16px;
         font-weight: 700;
-        color: var(--app-text, #1e293b);
+        color: var(--app-text);
       }
     }
 
@@ -474,7 +471,7 @@ watch(() => route.query.date, (newDate) => {
   .sub-label {
     font-size: 13px;
     font-weight: 600;
-    color: var(--app-text-muted, #475569);
+    color: var(--app-text-muted);
     margin-bottom: 8px;
     display: block;
   }
@@ -485,8 +482,8 @@ watch(() => route.query.date, (newDate) => {
     gap: 10px;
 
     .mood-btn {
-      background: var(--app-bg, #f8fafc);
-      border: 1px solid var(--app-card-border, #e2e8f0);
+      background: var(--app-bg);
+      border: 1px solid var(--app-card-border, var(--color-border));
       border-radius: 10px;
       padding: 10px 6px;
       display: flex;
@@ -494,17 +491,17 @@ watch(() => route.query.date, (newDate) => {
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0var(--dur-base) var(--ease-out), box-shadow 0var(--dur-base) var(--ease-out), border-color 0var(--dur-fast) ease, background-color 0var(--dur-fast) ease;
 
       .mood-emoji {
         font-size: 26px;
         line-height: 1;
-        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0var(--dur-base) var(--ease-out);
       }
       .mood-label {
         font-size: 12px;
         font-weight: 600;
-        color: var(--app-text, #334155);
+        color: var(--app-text);
       }
 
       &:hover {
@@ -541,8 +538,8 @@ watch(() => route.query.date, (newDate) => {
     gap: 8px;
 
     .energy-btn {
-      background: var(--app-bg, #f8fafc);
-      border: 1px solid var(--app-card-border, #e2e8f0);
+      background: var(--app-bg);
+      border: 1px solid var(--app-card-border, var(--color-border));
       border-radius: 8px;
       padding: 8px 6px;
       display: flex;
@@ -550,13 +547,13 @@ watch(() => route.query.date, (newDate) => {
       align-items: center;
       gap: 4px;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background-color 0.15s ease;
+      transition: transform 0var(--dur-base) var(--ease-out), border-color 0var(--dur-fast) ease, background-color 0var(--dur-fast) ease;
 
       .energy-icon { font-size: 16px; }
       .energy-label {
         font-size: 11px;
         font-weight: 600;
-        color: var(--app-text, #475569);
+        color: var(--app-text);
       }
 
       &:hover {
@@ -573,7 +570,7 @@ watch(() => route.query.date, (newDate) => {
         background: rgba(245, 158, 11, 0.12);
         transform: translateY(-2px);
         .energy-label {
-          color: #d97706;
+          color: var(--color-warning);
           font-weight: 700;
         }
       }
@@ -596,7 +593,7 @@ watch(() => route.query.date, (newDate) => {
       .form-label {
         font-size: 13px;
         font-weight: 600;
-        color: var(--app-text, #334155);
+        color: var(--app-text);
       }
     }
   }
@@ -607,7 +604,7 @@ watch(() => route.query.date, (newDate) => {
     align-items: center;
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 1px solid var(--app-card-border, #e2e8f0);
+    border-top: 1px solid var(--app-card-border, var(--color-border));
     flex-wrap: wrap;
     gap: 10px;
 

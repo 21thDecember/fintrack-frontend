@@ -86,7 +86,7 @@ const statusText = computed(() => {
     fill: none;
     stroke-width: 10;
     stroke-linecap: round;
-    transition: stroke-dasharray 0.6s ease, stroke 0.3s ease;
+    transition: stroke-dasharray 0.6s var(--ease-out), stroke var(--dur-base) var(--ease-out);
   }
 
   .gauge-center-info {

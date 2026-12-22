@@ -7,7 +7,7 @@
         <span class="brand-name">FinTrack VN</span>
       </div>
       <el-button size="small" text @click="toggleDark">
-        {{ isDark ? '☀️ Light Mode' : '🌙 Dark Mode' }}
+        {{ isDark ? 'Light' : 'Dark' }}
       </el-button>
     </header>
 
@@ -37,7 +37,7 @@
         <div class="bento-grid">
           <div class="bento-item">
             <div class="item-header">
-              <span class="item-title">🌐 Frontend</span>
+              <span class="item-title">Frontend</span>
               <span class="tag-status green">Ready</span>
             </div>
             <div class="item-detail">Version: <strong>v1.0.0</strong></div>
@@ -45,7 +45,7 @@
 
           <div class="bento-item">
             <div class="item-header">
-              <span class="item-title">⚙️ Backend API</span>
+              <span class="item-title">Backend API</span>
               <span class="tag-status" :class="deployStore.isBackendAlive ? 'green' : 'amber'">
                 {{ deployStore.isBackendAlive ? 'Online' : 'Deploying' }}
               </span>

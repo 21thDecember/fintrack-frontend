@@ -14,7 +14,6 @@
       <div class="quick-plan-row">
         <div>
           <h3 class="font-bold text-base">Today's Plan</h3>
-          <p class="text-xs text-gray-500 mt-0.5">Choose your available time to start a focused study session</p>
         </div>
         <div class="time-chips">
           <button
@@ -67,7 +66,7 @@
     </div>
 
     <!-- Skill Breakdown & Recent -->
-    <div class="two-col-grid">
+    <div class="two-col-grid stagger">
       <el-card shadow="never" class="section-card">
         <template #header>
           <span class="font-bold">Time by Skill (This Week)</span>
@@ -304,7 +303,7 @@ onMounted(loadDashboard)
   .goal-item {
     padding: 10px 12px;
     border-radius: 8px;
-    background: rgba(0, 0, 0, 0.02);
+    background: var(--color-surface-secondary);
     border: 1px solid var(--app-card-border);
   }
 }

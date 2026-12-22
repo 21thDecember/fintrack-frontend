@@ -3,7 +3,6 @@
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
       title="Skills & Competencies"
-      subtitle="Track your technical, language, and soft skills across 5 proficiency levels."
     >
       <template #action>
         <el-button type="primary" round size="default" :icon="Plus" @click="openCreateModal">
@@ -41,9 +40,9 @@
     </div>
 
     <!-- Skills Grid -->
-    <div v-loading="loading" class="skills-grid">
+    <div v-loading="loading" class="skills-grid stagger">
       <div v-if="!skills.length" class="empty-state">
-        <el-empty description="No skills found in this category">
+        <el-empty description="No skills">
           <el-button type="primary" round @click="openCreateModal">Add New Skill</el-button>
         </el-empty>
       </div>
@@ -555,8 +554,8 @@ onMounted(() => {
 }
 
 .filter-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg, var(--el-color-white));
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 12px 16px;
   display: flex;
@@ -599,17 +598,17 @@ onMounted(() => {
   }
 
   .skill-card {
-    background: var(--app-card-bg, #ffffff);
-    border: 1px solid var(--app-card-border, #e2e8f0);
+    background: var(--app-card-bg, var(--el-color-white));
+    border: 1px solid var(--app-card-border, var(--color-border));
     border-radius: 14px;
     padding: 20px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.2s ease;
+    transition: transform var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out);
 
     &:hover {
       box-shadow: none;
@@ -640,7 +639,7 @@ onMounted(() => {
 
     .skill-desc {
       font-size: 13px;
-      color: var(--app-text, #475569);
+      color: var(--app-text, var(--color-text-secondary));
       margin: 0 0 12px 0;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -649,7 +648,7 @@ onMounted(() => {
     }
 
     .skill-level-block {
-      background: var(--app-bg-secondary, #f8fafc);
+      background: var(--app-bg-secondary, var(--color-surface-secondary));
       padding: 12px;
       border-radius: 8px;
       margin-bottom: 12px;
@@ -668,7 +667,7 @@ onMounted(() => {
           .lvl-num {
             font-size: 14px;
             font-weight: 700;
-            color: #d97706;
+            color: var(--color-warning);
           }
           .lvl-title {
             font-size: 12px;
@@ -681,7 +680,7 @@ onMounted(() => {
           gap: 3px;
           .star-item {
             font-size: 14px;
-            color: #cbd5e1;
+            color: var(--color-border);
             &.active {
               color: var(--color-warning);
             }
@@ -718,7 +717,7 @@ onMounted(() => {
       justify-content: space-between;
       align-items: center;
       padding-top: 12px;
-      border-top: 1px solid var(--app-card-border, #f1f5f9);
+      border-top: 1px solid var(--app-card-border, var(--color-surface-secondary));
     }
   }
 }
@@ -745,7 +744,7 @@ onMounted(() => {
     font-size: 13px;
     font-weight: 500;
     margin-bottom: 6px;
-    color: var(--app-text, #334155);
+    color: var(--app-text, var(--color-text-secondary));
   }
 }
 
@@ -775,16 +774,16 @@ onMounted(() => {
         color: var(--color-warning);
       }
       .badge-new {
-        color: #d97706;
+        color: var(--color-warning);
       }
       .level-txt {
         font-weight: 400;
-        color: var(--app-text-muted, #94a3b8);
+        color: var(--app-text-muted, var(--color-text-muted));
       }
     }
     .history-note {
       font-size: 12px;
-      color: var(--app-text, #475569);
+      color: var(--app-text, var(--color-text-secondary));
       margin: 4px 0 0 0;
     }
   }

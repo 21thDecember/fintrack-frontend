@@ -7,7 +7,7 @@
       <EnglishSubNav />
     </div>
 
-    <div class="two-col-grid">
+    <div class="two-col-grid stagger">
       <el-card shadow="never">
         <template #header><span class="font-bold">Add Listening Practice & Transcript</span></template>
         <el-form :model="form" label-position="top">
@@ -38,7 +38,7 @@
       <el-card shadow="never">
         <template #header><span class="font-bold">{{ selected?.title || 'Listening Analysis' }}</span></template>
         <div v-if="!selected" class="text-sm text-gray-400 py-10 text-center">
-          Select a listening record or create a new one to view key phrases, shadowing tips, and comprehension questions.
+          No data
         </div>
         <div v-else>
           <audio v-if="selected.audioUrl" :src="selected.audioUrl" controls class="w-full mb-4" />

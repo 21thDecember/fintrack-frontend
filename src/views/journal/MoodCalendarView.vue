@@ -11,7 +11,6 @@
           </router-link>
           <h1 class="page-title">Mood Calendar</h1>
         </div>
-        <p class="page-desc">Track emotional trends, energy levels, and gain daily self-awareness.</p>
       </div>
 
       <div class="month-controls">
@@ -27,12 +26,12 @@
     </div>
 
     <!-- Mood Stats 2x2 Grid -->
-    <div class="stats-row">
+    <div class="stats-row stagger">
       <div class="stat-card">
         <div class="stat-header">
           <span class="stat-title">Average Mood</span>
           <div class="stat-icon-wrapper mood-icon">
-            <span class="emoji-icon">😊</span>
+            <Smile class="emoji-icon" :size="20" />
           </div>
         </div>
         <div class="stat-value-group">
@@ -45,7 +44,7 @@
         <div class="stat-header">
           <span class="stat-title">Average Energy</span>
           <div class="stat-icon-wrapper energy-icon">
-            <span class="emoji-icon">⚡</span>
+            <Zap class="emoji-icon" :size="20" />
           </div>
         </div>
         <div class="stat-value-group">
@@ -71,7 +70,7 @@
         <div class="stat-header">
           <span class="stat-title">Top Mood</span>
           <div class="stat-icon-wrapper main-mood-icon">
-            <span class="emoji-icon">🎯</span>
+            <Target class="emoji-icon" :size="20" />
           </div>
         </div>
         <div class="stat-value-group">
@@ -91,7 +90,7 @@
           class="dist-item"
         >
           <div class="dist-label-row">
-            <span class="dist-emoji">{{ cfg.emoji }}</span>
+            <span class="dist-emoji"><component :is="cfg.icon" size="1em" :color="cfg.color" /></span>
             <span class="dist-name">{{ cfg.label }}</span>
             <span class="dist-count">{{ getMoodCount(Number(score)) }} days</span>
           </div>
@@ -129,15 +128,15 @@
           <template v-if="cell.date">
             <div class="cell-top">
               <span class="day-num">{{ cell.dayNum }}</span>
-              <span v-if="cell.hasJournal" class="journal-indicator" title="Has journal entry">✍️</span>
+              <PenLine v-if="cell.hasJournal" class="journal-indicator" :size="12" title="Has journal entry" />
             </div>
 
             <div class="cell-body">
               <span v-if="cell.moodScore" class="mood-face" :title="'Mood: ' + cell.moodLabel">
-                {{ cell.moodEmoji }}
+                <component :is="MOOD_CONFIG[cell.moodScore].icon" size="1em" :color="MOOD_CONFIG[cell.moodScore].color" />
               </span>
               <span v-if="cell.energyScore" class="energy-indicator" :title="'Energy: ' + cell.energyLabel">
-                {{ cell.energyIcon }}
+                <component :is="ENERGY_CONFIG[cell.energyScore].icon" size="1em" />
               </span>
             </div>
           </template>
@@ -156,7 +155,7 @@
         <div class="detail-section">
           <label class="section-label">Mood:</label>
           <div class="current-state-badge">
-            <span class="emoji">{{ activeCell.moodEmoji || 'Not logged' }}</span>
+            <span class="emoji"><component v-if="activeCell.moodScore" :is="MOOD_CONFIG[activeCell.moodScore].icon" size="1em" :color="MOOD_CONFIG[activeCell.moodScore].color" /></span>
             <span class="text">{{ activeCell.moodLabel || 'No mood selected' }}</span>
           </div>
         </div>
@@ -164,7 +163,7 @@
         <div v-if="activeCell.energyScore" class="detail-section">
           <label class="section-label">Energy Level:</label>
           <div class="current-state-badge">
-            <span class="emoji">{{ activeCell.energyIcon }}</span>
+            <span class="emoji"><component :is="ENERGY_CONFIG[activeCell.energyScore].icon" size="1em" /></span>
             <span class="text">{{ activeCell.energyLabel }}</span>
           </div>
         </div>
@@ -198,6 +197,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowLeft, ArrowRight, Calendar } from '@element-plus/icons-vue'
+import { Smile, Zap, Target, PenLine } from 'lucide-vue-next'
 import { moodApi } from '@/api/moodApi'
 import type { MoodCalendarDay, MoodStatistics } from '@/types/mood'
 import { MOOD_CONFIG, ENERGY_CONFIG } from '@/types/mood'
@@ -234,10 +234,8 @@ interface CalCell {
   hasEntry?: boolean
   hasJournal?: boolean
   moodScore?: number | null
-  moodEmoji?: string
   moodLabel?: string
   energyScore?: number | null
-  energyIcon?: string
   energyLabel?: string
   note?: string | null
 }
@@ -279,10 +277,8 @@ const calendarCells = computed<CalCell[]>(() => {
       hasEntry: item?.hasEntry ?? false,
       hasJournal: item?.hasJournal ?? false,
       moodScore,
-      moodEmoji: moodScore ? MOOD_CONFIG[moodScore]?.emoji : '',
       moodLabel: moodScore ? MOOD_CONFIG[moodScore]?.label : '',
       energyScore,
-      energyIcon: energyScore ? ENERGY_CONFIG[energyScore]?.icon : '',
       energyLabel: energyScore ? ENERGY_CONFIG[energyScore]?.label : '',
       note: item?.note ?? null
     })
@@ -399,16 +395,11 @@ onMounted(() => {
       .page-title {
         font-size: 22px;
         font-weight: 700;
-        color: var(--app-text, #1e293b);
+        color: var(--app-text);
         margin: 0;
       }
     }
 
-    .page-desc {
-      font-size: 13px;
-      color: var(--app-text-muted, #64748b);
-      margin: 0;
-    }
   }
 
   .month-controls {
@@ -419,7 +410,7 @@ onMounted(() => {
     .month-label {
       font-size: 15px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       min-width: 110px;
       text-align: center;
     }
@@ -433,15 +424,15 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  transition: transform 0.25s var(--ease-out), box-shadow 0var(--dur-base) var(--ease-out), border-color 0var(--dur-base) ease;
   will-change: transform;
 
   &:hover {
@@ -460,7 +451,7 @@ onMounted(() => {
     .stat-title {
       font-size: 13px;
       font-weight: 600;
-      color: var(--app-text-muted, #64748b);
+      color: var(--app-text-muted);
     }
     .stat-icon-wrapper {
       width: 36px;
@@ -470,7 +461,7 @@ onMounted(() => {
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0var(--dur-base) var(--ease-out);
 
       &.mood-icon { background: rgba(59, 130, 246, 0.1); }
       &.energy-icon { background: rgba(245, 158, 11, 0.1); }
@@ -487,19 +478,19 @@ onMounted(() => {
     .stat-value {
       font-size: 20px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       small { font-size: 14px; font-weight: normal; }
     }
     .stat-subtext {
       font-size: 12px;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted);
     }
   }
 }
 
 .distribution-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 18px;
 
@@ -507,7 +498,7 @@ onMounted(() => {
     font-size: 15px;
     font-weight: 700;
     margin: 0 0 14px 0;
-    color: var(--app-text, #1e293b);
+    color: var(--app-text);
   }
 
   .dist-bars-grid {
@@ -533,16 +524,16 @@ onMounted(() => {
         font-weight: 600;
 
         .dist-emoji { font-size: 16px; margin-right: 4px; }
-        .dist-name { flex: 1; color: var(--app-text, #334155); }
-        .dist-count { color: var(--app-text-muted, #64748b); font-size: 11px; }
+        .dist-name { flex: 1; color: var(--app-text); }
+        .dist-count { color: var(--app-text-muted); font-size: 11px; }
       }
     }
   }
 }
 
 .calendar-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 18px;
 
@@ -552,7 +543,7 @@ onMounted(() => {
     text-align: center;
     font-size: 13px;
     font-weight: 600;
-    color: var(--app-text-muted, #64748b);
+    color: var(--app-text-muted);
     padding-bottom: 10px;
   }
 
@@ -563,15 +554,15 @@ onMounted(() => {
 
     .cal-cell {
       min-height: 80px;
-      background: var(--app-bg, #f8fafc);
-      border: 1px solid var(--app-card-border, #e2e8f0);
+      background: var(--app-bg);
+      border: 1px solid var(--app-card-border, var(--color-border));
       border-radius: 10px;
       padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0var(--dur-base) var(--ease-out);
 
       &.is-empty {
         background: transparent;
@@ -605,7 +596,7 @@ onMounted(() => {
         align-items: center;
         font-size: 13px;
         font-weight: 600;
-        color: var(--app-text, #334155);
+        color: var(--app-text);
 
         .journal-indicator { font-size: 11px; }
       }
@@ -637,34 +628,34 @@ onMounted(() => {
     .section-label {
       font-size: 12px;
       font-weight: 600;
-      color: var(--app-text-muted, #64748b);
+      color: var(--app-text-muted);
     }
 
     .current-state-badge {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--app-bg, #f8fafc);
+      background: var(--app-bg);
       padding: 10px 14px;
       border-radius: 8px;
-      border: 1px solid var(--app-card-border, #e2e8f0);
+      border: 1px solid var(--app-card-border, var(--color-border));
       .emoji { font-size: 22px; }
-      .text { font-size: 14px; font-weight: 600; color: var(--app-text, #1e293b); }
+      .text { font-size: 14px; font-weight: 600; color: var(--app-text); }
     }
 
     .note-box {
       margin: 0;
       padding: 10px 14px;
-      background: var(--app-bg, #f8fafc);
+      background: var(--app-bg);
       border-radius: 8px;
       font-size: 13px;
-      color: var(--app-text, #334155);
-      border: 1px solid var(--app-card-border, #e2e8f0);
+      color: var(--app-text);
+      border: 1px solid var(--app-card-border, var(--color-border));
     }
 
     .journal-status-box {
       font-size: 13px;
-      color: var(--app-text, #334155);
+      color: var(--app-text);
     }
   }
 }

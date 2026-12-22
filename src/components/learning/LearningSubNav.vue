@@ -109,7 +109,7 @@ const navTabs = [
         padding: 2px 10px;
         border-radius: 999px;
         background: rgba(59, 130, 246, 0.1);
-        color: #2563eb;
+        color: var(--color-primary);
         border: 1px solid rgba(59, 130, 246, 0.2);
         letter-spacing: 0.5px;
         text-transform: uppercase;
@@ -145,10 +145,10 @@ const navTabs = [
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: var(--app-bg-secondary, #f1f5f9);
+    background: var(--app-bg-secondary);
     padding: 5px;
     border-radius: 12px;
-    border: 1px solid var(--app-card-border, #e2e8f0);
+    border: 1px solid var(--app-card-border, var(--color-border));
 
     .nav-tab-item {
       display: inline-flex;
@@ -162,14 +162,14 @@ const navTabs = [
       text-decoration: none;
       white-space: nowrap;
       position: relative;
-      transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: color var(--dur-fast) var(--ease-out),
+                  background-color var(--dur-fast) var(--ease-out),
+                  box-shadow var(--dur-fast) var(--ease-out),
+                  transform var(--dur-fast) var(--ease-out);
 
       .tab-icon {
         font-size: 15px;
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform var(--dur-fast) var(--ease-out);
       }
 
       &:hover:not(.active) {
@@ -186,8 +186,8 @@ const navTabs = [
       }
 
       &.active {
-        background: var(--app-card-bg, #ffffff);
-        color: #2563eb;
+        background: var(--app-card-bg);
+        color: var(--color-primary);
         font-weight: 600;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
 

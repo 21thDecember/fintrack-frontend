@@ -1,20 +1,18 @@
 <template>
   <div class="debt-list-view">
     <!-- Summary Cards Row -->
-    <div class="summary-cards-grid">
+    <div class="summary-cards-grid stagger">
       <StatCard
-        title="Total Receivable (Owed to me)"
+        title="Owed to me"
         :value="debtStore.totalReceivable"
-        subtitle="To be collected"
         :icon="Money"
         icon-bg="rgba(16, 185, 129, 0.12)"
         icon-color="var(--color-success)"
       />
 
       <StatCard
-        title="Total Payable (I owe)"
+        title="I owe"
         :value="debtStore.totalPayable"
-        subtitle="To be paid"
         :icon="CreditCard"
         icon-bg="rgba(239, 68, 68, 0.12)"
         icon-color="var(--color-danger)"
@@ -24,7 +22,6 @@
         title="Open Debts"
         :value="`${debtStore.openCount} debts`"
         :is-currency="false"
-        subtitle="Pending settlement"
         :icon="Document"
         icon-bg="rgba(59, 130, 246, 0.12)"
         icon-color="var(--color-primary)"
@@ -40,7 +37,6 @@
           </div>
           <div>
             <h3 class="title">Debt Summary by Contact</h3>
-            <p class="subtitle">Click a contact to filter their debts</p>
           </div>
         </div>
         <el-tag v-if="personFilter" closable type="primary" @close="personFilter = undefined">
@@ -51,7 +47,7 @@
       <div v-if="!debtStore.personSummaries || debtStore.personSummaries.length === 0" class="empty-summary">
         No debt summary data by contact yet.
       </div>
-      <div v-else class="person-summary-grid">
+      <div v-else class="person-summary-grid stagger">
         <div
           v-for="ps in debtStore.personSummaries"
           :key="ps.personId"
@@ -232,7 +228,7 @@
       <!-- Mobile Cards List -->
       <div v-else class="mobile-debts-list">
         <div v-if="filteredDebts.length === 0" class="empty-state">
-          <el-empty description="No debts found" />
+          <el-empty description="No debts" />
         </div>
         <div
           v-for="row in filteredDebts"
@@ -297,7 +293,7 @@
                 :value="p.id"
               >
                 <span>{{ p.name }}</span>
-                <span v-if="p.phone" style="float: right; color: #8492a6; font-size: 12px">{{ p.phone }}</span>
+                <span v-if="p.phone" style="float: right; color: var(--el-text-color-secondary); font-size: 12px">{{ p.phone }}</span>
               </el-option>
               <template #empty>
                 <div style="padding: 16px; text-align: center;">
@@ -712,11 +708,6 @@ onMounted(() => {
           color: var(--app-text);
         }
 
-        .subtitle {
-          font-size: 0.75rem;
-          color: var(--app-text-muted);
-          margin: 2px 0 0 0;
-        }
       }
     }
 
@@ -738,7 +729,7 @@ onMounted(() => {
         border: 1px solid var(--app-card-border);
         background: var(--app-bg);
         cursor: pointer;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 
         &:hover {
           border-color: var(--color-success);
@@ -913,7 +904,7 @@ onMounted(() => {
         border: 1px solid var(--app-card-border);
         border-radius: 10px;
         cursor: pointer;
-        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+        transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 
         &:hover {
           transform: translateY(-2px);

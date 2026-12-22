@@ -7,7 +7,7 @@
       <EnglishSubNav />
     </div>
 
-    <div class="two-col-grid">
+    <div class="two-col-grid stagger">
       <el-card shadow="never">
         <template #header><span class="font-bold">Speaking Practice & Transcript</span></template>
         <el-form :model="form" label-position="top">
@@ -25,7 +25,7 @@
           <el-form-item label="Your Speech (Type or use Microphone)">
             <div class="mb-2">
               <el-button size="small" :type="isRecording ? 'danger' : 'success'" plain @click="toggleSpeechToText">
-                {{ isRecording ? '⏹ Stop Recording' : '🎙️ Speak (Speech-to-Text)' }}
+                {{ isRecording ? 'Stop' : 'Speak' }}
               </el-button>
             </div>
             <el-input v-model="form.transcript" type="textarea" :rows="6" placeholder="Your spoken response..." />
@@ -40,7 +40,7 @@
       <el-card shadow="never">
         <template #header><span class="font-bold">{{ selected ? `${selected.topic} (Attempt ${selected.attemptNumber})` : 'Speaking Feedback' }}</span></template>
         <div v-if="!selected" class="text-sm text-gray-400 py-10 text-center">
-          Practice speaking and submit your transcript for AI suggestions on more natural phrasing.
+          No data
         </div>
         <div v-else>
           <div v-if="parsedFeedback?.communicationEffectiveness" class="p-3 rounded-lg bg-blue-50/70 text-sm mb-3">

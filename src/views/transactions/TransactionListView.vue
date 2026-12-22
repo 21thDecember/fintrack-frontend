@@ -175,7 +175,7 @@
           style="width: 100%"
           empty-text="No matching transactions found"
         >
-          <el-table-column label="Date & Time" width="160">
+          <el-table-column label="Date & Time" width="140">
             <template #default="{ row }">
               <div class="date-cell">
                 <span class="date-main">{{ formatDate(row.transactionDate) }}</span>
@@ -184,13 +184,16 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Description" min-width="220">
+          <el-table-column label="Description" min-width="160">
             <template #default="{ row }">
               <div class="desc-cell">
-                <span class="desc-title font-semibold">{{ row.description || row.originalDescription }}</span>
-                <span v-if="row.originalDescription && row.description !== row.originalDescription" class="desc-original text-xs text-muted">
-                  Original: {{ row.originalDescription }}
-                </span>
+                <el-tooltip
+                  :content="row.originalDescription"
+                  :disabled="!row.originalDescription || row.description === row.originalDescription"
+                  placement="top-start"
+                >
+                  <span class="desc-title font-semibold">{{ row.description || row.originalDescription }}</span>
+                </el-tooltip>
                 <div class="tag-row">
                   <el-tag size="small" :type="row.source === 'BANK' ? 'primary' : 'info'" effect="plain">
                     {{ row.source === 'BANK' ? 'Bank' : 'Manual' }}
@@ -222,7 +225,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Category" width="165">
+          <el-table-column label="Category" width="150">
             <template #default="{ row }">
               <el-select
                 v-model="row.categoryId"
@@ -257,7 +260,7 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Rating" width="135" align="center">
+          <el-table-column label="Rating" width="120" align="center">
             <template #default="{ row }">
               <el-dropdown
                 trigger="click"
@@ -300,13 +303,13 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="Account" width="150">
+          <el-table-column label="Account" width="130">
             <template #default="{ row }">
               <span class="text-sm">{{ row.account?.name || row.accountName || 'Account' }}</span>
             </template>
           </el-table-column>
 
-          <el-table-column label="Note" min-width="190">
+          <el-table-column label="Note" min-width="140">
             <template #default="{ row }">
               <el-input
                 v-model="row.note"
@@ -369,7 +372,7 @@
       <!-- Mobile Card List -->
       <div v-else class="mobile-cards-list">
         <div v-if="transactionStore.transactions.length === 0" class="empty-state">
-          <el-empty description="No transactions found" />
+          <el-empty description="No transactions" />
         </div>
         <TransactionCard
           v-for="tx in transactionStore.transactions"
@@ -626,7 +629,7 @@ onMounted(() => {
       background: var(--app-card-bg);
       border: 1px solid var(--app-card-border);
       font-size: 0.8125rem;
-      transition: border-color 0.15s ease;
+      transition: border-color var(--dur-fast) var(--ease-out);
 
       &:hover {
         border-color: rgba(16, 185, 129, 0.35);
@@ -646,6 +649,14 @@ onMounted(() => {
     border-radius: 12px;
     border: 1px solid var(--app-card-border);
     box-shadow: none;
+    min-width: 0;
+    max-width: 100%;
+    @media (max-width: 640px) {
+      border: none;
+      background: transparent;
+      :deep(.el-card__body) { padding: 0; }
+    }
+    overflow: hidden;
 
     .date-cell {
       display: flex;
@@ -669,6 +680,11 @@ onMounted(() => {
 
       .desc-title {
         color: var(--app-text);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
       }
 
       .tag-row {
@@ -710,7 +726,7 @@ onMounted(() => {
         background-color: transparent;
         box-shadow: none;
         border: 1px dashed transparent;
-        transition: all 0.2s ease;
+        transition: all var(--dur-fast) var(--ease-out);
         padding-left: 6px;
         padding-right: 6px;
 
@@ -761,7 +777,7 @@ onMounted(() => {
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--dur-fast) var(--ease-out);
   user-select: none;
 
   .r-dot {
@@ -784,7 +800,7 @@ onMounted(() => {
 
     &:hover {
       opacity: 1;
-      border-color: #94A3B8;
+      border-color: var(--el-border-color-darker);
       background: rgba(0, 0, 0, 0.03);
     }
   }
@@ -804,7 +820,7 @@ onMounted(() => {
 
   &.normal {
     background: rgba(100, 116, 139, 0.12);
-    color: #475569;
+    color: var(--el-text-color-regular);
 
     .r-dot {
       background: var(--color-text-secondary);
@@ -817,7 +833,7 @@ onMounted(() => {
 
   &.unreasonable {
     background: rgba(239, 68, 68, 0.12);
-    color: #DC2626;
+    color: var(--el-color-danger);
 
     .r-dot {
       background: var(--color-danger);
@@ -847,7 +863,7 @@ onMounted(() => {
     .r-dot { background: var(--color-success); }
   }
   &.normal {
-    color: #475569;
+    color: var(--el-text-color-regular);
     .r-dot { background: var(--color-text-secondary); }
   }
   &.unreasonable {
@@ -883,9 +899,16 @@ onMounted(() => {
     align-items: center;
     gap: 8px;
     .tx-stat-label { font-size: 13px; color: var(--color-text-secondary); }
-    .tx-stat-val { font-size: 15px; font-weight: 600; }
+    .tx-stat-val { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
   }
   .tx-sep { width: 1px; height: 16px; background: var(--color-border); }
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    .tx-stat { justify-content: space-between; }
+    .tx-sep { display: none; }
+  }
 }
 
 .tx-filter-bar {

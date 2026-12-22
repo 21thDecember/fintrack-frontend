@@ -7,7 +7,6 @@
           <span>Journal & Review</span>
           <el-tag size="small" effect="plain" type="primary" round class="module-badge">LifeOS</el-tag>
         </h1>
-        <p class="page-desc">Capture your thoughts, track your daily mood, and reflect on your weekly progress.</p>
       </div>
 
       <div class="top-actions">
@@ -32,7 +31,7 @@
     </div>
 
     <!-- Summary Stats 2x2 Grid -->
-    <div class="stats-row">
+    <div class="stats-row stagger">
       <div class="stat-card">
         <div class="stat-header">
           <span class="stat-title">Today's Journal</span>
@@ -50,7 +49,7 @@
         <div class="stat-header">
           <span class="stat-title">Today's Mood</span>
           <div class="stat-icon-wrapper mood-icon">
-            <span class="emoji-icon">{{ todayMoodEmoji }}</span>
+            <component :is="todayMoodIcon" class="emoji-icon" size="1em" />
           </div>
         </div>
         <div class="stat-value-group">
@@ -131,11 +130,11 @@
               <template v-if="cell.date">
                 <div class="cell-top">
                   <span class="day-num">{{ cell.dayNum }}</span>
-                  <span v-if="cell.hasJournal" class="journal-dot" title="Has journal entry">✍️</span>
+                  <PenLine v-if="cell.hasJournal" class="journal-dot" :size="12" title="Has journal entry" />
                 </div>
                 <div class="cell-content">
                   <span v-if="cell.moodScore" class="cell-mood" :title="'Mood: ' + cell.moodLabel">
-                    {{ cell.moodEmoji }}
+                    <component :is="MOOD_CONFIG[cell.moodScore].icon" size="1em" :color="MOOD_CONFIG[cell.moodScore].color" />
                   </span>
                 </div>
               </template>
@@ -164,7 +163,7 @@
 
         <div v-loading="loadingList" class="journals-list">
           <div v-if="recentJournals.length === 0" class="empty-list">
-            <el-empty description="No journal entries yet">
+            <el-empty description="No entries">
               <router-link to="/journals/daily">
                 <el-button type="primary" size="small" round>Write Your First Entry</el-button>
               </router-link>
@@ -182,7 +181,7 @@
                 <span class="date-str">{{ formatItemDate(item.journalDate) }}</span>
               </div>
               <div v-if="item.moodScore" class="item-mood-badge">
-                <span>{{ getMoodEmoji(item.moodScore) }}</span>
+                <component :is="MOOD_CONFIG[item.moodScore].icon" size="1em" :color="MOOD_CONFIG[item.moodScore].color" />
                 <span class="mood-lbl">{{ getMoodLabel(item.moodScore) }}</span>
               </div>
             </div>
@@ -193,7 +192,7 @@
               {{ truncateText(item.content, 90) }}
             </p>
             <p v-else-if="item.highlight" class="item-highlight">
-              <strong>⭐ Highlight:</strong> {{ item.highlight }}
+              <strong>Highlight:</strong> {{ item.highlight }}
             </p>
 
             <div class="item-footer">
@@ -224,6 +223,7 @@ import { moodApi } from '@/api/moodApi'
 import type { DailyJournal, JournalCalendarDay } from '@/types/journal'
 import type { MoodStatistics } from '@/types/mood'
 import { MOOD_CONFIG, ENERGY_CONFIG } from '@/types/mood'
+import { PenLine, CircleHelp } from 'lucide-vue-next'
 
 const router = useRouter()
 
@@ -253,10 +253,7 @@ const selectedMonthYear = computed(() => {
   return `${viewMonth.value < 10 ? '0' + viewMonth.value : viewMonth.value}/${viewYear.value}`
 })
 
-const todayMoodEmoji = computed(() => {
-  if (!todayJournal.value?.moodScore) return '❓'
-  return MOOD_CONFIG[todayJournal.value.moodScore]?.emoji || '😐'
-})
+const todayMoodIcon = computed(() => MOOD_CONFIG[todayJournal.value?.moodScore ?? 0]?.icon ?? CircleHelp)
 
 const todayMoodLabel = computed(() => {
   if (!todayJournal.value?.moodScore) return 'Not logged'
@@ -266,7 +263,7 @@ const todayMoodLabel = computed(() => {
 const todayEnergyLabel = computed(() => {
   if (!todayJournal.value?.energyScore) return 'Energy not set'
   const e = ENERGY_CONFIG[todayJournal.value.energyScore]
-  return `Energy: ${e?.icon || ''} ${e?.label || ''}`
+  return `Energy: ${e?.label || ''}`
 })
 
 const monthJournalCount = computed(() => {
@@ -289,7 +286,6 @@ interface CalCell {
   isFuture?: boolean
   hasJournal?: boolean
   moodScore?: number | null
-  moodEmoji?: string
   moodLabel?: string
 }
 
@@ -331,7 +327,6 @@ const calendarCells = computed<CalCell[]>(() => {
       isFuture,
       hasJournal: item?.hasJournal ?? false,
       moodScore,
-      moodEmoji: moodScore ? MOOD_CONFIG[moodScore]?.emoji : '',
       moodLabel: moodScore ? MOOD_CONFIG[moodScore]?.label : ''
     })
   }
@@ -349,11 +344,6 @@ function getIsoDate(d: Date): string {
   const m = String(d.getMonth() + 1).padStart(2, '0')
   const dt = String(d.getDate()).padStart(2, '0')
   return `${y}-${m}-${dt}`
-}
-
-function getMoodEmoji(score?: number | null): string {
-  if (!score) return ''
-  return MOOD_CONFIG[score]?.emoji || ''
 }
 
 function getMoodLabel(score?: number | null): string {
@@ -488,16 +478,11 @@ onMounted(() => {
     .page-title {
       font-size: 22px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       margin: 0 0 6px 0;
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-    .page-desc {
-      font-size: 13px;
-      color: var(--app-text-muted, #64748b);
-      margin: 0;
     }
   }
 
@@ -524,7 +509,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 12px;
   box-shadow: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0var(--dur-fast) ease, box-shadow 0var(--dur-fast) ease;
 
   &:hover {
     border-color: rgba(16, 185, 129, 0.4);
@@ -538,7 +523,7 @@ onMounted(() => {
     .stat-title {
       font-size: 13px;
       font-weight: 600;
-      color: var(--app-text-muted, #64748b);
+      color: var(--app-text-muted);
     }
     .stat-icon-wrapper {
       width: 36px;
@@ -548,7 +533,7 @@ onMounted(() => {
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0var(--dur-base) var(--ease-out);
 
       &.journal-icon { background: rgba(59, 130, 246, 0.1); color: var(--color-primary); }
       &.mood-icon { background: rgba(245, 158, 11, 0.1); }
@@ -565,12 +550,12 @@ onMounted(() => {
     .stat-value {
       font-size: 20px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       small { font-size: 14px; font-weight: normal; }
     }
     .stat-subtext {
       font-size: 12px;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted);
     }
   }
 }
@@ -605,11 +590,11 @@ onMounted(() => {
       font-size: 16px;
       font-weight: 700;
       margin: 0;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
     }
     .card-subtitle {
       font-size: 12px;
-      color: var(--app-text-muted, #64748b);
+      color: var(--app-text-muted);
     }
   }
 
@@ -637,7 +622,7 @@ onMounted(() => {
   text-align: center;
   font-size: 12px;
   font-weight: 600;
-  color: var(--app-text-muted, #64748b);
+  color: var(--app-text-muted);
   padding-bottom: 6px;
 }
 
@@ -649,15 +634,15 @@ onMounted(() => {
 
 .cal-cell {
   min-height: 60px;
-  background: var(--app-bg, #f8fafc);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 8px;
   padding: 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0var(--dur-base) var(--ease-out);
 
   &.is-empty {
     background: transparent;
@@ -691,7 +676,7 @@ onMounted(() => {
     align-items: center;
     font-size: 12px;
     font-weight: 600;
-    color: var(--app-text, #334155);
+    color: var(--app-text);
 
     .journal-dot {
       font-size: 11px;
@@ -724,10 +709,10 @@ onMounted(() => {
 .journal-item-card {
   padding: 12px 14px;
   border-radius: 10px;
-  background: var(--app-bg, #f8fafc);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  transition: transform 0.22s var(--ease-out), box-shadow 0var(--dur-base) var(--ease-out), border-color 0var(--dur-base) ease;
 
   &:hover {
     border-color: var(--color-primary);
@@ -761,7 +746,7 @@ onMounted(() => {
       font-size: 12px;
       .mood-lbl {
         font-size: 11px;
-        color: var(--app-text-muted, #64748b);
+        color: var(--app-text-muted);
       }
     }
   }
@@ -769,14 +754,14 @@ onMounted(() => {
   .item-title {
     font-size: 14px;
     font-weight: 600;
-    color: var(--app-text, #1e293b);
+    color: var(--app-text);
     margin: 0 0 6px 0;
   }
 
   .item-highlight,
   .item-snippet {
     font-size: 12px;
-    color: var(--app-text-muted, #475569);
+    color: var(--app-text-muted);
     margin: 0 0 8px 0;
     line-height: 1.4;
   }

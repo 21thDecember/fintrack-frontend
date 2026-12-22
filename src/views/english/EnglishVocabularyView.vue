@@ -13,7 +13,6 @@
           <div v-if="queue.length === 0" class="empty-review-card">
             <div class="text-4xl mb-3">🎉</div>
             <div class="font-bold text-lg text-slate-800">You've completed all due cards for today!</div>
-            <p class="text-sm text-slate-500 mt-1">Head back to the vocabulary bank to add new words or browse your list.</p>
             <el-button class="mt-5" type="primary" round @click="activeTab = 'bank'">View Vocabulary Bank</el-button>
           </div>
 
@@ -232,7 +231,7 @@
             <div style="display: flex; gap: 6px; width: 100%">
               <el-input v-model="vocabForm.term" placeholder="e.g. Analytics, idempotent..." @keyup.enter="lookupWithAI" />
               <el-button type="primary" plain :loading="aiLookupLoading" :disabled="!vocabForm.term.trim()" @click="lookupWithAI">
-                ✨ AI Lookup
+                AI Lookup
               </el-button>
             </div>
           </el-form-item>
@@ -565,7 +564,7 @@ onMounted(() => {
   justify-content: center;
 }
 .empty-review-card {
-  background: #ffffff;
+  background: var(--app-card-bg, var(--el-bg-color));
   border-radius: 24px;
   border: 1px solid var(--color-border);
   padding: 48px 24px;
@@ -595,7 +594,7 @@ onMounted(() => {
 .remaining-badge {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--color-text-secondary);
 }
 .progress-counter {
   font-size: 0.875rem;
@@ -607,16 +606,16 @@ onMounted(() => {
   height: 32px;
   border-radius: 10px;
   border: 1px solid var(--color-border);
-  background: #ffffff;
+  background: var(--app-card-bg, var(--el-bg-color));
   color: var(--color-text-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dur-fast) var(--ease-out);
   &:hover {
     color: var(--color-primary);
-    border-color: #BFDBFE;
+    border-color: var(--el-color-primary-light-7);
     background: var(--color-primary-soft);
   }
 }
@@ -657,7 +656,7 @@ onMounted(() => {
   border-radius: 24px;
   padding: 40px 36px;
   border: 1px solid var(--color-border);
-  background: #ffffff;
+  background: var(--app-card-bg, var(--el-bg-color));
   box-shadow: none;
 }
 .flashcard-front {
@@ -687,10 +686,10 @@ onMounted(() => {
   padding: 4px 12px;
   border-radius: 9999px;
   &.pos-noun { background: var(--color-primary-soft); color: var(--color-primary); }
-  &.pos-verb { background: #ECFDF5; color: var(--color-primary-hover); }
-  &.pos-adj { background: #F5F3FF; color: var(--color-primary); }
-  &.pos-adv { background: #FFFBEB; color: #D97706; }
-  &.pos-default { background: #F1F5F9; color: #475569; }
+  &.pos-verb { background: color-mix(in srgb, var(--color-success) 10%, transparent); color: var(--color-primary-hover); }
+  &.pos-adj { background: var(--color-primary-soft); color: var(--color-primary); }
+  &.pos-adv { background: color-mix(in srgb, var(--color-warning) 10%, transparent); color: var(--color-warning); }
+  &.pos-default { background: var(--color-surface-secondary); color: var(--color-text-secondary); }
 }
 .term-text {
   font-size: clamp(2rem, 5vw, 3.75rem);
@@ -720,21 +719,21 @@ onMounted(() => {
   padding: 6px 12px;
   border-radius: 9999px;
   border: 1px solid var(--color-border);
-  background: #F8FAFC;
-  color: #334155;
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dur-fast) var(--ease-out);
   &:hover {
-    border-color: #93C5FD;
+    border-color: var(--el-color-primary-light-5);
     background: var(--color-primary-soft);
     color: var(--color-primary);
   }
   &.is-speaking {
     border-color: var(--color-primary);
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: var(--el-color-primary-light-8);
+    color: var(--color-primary);
   }
 }
 .active-recall-box {
@@ -744,7 +743,7 @@ onMounted(() => {
   padding: 10px 18px;
   border-radius: 12px;
   background: var(--color-primary-soft);
-  color: #1E40AF;
+  color: var(--color-primary);
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -756,14 +755,14 @@ onMounted(() => {
   border-radius: 14px;
   border: none;
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--el-color-white);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   box-shadow: none;
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   &:hover {
-    background: #2563EB;
+    background: var(--color-primary);
     transform: translateY(-1px);
     box-shadow: none;
   }
@@ -775,7 +774,7 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid var(--color-surface-secondary);
 }
 .back-sections {
   display: grid;
@@ -792,14 +791,14 @@ onMounted(() => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #94A3B8;
+  color: var(--color-text-muted);
 }
 .rating-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding-top: 16px;
-  border-top: 1px solid #F1F5F9;
+  border-top: 1px solid var(--color-surface-secondary);
 }
 .rate-btn {
   display: flex;
@@ -810,15 +809,15 @@ onMounted(() => {
   border-radius: 14px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dur-fast) var(--ease-out);
   .rate-title { font-size: 0.92rem; font-weight: 700; }
   .rate-desc { font-size: 0.75rem; opacity: 0.85; }
   &:hover { transform: translateY(-1px); }
 }
-.rate-again { background: #FEF2F2; color: #DC2626; border-color: #FECACA; &:hover { background: #FEE2E2; } }
-.rate-hard { background: #FFFBEB; color: #D97706; border-color: #FDE68A; &:hover { background: #FEF3C7; } }
-.rate-good { background: var(--color-primary-soft); color: var(--color-primary); border-color: #BFDBFE; &:hover { background: #DBEAFE; } }
-.rate-easy { background: #ECFDF5; color: var(--color-primary-hover); border-color: #A7F3D0; &:hover { background: #D1FAE5; } }
+.rate-again { background: color-mix(in srgb, var(--color-danger) 10%, transparent); color: var(--color-danger); border-color: color-mix(in srgb, var(--color-danger) 35%, transparent); &:hover { background: color-mix(in srgb, var(--color-danger) 16%, transparent); } }
+.rate-hard { background: color-mix(in srgb, var(--color-warning) 10%, transparent); color: var(--color-warning); border-color: color-mix(in srgb, var(--color-warning) 35%, transparent); &:hover { background: color-mix(in srgb, var(--color-warning) 16%, transparent); } }
+.rate-good { background: var(--color-primary-soft); color: var(--color-primary); border-color: var(--el-color-primary-light-7); &:hover { background: var(--el-color-primary-light-8); } }
+.rate-easy { background: color-mix(in srgb, var(--color-success) 10%, transparent); color: var(--color-primary-hover); border-color: color-mix(in srgb, var(--color-success) 35%, transparent); &:hover { background: color-mix(in srgb, var(--color-success) 16%, transparent); } }
 
 .modal-grid-2 {
   display: grid;

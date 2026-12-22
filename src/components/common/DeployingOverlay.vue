@@ -174,7 +174,7 @@ function handleBackdropClick() {
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
-  transition: all 0.15s;
+  transition: all var(--dur-fast) var(--ease-out);
 
   &:hover {
     color: var(--app-text);
@@ -395,7 +395,7 @@ function handleBackdropClick() {
 /* Fade animation */
 .deploy-fade-enter-active,
 .deploy-fade-leave-active {
-  transition: opacity 0.25s ease;
+  transition: opacity var(--dur-base) var(--ease-out);
 }
 
 .deploy-fade-enter-from,

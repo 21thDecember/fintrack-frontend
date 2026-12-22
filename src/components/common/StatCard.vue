@@ -59,7 +59,7 @@ const displayValue = computed(() => {
   border-radius: 12px;
   border: 1px solid var(--color-border);
   box-shadow: none !important;
-  transition: border-color 0.15s ease !important;
+  transition: border-color var(--dur-fast) ease !important;
 
   &:hover {
     border-color: var(--color-accent) !important;

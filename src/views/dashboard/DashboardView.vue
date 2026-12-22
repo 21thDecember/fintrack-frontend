@@ -12,7 +12,7 @@
     </header>
 
     <!-- B. Daily Overview (3 Compact Metrics) -->
-    <section class="daily-overview-grid" aria-label="Daily Overview">
+    <section class="daily-overview-grid stagger" aria-label="Daily Overview">
       <div class="overview-metric-card metric-tasks">
         <span class="metric-label">Tasks Completed</span>
         <span class="metric-value">
@@ -136,7 +136,7 @@
     </section>
 
     <!-- E & F. Today's Tasks & Today's Habits -->
-    <div class="two-col-grid">
+    <div class="two-col-grid stagger">
       <!-- E. Today's Tasks -->
       <section class="panel-card">
         <div class="section-head">
@@ -228,7 +228,7 @@
       <div v-if="activeGoals.length === 0" class="empty-inline">
         No active goals yet.
       </div>
-      <div v-else class="goals-grid">
+      <div v-else class="goals-grid stagger">
         <div v-for="goal in activeGoals" :key="goal.id" class="goal-item">
           <div class="goal-top">
             <div class="goal-title-wrap">
@@ -260,7 +260,7 @@
     </section>
 
     <!-- H & I. Learning & Skills + Journal & Mood -->
-    <div class="two-col-grid">
+    <div class="two-col-grid stagger">
       <!-- H. Learning & Skills -->
       <section class="panel-card">
         <div class="section-head">
@@ -308,7 +308,7 @@
         </div>
         <div v-else class="journal-compact">
           <div class="mood-row">
-            <span class="mood-emoji">{{ todayMoodEmoji }}</span>
+            <component :is="todayMoodIcon" class="mood-emoji" size="1em" />
             <span class="mood-label">{{ todayMoodLabel }}</span>
             <span v-if="todayJournal.energyScore" class="energy-pill">
               Energy {{ todayJournal.energyScore }}/5
@@ -453,10 +453,7 @@ function formatCategory(cat: string): string {
 
 // Journal & Mood
 const todayJournal = ref<DailyJournal | null>(null)
-const todayMoodEmoji = computed(() => {
-  if (!todayJournal.value?.moodScore) return '😐'
-  return MOOD_CONFIG[todayJournal.value.moodScore]?.emoji || '😐'
-})
+const todayMoodIcon = computed(() => MOOD_CONFIG[todayJournal.value?.moodScore ?? 3]?.icon ?? MOOD_CONFIG[3].icon)
 const todayMoodLabel = computed(() => {
   if (!todayJournal.value?.moodScore) return 'Not logged'
   return MOOD_CONFIG[todayJournal.value.moodScore]?.label || 'Neutral'
@@ -577,14 +574,14 @@ onMounted(() => {
   .welcome-title {
     font-size: 1.375rem;
     font-weight: 600;
-    color: #252A26;
+    color: var(--color-text-primary);
     margin: 0;
     letter-spacing: -0.015em;
   }
 
   .current-date {
     font-size: 0.8125rem;
-    color: #858C85;
+    color: var(--color-text-muted);
   }
 }
 
@@ -600,9 +597,9 @@ onMounted(() => {
 }
 
 .overview-metric-card {
-  background: #FFFFFF;
-  border: 1px solid #E8EBE7;
-  border-top: 3px solid #E8EBE7;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  border-top: 3px solid var(--app-card-border);
   border-radius: 12px;
   padding: 14px 16px;
   display: flex;
@@ -610,34 +607,34 @@ onMounted(() => {
   justify-content: space-between;
 
   &.metric-tasks {
-    border-top-color: #6E9B79;
-    .metric-value { color: #3D6B44; }
+    border-top-color: var(--color-primary);
+    .metric-value { color: var(--color-primary); }
   }
   &.metric-habits {
-    border-top-color: #D6A45D;
-    .metric-value { color: #9E6B24; }
+    border-top-color: var(--color-warning);
+    .metric-value { color: var(--color-warning); }
   }
   &.metric-learning {
-    border-top-color: #5685B7;
-    .metric-value { color: #3B638F; }
+    border-top-color: var(--color-info);
+    .metric-value { color: var(--color-info); }
   }
 
   .metric-label {
     font-size: 0.8125rem;
-    color: #858C85;
+    color: var(--color-text-muted);
     font-weight: 500;
   }
 
   .metric-value {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #252A26;
+    color: var(--color-text-primary);
   }
 
   .metric-total {
     font-size: 0.85rem;
     font-weight: 400;
-    color: #858C85;
+    color: var(--color-text-muted);
   }
 }
 
@@ -645,8 +642,8 @@ onMounted(() => {
 .panel-card,
 .weekly-priorities-card,
 .main-focus-card {
-  background: #FFFFFF;
-  border: 1px solid #E8EBE7;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
   border-radius: 14px;
   padding: 16px 18px;
   display: flex;
@@ -670,13 +667,13 @@ onMounted(() => {
 .section-title {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #252A26;
+  color: var(--color-text-primary);
 }
 
 .section-link {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #7C927D;
+  color: var(--color-primary);
   text-decoration: none;
   &:hover {
     text-decoration: underline;
@@ -685,7 +682,7 @@ onMounted(() => {
 
 .empty-inline {
   font-size: 0.84rem;
-  color: #858C85;
+  color: var(--color-text-muted);
 }
 
 /* Top 3 Priorities */
@@ -694,8 +691,8 @@ onMounted(() => {
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 9999px;
-  background: #F0F3EF;
-  color: #7C927D;
+  background: var(--app-bg-secondary);
+  color: var(--color-primary);
 }
 
 .wp-list {
@@ -713,8 +710,8 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  background: #F7F8F6;
-  border: 1px solid #E8EBE7;
+  background: var(--app-bg-secondary);
+  border: 1px solid var(--app-card-border);
   border-radius: 10px;
   min-width: 0;
 }
@@ -730,15 +727,15 @@ onMounted(() => {
   font-weight: 700;
   flex-shrink: 0;
 
-  &.p1 { background: #FBEAEA; color: #D47777; }
-  &.p2 { background: #FAF0E1; color: #D6A45D; }
-  &.p3 { background: #E9F1FA; color: #5685B7; }
+  &.p1 { background: var(--el-fill-color-light); color: var(--color-danger); }
+  &.p2 { background: var(--el-fill-color-light); color: var(--color-warning); }
+  &.p3 { background: var(--el-fill-color-light); color: var(--color-info); }
 }
 
 .wp-text {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #252A26;
+  color: var(--color-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -746,15 +743,15 @@ onMounted(() => {
 
 /* Today's Main Focus */
 .main-focus-card {
-  border-left: 4px solid #6E9B79;
-  background: linear-gradient(135deg, #FFFFFF 0%, #F4F7F4 100%);
+  border-left: 3px solid var(--el-color-primary);
+  background: var(--el-bg-color);
 }
 
 .focus-indicator {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background: #7C927D;
+  background: var(--el-color-primary);
 }
 
 .main-focus-body {
@@ -776,13 +773,13 @@ onMounted(() => {
 .focus-task-title {
   font-size: 1.0625rem;
   font-weight: 600;
-  color: #252A26;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .focus-task-desc {
   font-size: 0.84rem;
-  color: #858C85;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
@@ -798,19 +795,19 @@ onMounted(() => {
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 9999px;
-  background: #F0F3EF;
-  color: #7C927D;
+  background: var(--app-bg-secondary);
+  color: var(--color-primary);
   &.in_progress {
-    background: #FAF0E1;
-    color: #D6A45D;
+    background: var(--el-fill-color-light);
+    color: var(--color-warning);
   }
 }
 
 .meta-text {
   font-size: 0.78rem;
-  color: #858C85;
+  color: var(--color-text-muted);
   &.overdue {
-    color: #D47777;
+    color: var(--color-danger);
     font-weight: 600;
   }
 }
@@ -847,7 +844,7 @@ onMounted(() => {
   gap: 10px;
   padding: 8px 10px;
   border-radius: 8px;
-  background: #F7F8F6;
+  background: var(--app-bg-secondary);
   min-width: 0;
 }
 
@@ -863,13 +860,13 @@ onMounted(() => {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 1.5px solid #858C85;
+  border: 1.5px solid var(--color-text-muted);
   background: transparent;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
   &:hover {
-    border-color: #6E9B79;
+    border-color: var(--color-primary);
     background: rgba(110, 155, 121, 0.12);
   }
 }
@@ -877,56 +874,56 @@ onMounted(() => {
 .row-title {
   font-size: 0.85rem;
   font-weight: 500;
-  color: #252A26;
+  color: var(--color-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  &.overdue { color: #D47777; }
-  &.completed { text-decoration: line-through; color: #858C85; }
+  &.overdue { color: var(--color-danger); }
+  &.completed { text-decoration: line-through; color: var(--color-text-muted); }
 }
 
 .overdue-tag {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #D47777;
+  color: var(--color-danger);
   flex-shrink: 0;
 }
 
 .muted-count {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #858C85;
+  color: var(--color-text-muted);
 }
 
 .streak-tag {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #D6A45D;
-  background: #FAF0E1;
+  color: var(--color-warning);
+  background: var(--el-fill-color-light);
   padding: 1px 6px;
   border-radius: 9999px;
   flex-shrink: 0;
 }
 
 .mini-checkin-btn {
-  border: 1px solid #E8EBE7;
-  background: #FFFFFF;
-  color: #252A26;
+  border: 1px solid var(--app-card-border);
+  background: var(--app-card-bg);
+  color: var(--color-text-primary);
   font-size: 0.75rem;
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 6px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.15s ease;
+  transition: all var(--dur-fast) var(--ease-out);
   &:hover {
-    border-color: #7C927D;
-    color: #7C927D;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
   }
   &.done {
-    background: #EEF4EF;
-    border-color: #D6E4D8;
-    color: #6E9B79;
+    background: var(--el-fill-color-light);
+    border-color: var(--app-card-border);
+    color: var(--color-primary);
   }
 }
 
@@ -946,8 +943,8 @@ onMounted(() => {
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
-  background: #F7F8F6;
-  border: 1px solid #E8EBE7;
+  background: var(--app-bg-secondary);
+  border: 1px solid var(--app-card-border);
   border-radius: 10px;
 }
 
@@ -970,33 +967,33 @@ onMounted(() => {
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 9999px;
-  background: #FFFFFF;
-  border: 1px solid #E8EBE7;
-  color: #858C85;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 
-  &.cat-career { background: #E9F1FA; border-color: #D2E2F5; color: #4A7AB5; }
-  &.cat-finance { background: #EEF4EF; border-color: #D6E4D8; color: #4B7450; }
-  &.cat-health { background: #FBEAEA; border-color: #F5D2D2; color: #C25E5A; }
-  &.cat-learning { background: #F3EFFA; border-color: #E2D9F3; color: #745AB5; }
-  &.cat-personal { background: #FAF0E1; border-color: #F2DEC0; color: #B88035; }
+  &.cat-career { background: var(--el-fill-color-light); border-color: var(--app-card-border); color: var(--color-info); }
+  &.cat-finance { background: var(--el-fill-color-light); border-color: var(--app-card-border); color: var(--color-primary); }
+  &.cat-health { background: var(--el-fill-color-light); border-color: var(--app-card-border); color: var(--color-danger); }
+  &.cat-learning { background: var(--el-fill-color-light); border-color: var(--app-card-border); color: var(--el-color-primary); }
+  &.cat-personal { background: var(--el-fill-color-light); border-color: var(--app-card-border); color: var(--color-warning); }
 }
 
 .goal-title {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #252A26;
+  color: var(--color-text-primary);
   text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  &:hover { color: #7C927D; }
+  &:hover { color: var(--color-primary); }
 }
 
 .goal-pct {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #252A26;
+  color: var(--color-text-primary);
   flex-shrink: 0;
 }
 
@@ -1004,7 +1001,7 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   font-size: 0.74rem;
-  color: #858C85;
+  color: var(--color-text-muted);
 }
 
 /* Learning & Skills */
@@ -1019,8 +1016,8 @@ onMounted(() => {
 }
 
 .learn-stat {
-  background: #F7F8F6;
-  border: 1px solid #E8EBE7;
+  background: var(--app-bg-secondary);
+  border: 1px solid var(--app-card-border);
   border-radius: 8px;
   padding: 8px 10px;
   display: flex;
@@ -1030,11 +1027,11 @@ onMounted(() => {
   .learn-val {
     font-size: 0.95rem;
     font-weight: 600;
-    color: #252A26;
+    color: var(--color-text-primary);
   }
   .learn-lbl {
     font-size: 0.72rem;
-    color: #858C85;
+    color: var(--color-text-muted);
   }
 }
 
@@ -1044,18 +1041,18 @@ onMounted(() => {
   gap: 8px;
   font-size: 0.82rem;
   padding: 8px 10px;
-  background: #F7F8F6;
+  background: var(--app-bg-secondary);
   border-radius: 8px;
-  .featured-label { color: #858C85; flex-shrink: 0; }
+  .featured-label { color: var(--color-text-muted); flex-shrink: 0; }
   .featured-name {
     font-weight: 500;
-    color: #252A26;
+    color: var(--color-text-primary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     flex: 1;
   }
-  .featured-pct { font-weight: 600; color: #7C927D; flex-shrink: 0; }
+  .featured-pct { font-weight: 600; color: var(--color-primary); flex-shrink: 0; }
 }
 
 /* Journal & Mood */
@@ -1070,20 +1067,20 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   .mood-emoji { font-size: 1.25rem; line-height: 1; }
-  .mood-label { font-size: 0.88rem; font-weight: 600; color: #252A26; }
+  .mood-label { font-size: 0.88rem; font-weight: 600; color: var(--color-text-primary); }
   .energy-pill {
     font-size: 0.72rem;
     font-weight: 600;
     padding: 2px 7px;
     border-radius: 6px;
-    background: #FAF0E1;
-    color: #D6A45D;
+    background: var(--el-fill-color-light);
+    color: var(--color-warning);
   }
 }
 
 .journal-snippet {
   font-size: 0.82rem;
-  color: #858C85;
+  color: var(--color-text-muted);
   line-height: 1.5;
   margin: 0;
   display: -webkit-box;

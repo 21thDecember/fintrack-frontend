@@ -6,7 +6,6 @@
         <div class="info">
           <span class="card-subtitle">Total Liquid Assets</span>
           <h1 class="total-balance-text">{{ formatCurrency(accountStore.totalBalance) }}</h1>
-          <p class="account-count-desc">Managing {{ accountStore.activeAccounts.length }} active accounts</p>
         </div>
         <div class="actions">
           <el-button type="primary" :icon="Plus" class="add-account-btn" @click="openCreateDialog">
@@ -17,7 +16,7 @@
     </el-card>
 
     <!-- Accounts Cards Grid -->
-    <div class="accounts-grid" v-loading="accountStore.loading">
+    <div class="accounts-grid stagger" v-loading="accountStore.loading">
       <el-card
         v-for="account in accountStore.accounts"
         :key="account.id"
@@ -234,10 +233,6 @@ onMounted(() => {
       margin: 4px 0;
     }
 
-    .account-count-desc {
-      font-size: 0.8125rem;
-      color: var(--app-text-muted);
-    }
 
     .add-account-btn {
       font-weight: 600;
@@ -254,7 +249,7 @@ onMounted(() => {
     border-radius: 12px;
     border: 1px solid var(--app-card-border);
     box-shadow: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 
     &:hover {
       border-color: rgba(16, 185, 129, 0.4);
@@ -279,11 +274,11 @@ onMounted(() => {
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform var(--dur-base) var(--ease-out);
 
         &.bank { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); }
         &.cash { background: rgba(16, 185, 129, 0.12); color: var(--color-success); }
-        &.other { background: rgba(139, 92, 246, 0.12); color: #8B5CF6; }
+        &.other { background: var(--el-color-primary-light-9); color: var(--el-color-primary); }
       }
 
       .acc-meta {

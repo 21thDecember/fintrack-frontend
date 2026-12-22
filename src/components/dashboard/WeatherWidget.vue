@@ -227,7 +227,7 @@ onMounted(() => {
     font-size: 0.8125rem;
     color: var(--app-text);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all var(--dur-base) var(--ease-out);
     white-space: nowrap;
 
     &:hover {
@@ -346,7 +346,7 @@ onMounted(() => {
       justify-content: center;
       cursor: pointer;
       color: var(--app-text-muted);
-      transition: all 0.2s;
+      transition: all var(--dur-base) var(--ease-out);
 
       &:hover:not(:disabled) {
         color: var(--color-primary);
@@ -478,7 +478,7 @@ onMounted(() => {
         font-size: 0.78125rem;
         padding: 5px 8px;
         border-radius: 6px;
-        transition: background 0.15s;
+        transition: background var(--dur-fast) var(--ease-out);
 
         &:hover {
           background: rgba(0, 0, 0, 0.03);

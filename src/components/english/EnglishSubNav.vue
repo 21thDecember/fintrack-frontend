@@ -81,7 +81,7 @@ function isActive(path: string) {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: #ffffff;
+  background: var(--app-card-bg, var(--el-bg-color));
   border: 1px solid var(--color-border);
   border-radius: 20px;
   padding: 6px 8px;
@@ -107,11 +107,11 @@ function isActive(path: string) {
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .pill-item:hover {
-  background: #F8FAFC;
-  color: #334155;
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
 }
 .pill-item.active {
   background: var(--color-primary-soft);

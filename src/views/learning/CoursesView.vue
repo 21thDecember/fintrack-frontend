@@ -3,7 +3,6 @@
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
       title="Courses"
-      subtitle="Manage active courses, track lesson progress, and monitor study time."
     >
       <template #action>
         <div class="action-group">
@@ -14,7 +13,7 @@
               :class="{ active: displayMode === 'grid' }"
               @click="setDisplayMode('grid')"
             >
-              ☷ Grid
+              Grid
             </button>
             <button
               type="button"
@@ -134,9 +133,9 @@
     </div>
 
     <!-- Courses Grid -->
-    <div v-else v-loading="loading" class="courses-grid">
+    <div v-else v-loading="loading" class="courses-grid stagger">
       <div v-if="!courses.length" class="empty-state">
-        <el-empty description="No matching courses found">
+        <el-empty description="No results">
           <el-button type="primary" round @click="openCreateModal">Add New Course</el-button>
         </el-empty>
       </div>
@@ -237,7 +236,7 @@
               </el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="notes">📝 Theory Notes</el-dropdown-item>
+                  <el-dropdown-item command="notes">Theory Notes</el-dropdown-item>
                   <el-dropdown-item command="edit">Edit</el-dropdown-item>
                   <el-dropdown-item command="status_in_progress" v-if="c.status !== 'IN_PROGRESS'">Mark as: In Progress</el-dropdown-item>
                   <el-dropdown-item command="status_completed" v-if="c.status !== 'COMPLETED'">Mark as: Completed</el-dropdown-item>
@@ -382,7 +381,7 @@
     <!-- Course Theory & Detailed Notes Dialog -->
     <el-dialog
       v-model="showNotesDialog"
-      :title="`📝 Theory & Notes: ${selectedCourseForNotes?.title || ''}`"
+      :title="`Theory & Notes: ${selectedCourseForNotes?.title || ''}`"
       width="720px"
       destroy-on-close
       class="theory-notes-dialog"
@@ -399,10 +398,10 @@
           </div>
           <div class="template-actions">
             <el-button size="small" text type="primary" @click="insertCourseTemplate">
-              💡 Insert Outline Template
+              Insert Template
             </el-button>
             <el-button size="small" text @click="copyNotesToClipboard">
-              📋 Copy
+              Copy
             </el-button>
           </div>
         </div>
@@ -830,8 +829,8 @@ onMounted(() => {
 }
 
 .filter-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg, var(--el-color-white));
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 12px 16px;
   display: flex;
@@ -874,17 +873,17 @@ onMounted(() => {
   }
 
   .course-card {
-    background: var(--app-card-bg, #ffffff);
-    border: 1px solid var(--app-card-border, #e2e8f0);
+    background: var(--app-card-bg, var(--el-color-white));
+    border: 1px solid var(--app-card-border, var(--color-border));
     border-radius: 14px;
     padding: 20px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.2s ease;
+    transition: transform var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out);
 
     &:hover {
       box-shadow: none;
@@ -922,7 +921,7 @@ onMounted(() => {
 
       .course-desc {
         font-size: 13px;
-        color: var(--app-text, #475569);
+        color: var(--app-text, var(--color-text-secondary));
         margin: 0;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -932,7 +931,7 @@ onMounted(() => {
     }
 
     .progress-section {
-      background: var(--app-bg-secondary, #f8fafc);
+      background: var(--app-bg-secondary, var(--color-surface-secondary));
       padding: 12px;
       border-radius: 8px;
       margin-bottom: 14px;
@@ -941,18 +940,18 @@ onMounted(() => {
         display: flex;
         justify-content: space-between;
         font-size: 12px;
-        color: var(--app-text, #334155);
+        color: var(--app-text, var(--color-text-secondary));
         margin-bottom: 6px;
 
         .prog-percent {
           font-weight: 700;
-          color: #2563eb;
+          color: var(--color-primary);
         }
       }
 
       .no-lessons-info {
         font-size: 12px;
-        color: var(--app-text-muted, #94a3b8);
+        color: var(--app-text-muted, var(--color-text-muted));
         text-align: center;
       }
     }
@@ -977,7 +976,7 @@ onMounted(() => {
       justify-content: space-between;
       align-items: center;
       padding-top: 14px;
-      border-top: 1px solid var(--app-card-border, #f1f5f9);
+      border-top: 1px solid var(--app-card-border, var(--color-surface-secondary));
 
       .left-actions {
         display: flex;
@@ -991,16 +990,16 @@ onMounted(() => {
 }
 
 .course-notes-preview {
-  background: var(--app-bg-secondary, #f8fafc);
-  border: 1px dashed var(--app-card-border, #cbd5e1);
+  background: var(--app-bg-secondary, var(--color-surface-secondary));
+  border: 1px dashed var(--app-card-border, var(--color-border));
   border-radius: 8px;
   padding: 10px 12px;
   margin-bottom: 14px;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.2s ease,
-              border-color 0.2s ease,
-              box-shadow 0.2s ease;
+  transition: transform var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
 
   &:hover {
     border-color: var(--color-primary);
@@ -1015,7 +1014,7 @@ onMounted(() => {
     gap: 6px;
     font-size: 11px;
     font-weight: 600;
-    color: #2563eb;
+    color: var(--color-primary);
     margin-bottom: 4px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1023,7 +1022,7 @@ onMounted(() => {
 
   .notes-preview-text {
     font-size: 12px;
-    color: var(--app-text, #334155);
+    color: var(--app-text, var(--color-text-secondary));
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -1042,7 +1041,7 @@ onMounted(() => {
     flex-wrap: wrap;
     gap: 10px;
     padding: 8px 12px;
-    background: var(--app-bg-secondary, #f8fafc);
+    background: var(--app-bg-secondary, var(--color-surface-secondary));
     border-radius: 8px;
     margin-bottom: 14px;
 
@@ -1074,7 +1073,7 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: var(--app-text-muted, #94a3b8);
+    color: var(--app-text-muted, var(--color-text-muted));
     padding: 0 4px;
   }
 }
@@ -1106,7 +1105,7 @@ onMounted(() => {
       font-size: 13px;
       font-weight: 500;
       margin-bottom: 6px;
-      color: var(--app-text, #334155);
+      color: var(--app-text, var(--color-text-secondary));
     }
   }
 }
@@ -1157,7 +1156,7 @@ onMounted(() => {
   font-weight: 500;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--dur-fast) var(--ease-out);
   &.active {
     background: var(--color-primary-soft);
     color: var(--color-primary);
@@ -1177,7 +1176,7 @@ onMounted(() => {
 }
 
 .kanban-col {
-  background: #F6F6F3;
+  background: var(--app-bg-secondary, var(--el-fill-color-light));
   border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 12px;
@@ -1185,22 +1184,22 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 
   &.col-in_progress {
-    background: #F3F6F8;
-    border-color: #DCE6EE;
-    .col-count { background: #E3ECF3; color: #4A739B; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-surface); color: var(--color-text-secondary); }
   }
   &.col-paused {
-    background: #F8F6F2;
-    border-color: #EAE3D5;
-    .col-count { background: #F1E6D2; color: #9E6B24; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-surface); color: var(--color-text-secondary); }
   }
   &.col-completed {
-    background: #F2F6F2;
-    border-color: #DDE8DD;
-    .col-count { background: #E2EEE3; color: #3D6B44; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-surface); color: var(--color-text-secondary); }
   }
   &.is-drag-over {
     background: var(--color-primary-soft);
@@ -1261,7 +1260,7 @@ onMounted(() => {
 }
 
 .kanban-card {
-  background: #ffffff;
+  background: var(--app-card-bg, var(--el-bg-color));
   border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 12px 14px;
@@ -1269,7 +1268,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   &:hover {
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);

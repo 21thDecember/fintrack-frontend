@@ -4,8 +4,8 @@
       <div
         class="category-icon-box"
         :style="{
-          backgroundColor: (transaction.category?.color || transaction.categoryColor) ? `${transaction.category?.color || transaction.categoryColor}20` : '#F1F5F9',
-          color: transaction.category?.color || transaction.categoryColor || '#64748B'
+          backgroundColor: (transaction.category?.color || transaction.categoryColor) ? `${transaction.category?.color || transaction.categoryColor}20` : 'var(--el-fill-color-light)',
+          color: transaction.category?.color || transaction.categoryColor || 'var(--el-text-color-secondary)'
         }"
       >
         <span class="icon-text">{{ getCategoryInitials(transaction.category?.name || transaction.categoryName) }}</span>
@@ -85,7 +85,7 @@ function getCategoryInitials(name?: string) {
   min-width: 0;
   max-width: 100%;
   width: 100%;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 
   &:hover {
     transform: translateY(-2px);
@@ -119,7 +119,7 @@ function getCategoryInitials(name?: string) {
     font-weight: 700;
     font-size: 0.8125rem;
     flex-shrink: 0;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform var(--dur-base) var(--ease-out);
   }
 
   .details {
@@ -164,7 +164,7 @@ function getCategoryInitials(name?: string) {
     }
 
     .split-tag {
-      color: #d97706;
+      color: var(--el-color-warning);
       font-weight: 500;
     }
   }

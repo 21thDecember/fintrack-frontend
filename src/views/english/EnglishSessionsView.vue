@@ -10,12 +10,12 @@
     <el-card shadow="never">
       <div class="toolbar-row">
         <el-select v-model="filterSkill" placeholder="Filter by skill" clearable style="width: 200px" @change="loadSessions">
-          <el-option label="🎧 Listening" value="LISTENING" />
-          <el-option label="🗣️ Speaking" value="SPEAKING" />
-          <el-option label="📖 Reading" value="READING" />
-          <el-option label="✍️ Writing" value="WRITING" />
-          <el-option label="🗂️ Vocabulary" value="VOCABULARY" />
-          <el-option label="🧩 Grammar" value="GRAMMAR" />
+          <el-option label="Listening" value="LISTENING" />
+          <el-option label="Speaking" value="SPEAKING" />
+          <el-option label="Reading" value="READING" />
+          <el-option label="Writing" value="WRITING" />
+          <el-option label="Vocabulary" value="VOCABULARY" />
+          <el-option label="Grammar" value="GRAMMAR" />
         </el-select>
         <el-button type="primary" @click="modalOpen = true">+ Log Session</el-button>
       </div>
@@ -54,12 +54,12 @@
       <el-form :model="form" label-position="top">
         <el-form-item label="Skill">
           <el-select v-model="form.skill" style="width: 100%">
-            <el-option label="🎧 Listening" value="LISTENING" />
-            <el-option label="🗣️ Speaking" value="SPEAKING" />
-            <el-option label="📖 Reading" value="READING" />
-            <el-option label="✍️ Writing" value="WRITING" />
-            <el-option label="🗂️ Vocabulary" value="VOCABULARY" />
-            <el-option label="🧩 Grammar" value="GRAMMAR" />
+            <el-option label="Listening" value="LISTENING" />
+            <el-option label="Speaking" value="SPEAKING" />
+            <el-option label="Reading" value="READING" />
+            <el-option label="Writing" value="WRITING" />
+            <el-option label="Vocabulary" value="VOCABULARY" />
+            <el-option label="Grammar" value="GRAMMAR" />
           </el-select>
         </el-form-item>
         <el-form-item label="Practice Mode">

@@ -17,14 +17,11 @@
     </div>
 
     <div v-show="isExpanded" class="section-body">
-      <p class="description-text">
-        When you pay on behalf of a group (e.g., dining, shopping...), the system automatically records <strong>Receivable (RECEIVABLE)</strong> debts for each friend in your Debt Ledger.
-      </p>
 
       <!-- Allocation Rows -->
       <div class="allocation-list">
         <div v-if="allocations.length === 0" class="empty-allocation-notice">
-          <span>No split allocations yet. Click <strong>"⚡ Split Evenly"</strong> or <strong>"Add Person"</strong> below.</span>
+          <span>No allocations</span>
         </div>
         <div v-for="(item, index) in allocations" :key="index" class="allocation-item">
           <div class="item-grid">
@@ -44,7 +41,7 @@
                   :value="p.id"
                 >
                   <span>{{ p.name }}</span>
-                  <span v-if="p.phone" style="float: right; color: #8492a6; font-size: 12px">{{ p.phone }}</span>
+                  <span v-if="p.phone" style="float: right; color: var(--el-text-color-secondary); font-size: 12px">{{ p.phone }}</span>
                 </el-option>
               </el-select>
             </div>
@@ -87,7 +84,7 @@
       <!-- Actions & Quick Add -->
       <div class="allocation-actions">
         <el-button type="success" plain size="small" :icon="Operation" @click="openSplitDialog">
-          ⚡ Split Evenly
+          Split Evenly
         </el-button>
         <el-button type="primary" plain size="small" :icon="Plus" @click="addAllocation">
           Add Person
@@ -124,14 +121,10 @@
     <!-- Quick Split Equal Dialog -->
     <el-dialog
       v-model="showSplitDialog"
-      title="⚡ Split Bill Evenly"
+      title="Split Bill Evenly"
       width="460px"
       append-to-body
     >
-      <div style="font-size: 13px; color: var(--app-text-muted); margin-bottom: 16px;">
-        Select friends to split the bill with. The amount will be divided equally for each person.
-      </div>
-
       <el-form label-position="top">
         <el-form-item label="Select friends to split with">
           <el-select
@@ -412,11 +405,6 @@ onMounted(() => {
   .section-body {
     padding: 16px;
 
-    .description-text {
-      font-size: 0.8125rem;
-      color: var(--app-text-muted);
-      margin-bottom: 14px;
-    }
 
     .empty-allocation-notice {
       padding: 12px 14px;

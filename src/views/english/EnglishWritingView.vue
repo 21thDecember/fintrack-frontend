@@ -128,7 +128,7 @@
       </el-tab-pane>
 
       <el-tab-pane label="Write & AI Review" name="editor">
-        <div class="writing-grid">
+        <div class="writing-grid stagger">
           <el-card shadow="never">
             <template #header><span class="font-bold">Your Draft</span></template>
             <el-form :model="form" label-position="top">
@@ -158,7 +158,7 @@
           <el-card shadow="never">
             <template #header><span class="font-bold">Feedback & Corrections</span></template>
             <div v-if="!selectedRecord" class="text-sm text-gray-400 py-10 text-center">
-              Write your draft and click "Save & AI Review" to get corrections, vocabulary suggestions, and save errors to your Error Bank.
+              No data
             </div>
             <div v-else class="feedback-box">
               <div v-if="parsedFeedback?.overallFeedback" class="mb-4 p-3 rounded-lg bg-blue-50/70 text-sm">
@@ -181,7 +181,7 @@
                   </div>
                   <div class="text-xs text-gray-500 mt-1">{{ issue.explanation }}</div>
                   <div v-if="issue.practiceExamples?.length" class="mt-2 p-2 rounded bg-slate-50 text-xs text-slate-700">
-                    <div class="font-semibold text-slate-600 mb-1">💡 Practice Examples:</div>
+                    <div class="font-semibold text-slate-600 mb-1">Examples</div>
                     <ul class="list-disc pl-4 space-y-0.5">
                       <li v-for="(ex, eIdx) in issue.practiceExamples" :key="eIdx">{{ ex }}</li>
                     </ul>

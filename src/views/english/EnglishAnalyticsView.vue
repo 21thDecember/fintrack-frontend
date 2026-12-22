@@ -11,13 +11,12 @@
       <div class="toolbar-row">
         <div>
           <h3 class="font-bold text-base">Weekly Study Summary</h3>
-          <p class="text-xs text-gray-500">AI summary based on your study sessions, vocabulary, and goals</p>
         </div>
         <el-button type="primary" :loading="generating" @click="generateReview">+ Generate AI Weekly Review</el-button>
       </div>
 
       <div v-if="!currentReview" class="text-sm text-gray-400 py-8 text-center">
-        No weekly review yet. Click the button above to generate a weekly summary!
+        No review yet
       </div>
       <div v-else class="review-content">
         <div class="text-xs text-gray-500 mb-3">Week: {{ currentReview.weekStart }} → {{ currentReview.weekEnd }}</div>

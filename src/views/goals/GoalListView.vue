@@ -16,7 +16,7 @@
             :class="{ active: displayMode === 'grid' }"
             @click="setDisplayMode('grid')"
           >
-            ☷ Grid
+            Grid
           </button>
           <button
             type="button"
@@ -75,8 +75,7 @@
 
     <!-- Goals Grid -->
     <div class="goals-content-area">
-      <div v-if="goalStore.loading" class="loading-state">
-        <el-loading :loading="true" />
+      <div v-if="goalStore.loading" v-loading="true" class="loading-state">
       </div>
 
       <!-- Kanban View -->
@@ -101,7 +100,7 @@
             </button>
           </div>
 
-          <div class="kanban-cards">
+          <div class="kanban-cards stagger">
             <div
               v-for="goal in goalsByStatus(col.status)"
               :key="goal.id"
@@ -176,23 +175,17 @@
       </div>
 
       <div v-else-if="goalStore.goals.length === 0" class="empty-goals-box">
-        <div class="empty-icon">🎯</div>
-        <h3 class="empty-title">No goals yet</h3>
-        <p class="empty-desc">
-          Set meaningful goals across career, learning, finance, and health to start tracking your progress.
-        </p>
-        <div class="empty-action">
+        <p class="empty-title">No goals yet</p>
           <el-button type="primary" :icon="Plus" @click="openCreateModal()">
-            Create Your First Goal
+            New goal
           </el-button>
-        </div>
       </div>
 
-      <div v-else class="goal-cards-grid">
+      <div v-else class="goal-cards-grid stagger">
         <div
           v-for="goal in goalStore.goals"
           :key="goal.id"
-          class="goal-card"
+          class="goal-card hover-lift"
           :class="{ 'goal-completed': goal.status === 'COMPLETED' || goal.status === 'CANCELLED' }"
         >
           <div class="card-inner-top">
@@ -262,7 +255,7 @@
                     <button type="button" class="mini-step-btn" title="Increase by 5" @click.stop="quickAdjustNumeric(goal, 5)">+5</button>
                   </div>
                   <button type="button" class="adjust-open-pill" @click.stop="openProgressModal(goal)">
-                    ⚡ Adjust
+                    Adjust
                   </button>
                 </template>
 
@@ -274,19 +267,19 @@
                     <button type="button" class="mini-step-btn" :class="{ active: (goal.currentValue || 0) === 100 }" @click.stop="quickAdjustPercentage(goal, 100)">100%</button>
                   </div>
                   <button type="button" class="adjust-open-pill" @click.stop="openProgressModal(goal)">
-                    ⚡ Adjust %
+                    Adjust %
                   </button>
                 </template>
 
                 <template v-else-if="goal.goalType === 'MILESTONE'">
                   <button type="button" class="adjust-open-pill full" @click.stop="openProgressModal(goal)">
-                    🏁 Check Milestones ({{ goal.completedMilestones }}/{{ goal.totalMilestones }})
+                    Check Milestones ({{ goal.completedMilestones }}/{{ goal.totalMilestones }})
                   </button>
                 </template>
 
                 <template v-else>
                   <router-link :to="'/goals/' + goal.id" class="adjust-open-pill full">
-                    📋 Manage Linked Tasks
+                    Manage Linked Tasks
                   </router-link>
                 </template>
               </div>
@@ -331,7 +324,7 @@
     <!-- Quick Progress Adjustment Dialog -->
     <el-dialog
       v-model="isProgressModalOpen"
-      title="⚡ Update Goal Progress"
+      title="Update Goal Progress"
       width="480px"
       destroy-on-close
     >
@@ -421,7 +414,7 @@
               <button type="button" class="quick-chip" @click="adjustValue = 25">25%</button>
               <button type="button" class="quick-chip" @click="adjustValue = 50">50%</button>
               <button type="button" class="quick-chip" @click="adjustValue = 75">75%</button>
-              <button type="button" class="quick-chip max" @click="adjustValue = 100">100% 🎉</button>
+              <button type="button" class="quick-chip max" @click="adjustValue = 100">100%</button>
             </div>
           </div>
         </div>
@@ -478,11 +471,11 @@
     >
       <el-form ref="formRef" :model="formData" :rules="formRules" label-position="top">
         <el-form-item label="Goal Title" prop="title">
-          <el-input v-model="formData.title" placeholder="e.g., Score IELTS 7.0, Save $5,000, Run 100 km..." />
+          <el-input v-model="formData.title" placeholder="Goal title" />
         </el-form-item>
 
         <el-form-item label="Description" prop="description">
-          <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="Purpose, motivation, and completion criteria..." />
+          <el-input v-model="formData.description" type="textarea" :rows="2" />
         </el-form-item>
 
         <!-- Goal Type Selector -->
@@ -563,7 +556,7 @@
           <el-form-item label="Unit" prop="unit">
             <el-input
               v-model="formData.unit"
-              placeholder="km, books, USD, kg..."
+              placeholder="km, USD..."
             />
           </el-form-item>
         </div>
@@ -586,20 +579,20 @@
         <div class="form-row-2">
           <el-form-item label="Category" prop="category">
             <el-select v-model="formData.category" class="w-full">
-              <el-option label="💼 Career" value="CAREER" />
-              <el-option label="📚 Learning" value="LEARNING" />
-              <el-option label="💰 Finance" value="FINANCE" />
-              <el-option label="💪 Health" value="HEALTH" />
-              <el-option label="🌱 Personal" value="PERSONAL" />
-              <el-option label="✨ Other" value="OTHER" />
+              <el-option label="Career" value="CAREER" />
+              <el-option label="Learning" value="LEARNING" />
+              <el-option label="Finance" value="FINANCE" />
+              <el-option label="Health" value="HEALTH" />
+              <el-option label="Personal" value="PERSONAL" />
+              <el-option label="Other" value="OTHER" />
             </el-select>
           </el-form-item>
 
           <el-form-item label="Priority" prop="priority">
             <el-select v-model="formData.priority" class="w-full">
-              <el-option label="🔴 High" value="HIGH" />
-              <el-option label="🟡 Medium" value="MEDIUM" />
-              <el-option label="⚪ Low" value="LOW" />
+              <el-option label="High" value="HIGH" />
+              <el-option label="Medium" value="MEDIUM" />
+              <el-option label="Low" value="LOW" />
             </el-select>
           </el-form-item>
         </div>
@@ -788,12 +781,12 @@ function filterByCategory(cat: GoalCategory | 'ALL') {
 
 function getCategoryLabel(category: GoalCategory) {
   switch (category) {
-    case 'CAREER': return '💼 Career'
-    case 'LEARNING': return '📚 Learning'
-    case 'FINANCE': return '💰 Finance'
-    case 'HEALTH': return '💪 Health'
-    case 'PERSONAL': return '🌱 Personal'
-    case 'OTHER': return '✨ Other'
+    case 'CAREER': return 'Career'
+    case 'LEARNING': return 'Learning'
+    case 'FINANCE': return 'Finance'
+    case 'HEALTH': return 'Health'
+    case 'PERSONAL': return 'Personal'
+    case 'OTHER': return 'Other'
   }
 }
 
@@ -810,11 +803,11 @@ function getCategoryTagClass(category: GoalCategory) {
 
 function getTypeLabel(type?: GoalType) {
   switch (type) {
-    case 'NUMERIC': return '📊 Numeric'
-    case 'PERCENTAGE': return '🎚️ Percentage'
-    case 'TASK_BASED': return '📋 Task-Based'
+    case 'NUMERIC': return 'Numeric'
+    case 'PERCENTAGE': return 'Percentage'
+    case 'TASK_BASED': return 'Task-Based'
     case 'MILESTONE':
-    default: return '🏁 Milestone'
+    default: return 'Milestone'
   }
 }
 
@@ -1093,7 +1086,7 @@ onMounted(() => {
       border-radius: 12px;
       padding: 16px;
       box-shadow: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0var(--dur-fast) ease, box-shadow 0var(--dur-fast) ease;
 
       &:hover {
         border-color: rgba(16, 185, 129, 0.4);
@@ -1124,7 +1117,7 @@ onMounted(() => {
           align-items: center;
           justify-content: center;
           font-size: 1rem;
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0var(--dur-base) var(--ease-out);
 
           &.blue { background: rgba(59, 130, 246, 0.12); color: var(--color-primary); }
           &.amber { background: rgba(245, 158, 11, 0.12); color: var(--color-warning); }
@@ -1197,7 +1190,7 @@ onMounted(() => {
       background: var(--app-card-bg);
       border: 1px solid var(--app-card-border);
       color: var(--app-text);
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0var(--dur-base) var(--ease-out);
 
       &:hover {
         background: rgba(0, 0, 0, 0.03);
@@ -1236,27 +1229,14 @@ onMounted(() => {
       padding: 48px 24px;
       text-align: center;
 
-      .empty-icon {
-        font-size: 2.5rem;
-        margin-bottom: 12px;
-      }
 
       .empty-title {
         font-size: 1.0625rem;
         font-weight: 700;
         color: var(--app-text);
+        margin-bottom: 14px;
       }
 
-      .empty-desc {
-        font-size: 0.875rem;
-        color: var(--app-text-muted);
-        max-width: 420px;
-        margin: 6px auto 0;
-      }
-
-      .empty-action {
-        margin-top: 18px;
-      }
     }
 
     .goal-cards-grid {
@@ -1282,7 +1262,7 @@ onMounted(() => {
         flex-direction: column;
         justify-content: space-between;
         gap: 14px;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        transition: border-color 0var(--dur-fast) ease, box-shadow 0var(--dur-fast) ease;
 
         &:hover {
           border-color: rgba(99, 102, 241, 0.4);
@@ -1314,7 +1294,7 @@ onMounted(() => {
               &.tag-learning { background: rgba(147, 51, 234, 0.12); color: #7C3AED; }
               &.tag-finance { background: rgba(16, 185, 129, 0.12); color: var(--color-primary-hover); }
               &.tag-health { background: rgba(244, 63, 94, 0.12); color: #E11D48; }
-              &.tag-personal { background: rgba(245, 158, 11, 0.12); color: #D97706; }
+              &.tag-personal { background: rgba(245, 158, 11, 0.12); color: var(--color-warning); }
               &.tag-other { background: rgba(107, 114, 128, 0.12); color: #4B5563; }
             }
 
@@ -1326,7 +1306,7 @@ onMounted(() => {
 
               &.type-milestone { background: rgba(99, 102, 241, 0.12); color: var(--color-info); }
               &.type-numeric { background: rgba(16, 185, 129, 0.12); color: var(--color-primary-hover); }
-              &.type-percentage { background: rgba(245, 158, 11, 0.12); color: #D97706; }
+              &.type-percentage { background: rgba(245, 158, 11, 0.12); color: var(--color-warning); }
               &.type-task { background: rgba(14, 165, 233, 0.12); color: #0284C7; }
             }
 
@@ -1337,7 +1317,7 @@ onMounted(() => {
               border-radius: 6px;
 
               &.status-not-started { background: rgba(107, 114, 128, 0.1); color: var(--app-text-muted); }
-              &.status-in-progress { background: rgba(245, 158, 11, 0.15); color: #D97706; }
+              &.status-in-progress { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
               &.status-completed { background: rgba(16, 185, 129, 0.15); color: var(--color-primary-hover); font-weight: 700; }
               &.status-cancelled { background: rgba(239, 68, 68, 0.12); color: #DC2626; }
             }
@@ -1354,7 +1334,7 @@ onMounted(() => {
               -webkit-line-clamp: 2;
               -webkit-box-orient: vertical;
               overflow: hidden;
-              transition: color 0.2s;
+              transition: color 0var(--dur-base);
 
               &:hover {
                 color: var(--color-info);
@@ -1448,7 +1428,7 @@ onMounted(() => {
                   border: 1px solid var(--app-card-border);
                   color: var(--app-text);
                   cursor: pointer;
-                  transition: all 0.15s;
+                  transition: all 0var(--dur-fast);
 
                   &:hover {
                     background: var(--color-info);
@@ -1475,7 +1455,7 @@ onMounted(() => {
                 cursor: pointer;
                 text-decoration: none;
                 white-space: nowrap;
-                transition: all 0.15s;
+                transition: all 0var(--dur-fast);
 
                 &:hover {
                   background: var(--color-info);
@@ -1507,7 +1487,7 @@ onMounted(() => {
             display: flex;
             align-items: center;
             gap: 4px;
-            transition: gap 0.2s;
+            transition: gap 0var(--dur-base);
 
             &:hover {
               gap: 6px;
@@ -1545,7 +1525,7 @@ onMounted(() => {
       border: 1.5px solid var(--app-card-border);
       background: var(--app-card-bg);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0var(--dur-base);
 
       &:hover {
         border-color: rgba(99, 102, 241, 0.5);
@@ -1739,7 +1719,7 @@ onMounted(() => {
         font-size: 0.75rem;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.15s;
+        transition: all 0var(--dur-fast);
 
         &:hover {
           border-color: var(--color-info);
@@ -1783,7 +1763,7 @@ onMounted(() => {
         background: var(--app-card-bg);
         border: 1px solid var(--app-card-border);
         cursor: pointer;
-        transition: all 0.15s;
+        transition: all 0var(--dur-fast);
 
         &:hover {
           border-color: var(--color-info);
@@ -1895,7 +1875,7 @@ onMounted(() => {
   font-weight: 500;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0var(--dur-fast) ease;
   &.active {
     background: var(--color-primary-soft);
     color: var(--color-primary);
@@ -1916,7 +1896,7 @@ onMounted(() => {
 }
 
 .kanban-col {
-  background: #F6F6F3;
+  background: var(--color-surface-secondary);
   border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 12px;
@@ -1924,18 +1904,18 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0var(--dur-fast) ease, border-color 0var(--dur-fast) ease;
 
   &.col-in_progress {
-    background: #F8F6F2;
-    border-color: #EAE3D5;
-    .col-count { background: #F1E6D2; color: #9E6B24; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-primary-soft); color: var(--color-text-secondary); }
   }
 
   &.col-completed {
-    background: #F2F6F2;
-    border-color: #DDE8DD;
-    .col-count { background: #E2EEE3; color: #3D6B44; }
+    background: var(--color-surface-secondary);
+    border-color: var(--color-border);
+    .col-count { background: var(--color-primary-soft); color: var(--color-text-secondary); }
   }
 
   &.is-drag-over {
@@ -1990,7 +1970,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0var(--dur-fast) ease;
   &:hover {
     background: var(--color-surface);
     border-color: var(--color-border);
@@ -2006,7 +1986,7 @@ onMounted(() => {
 }
 
 .kanban-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-border);
   border-radius: 12px;
@@ -2015,7 +1995,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0var(--dur-fast) ease, box-shadow 0var(--dur-fast) ease;
 
   &:hover {
     transform: translateY(-1px);
@@ -2122,7 +2102,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0var(--dur-fast) ease;
   &:hover {
     background: var(--color-surface-secondary);
     color: var(--color-primary);

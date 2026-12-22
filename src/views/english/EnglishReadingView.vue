@@ -7,7 +7,7 @@
       <EnglishSubNav />
     </div>
 
-    <div class="reading-grid">
+    <div class="reading-grid stagger">
       <!-- Left: Input & History -->
       <el-card shadow="never">
         <template #header>
@@ -41,7 +41,7 @@
           <span class="font-bold">{{ selectedRecord ? selectedRecord.title : 'Analysis & Quiz' }}</span>
         </template>
         <div v-if="!selectedRecord" class="text-sm text-gray-400 py-10 text-center">
-          Select a reading below or paste a new passage for AI summary and comprehension quiz.
+          No data
         </div>
         <div v-else class="analysis-box">
           <div v-if="selectedRecord.summary" class="summary-box">

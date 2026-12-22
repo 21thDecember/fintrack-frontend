@@ -235,12 +235,12 @@ onUnmounted(() => {
   border-radius: 9999px;
   border: 1px solid var(--color-border, #EAEAE5);
   background: var(--color-text-primary, #252823);
-  color: #ffffff;
+  color: var(--el-color-white);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
   white-space: nowrap;
 }
 .popup-btn:hover {

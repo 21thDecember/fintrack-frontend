@@ -3,6 +3,11 @@
     <div class="report-header">
       <div class="report-title-group">
         <h1 class="report-page-title">Finance Reports</h1>
+        <router-link v-if="overviewData?.summary?.unclassifiedCount" to="/transactions?status=UNCLASSIFIED">
+          <el-badge :value="overviewData.summary.unclassifiedCount" type="warning">
+            <el-button size="small" text type="warning">Classify</el-button>
+          </el-badge>
+        </router-link>
       </div>
 
       <!-- Time Range Filter -->
@@ -19,26 +24,8 @@
     </div>
 
     <div v-loading="loading" class="report-content overview-section">
-      <!-- Alert for Unclassified Transactions -->
-      <el-alert
-        v-if="overviewData?.summary?.unclassifiedCount && overviewData.summary.unclassifiedCount > 0"
-        class="unclassified-alert"
-        type="warning"
-        show-icon
-        :closable="false"
-      >
-        <template #title>
-          <div class="alert-content">
-            <span>You have <strong>{{ overviewData.summary.unclassifiedCount }}</strong> new unclassified bank transactions.</span>
-            <router-link to="/transactions?status=UNCLASSIFIED">
-              <el-button type="warning" size="small" plain round>Classify now →</el-button>
-            </router-link>
-          </div>
-        </template>
-      </el-alert>
-
       <!-- Row 1: Assets & Debts + Cash Flow & Surplus -->
-      <div class="finance-overview-grid">
+      <div class="finance-overview-grid stagger">
         <!-- Card 1: Assets & Net Worth -->
         <div class="finance-card assets-card">
           <div class="finance-card-head">
@@ -48,7 +35,6 @@
               </div>
               <div class="head-info">
                 <h3 class="finance-title">Assets & Debts</h3>
-                <span class="finance-sub">Current overall balance</span>
               </div>
             </div>
             <router-link to="/accounts" class="quick-link">
@@ -59,9 +45,8 @@
           <div class="hero-spotlight">
             <span class="hero-label">Net Worth</span>
             <div class="hero-value-wrap">
-              <span class="hero-value purple">{{ formatCurrency(overviewData?.summary?.netWorth || 0) }}</span>
+              <span class="hero-value">{{ formatCurrency(overviewData?.summary?.netWorth || 0) }}</span>
             </div>
-            <span class="hero-formula">Available Balance + Receivable - Payable</span>
           </div>
 
           <div class="sub-metrics-row assets-breakdown">
@@ -71,7 +56,6 @@
                 <span class="pill-label">Available Balance</span>
               </div>
               <span class="pill-value green">{{ formatCurrency(overviewData?.summary?.totalBalance || 0) }}</span>
-              <span class="pill-caption">Across all accounts</span>
             </div>
 
             <div class="metric-pill">
@@ -80,7 +64,6 @@
                 <span class="pill-label">Total Receivable</span>
               </div>
               <span class="pill-value blue">+{{ formatCurrency(overviewData?.summary?.totalReceivable || 0) }}</span>
-              <span class="pill-caption">Owed to you</span>
             </div>
 
             <div class="metric-pill">
@@ -89,7 +72,6 @@
                 <span class="pill-label">Total Payable</span>
               </div>
               <span class="pill-value red">{{ formatCurrency(overviewData?.summary?.totalPayable || 0) }}</span>
-              <span class="pill-caption">Unpaid debts</span>
             </div>
           </div>
         </div>
@@ -106,7 +88,6 @@
                   <h3 class="finance-title">Cash Flow & Surplus</h3>
                   <span class="time-range-badge">{{ timeRangeLabel }}</span>
                 </div>
-                <span class="finance-sub">Income and expenses for selected period</span>
               </div>
             </div>
             <router-link to="/transactions" class="quick-link">
@@ -124,7 +105,6 @@
                 {{ (overviewData?.summary?.balanceDiff || 0) > 0 ? '+' : '' }}{{ formatCurrency(overviewData?.summary?.balanceDiff || 0) }}
               </span>
             </div>
-            <span class="hero-formula">Income minus expenses in period</span>
           </div>
 
           <div class="sub-metrics-row cashflow-breakdown">
@@ -134,7 +114,6 @@
                 <span class="pill-label">Total Income</span>
               </div>
               <span class="pill-value green">+{{ formatCurrency(overviewData?.summary?.totalIncome || 0) }}</span>
-              <span class="pill-caption">Cash inflow</span>
             </div>
 
             <div class="metric-pill">
@@ -143,7 +122,6 @@
                 <span class="pill-label">Total Expenses</span>
               </div>
               <span class="pill-value red">-{{ formatCurrency(overviewData?.summary?.totalExpense || 0) }}</span>
-              <span class="pill-caption">Cash outflow</span>
             </div>
           </div>
 
@@ -163,7 +141,7 @@
       </div>
 
       <!-- Row 2: Charts (Income vs Expense & Category Pie) -->
-      <div class="charts-grid">
+      <div class="charts-grid stagger">
         <el-card class="chart-card">
           <template #header>
             <div class="card-header-row">
@@ -194,7 +172,7 @@
       </div>
 
       <!-- Row 3: Monthly Insights (Reasonableness Breakdown, Savings Rate Gauge, 6-Month Net Worth Trend) -->
-      <div v-if="monthlyData" class="insights-grid">
+      <div v-if="monthlyData" class="insights-grid stagger">
         <!-- Reasonableness Breakdown -->
         <el-card class="section-card" shadow="never">
           <template #header>
@@ -205,7 +183,7 @@
           </template>
 
           <div v-if="!monthlyData.reasonablenessBreakdown || monthlyData.reasonablenessBreakdown.length === 0" class="empty-state">
-            <el-empty description="No expense data this month" :image-size="80" />
+            <el-empty description="No data" :image-size="80" />
           </div>
           <div v-else class="top-categories-list">
             <div
@@ -397,7 +375,7 @@
 
           <div v-if="activeDebtTab === 'UPCOMING'">
             <div v-if="!overviewData?.upcomingDebts || overviewData.upcomingDebts.length === 0" class="empty-debts">
-              <el-empty description="No upcoming debts due" :image-size="70" />
+              <el-empty description="No data" :image-size="70" />
             </div>
 
             <div v-else class="debts-list">
@@ -427,7 +405,7 @@
 
           <div v-else-if="activeDebtTab === 'BY_PERSON'" class="by-person-list">
             <div v-if="!debtStore.personSummaries || debtStore.personSummaries.length === 0" class="empty-debts">
-              <el-empty description="No debt data by person" :image-size="70" />
+              <el-empty description="No data" :image-size="70" />
             </div>
             <div v-else class="debts-list">
               <div
@@ -496,7 +474,7 @@
                 <strong>{{ formatCurrency(weeklyData.debtActivity.newPayables) }}</strong>
               </div>
             </template>
-            <el-empty v-else description="No weekly debt activity" :image-size="70" />
+            <el-empty v-else description="No data" :image-size="70" />
           </div>
         </el-card>
       </div>
@@ -632,6 +610,11 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
+.report-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 .report-view {
   display: flex;
   flex-direction: column;
@@ -777,7 +760,7 @@ onMounted(() => {
       padding: 10px 12px;
       border-radius: 8px;
       background: var(--app-bg);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease;
+      transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 
       &:hover {
         transform: translateX(3px);
@@ -813,7 +796,7 @@ onMounted(() => {
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform var(--dur-base) var(--ease-out);
 
       &:hover {
         transform: translateX(3px);
@@ -889,9 +872,9 @@ onMounted(() => {
 
       .t-bar {
         width: 100%;
-        background: linear-gradient(180deg, #34D399 0%, var(--color-success) 100%);
+        background: var(--color-success);
         border-radius: 6px 6px 0 0;
-        transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+        transition: height var(--dur-slow) var(--ease-out), filter var(--dur-fast) var(--ease-out);
       }
 
       .t-val {
@@ -924,20 +907,6 @@ onMounted(() => {
     }
   }
 
-  .unclassified-alert {
-    border-radius: 8px;
-    border: 1px solid rgba(245, 158, 11, 0.25);
-
-    .alert-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-  }
-
   .finance-overview-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -957,7 +926,7 @@ onMounted(() => {
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 
       &:hover {
         border-color: rgba(16, 185, 129, 0.35);
@@ -1065,6 +1034,7 @@ onMounted(() => {
             font-size: 1.875rem;
             font-weight: 700;
             letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
             color: var(--app-text);
 
             &.purple { color: var(--color-info); }
@@ -1259,7 +1229,7 @@ onMounted(() => {
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.015);
       border: 1px solid var(--app-card-border);
-      transition: border-color 0.15s ease;
+      transition: border-color var(--dur-fast) var(--ease-out);
 
       &:hover {
         border-color: rgba(16, 185, 129, 0.35);

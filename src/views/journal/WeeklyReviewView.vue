@@ -19,7 +19,6 @@
             {{ currentReview?.status === 'COMPLETED' ? 'Completed' : 'Draft' }}
           </el-tag>
         </div>
-        <p class="page-desc">Pause to reflect on what went well, capture lessons learned, and plan for next week.</p>
       </div>
 
       <div class="top-controls">
@@ -57,7 +56,7 @@
         <div class="stat-header">
           <span class="stat-title">Mood & Energy</span>
           <div class="stat-icon-wrapper mood-icon">
-            <span class="emoji-icon">😊</span>
+            <Smile class="emoji-icon" :size="20" />
           </div>
         </div>
         <div class="stat-value-group">
@@ -100,7 +99,7 @@
         <div class="stat-header">
           <span class="stat-title">Weekly Finances</span>
           <div class="stat-icon-wrapper finance-icon">
-            <span class="emoji-icon">💰</span>
+            <Wallet class="emoji-icon" :size="20" />
           </div>
         </div>
         <div class="stat-value-group">
@@ -157,7 +156,6 @@
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
-              <span class="sec-icon">🌟</span>
               <span class="sec-title">Weekly Summary</span>
             </div>
             <span class="sec-hint">Big picture of the past 7 days</span>
@@ -179,7 +177,6 @@
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
-              <span class="sec-icon">🏆</span>
               <span class="sec-title">Wins & Achievements</span>
             </div>
             <span class="sec-hint">Positive outcomes achieved</span>
@@ -204,7 +201,6 @@
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
-              <span class="sec-icon">💡</span>
               <span class="sec-title">Lessons Learned</span>
             </div>
             <span class="sec-hint">Reflect honestly on gaps to grow</span>
@@ -226,7 +222,6 @@
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
-              <span class="sec-icon">💰</span>
               <span class="sec-title">Financial Review</span>
             </div>
             <span class="sec-hint">Cash flow control & financial lessons</span>
@@ -251,7 +246,6 @@
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
-              <span class="sec-icon">🚀</span>
               <span class="sec-title">Self-Improvement</span>
             </div>
             <span class="sec-hint">Keep · Stop · Start</span>
@@ -273,7 +267,6 @@
         <div class="section-card">
           <div class="section-card-head">
             <div class="sec-title-group">
-              <span class="sec-icon">🎯</span>
               <span class="sec-title">Next Week (Top 3 Priorities)</span>
             </div>
             <span class="sec-hint">Core focus</span>
@@ -311,7 +304,6 @@
       <div class="section-card">
         <div class="section-card-head">
           <div class="sec-title-group">
-            <span class="sec-icon">🧘</span>
             <span class="sec-title">Reflection & Alignment</span>
           </div>
           <span class="sec-hint">Core values, character, and reminders for next week</span>
@@ -374,7 +366,7 @@
     >
       <div v-loading="loadingHistory" class="history-list">
         <div v-if="historyList.length === 0" class="empty-history">
-          <el-empty description="No review history yet" />
+          <el-empty description="No reviews" />
         </div>
         <div
           v-for="item in historyList"
@@ -411,6 +403,7 @@ import {
   CopyDocument,
   RefreshRight
 } from '@element-plus/icons-vue'
+import { Smile, Wallet } from 'lucide-vue-next'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { reviewApi } from '@/api/reviewApi'
 import type { WeeklyReview, WeeklyReviewFormData, WeeklySummary } from '@/types/review'
@@ -891,17 +884,12 @@ onMounted(() => {
       .page-title {
         font-size: 22px;
         font-weight: 700;
-        color: var(--app-text, #1e293b);
+        color: var(--app-text);
         margin: 0;
       }
       .status-tag {
         font-size: 11px;
       }
-    }
-    .page-desc {
-      font-size: 13px;
-      color: var(--app-text-muted, #64748b);
-      margin: 0;
     }
   }
 
@@ -913,7 +901,7 @@ onMounted(() => {
     .week-label {
       font-size: 14px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       min-width: 130px;
       text-align: center;
     }
@@ -928,15 +916,15 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0var(--dur-base) var(--ease-out), box-shadow 0var(--dur-base) var(--ease-out);
 
   &:hover {
     transform: translateY(-2px);
@@ -954,7 +942,7 @@ onMounted(() => {
     .stat-title {
       font-size: 12px;
       font-weight: 600;
-      color: var(--app-text-muted, #64748b);
+      color: var(--app-text-muted);
     }
     .stat-icon-wrapper {
       width: 34px;
@@ -964,7 +952,7 @@ onMounted(() => {
       align-items: center;
       justify-content: center;
       font-size: 16px;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0var(--dur-base) var(--ease-out);
 
       &.journal-icon { background: rgba(59, 130, 246, 0.1); color: var(--color-primary); }
       &.mood-icon { background: rgba(245, 158, 11, 0.1); }
@@ -982,7 +970,7 @@ onMounted(() => {
     .stat-value {
       font-size: 17px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       small { font-size: 13px; font-weight: normal; }
 
       &.expense-text {
@@ -991,7 +979,7 @@ onMounted(() => {
     }
     .stat-subtext {
       font-size: 12px;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted);
 
       &.income-text {
         color: var(--color-success);
@@ -1012,8 +1000,8 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 14px 20px;
   flex-wrap: wrap;
@@ -1037,7 +1025,7 @@ onMounted(() => {
     .form-heading {
       font-size: 16px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
       margin: 0;
     }
 
@@ -1090,18 +1078,18 @@ onMounted(() => {
 
 /* Individual Section Cards */
 .section-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0var(--dur-base) ease, box-shadow 0var(--dur-base) ease;
 
   &:hover {
-    border-color: #cbd5e1;
+    border-color: var(--el-border-color);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
   }
 
@@ -1109,7 +1097,7 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--app-card-border, #e2e8f0);
+    border-bottom: 1px solid var(--app-card-border, var(--color-border));
     padding-bottom: 10px;
     flex-wrap: wrap;
     gap: 8px;
@@ -1119,20 +1107,17 @@ onMounted(() => {
       align-items: center;
       gap: 8px;
 
-      .sec-icon {
-        font-size: 18px;
-      }
 
       .sec-title {
         font-size: 15px;
         font-weight: 700;
-        color: var(--app-text, #1e293b);
+        color: var(--app-text);
       }
     }
 
     .sec-hint {
       font-size: 12px;
-      color: var(--app-text-muted, #64748b);
+      color: var(--app-text-muted);
       font-style: italic;
     }
   }
@@ -1153,7 +1138,7 @@ onMounted(() => {
   .field-label {
     font-size: 13px;
     font-weight: 600;
-    color: var(--app-text, #334155);
+    color: var(--app-text);
 
     &.text-keep { color: var(--color-success); }
     &.text-stop { color: var(--color-danger); }
@@ -1207,8 +1192,8 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 16px 20px;
   flex-wrap: wrap;
@@ -1229,11 +1214,11 @@ onMounted(() => {
 
 .history-item-card {
   padding: 12px 14px;
-  background: var(--app-bg, #f8fafc);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-bg);
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0var(--dur-fast) ease;
 
   &:hover {
     border-color: var(--color-primary);
@@ -1254,19 +1239,19 @@ onMounted(() => {
     .hist-dates {
       font-size: 13px;
       font-weight: 700;
-      color: var(--app-text, #1e293b);
+      color: var(--app-text);
     }
   }
 
   .hist-summary {
     font-size: 12px;
-    color: var(--app-text-muted, #475569);
+    color: var(--app-text-muted);
     margin: 0;
     line-height: 1.45;
 
     &.empty-sum {
       font-style: italic;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted);
     }
   }
 }

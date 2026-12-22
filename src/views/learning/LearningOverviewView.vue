@@ -3,7 +3,6 @@
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
       title="Learning Overview"
-      subtitle="Track your learning progress, library, skill development, and study hours."
     >
       <template #action>
         <el-button type="primary" round size="default" :icon="Plus" @click="openQuickSessionModal">
@@ -13,7 +12,7 @@
     </LearningSubNav>
 
     <!-- 4 High-Impact Hero Stats Cards -->
-    <div class="stats-grid" v-loading="loading">
+    <div class="stats-grid stagger" v-loading="loading">
       <!-- Card 1: Learning Time (Hero Week + Today/Month pill) -->
       <div class="stat-card time-card">
         <div class="stat-header">
@@ -171,7 +170,7 @@
         </h2>
       </div>
 
-      <div class="three-cols-grid">
+      <div class="three-cols-grid stagger">
         <!-- In Progress Courses -->
         <div class="card-box col-card">
           <div class="card-head">
@@ -521,7 +520,7 @@ onMounted(() => {
     border-radius: 12px;
     padding: 16px 18px;
     box-shadow: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 
     &:hover {
       border-color: rgba(59, 130, 246, 0.4);
@@ -548,12 +547,12 @@ onMounted(() => {
         align-items: center;
         justify-content: center;
         font-size: 18px;
-        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform var(--dur-base) var(--ease-out);
 
-        &.week-icon { background: #ede9fe; color: #7c3aed; }
-        &.course-icon { background: #dbeafe; color: #2563eb; }
-        &.book-icon { background: #dcfce7; color: #16a34a; }
-        &.skill-icon { background: #fef3c7; color: #d97706; }
+        &.week-icon { background: var(--color-primary-soft); color: var(--color-primary); }
+        &.course-icon { background: var(--el-color-primary-light-8); color: var(--color-primary); }
+        &.book-icon { background: color-mix(in srgb, var(--color-success) 14%, transparent); color: var(--color-success); }
+        &.skill-icon { background: color-mix(in srgb, var(--color-warning) 16%, transparent); color: var(--color-warning); }
       }
     }
 
@@ -574,7 +573,7 @@ onMounted(() => {
 
       .stat-subtext {
         font-size: 12px;
-        color: var(--app-text-muted, #94a3b8);
+        color: var(--app-text-muted, var(--color-text-muted));
         margin-top: 4px;
         display: block;
       }
@@ -583,7 +582,7 @@ onMounted(() => {
     .stat-sub-pills {
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed var(--app-card-border, #e2e8f0);
+      border-top: 1px dashed var(--app-card-border, var(--color-border));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -632,9 +631,9 @@ onMounted(() => {
         font-size: 18px;
         color: var(--color-primary);
 
-        &.course-color { color: #2563eb; }
-        &.book-color { color: #16a34a; }
-        &.skill-color { color: #dc2626; }
+        &.course-color { color: var(--color-primary); }
+        &.book-color { color: var(--color-success); }
+        &.skill-color { color: var(--color-danger); }
       }
 
       h3 {
@@ -667,7 +666,7 @@ onMounted(() => {
     .empty-chart {
       width: 100%;
       text-align: center;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted, var(--color-text-muted));
       font-size: 13px;
       margin-bottom: 60px;
     }
@@ -691,18 +690,18 @@ onMounted(() => {
         .bar-track {
           flex: 1;
           width: 32px;
-          background: var(--app-bg-secondary, #f1f5f9);
+          background: var(--app-bg-secondary, var(--color-surface-secondary));
           border-radius: 6px;
           display: flex;
           align-items: flex-end;
           overflow: hidden;
-          transition: background-color 0.2s ease;
+          transition: background-color var(--dur-fast) var(--ease-out);
 
           .bar-fill {
             width: 100%;
-            background: #cbd5e1;
+            background: var(--color-border);
             border-radius: 6px 6px 0 0;
-            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+            transition: height 0.6s var(--ease-out), filter var(--dur-fast) var(--ease-out);
             position: relative;
 
             &.has-activity {
@@ -719,14 +718,14 @@ onMounted(() => {
               font-weight: 600;
               color: var(--app-text, #1e293b);
               white-space: nowrap;
-              transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+              transition: transform var(--dur-fast) var(--ease-out);
             }
           }
         }
 
         &:hover {
           .bar-track {
-            background: rgba(0, 0, 0, 0.05);
+            background: var(--color-surface-secondary);
           }
           .bar-fill.has-activity {
             filter: brightness(1.12);
@@ -744,7 +743,7 @@ onMounted(() => {
           font-size: 11px;
           color: var(--app-text-muted, #64748b);
           margin-top: 8px;
-          transition: color 0.2s ease;
+          transition: color var(--dur-fast) var(--ease-out);
         }
       }
     }
@@ -795,17 +794,17 @@ onMounted(() => {
           padding: 20px 0;
           text-align: center;
           font-size: 13px;
-          color: var(--app-text-muted, #94a3b8);
+          color: var(--app-text-muted, var(--color-text-muted));
         }
 
         .learning-item-card {
           padding: 12px;
           border-radius: 10px;
-          background: var(--app-bg-secondary, #f8fafc);
-          border: 1px solid var(--app-card-border, #f1f5f9);
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                      border-color 0.2s ease;
+          background: var(--app-bg-secondary, var(--color-surface-secondary));
+          border: 1px solid var(--app-card-border, var(--color-surface-secondary));
+          transition: transform var(--dur-base) var(--ease-out),
+                      box-shadow var(--dur-base) var(--ease-out),
+                      border-color var(--dur-fast) var(--ease-out);
 
           &:hover {
             transform: translateY(-2px);
@@ -856,7 +855,7 @@ onMounted(() => {
               .level-name {
                 font-size: 12px;
                 font-weight: 600;
-                color: #e11d48;
+                color: var(--color-danger);
               }
 
               .stars-row {
@@ -864,7 +863,7 @@ onMounted(() => {
                 gap: 2px;
                 .star-dot {
                   font-size: 12px;
-                  color: #e2e8f0;
+                  color: var(--color-border);
                   &.filled {
                     color: var(--color-warning);
                   }
@@ -904,7 +903,7 @@ onMounted(() => {
     .empty-list {
       text-align: center;
       padding: 24px;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted, var(--color-text-muted));
       font-size: 13px;
     }
 
@@ -914,11 +913,11 @@ onMounted(() => {
       align-items: center;
       padding: 12px 14px;
       border-radius: 10px;
-      background: var(--app-bg-secondary, #f8fafc);
-      border: 1px solid var(--app-card-border, #f1f5f9);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.2s ease;
+      background: var(--app-bg-secondary, var(--color-surface-secondary));
+      border: 1px solid var(--app-card-border, var(--color-surface-secondary));
+      transition: transform var(--dur-base) var(--ease-out),
+                  box-shadow var(--dur-base) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
 
       &:hover {
         transform: translateY(-2px);
@@ -939,14 +938,14 @@ onMounted(() => {
           width: 50px;
           height: 50px;
           border-radius: 10px;
-          background: #e0f2fe;
+          background: var(--el-color-primary-light-8);
           color: var(--color-primary);
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform var(--dur-fast) var(--ease-out);
 
           .dur-num {
             font-size: 16px;
@@ -986,7 +985,7 @@ onMounted(() => {
       .session-right {
         .session-date {
           font-size: 12px;
-          color: var(--app-text-muted, #94a3b8);
+          color: var(--app-text-muted, var(--color-text-muted));
           font-weight: 500;
         }
       }

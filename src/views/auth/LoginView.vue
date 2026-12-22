@@ -4,7 +4,6 @@
       <div class="login-header">
         <div class="logo-box">💰</div>
         <h1 class="login-title">FinTrack VN</h1>
-        <p class="login-subtitle">Personal Finance & Life Management</p>
       </div>
 
       <el-card class="login-card" shadow="always">
@@ -117,7 +116,7 @@ async function handleLogin() {
   .login-card-container {
     width: 100%;
     max-width: 440px;
-    animation: loginFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: loginFadeUp var(--dur-slow) var(--ease-out);
   }
 
   @keyframes loginFadeUp {
@@ -147,11 +146,6 @@ async function handleLogin() {
       letter-spacing: -0.03em;
     }
 
-    .login-subtitle {
-      font-size: 0.875rem;
-      color: var(--app-text-muted);
-      margin-top: 4px;
-    }
   }
 
   .login-card {

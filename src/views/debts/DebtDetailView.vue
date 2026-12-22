@@ -18,7 +18,7 @@
           </div>
 
           <div class="badges-section">
-            <el-tag :type="debt.type === 'RECEIVABLE' ? 'success' : 'danger'" size="large" effect="dark">
+            <el-tag :type="debt.type === 'RECEIVABLE' ? 'success' : 'danger'" size="large" effect="light">
               {{ debt.type === 'RECEIVABLE' ? 'Receivable (Owed to me)' : 'Payable (I owe)' }}
             </el-tag>
             <el-tag :type="getStatusBadgeType(debt.status)" size="large" effect="light">
@@ -30,7 +30,7 @@
         <el-divider />
 
         <!-- Numbers Grid -->
-        <div class="numbers-grid">
+        <div class="numbers-grid stagger">
           <div class="number-item">
             <span class="label">Principal Amount</span>
             <strong class="value">{{ formatCurrency(debt.principalAmount) }}</strong>
@@ -55,13 +55,14 @@
         <!-- Progress Bar -->
         <div class="progress-section">
           <div class="progress-labels">
-            <span>Repayment Progress:</span>
+            <span>Progress</span>
             <strong>{{ calcProgress(debt) }}%</strong>
           </div>
           <el-progress
             :percentage="calcProgress(debt)"
             :status="debt.status === 'PAID' ? 'success' : undefined"
-            :stroke-width="12"
+            :stroke-width="8"
+            :show-text="false"
           />
         </div>
 
@@ -106,7 +107,7 @@
         </template>
 
         <div v-if="!debt.payments || debt.payments.length === 0" class="empty-history">
-          <el-empty description="No payments recorded yet" :image-size="80" />
+          <el-empty description="No payments" :image-size="80" />
         </div>
 
         <div v-else class="timeline-container">
@@ -295,6 +296,7 @@ onMounted(() => {
   }
 
   .history-card {
+    margin-top: 16px !important;
     border-radius: 16px;
 
     .card-header-row {

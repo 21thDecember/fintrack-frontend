@@ -1,7 +1,7 @@
 <template>
   <div class="category-pie-chart">
     <div v-if="!data || data.length === 0" class="empty-chart">
-      <el-empty description="No expense data yet" :image-size="80" />
+      <el-empty description="No data" :image-size="80" />
     </div>
 
     <div v-else class="chart-content">
@@ -152,7 +152,7 @@ const slices = computed(() => {
     fill: none;
     stroke-width: 14;
     cursor: pointer;
-    transition: stroke-width 0.2s, filter 0.2s;
+    transition: stroke-width var(--dur-base) var(--ease-out), filter var(--dur-base) var(--ease-out);
 
     &:hover {
       stroke-width: 17;
@@ -197,7 +197,7 @@ const slices = computed(() => {
       font-size: 0.8125rem;
       padding: 4px 8px;
       border-radius: 6px;
-      transition: background-color 0.2s;
+      transition: background-color var(--dur-base) var(--ease-out);
 
       &.is-hovered {
         background-color: var(--el-table-header-bg-color);

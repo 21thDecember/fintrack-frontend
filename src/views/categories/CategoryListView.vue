@@ -1,9 +1,7 @@
 <template>
   <div class="categories-view">
     <div class="categories-header">
-      <div class="title-info">
-        <p class="sub-heading">Categorize expenses and income sources for accurate financial tracking and reporting</p>
-      </div>
+      <div></div>
 
       <el-button type="primary" :icon="Plus" @click="openCreateDialog">
         Add Category
@@ -15,7 +13,7 @@
       <el-tabs v-model="activeTab" class="category-tabs">
         <!-- Tab 1: Expense -->
         <el-tab-pane label="Expense Categories" name="EXPENSE">
-          <div class="category-grid" v-loading="categoryStore.loading">
+          <div class="category-grid stagger" v-loading="categoryStore.loading">
             <div
               v-for="cat in categoryStore.expenseCategories"
               :key="cat.id"
@@ -45,7 +43,7 @@
 
         <!-- Tab 2: Income -->
         <el-tab-pane label="Income Categories" name="INCOME">
-          <div class="category-grid" v-loading="categoryStore.loading">
+          <div class="category-grid stagger" v-loading="categoryStore.loading">
             <div
               v-for="cat in categoryStore.incomeCategories"
               :key="cat.id"
@@ -221,10 +219,6 @@ onMounted(() => {
       color: var(--app-text);
     }
 
-    .sub-heading {
-      font-size: 0.875rem;
-      color: var(--app-text-muted);
-    }
   }
 
   .categories-card {
@@ -252,7 +246,7 @@ onMounted(() => {
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.015);
     border: 1px solid var(--app-card-border);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 
     &:hover {
       border-color: rgba(16, 185, 129, 0.4);
@@ -274,7 +268,7 @@ onMounted(() => {
         width: 14px;
         height: 14px;
         border-radius: 4px;
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform var(--dur-base) var(--ease-out);
       }
 
       .cat-info {
@@ -311,7 +305,7 @@ onMounted(() => {
       height: 26px;
       border-radius: 50%;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform var(--dur-fast) var(--ease-out);
 
       &:hover {
         transform: scale(1.15);

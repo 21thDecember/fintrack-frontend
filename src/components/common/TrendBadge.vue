@@ -62,7 +62,7 @@ const formattedValue = computed(() => {
   }
 
   &.trend-neutral {
-    color: #64748B;
+    color: var(--color-text-muted);
     background-color: rgba(100, 116, 139, 0.12);
   }
 }

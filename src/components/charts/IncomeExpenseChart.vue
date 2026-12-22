@@ -15,7 +15,7 @@
 
     <!-- Empty state when no transactions -->
     <div v-if="!hasData" class="empty-chart">
-      <el-empty description="No income or expense data for this period" :image-size="70" />
+      <el-empty description="No data" :image-size="70" />
     </div>
 
     <!-- Bars container when data exists -->
@@ -206,7 +206,7 @@ function shouldShowLabel(idx: number, total: number) {
     width: 42%;
     max-width: 14px;
     border-radius: 4px 4px 0 0;
-    transition: height 0.4s ease, filter 0.2s;
+    transition: height var(--dur-slow) var(--ease-out), filter var(--dur-base) var(--ease-out);
 
     &.is-zero {
       opacity: 0;
@@ -214,11 +214,11 @@ function shouldShowLabel(idx: number, total: number) {
     }
 
     &.income-bar {
-      background: linear-gradient(180deg, #34D399 0%, var(--color-success) 100%);
+      background: var(--color-success);
     }
 
     &.expense-bar {
-      background: linear-gradient(180deg, #F87171 0%, var(--color-danger) 100%);
+      background: var(--color-danger);
     }
   }
 

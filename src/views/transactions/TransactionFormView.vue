@@ -3,22 +3,13 @@
     <div class="form-container">
       <div class="form-header">
         <el-button link :icon="ArrowLeft" @click="router.back()">Back</el-button>
-        <h2 class="form-title">{{ isEdit ? 'Edit Transaction' : 'New Transaction' }}</h2>
+        <h2 class="form-title">
+          {{ isEdit ? 'Edit Transaction' : 'New Transaction' }}
+          <el-tag v-if="isBankTransaction" size="small" type="info" effect="plain">Synced from bank</el-tag>
+        </h2>
         <span class="spacer"></span>
       </div>
 
-      <!-- Bank Source Warning Tooltip -->
-      <el-alert
-        v-if="isBankTransaction"
-        type="info"
-        show-icon
-        :closable="false"
-        class="bank-notice-alert"
-      >
-        <template #title>
-          <span>Synced from bank statement. Amount, account, and date are locked. You can change the transaction type ({{ bankDirection === 'IN' ? 'Income, Debt Collection, Borrowed' : 'Expense, Debt Repayment, Loan Given' }}), link a debt, or update the description.</span>
-        </template>
-      </el-alert>
 
       <el-card class="form-card" shadow="never">
         <el-form
@@ -173,9 +164,9 @@
               prop="reasonableness"
             >
               <el-radio-group v-model="form.reasonableness" size="default" class="w-full flex">
-                <el-radio-button label="REASONABLE" class="flex-1">✅ Reasonable</el-radio-button>
-                <el-radio-button label="NORMAL" class="flex-1">➖ Normal</el-radio-button>
-                <el-radio-button label="UNREASONABLE" class="flex-1">⚠️ Unreasonable</el-radio-button>
+                <el-radio-button label="REASONABLE" class="flex-1">Reasonable</el-radio-button>
+                <el-radio-button label="NORMAL" class="flex-1">Normal</el-radio-button>
+                <el-radio-button label="UNREASONABLE" class="flex-1">Unreasonable</el-radio-button>
               </el-radio-group>
             </el-form-item>
 
@@ -256,7 +247,7 @@
                     :value="p.id"
                   >
                     <span>{{ p.name }}</span>
-                    <span v-if="p.phone" style="float: right; color: #8492a6; font-size: 12px">{{ p.phone }}</span>
+                    <span v-if="p.phone" style="float: right; color: var(--el-text-color-secondary); font-size: 12px">{{ p.phone }}</span>
                   </el-option>
                   <template #empty>
                     <div style="padding: 12px; text-align: center;">
@@ -271,10 +262,10 @@
               </div>
               <div class="mt-2 text-xs p-2.5 rounded-lg" :class="form.type === 'LOAN_GIVEN' ? 'bg-emerald-50/70 border border-emerald-100 text-emerald-900' : 'bg-rose-50/70 border border-rose-100 text-rose-900'">
                 <span v-if="form.type === 'LOAN_GIVEN'">
-                  💡 A <strong>Receivable (Owed to me)</strong> debt of <strong>{{ formatCurrency(form.amount) }}</strong> will be automatically created in Debts.
+                  A <strong>Receivable (Owed to me)</strong> debt of <strong>{{ formatCurrency(form.amount) }}</strong> will be automatically created in Debts.
                 </span>
                 <span v-else>
-                  💡 A <strong>Payable (I owe)</strong> debt of <strong>{{ formatCurrency(form.amount) }}</strong> will be automatically created in Debts.
+                  A <strong>Payable (I owe)</strong> debt of <strong>{{ formatCurrency(form.amount) }}</strong> will be automatically created in Debts.
                 </span>
               </div>
             </el-form-item>
@@ -762,16 +753,15 @@ onMounted(async () => {
     margin-bottom: 16px;
 
     .form-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 1.375rem;
       font-weight: 700;
       color: var(--app-text);
     }
   }
 
-  .bank-notice-alert {
-    margin-bottom: 16px;
-    border-radius: 10px;
-  }
 
   .form-card {
     border-radius: 12px;
@@ -785,10 +775,12 @@ onMounted(async () => {
     flex-direction: column;
     gap: 12px;
     width: 100%;
+    align-items: stretch;
 
     .type-section-group {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 6px;
 
       .type-group-label {
@@ -814,7 +806,10 @@ onMounted(async () => {
     border-radius: 10px;
     border: 1px solid var(--app-card-border);
 
+    :deep(.el-form-item) { margin-bottom: 0; }
+
     .amount-wrapper {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -822,8 +817,9 @@ onMounted(async () => {
 
     .amount-preview {
       font-size: 1.5rem;
-      font-weight: 800;
-      transition: color 0.2s ease;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: color var(--dur-fast) var(--ease-out);
 
       &.text-expense {
         color: var(--color-danger);

@@ -97,12 +97,12 @@
             {{ tab.label }}
           </button>
         </div>
-        <span class="text-xs text-slate-400">
+        <span class="viewing-date">
           Viewing date: {{ formatDisplayDate(habitStore.selectedDate) }}
         </span>
       </div>
 
-      <div v-loading="habitStore.loading || habitStore.dateLoading" class="habit-rows">
+      <div v-loading="habitStore.loading || habitStore.dateLoading" class="habit-rows stagger">
         <div v-if="filteredHabits.length === 0" class="empty-state">
           No habits found in this view.
         </div>
@@ -146,7 +146,7 @@
               <span class="text-xs font-semibold text-slate-700">
                 {{ getSelectedDateCount(habit) }}/{{ habit.targetCount }}
               </span>
-              <span class="text-xs text-slate-400">{{ Math.round(habit.completionRate || 0) }}%</span>
+              <span class="viewing-date">{{ Math.round(habit.completionRate || 0) }}%</span>
             </div>
             <div class="progress-track">
               <div
@@ -576,7 +576,6 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  .page-title { font-size: 1.5rem; font-weight: 700; color: var(--color-text-primary); margin: 0; }
 }
 
 .summary-grid {
@@ -585,7 +584,7 @@ onMounted(async () => {
   gap: 12px;
 }
 .metric-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 14px 16px;
@@ -607,11 +606,11 @@ onMounted(async () => {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-text-primary);
-  .metric-sub { font-size: 0.85rem; font-weight: 500; color: #94A3B8; }
+  .metric-sub { font-size: 0.85rem; font-weight: 500; color: var(--color-text-secondary); }
 }
 
 .week-calendar-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 14px;
   padding: 14px 16px;
@@ -623,7 +622,7 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  .week-title { font-size: 0.88rem; font-weight: 600; color: #334155; }
+  .week-title { font-size: 0.88rem; font-weight: 600; color: var(--color-text-primary); }
 }
 .week-days {
   display: grid;
@@ -631,8 +630,8 @@ onMounted(async () => {
   gap: 8px;
 }
 .day-pill {
-  border: 1px solid #F1F5F9;
-  background: #F8FAFC;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-secondary);
   border-radius: 12px;
   padding: 10px 6px;
   display: flex;
@@ -640,9 +639,9 @@ onMounted(async () => {
   align-items: center;
   gap: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
-  &:hover { border-color: #CBD5E1; }
-  &.today { border-color: #93C5FD; }
+  transition: all 0var(--dur-fast) ease;
+  &:hover { border-color: var(--el-border-color); }
+  &.today { border-color: var(--color-primary); }
   &.selected {
     background: var(--color-primary-soft);
     border-color: var(--color-primary);
@@ -651,13 +650,13 @@ onMounted(async () => {
   .day-name { font-size: 0.72rem; color: var(--color-text-secondary); font-weight: 600; }
   .day-num { font-size: 1rem; font-weight: 700; color: var(--color-text-primary); }
   .day-status {
-    font-size: 0.7rem; color: #94A3B8;
+    font-size: 0.7rem; color: var(--color-text-secondary);
     &.done { color: var(--color-success); font-weight: 600; }
   }
 }
 
 .habit-list-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 14px;
   overflow: hidden;
@@ -667,7 +666,7 @@ onMounted(async () => {
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid var(--color-border);
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -677,34 +676,35 @@ onMounted(async () => {
   .filter-tab {
     border: none; background: transparent; padding: 5px 12px; border-radius: 8px;
     font-size: 0.84rem; font-weight: 600; color: var(--color-text-secondary); cursor: pointer;
-    &:hover { background: #F1F5F9; }
+    &:hover { background: var(--color-surface-secondary); }
     &.active { background: var(--color-primary-soft); color: var(--color-primary); }
   }
 }
-.empty-state { padding: 40px 16px; text-align: center; color: #94A3B8; font-size: 0.9rem; }
+.viewing-date { font-size: 0.8rem; color: var(--color-text-secondary); }
+.empty-state { padding: 40px 16px; text-align: center; color: var(--color-text-secondary); font-size: 0.9rem; }
 .habit-row {
   display: flex;
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
   cursor: pointer;
-  transition: background 0.15s ease;
-  & + .habit-row { border-top: 1px solid #F1F5F9; }
-  &:hover { background: #F8FAFC; }
+  transition: background 0var(--dur-fast) ease;
+  & + .habit-row { border-top: 1px solid var(--color-border); }
+  &:hover { background: var(--color-surface-secondary); }
 }
 .checkin-btn {
   width: 24px;
   height: 24px;
   border-radius: 8px;
-  border: 2px solid #CBD5E1;
-  background: #ffffff;
+  border: 2px solid var(--el-border-color);
+  background: var(--color-surface);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0var(--dur-fast) ease;
   &:hover { border-color: var(--color-success); }
   &.checked { background: var(--color-success); border-color: var(--color-success); }
 }
@@ -724,7 +724,7 @@ onMounted(async () => {
   justify-content: center;
   font-size: 0.95rem;
   flex-shrink: 0;
-  &.cat-daily { background: #FEF3C7; }
+  &.cat-daily { background: color-mix(in srgb, var(--color-warning) 18%, transparent); }
   &.cat-weekly { background: var(--color-primary-soft); }
 }
 .habit-name {
@@ -746,7 +746,7 @@ onMounted(async () => {
 .progress-numbers { display: flex; justify-content: space-between; }
 .progress-track {
   height: 6px;
-  background: #F1F5F9;
+  background: var(--color-surface-secondary);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -754,7 +754,7 @@ onMounted(async () => {
   height: 100%;
   background: var(--color-primary);
   border-radius: 9999px;
-  transition: width 0.3s ease;
+  transition: width 0var(--dur-base) ease;
 }
 .more-btn {
   width: 28px; height: 28px; border: none; background: transparent; border-radius: 6px;
@@ -766,29 +766,29 @@ onMounted(async () => {
 .analytics-body { display: flex; flex-direction: column; gap: 20px; }
 .analytics-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .kpi-box {
-  background: #F8FAFC; border-radius: 12px; padding: 12px;
+  background: var(--color-surface-secondary); border-radius: 12px; padding: 12px;
   display: flex; flex-direction: column; gap: 4px;
   .kpi-label { font-size: 0.75rem; color: var(--color-text-secondary); }
   .kpi-val { font-size: 1.15rem; font-weight: 700; }
 }
-.section-title { font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 8px; }
+.section-title { font-size: 0.82rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 8px; }
 .weekly-bars {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 110px; align-items: end;
-  padding: 12px; background: #F8FAFC; border-radius: 12px;
+  padding: 12px; background: var(--color-surface-secondary); border-radius: 12px;
 }
 .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
 .bar-track { width: 18px; height: 72px; background: var(--color-border); border-radius: 6px; overflow: hidden; display: flex; align-items: flex-end; }
-.bar-fill { width: 100%; background: var(--color-primary); border-radius: 6px; transition: height 0.3s ease; }
+.bar-fill { width: 100%; background: var(--color-primary); border-radius: 6px; transition: height 0var(--dur-base) ease; }
 .bar-label { font-size: 0.68rem; color: var(--color-text-secondary); }
 .heatmap-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 6px; }
 .heatmap-cell {
-  aspect-ratio: 1; border-radius: 4px; background: #F1F5F9;
+  aspect-ratio: 1; border-radius: 4px; background: var(--color-surface-secondary);
   &.active { background: var(--color-success); }
 }
 .history-list { display: flex; flex-direction: column; gap: 6px; }
 .history-item {
   display: flex; justify-content: space-between; padding: 6px 10px;
-  background: #F8FAFC; border-radius: 8px;
+  background: var(--color-surface-secondary); border-radius: 8px;
 }
 .modal-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .icon-picker-grid {
@@ -801,11 +801,11 @@ onMounted(async () => {
   height: 36px;
   border-radius: 8px;
   border: 1px solid var(--color-border);
-  background: #F8FAFC;
+  background: var(--color-surface-secondary);
   font-size: 1.1rem;
   cursor: pointer;
-  transition: all 0.15s ease;
-  &:hover { border-color: #93C5FD; background: var(--color-primary-soft); }
+  transition: all 0var(--dur-fast) ease;
+  &:hover { border-color: var(--color-primary); background: var(--color-primary-soft); }
   &.active { border-color: var(--color-primary); background: #DBEAFE; box-shadow: 0 0 0 2px rgba(52, 120, 246, 0.2); }
 }
 

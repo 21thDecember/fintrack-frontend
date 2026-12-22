@@ -3,9 +3,9 @@
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
       title="Study History"
-      subtitle="Log and review all your study sessions by date, course, book, and skill."
     >
       <template #action>
+        <el-button round size="default" :icon="Timer" @click="showPomodoro = true">{{ pomodoro.isIdle ? 'Focus' : pomodoro.display }}</el-button>
         <el-button type="success" round size="default" :icon="Plus" @click="openCreateModal">
           Log Session
         </el-button>
@@ -86,7 +86,7 @@
     <!-- Sessions List -->
     <div v-loading="loading" class="sessions-container">
       <div v-if="!sessions.length" class="empty-state">
-        <el-empty description="No study sessions match your filters">
+        <el-empty description="No results">
           <el-button type="success" round @click="openCreateModal">Log Your First Session</el-button>
         </el-empty>
       </div>
@@ -235,7 +235,7 @@
     <!-- Quick Session Notes Dialog -->
     <el-dialog
       v-model="showNotesDialog"
-      :title="`📝 Session Notes: ${selectedSessionForNotes?.title || ''}`"
+      :title="`Session Notes: ${selectedSessionForNotes?.title || ''}`"
       width="680px"
       destroy-on-close
       class="session-notes-dialog"
@@ -269,13 +269,17 @@
         </span>
       </template>
     </el-dialog>
+
+    <PomodoroTimer v-model="showPomodoro" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
+import { usePomodoroStore } from '@/stores/pomodoro'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import LearningSubNav from '@/components/learning/LearningSubNav.vue'
+import PomodoroTimer from '@/components/learning/PomodoroTimer.vue'
 import {
   VideoPlay,
   Reading,
@@ -285,7 +289,8 @@ import {
   Calendar,
   Edit,
   Delete,
-  Notebook
+  Notebook,
+  Timer
 } from '@element-plus/icons-vue'
 import { learningApi } from '@/api/learningApi'
 import type {
@@ -493,6 +498,16 @@ const saveSessionNotes = async () => {
   }
 }
 
+const showPomodoro = ref(false)
+const pomodoro = usePomodoroStore()
+// A finished focus block (here or while on another page) opens the log form prefilled.
+watch(() => pomodoro.pendingLogMinutes, (minutes) => {
+  if (!minutes) return
+  pomodoro.takePendingLog()
+  openCreateModal()
+  sessionForm.value.durationMinutes = minutes
+}, { immediate: true })
+
 onMounted(() => {
   loadSessions()
   loadOptions()
@@ -507,8 +522,8 @@ onMounted(() => {
 }
 
 .filter-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg, var(--el-color-white));
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 14px 18px;
   margin-bottom: 24px;
@@ -533,17 +548,17 @@ onMounted(() => {
     gap: 12px;
 
     .session-card {
-      background: var(--app-card-bg, #ffffff);
-      border: 1px solid var(--app-card-border, #e2e8f0);
+      background: var(--app-card-bg, var(--el-color-white));
+      border: 1px solid var(--app-card-border, var(--color-border));
       border-radius: 14px;
       padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.2s ease;
+      transition: transform var(--dur-base) var(--ease-out),
+                  box-shadow var(--dur-base) var(--ease-out),
+                  border-color var(--dur-fast) var(--ease-out);
 
       &:hover {
         box-shadow: none;
@@ -566,14 +581,14 @@ onMounted(() => {
             width: 54px;
             height: 54px;
             border-radius: 12px;
-            background: #dbeafe;
-            color: #1d4ed8;
+            background: var(--el-color-primary-light-8);
+            color: var(--color-primary);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform var(--dur-fast) var(--ease-out);
 
             .dur-val {
               font-size: 17px;
@@ -605,7 +620,7 @@ onMounted(() => {
 
             .session-date-tag {
               font-size: 12px;
-              color: var(--app-text-muted, #94a3b8);
+              color: var(--app-text-muted, var(--color-text-muted));
               display: flex;
               align-items: center;
               gap: 4px;
@@ -614,7 +629,7 @@ onMounted(() => {
 
           .session-desc {
             font-size: 13px;
-            color: var(--app-text, #475569);
+            color: var(--app-text, var(--color-text-secondary));
             margin: 0 0 6px 0;
           }
 
@@ -630,16 +645,16 @@ onMounted(() => {
             align-items: flex-start;
             gap: 8px;
             font-size: 12.5px;
-            color: var(--app-text, #334155);
-            background: var(--app-bg-secondary, #f8fafc);
-            border: 1px dashed var(--app-card-border, #cbd5e1);
+            color: var(--app-text, var(--color-text-secondary));
+            background: var(--app-bg-secondary, var(--color-surface-secondary));
+            border: 1px dashed var(--app-card-border, var(--color-border));
             padding: 8px 12px;
             border-radius: 8px;
             cursor: pointer;
-            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                        background-color 0.2s ease,
-                        border-color 0.2s ease,
-                        box-shadow 0.2s ease;
+            transition: transform var(--dur-fast) var(--ease-out),
+                        background-color var(--dur-fast) var(--ease-out),
+                        border-color var(--dur-fast) var(--ease-out),
+                        box-shadow var(--dur-fast) var(--ease-out);
             max-width: 100%;
             margin-top: 4px;
 
@@ -681,7 +696,7 @@ onMounted(() => {
     font-size: 12px;
     color: var(--app-text-muted, #64748b);
     padding: 8px 12px;
-    background: var(--app-bg-secondary, #f8fafc);
+    background: var(--app-bg-secondary, var(--color-surface-secondary));
     border-radius: 8px;
     margin-bottom: 14px;
   }
@@ -698,7 +713,7 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: var(--app-text-muted, #94a3b8);
+    color: var(--app-text-muted, var(--color-text-muted));
     margin-top: 6px;
     padding: 0 4px;
   }

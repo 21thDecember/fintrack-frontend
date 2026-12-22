@@ -116,7 +116,7 @@
                 plain
                 @click="handleInlineAdjustNumeric((goalStore.currentGoal.targetValue || 0) - (goalStore.currentGoal.currentValue || 0))"
               >
-                🎉 Reach 100%
+                Reach 100%
               </el-button>
             </div>
           </div>
@@ -141,7 +141,7 @@
               <button type="button" class="pct-chip" @click="handleInlineAdjustPercentage(25)">25%</button>
               <button type="button" class="pct-chip" @click="handleInlineAdjustPercentage(50)">50%</button>
               <button type="button" class="pct-chip" @click="handleInlineAdjustPercentage(75)">75%</button>
-              <button type="button" class="pct-chip max" @click="handleInlineAdjustPercentage(100)">100% 🎉</button>
+              <button type="button" class="pct-chip max" @click="handleInlineAdjustPercentage(100)">100%</button>
             </div>
           </div>
 
@@ -160,7 +160,7 @@
       <div class="milestones-card">
         <div class="card-head">
           <h2 class="card-title">
-            <span>🏁 Milestones</span>
+            <span>Milestones</span>
             <span class="count-badge">({{ goalStore.currentGoal.milestones?.length || 0 }} milestones)</span>
           </h2>
         </div>
@@ -254,10 +254,10 @@
         <div class="linked-card">
           <div class="card-head">
             <h3 class="card-title">
-              <span>📋 Linked Tasks</span>
+              <span>Linked Tasks</span>
               <span class="count-badge">({{ goalStore.currentGoal.linkedTasks?.length || 0 }})</span>
             </h3>
-            <router-link to="/tasks" class="link-more">Manage tasks ➔</router-link>
+            <router-link to="/tasks" class="link-more">Manage tasks</router-link>
           </div>
 
           <div
@@ -288,10 +288,10 @@
         <div class="linked-card">
           <div class="card-head">
             <h3 class="card-title">
-              <span>⚡ Supporting Habits</span>
+              <span>Supporting Habits</span>
               <span class="count-badge">({{ goalStore.currentGoal.linkedHabits?.length || 0 }})</span>
             </h3>
-            <router-link to="/habits" class="link-more">Manage habits ➔</router-link>
+            <router-link to="/habits" class="link-more">Manage habits</router-link>
           </div>
 
           <div
@@ -435,12 +435,12 @@
         <div class="form-row-2">
           <el-form-item label="Category" prop="category">
             <el-select v-model="editFormData.category" style="width: 100%">
-              <el-option label="💼 Career" value="CAREER" />
-              <el-option label="📚 Learning" value="LEARNING" />
-              <el-option label="💰 Finance" value="FINANCE" />
-              <el-option label="💪 Health" value="HEALTH" />
-              <el-option label="🌱 Personal" value="PERSONAL" />
-              <el-option label="✨ Other" value="OTHER" />
+              <el-option label="Career" value="CAREER" />
+              <el-option label="Learning" value="LEARNING" />
+              <el-option label="Finance" value="FINANCE" />
+              <el-option label="Health" value="HEALTH" />
+              <el-option label="Personal" value="PERSONAL" />
+              <el-option label="Other" value="OTHER" />
             </el-select>
           </el-form-item>
 
@@ -556,22 +556,22 @@ const editFormRules: FormRules = {
 
 function getCategoryLabel(category: GoalCategory) {
   switch (category) {
-    case 'CAREER': return '💼 Career'
-    case 'LEARNING': return '📚 Learning'
-    case 'FINANCE': return '💰 Finance'
-    case 'HEALTH': return '💪 Health'
-    case 'PERSONAL': return '🌱 Personal'
-    case 'OTHER': return '✨ Other'
+    case 'CAREER': return 'Career'
+    case 'LEARNING': return 'Learning'
+    case 'FINANCE': return 'Finance'
+    case 'HEALTH': return 'Health'
+    case 'PERSONAL': return 'Personal'
+    case 'OTHER': return 'Other'
   }
 }
 
 function getTypeLabel(type?: GoalType) {
   switch (type) {
-    case 'NUMERIC': return '📊 Numeric'
-    case 'PERCENTAGE': return '🎚️ Percentage'
-    case 'TASK_BASED': return '📋 Task-Based'
+    case 'NUMERIC': return 'Numeric'
+    case 'PERCENTAGE': return 'Percentage'
+    case 'TASK_BASED': return 'Task-Based'
     case 'MILESTONE':
-    default: return '🏁 Milestone'
+    default: return 'Milestone'
   }
 }
 
@@ -741,7 +741,7 @@ onMounted(() => {
       font-weight: 500;
       color: var(--app-text-muted);
       text-decoration: none;
-      transition: color 0.2s;
+      transition: color 0var(--dur-base);
 
       &:hover {
         color: var(--color-info);
@@ -825,7 +825,7 @@ onMounted(() => {
               border-radius: 6px;
 
               &.status-not-started { background: rgba(107, 114, 128, 0.1); color: var(--app-text-muted); }
-              &.status-in-progress { background: rgba(245, 158, 11, 0.15); color: #D97706; }
+              &.status-in-progress { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
               &.status-completed { background: rgba(16, 185, 129, 0.15); color: var(--color-primary-hover); font-weight: 700; }
               &.status-cancelled { background: rgba(239, 68, 68, 0.12); color: #DC2626; }
             }
@@ -837,7 +837,7 @@ onMounted(() => {
               border-radius: 6px;
 
               &.priority-high { background: rgba(239, 68, 68, 0.12); color: #DC2626; font-weight: 700; }
-              &.priority-medium { background: rgba(245, 158, 11, 0.15); color: #D97706; }
+              &.priority-medium { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
               &.priority-low { background: rgba(107, 114, 128, 0.1); color: var(--app-text-muted); }
             }
 
@@ -849,7 +849,7 @@ onMounted(() => {
 
               &.type-milestone { background: rgba(99, 102, 241, 0.12); color: var(--color-info); }
               &.type-numeric { background: rgba(16, 185, 129, 0.12); color: var(--color-primary-hover); }
-              &.type-percentage { background: rgba(245, 158, 11, 0.12); color: #D97706; }
+              &.type-percentage { background: rgba(245, 158, 11, 0.12); color: var(--color-warning); }
               &.type-task { background: rgba(14, 165, 233, 0.12); color: #0284C7; }
             }
           }
@@ -1034,7 +1034,7 @@ onMounted(() => {
               font-size: 0.75rem;
               font-weight: 600;
               cursor: pointer;
-              transition: all 0.15s;
+              transition: all 0var(--dur-fast);
 
               &:hover {
                 border-color: var(--color-info);
@@ -1099,7 +1099,7 @@ onMounted(() => {
           border-radius: 10px;
           border: 1px solid var(--app-card-border);
           background: var(--app-card-bg);
-          transition: all 0.2s;
+          transition: all 0var(--dur-base);
 
           &:hover {
             border-color: rgba(99, 102, 241, 0.4);
@@ -1131,7 +1131,7 @@ onMounted(() => {
               font-size: 0.875rem;
               margin-top: 1px;
               flex-shrink: 0;
-              transition: all 0.2s;
+              transition: all 0var(--dur-base);
 
               &:hover {
                 border-color: var(--color-success);
@@ -1350,7 +1350,7 @@ onMounted(() => {
             .habit-freq {
               font-size: 0.6875rem;
               font-weight: 700;
-              color: #D97706;
+              color: var(--color-warning);
               flex-shrink: 0;
             }
           }
@@ -1378,7 +1378,7 @@ onMounted(() => {
       border: 1.5px solid var(--app-card-border);
       background: var(--app-card-bg);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0var(--dur-base);
 
       &:hover {
         border-color: rgba(99, 102, 241, 0.5);

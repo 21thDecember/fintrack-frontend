@@ -3,7 +3,6 @@
     <!-- Page Header & Sub Navigation -->
     <LearningSubNav
       title="Study Notes"
-      subtitle="Consolidate course theory, book takeaways, and study session notes in one place."
     >
       <template #action>
         <el-button type="warning" round size="default" :icon="Plus" @click="openCreateNoteModal">
@@ -20,10 +19,10 @@
             All ({{ totalNotesCount }})
           </el-radio-button>
           <el-radio-button value="COURSE">
-            🎓 Course Theory ({{ courseNotesCount }})
+            Course Theory ({{ courseNotesCount }})
           </el-radio-button>
           <el-radio-button value="BOOK">
-            📖 Book Notes ({{ bookNotesCount }})
+            Book Notes ({{ bookNotesCount }})
           </el-radio-button>
           <el-radio-button value="SESSION">
             ⏱️ Session Notes ({{ sessionNotesCount }})
@@ -46,14 +45,14 @@
     <!-- Notes Grid -->
     <div v-loading="loading" class="notes-grid-container">
       <div v-if="!filteredNotes.length" class="empty-state">
-        <el-empty description="No matching notes found">
+        <el-empty description="No results">
           <el-button type="warning" round @click="openCreateNoteModal">
             Write Your First Note
           </el-button>
         </el-empty>
       </div>
 
-      <div v-else class="notes-cards-grid">
+      <div v-else class="notes-cards-grid stagger">
         <div
           v-for="item in filteredNotes"
           :key="item.id"
@@ -118,7 +117,7 @@
     <!-- Edit Note Dialog -->
     <el-dialog
       v-model="showEditDialog"
-      :title="`📝 Notes: ${editingItem?.title || ''}`"
+      :title="`Notes: ${editingItem?.title || ''}`"
       width="720px"
       destroy-on-close
       class="edit-note-dialog"
@@ -133,10 +132,10 @@
 
           <div class="dialog-actions-right">
             <el-button size="small" text type="primary" @click="insertTemplateForEditing">
-              💡 Insert Template
+              Insert Template
             </el-button>
             <el-button size="small" text @click="copyEditingText">
-              📋 Copy
+              Copy
             </el-button>
           </div>
         </div>
@@ -178,8 +177,8 @@
         <el-form label-position="top">
           <el-form-item label="1. Select note type" required>
             <el-radio-group v-model="newNoteType" style="width: 100%" @change="handleTypeChange">
-              <el-radio-button value="COURSE">🎓 Course Theory</el-radio-button>
-              <el-radio-button value="BOOK">📖 Book Notes</el-radio-button>
+              <el-radio-button value="COURSE">Course Theory</el-radio-button>
+              <el-radio-button value="BOOK">Book Notes</el-radio-button>
               <el-radio-button value="SESSION">⏱️ Session Notes</el-radio-button>
             </el-radio-group>
           </el-form-item>
@@ -541,8 +540,8 @@ onMounted(() => {
 }
 
 .filter-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg, var(--el-color-white));
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 12px 16px;
   display: flex;
@@ -589,17 +588,17 @@ onMounted(() => {
 }
 
 .note-card {
-  background: var(--app-card-bg, #ffffff);
-  border: 1px solid var(--app-card-border, #e2e8f0);
+  background: var(--app-card-bg, var(--el-color-white));
+  border: 1px solid var(--app-card-border, var(--color-border));
   border-radius: 14px;
   padding: 18px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s ease;
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
 
   &:hover {
     transform: translateY(-3px);
@@ -632,7 +631,7 @@ onMounted(() => {
 
       .card-subtitle {
         font-size: 11.5px;
-        color: var(--app-text-muted, #94a3b8);
+        color: var(--app-text-muted, var(--color-text-muted));
       }
     }
 
@@ -653,8 +652,8 @@ onMounted(() => {
   .note-body {
     flex: 1;
     margin-bottom: 14px;
-    background: var(--app-bg-secondary, #f8fafc);
-    border: 1px solid var(--app-card-border, #f1f5f9);
+    background: var(--app-bg-secondary, var(--color-surface-secondary));
+    border: 1px solid var(--app-card-border, var(--color-surface-secondary));
     border-radius: 10px;
     padding: 12px;
     min-height: 120px;
@@ -663,7 +662,7 @@ onMounted(() => {
 
     .note-text-content {
       font-size: 13px;
-      color: var(--app-text, #334155);
+      color: var(--app-text, var(--color-text-secondary));
       white-space: pre-wrap;
       line-height: 1.6;
       word-break: break-word;
@@ -671,7 +670,7 @@ onMounted(() => {
 
     .empty-note-placeholder {
       font-size: 12.5px;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted, var(--color-text-muted));
       cursor: pointer;
       padding: 20px 0;
       text-align: center;
@@ -686,11 +685,11 @@ onMounted(() => {
     justify-content: space-between;
     align-items: center;
     padding-top: 10px;
-    border-top: 1px solid var(--app-card-border, #f1f5f9);
+    border-top: 1px solid var(--app-card-border, var(--color-surface-secondary));
 
     .note-stat-info {
       font-size: 11.5px;
-      color: var(--app-text-muted, #94a3b8);
+      color: var(--app-text-muted, var(--color-text-muted));
     }
   }
 }
@@ -702,7 +701,7 @@ onMounted(() => {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    background: var(--app-bg-secondary, #f8fafc);
+    background: var(--app-bg-secondary, var(--color-surface-secondary));
     padding: 8px 12px;
     border-radius: 8px;
     margin-bottom: 14px;
@@ -726,7 +725,7 @@ onMounted(() => {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: var(--app-text-muted, #94a3b8);
+    color: var(--app-text-muted, var(--color-text-muted));
     margin-top: 8px;
     padding: 0 4px;
   }

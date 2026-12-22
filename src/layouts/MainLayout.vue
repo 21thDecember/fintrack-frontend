@@ -341,6 +341,7 @@ import {
 import { useResponsive } from '@/composables/useResponsive'
 import { useTheme } from '@/composables/useTheme'
 import { useAuthStore } from '@/stores/auth'
+import { usePomodoroStore } from '@/stores/pomodoro'
 import { useTransactionStore } from '@/stores/transaction'
 
 const route = useRoute()
@@ -421,6 +422,9 @@ watch(
 function handleLogout() {
   authStore.logout()
 }
+
+// Resume a running pomodoro after reload, whatever page the app opens on.
+usePomodoroStore()
 </script>
 
 <style scoped lang="scss">
@@ -442,7 +446,7 @@ function handleLogout() {
   bottom: 0;
   left: 0;
   z-index: 50;
-  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width var(--dur-base) var(--ease-in-out);
 
   &.is-collapsed {
     width: 72px;
@@ -537,7 +541,7 @@ function handleLogout() {
       font-weight: 500;
       font-size: 0.84rem;
       text-decoration: none;
-      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all var(--dur-fast) var(--ease-out);
       position: relative;
 
       &:hover {
@@ -561,7 +565,7 @@ function handleLogout() {
 
       .nav-icon {
         color: var(--app-text-muted);
-        transition: color 0.18s ease;
+        transition: color var(--dur-fast) var(--ease-out);
       }
     }
 
@@ -583,7 +587,7 @@ function handleLogout() {
         font-size: 0.84rem;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: all var(--dur-fast) var(--ease-out);
 
         &:hover {
           background-color: rgba(0, 0, 0, 0.035);
@@ -605,7 +609,7 @@ function handleLogout() {
 
           .nav-icon {
             color: var(--app-text-muted);
-            transition: color 0.18s ease;
+            transition: color var(--dur-fast) var(--ease-out);
           }
         }
 
@@ -617,7 +621,7 @@ function handleLogout() {
           .arrow-icon {
             font-size: 0.75rem;
             color: var(--app-text-muted);
-            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform var(--dur-base) var(--ease-in-out);
 
             &.rotated {
               transform: rotate(180deg);
@@ -647,7 +651,7 @@ function handleLogout() {
           color: var(--app-text-muted);
           font-weight: 500;
           text-decoration: none;
-          transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all var(--dur-fast) var(--ease-out);
           position: relative;
 
           &:hover {
@@ -671,7 +675,7 @@ function handleLogout() {
 
           .sub-icon {
             color: var(--app-text-muted);
-            transition: color 0.18s ease;
+            transition: color var(--dur-fast) var(--ease-out);
           }
 
           .nav-badge {
@@ -747,7 +751,7 @@ html.dark {
 // Submenu Slide Transition
 .submenu-slide-enter-active,
 .submenu-slide-leave-active {
-  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--dur-base) var(--ease-in-out);
   max-height: 250px;
   overflow: hidden;
   opacity: 1;
@@ -769,7 +773,7 @@ html.dark {
   flex-direction: column;
   margin-left: 240px;
   min-height: 100vh;
-  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: margin-left var(--dur-base) var(--ease-in-out);
 
   .app-layout.is-collapsed & {
     margin-left: 72px;
@@ -874,7 +878,7 @@ html.dark {
     flex: 1;
     height: 100%;
     text-decoration: none;
-    transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s ease;
+    transition: color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 
     &:active {
       transform: scale(0.92);
@@ -904,7 +908,7 @@ html.dark {
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+      transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
 
       &:active {
         transform: scale(0.92);
@@ -957,7 +961,7 @@ html.dark {
       font-weight: 600;
       font-size: 0.9375rem;
       text-decoration: none;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all var(--dur-base) var(--ease-out);
 
       &:active {
         transform: scale(0.97);
@@ -1022,7 +1026,7 @@ html.dark {
           font-size: 0.875rem;
           color: var(--app-text-muted);
           text-decoration: none;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all var(--dur-base) var(--ease-out);
 
           &:active {
             transform: scale(0.97);
@@ -1081,11 +1085,11 @@ html.dark {
 
 // Smooth Page Slide-Fade transition
 .fade-enter-active {
-  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .fade-leave-active {
-  transition: opacity 0.14s ease, transform 0.14s ease;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
 .fade-enter-from {
@@ -1132,7 +1136,7 @@ html.dark {
       font-size: 0.8125rem;
       color: var(--app-text);
       text-decoration: none;
-      transition: background 0.15s;
+      transition: background var(--dur-fast) var(--ease-out);
 
       &:hover {
         background-color: var(--el-table-header-bg-color);
